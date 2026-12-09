@@ -1,0 +1,14 @@
+{
+  "verification": {
+    "commands": [
+      {
+        "id": "test",
+        "command": "npm",
+        "args": [
+          "run",
+          "test"
+        ]
+      }
+    ]
+  }
+}
