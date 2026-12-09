@@ -24,6 +24,8 @@ The pages:
 - **limner** (limner.html): the explorer of the figure-drawing package the visual worlds use (an editor whose link is the face, poses, the peoples); portrait.html only forwards an old portrait link there.
 - Local-only, linked from the nav once a local server answers: **Samples** (samples.html), where sample packs and their named definitions are made (see below), and **Catalogue** (catalog.html), every sound of every pack with its words.
 
+On Compose:
+
 - Pick a song, press ▶. ■ stops; pause remembers the cycle and resumes from it. Save writes the editor back to the file. **+ New song** opens a dialog (name, a mood or blank, bars, seed) and writes `songs/<name>.strudel`: a blank `song()` or a skeleton shaped by the mood, the same generator as `npm run form`.
 - The editable source and the expanded Strudel it reduces to sit side by side (stacked on narrow screens). The source pane is a CodeMirror editor. The expanded pane follows it as you type (expanded in the browser by `lib/dump.mjs`, also on GitHub Pages); lines the last edit changed flash briefly, and the source pane says "unsaved" until you save. Switching or creating a song asks before discarding unsaved edits.
 - **Change comments** collects notes pinned at the cycle the playhead is on (pause where it bothers you, write what should change, Add note here) and builds one paste-ready request: song name, section map, the numbered notes with their bar, a line saying each note may be about that exact spot, its section, or what led into it, and the source of the sections around those spots (a first-bar note also quotes the section before). **Why it sounds this way** lists, per section, the `//` comments in the source and the decisions recorded in `songs/<name>.notes.json` (the prompt the song came from, then one entry per request with the changes it made: section, layer, axis, from → to, why; the card shows the why with the request's date and ask as a tooltip). `npm run note -- songs/x.strudel --ask "..." --change "drop.melody.brightness .5>.7 raised because ..."` appends one; `--prompt "..."` sets the summary. On GitHub Pages the request card is hidden. The song pane's `kit` control lists the drum kits the loaded packs actually have (a `<kit>_bd/sd/hh` prefix, local or CDN), each with a one-line label, hover description and icon from `lib/kits.json` (icons are drawn from the description words by `node scripts/kiticons.mjs`; the menu has a filter box and a play button per kit). Beside the machine kits there are recorded ones, each a user pack of `<kit>_<voice>` folders declared with `packs: [...]`: twenty from tripjazz's Figure Drum Kits on Freesound (CC0, one pack per recording session so a bar never mixes two kits' takes: `jazz`, `rock`, `studio`, `bern`, `hornstull`, `sonny`, `northeast`, `weekend`, `animal`, `elektro`, `boom`, `leeloo`, `mansion`, `rumble`, `urban`, `technologic`, `syntax`, `gosh`, `code`, `tr`, their extras such as congas, bongos, tambourines and blips kept as sounds under the same prefix) and `garden`, mot4i's re-amped one-shots and textures (free with credit). `kit: 'jazz', packs: ['jazz']` plays one.
@@ -74,7 +76,7 @@ The pages:
     limner/              the figure-drawing package (own README, CLAUDE.md, tests), a file: dependency
     utter/               the text-to-speech package behind npm run say (own README, CLAUDE.md, tests), a file: dependency
     songs/               one .strudel file per song
-    lib/                 the axis system (see below) plus data files patches.json (named voice-control bundles) and motion.json (motion words), loaded by both the page and the Node scripts
+    lib/                 the axis system (see below) plus its `*.json` vocabulary and policy data (descriptors, overlays, harmony, verbs, motion, patches, kits, visual, quality, packs), loaded by both the page and the Node scripts
     samples/packs/       downloaded packs (gitignored) + <pack>.json maps + packs.json
     samples/user/        your sample packs, one folder each; pack.json = deploy policy (see Use)
     renders/             wav/mp3/video renders and measurements (gitignored)
@@ -115,7 +117,7 @@ Gitignored, so absent on a fresh clone: `renders/`, `dist/`, `out/`, `docs/`, th
 
 ## Contributing
 
-The repository is run by orch, an agent factory: `factory.json` holds the checks a job must pass (`npm run test`), and CI (`.github/workflows/pages.yml`) runs the same on every pull request and push to main. Main is protected: that CI check is required, there is no direct push and no force-push, so changes arrive by pull request.
+The repository is run by orch, an agent factory: `factory.json` holds the checks a job must pass (`npm run test`), and CI (`.github/workflows/pages.yml`) runs the same on every pull request and push to main. Main is protected: that CI check is required, there is no direct push (a commit reaches main only once `test` has passed on it) and no force-push, so changes arrive by pull request.
 
 ## Not local
 

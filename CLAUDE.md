@@ -23,7 +23,7 @@ Song flags are comment lines: `// @hidden` keeps a song off the song dropdown (`
     npm run voices -- [--locale en-GB] [--gender Female] [--style whispering] [--refresh]   # utter's own voices script; --refresh rewrites the snapshot from Azure (key needed)
     npm run test:limner                # limner's own suite alone: the portrait and the people, without the songs
     npm run portrait -- "<hash|{json}>"   # one face headless: an svg, a png (--out), a labelled --sweep contact sheet
-    npm run harden -- next|crop|lint|record|todos|verify|snap|close ...   # limner's hardening loop (the limner-harden skill runs it)
+    npm run harden -- <command> ...    # limner's hardening loop (the limner-harden skill runs it): next, crop, lint, record, todos, verify, close, merge, attempt, related, snap, stats, test, cycle, reopen
     npm run harden:gifs                # before/after gifs for limner's sheets/fixes pairs
     node --test test/check.test.mjs    # one test file
     npm run check -- songs/x.strudel   # headless: dumps 4 cycles of events (+ axis table, key, chords for song() files), fails on syntax errors / unknown sounds
@@ -36,7 +36,7 @@ Song flags are comment lines: `// @hidden` keeps a song off the song dropdown (`
     npm run measure -- songs/x.strudel <section> [--cycles n] [--json]   # page open: renders the section's mix and every part alone (four bars unless --cycles), prints dB under the mix, depth (with relativeDb/highRatio/tail next to it), pan, and the masking pairs; writes renders/<song>.<section>.measure.json
     npm run lint -- --measure renders/x.s.measure.json      # mix lint over that: no headroom, inaudible/dominant part, flat stage, masking low/mid, no depth contrast
     npm run trace -- songs/x.strudel <section> [--seconds n]   # the audio thread's real busy share while the section plays headless (PORT, default 3041)
-    npm run ir -- <in.wav> <name> [--seconds 4] [--predelay 10]   # a recorded impulse response into samples/user/rooms/
+    npm run ir -- <in.wav> <name> [--seconds 4] [--predelay 10] [--keep-direct]   # a recorded impulse response into samples/user/rooms/
     npm run headless -- songs/x.strudel   # opens the page in a headless Chromium (playwright-core, or CHROME=<binary>) so render/verify run with no window; starts the server if none answers
 
 Axis workflow (page must be open for anything that renders; a render stops playback first):
@@ -58,9 +58,9 @@ Tests write temp files prefixed `_t_` into `test/`, `songs/`, and `samples/user/
 
 ## Validating a change (orch, CI, protected main)
 
-This repository is run by **orch**. `factory.json` holds the checks a job must pass: `verification.commands` is one check, id `test`, `npm run test`, timeout 30 minutes; `orch verify` runs it in the job's worktree after the last commit. `npm test` covers `test/`, `limner/test/` and `utter/test/` serially and takes about 13 minutes on Windows, so while iterating run the one file you touched (`node --test test/x.test.mjs`) and leave the full suite to `orch verify`.
+This repository is run by **orch**. `factory.json` holds the checks a job must pass: `verification.commands` is one check, id `test`, `npm run test`, timeout 30 minutes; `orch verify` runs it in the job's worktree after the last commit. `npm test` covers `test/`, `limner/test/` and `utter/test/` serially and takes about 13 minutes on Windows, so while iterating run the one file you touched (`node --test test/x.test.mjs`). That does not lift the rule above: a change under `lib/`, `scripts/`, `web/`, `gen/` or `server.mjs` still ends with the full suite passing, and under orch that full run is `orch verify` at the clean HEAD (it runs `npm run test`), so one command satisfies both.
 
-CI (`.github/workflows/pages.yml`): job `test` runs `npm ci` then `npm test` on Node 22 for every pull request and push to main, and `deploy` follows it on main only.
+CI (`.github/workflows/pages.yml`): job `test` runs `npm ci` then `npm test` on Node 22 for every pull request and push to main, and `deploy` follows it on pushes to main (and manual runs), never on pull requests.
 
 Main is protected by a GitHub ruleset ("main protection", kept in the repository's GitHub settings, not in this tree, so it can drift from this text): `test` is a required status check and the branch must be up to date with main, force-push (non-fast-forward) and deletion are blocked, and nothing bypasses it. No direct push: a commit reaches main only after `test` has passed on it, so changes arrive by pull request from a branch. There is no required-review rule. Never edit `factory.json` or the workflow to make a check pass.
 
