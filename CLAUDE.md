@@ -23,7 +23,7 @@ Song flags are comment lines: `// @hidden` keeps a song off the song dropdown (`
     npm run voices -- [--locale en-GB] [--gender Female] [--style whispering] [--refresh]   # utter's own voices script; --refresh rewrites the snapshot from Azure (key needed)
     npm run test:limner                # limner's own suite alone: the portrait and the people, without the songs
     npm run portrait -- "<hash|{json}>"   # one face headless: an svg, a png (--out), a labelled --sweep contact sheet
-    npm run harden -- <command> ...    # limner's hardening loop (the limner-harden skill runs it): next, crop, lint, record, todos, verify, close, merge, attempt, related, snap, stats, test, cycle, reopen
+    npm run harden -- <command> ...    # limner's hardening loop (the limner-harden skill runs it); the commands are in its usage line (no args)
     npm run harden:gifs                # before/after gifs for limner's sheets/fixes pairs
     node --test test/check.test.mjs    # one test file
     npm run check -- songs/x.strudel   # headless: dumps 4 cycles of events (+ axis table, key, chords for song() files), fails on syntax errors / unknown sounds
