@@ -18,7 +18,7 @@ The same page is deployed to GitHub Pages by `.github/workflows/pages.yml` on ev
 The pages:
 
 - **Compose** (index.html): write, play, mix and export a song (most of this section).
-- **Listen** (listen.html): the front door for someone who just wants to hear the songs: the song's mp3 with every visual world drawn live from the song's own events, as a wall of tiles or one world open (`#<song>&grid`, `#<song>&w=<world>`). Locally it plays `renders/<song>.mp3`, so render the song first; the deployed site plays the mp3s `npm run publish-audio` put on a GitHub release.
+- **Listen** (listen.html): a song's mp3 with the visual worlds drawn live; locally it needs a rendered `renders/<song>.mp3`.
 - **Examples** (examples.html): a scrollable showcase of playable snippets for every axis, descriptor, modifier, harmony word and section edit; entries marked "example coming" are placeholders.
 - **About** and **Legal** (about.html, legal.html): static prose.
 - **limner** (limner.html): the explorer of the figure-drawing package the visual worlds use (an editor whose link is the face, poses, the peoples); portrait.html only forwards an old portrait link there.
@@ -115,7 +115,7 @@ Gitignored, so absent on a fresh clone: `renders/`, `dist/`, `out/`, `docs/`, th
 
 ## Contributing
 
-The repository is run by orch, an agent factory: `factory.json` holds the checks a job must pass (today one, `npm run test`). CI (`.github/workflows/pages.yml`) runs `npm ci` and `npm test` on Node 22 for every pull request and push to main. Main is protected by a ruleset in the GitHub settings: that `test` check is required and the branch must be up to date, there is no direct push (a commit must already have passed the check) and no force-push. Changes arrive by pull request.
+The repository is run by orch, an agent factory: `factory.json` holds the checks a job must pass (`npm run test`), and CI (`.github/workflows/pages.yml`) runs the same on every pull request and push to main. Main is protected: that CI check is required, there is no direct push and no force-push, so changes arrive by pull request.
 
 ## Not local
 
@@ -173,7 +173,7 @@ Eight layers — drums, bass, melody, pad, fx, sample, perc, raw — each take a
 Vocabulary is data: `lib/descriptors.json` (control words → axis deltas), `lib/overlays.json` (emotions and genres),
 `lib/harmony.json` (progression and mode words). Modifiers like `slightly`, `much`, `extremely` scale a delta.
 
-The `strudel` skill (`.claude/skills/strudel/SKILL.md`; it and `.claude/skills/limner-harden/` are the only versioned paths under `.claude/`, the rest is gitignored)
+The `strudel` skill (`.claude/skills/strudel/SKILL.md`)
 encodes the baseline → resolve → check → render/verify → report workflow for an agent editing songs by ear.
 
 ### Rules
