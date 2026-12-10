@@ -1,0 +1,124 @@
+{
+  "made": "2026-12-09",
+  "prompt": "Dark minimal techno at 128 BPM on a two-note loop, F to G-flat, with a dry voice reviewing evidence; caseboard visual",
+  "requests": [
+    {
+      "date": "2026-12-10",
+      "ask": "new song from the brief: sparse, build, break, kick, abrupt end; four spoken clips",
+      "changes": [
+        {
+          "section": "song",
+          "why": "written from the brief: raw sawtooth loop (F short on one, G-flat ringing on the and of two), 909 rim tick, sine sub on F, three say clips placed as raw parts"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "ask": "great start, likes the slow build, dislikes the last buzz; wants more words, more complexity as it builds, a real drop, more",
+      "changes": [
+        {
+          "section": "song",
+          "why": "76 > 144 bars: added a first drop with clap, plucked line and 'eleven' chops, a bridge with the half-step as a chord and a snare roll, a second break with 'again' stuttered, a full second drop (both loop octaves, acid line, stab with echo, open hat), an outro; eight new spoken lines"
+        },
+        {
+          "section": "end",
+          "why": "the held sawtooth F is gone; the kick stops mid-phrase and the voice says 'He never left.' dry"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "ask": "pinned listening notes: clap silly, drop2 more frantic and louder, 'he never left' not cold, bridge pad louder and louder, break2 stutter is a gimmick",
+      "changes": [
+        {
+          "section": "drop",
+          "why": "clap removed"
+        },
+        {
+          "section": "drop2",
+          "why": "louder and busier: snare with ghosts for the clap, a sixteenth square line, stab twice a bar from bar 1, busier sub, levels up on hats, loop and pluck"
+        },
+        {
+          "section": "bridge",
+          "why": "pad grows: brightness and weight ramps, an octave joining at bar 5 and another at bar 11"
+        },
+        {
+          "section": "break2",
+          "why": "'again' stutter removed; mirrors the first break"
+        },
+        {
+          "section": "end",
+          "why": "2 > 8 bars: thud, tick, first loop, pad and sub under and after 'He never left.'"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "ask": "the pad jumps in volume instead of linear, make it smooth",
+      "changes": [
+        {
+          "section": "bridge",
+          "layer": "pad",
+          "why": "one voice again; volume rises in sixteen even per-bar steps (velocity .2 to 1 at level 1.6) instead of octaves joining"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "ask": "pinned notes: 'nobody else had a key' too loud, drop2 speech louder, cool down too long; then a full remaster",
+      "changes": [
+        {
+          "section": "drop",
+          "layer": "raw2",
+          "why": "level 1.2 > .9 on a clip gain of .9: the key line down about 3.4 dB"
+        },
+        {
+          "section": "drop2",
+          "why": "speech up: whose 1.2 > 1.6, the eleven/forty-two chops 1 > 1.7, and the sixteenth line ducks under the spoken line"
+        },
+        {
+          "section": "outro",
+          "why": "14 > 6 bars"
+        },
+        {
+          "section": "remaster",
+          "why": "from npm run measure: every clip evened to -16.4 dB rms; kick and thud peaks brought under the output wall (postgain .8/.7, thud level .7); sub moved from F1 to F2 (87 Hz) in the drops and the low loop high-passed at 110 Hz under it; tick seated left, pad widened; build's hat and high C raised; drop2 hats and snare trimmed, pluck up an octave and louder, sixteenth line down. No room, humanize or compressor: the brief is dry and mechanical, and a compressor raises these peaks"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "url": "",
+    "title": "eleven forty-two — dark minimal techno: a two-note loop, a 909 and a voice reviewing evidence",
+    "description": "Dark minimal techno at 128 BPM in F Phrygian: one two-note synth loop, F to G-flat, a TR-909, a sine sub and a single dry voice going over the evidence. For fans of Plastikman, Robert Hood and spoken-word techno.\n4:26. The loop never changes its rhythm; the voice changes how sure it is.\n\nThe whole track hangs on a half-step. F lands short on beat one, G-flat rings on the offbeat after beat two, and the rest of the bar is left empty. It starts with a sixteenth-note tick, the loop under a closed filter and an occasional thud, and builds slowly: a syncopated sub on F, a hat, a high C answering in the gap, the filter opening until the same two notes turn harsh. Then everything stops but the F. When the kick comes in the loop drops an octave and the G-flat becomes an E-flat, so it settles while the low end gets heavier. A bridge takes the kick away and brings the half-step back as a chord under a pad that swells bar by bar and a snare roll; the second drop plays both versions of the loop at once with a line of sixteenths that never lets up. It cools down fast, the kick cuts out mid-phrase, and the room from the first bars comes back for the last line.\n\nThe voice is eleven short clips of one reader, like notes to yourself: \"Eleven forty-two.\" \"He said he left at eleven.\" \"Play that again.\" It is generated speech (Azure AI Speech), dry and centred, with the suspect's statement band-passed like a recording. The time is said bored at the start, again just before the kick, and by then you know why it matters.\n\nKit: Roland TR-909 samples from the public Strudel packs. No reverb room: everything is close and dry on purpose, and the only echo is on the two parts that answer the loop.\n\nChapters\n0:00 Sparse — the tick, the filtered loop, \"Eleven forty-two.\"\n0:31 Build — the sub, the hat, the filter opening, \"He said he left at eleven.\"\n1:16 Break — F alone, \"Play that again.\"\n1:24 Drop — the kick, the loop an octave down, F to E-flat\n2:24 Bridge — the kick out, the pad swelling, \"That's not what he said.\"\n2:54 Break — \"Go back.\"\n3:01 Drop — both loops, the sixteenths, \"So whose voice is that?\"\n4:01 Cool-down\n4:12 Verdict — the first bars again, and the last line\n\nPlay and edit this song in your browser at jonborchardt.github.io/strudel-bench — press play, drag a slider, change a note, hear it immediately. Nothing to install. \n\nEvery song here is a text file. This one is songs/eleven-forty-two.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and the world it plays in is chosen from the song's own musical features.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nSamples come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
+    "tags": [
+      "minimal techno",
+      "dark techno",
+      "techno",
+      "spoken word techno",
+      "128 bpm",
+      "hypnotic techno",
+      "detective",
+      "noir",
+      "true crime",
+      "Plastikman",
+      "Robert Hood",
+      "TR-909",
+      "sub bass",
+      "F phrygian",
+      "text to speech",
+      "instrumental",
+      "generative music",
+      "live coding",
+      "strudel",
+      "tidalcycles",
+      "creative coding",
+      "music video"
+    ],
+    "hashtags": [
+      "#minimaltechno",
+      "#darktechno",
+      "#livecoding"
+    ]
+  }
+}

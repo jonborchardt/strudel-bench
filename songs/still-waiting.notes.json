@@ -1,0 +1,131 @@
+{
+  "made": "2026-12-10",
+  "prompt": "A tired recital for piano and cello in a lighthouse before morning: A minor, 3/4 at 60 bpm, a phrase that waits on E7, two players humming the tune, the sea and a bell buoy outside",
+  "requests": [
+    {
+      "date": "2026-12-10",
+      "ask": "new song Still Waiting: speech tool for breath samples",
+      "changes": [
+        {
+          "section": "song",
+          "why": "breath takes picked by ear over three audition rounds: Davis whispered sighs and huffs for the pianist, Ethan huff and HD Davis sigh for the cellist"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "ask": "remove the breaths, use the oohs and the closed hum instead",
+      "changes": [
+        {
+          "section": "song",
+          "why": "breaths out; the pianist hums closed-mouth (gm_voice_oohs low-passed) an octave under the cello into each cadence, the cellist oohs the notes the cello leaves out in bars 13 and 15"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "ask": "people playing in a lighthouse waiting for the morning; choose the right visual",
+      "changes": [
+        {
+          "section": "song",
+          "why": "a church impulse cut to 1.3 s for the stone room, a pink-noise sea swelling every two bars under every section and brighter from the reprise, alone in the last two bars; visual orrery alone, one lamp in the dark"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "ask": "remaster the song",
+      "changes": [
+        {
+          "section": "song",
+          "why": "levels: cello on top as the melody (4 dB under the mix), piano and the closed hum 5-6 under, the open voice 7 under, the sea 18 under; the whole mix up 3 dB; the cello's lower octave down so it stops doubling the hum"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "ask": "richer and realer: pedal, dynamics, time, bowing, a bell, harmonic colour; breath tried and removed",
+      "changes": [
+        {
+          "section": "song",
+          "why": "piano pedal to each bar line, bass note firm and chords softer, phrases growing to their third bar; every waiting E bar 120-300 ms late; cello swells and vibrato on long notes only; a tubular bell low E off the beat every eight bars as a buoy; the waiting chord is E7, an inner voice on the repeat, low A under the landing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "ask": "remaster after the new material",
+      "changes": [
+        {
+          "section": "song",
+          "why": "the open voice down 1 dB under the piano, then every part up 2 dB: the mix at about -20 dBFS, peaks at .67"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "ask": "make it longer; the major episode was too happy",
+      "changes": [
+        {
+          "section": "song",
+          "why": "34 to 54 bars: a false ending after the restarts (E7 to F, the cello's A over the wrong chord), a lament before the reprise (the tune over a bass walking down A G F E, in place of a C major episode that read as too happy), six bars of sea at the end"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "ask": "is it remixed",
+      "changes": [
+        {
+          "section": "song",
+          "why": "every section measured at 54 bars: the balance holds across all of them; the open voice thinned in the false ending where the two hums crowded the low band; the sea lifted 5 dB once it is alone at the end"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "ask": "is it remixed (correction)",
+      "changes": [
+        {
+          "section": "false",
+          "why": "the open voice put back as it was: thinning it measured worse for the low-band overlap, not better"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "url": "",
+    "title": "still waiting — a tired recital in a lighthouse: piano, cello and two players humming the tune",
+    "description": "A slow chamber piece for piano and cello in A minor, 3/4 at 60 BPM: a quiet recital in the lamp room of a lighthouse, before morning. Sparse piano, a cello melody that keeps stopping on an unresolved E7, and two tired players humming the tune they know by heart. For fans of Satie, Arvo Pärt and Max Richter.\nInstrumental, 2:42. The piece waits for its own cadence for forty-five bars and gets it once.\n\nOne four-bar phrase carries it: A minor, D minor, A minor over E, then E7, where it stops and waits. The cello circles down E, D, C to a B that wants the A underneath it and does not get it. The players have played it too many times. The pianist hums the tune with the mouth shut, an octave under the cello; the cellist sings up into each cadence a third below the bow, and fills in the notes the cello leaves out when it starts, stops and comes in late. Half way, the cadence finally resolves, a beat late and to the wrong chord: F instead of home, the cello getting its A over it. Then one chord is left to die away and somebody hums the opening into the silence, and the tune comes back over a bass walking down A, G, F, E. Every waiting bar arrives a little later than it should, and the last ones later still. Then a bar longer on E than anyone wants, and A minor at last, together, with the lowest A of the piano under it for the first time.\n\nOutside is the sea, a slow swell every two bars drifting with the beam, and a bell buoy off the beat and in nobody's time. By the last phrase it is getting light, and the sea is what is left after the final note.\n\nThe piano is the Strudel piano pack, pedalled to each bar line; the cello and the humming are General MIDI soundfonts; the bell is a tubular bell from VCSL (CC0). The room is a recorded impulse response, St Andrew's Church by Damian T. Murphy, from the OpenAIR library (CC BY 4.0), cut short to a stone room.\n\nChapters\n0:00 Opening — the piano alone, the cello late with the first notes\n0:13 Phrase — the tune twice; an inner voice on the repeat; left on E7\n0:37 Restarts — the piano keeps starting again; the cello comes in late\n1:01 False ending — the cadence goes to F instead of home\n1:25 Decay — one chord dying away; someone hums the tune into the silence\n1:37 Lament — the tune over a bass walking down; it is getting light\n2:01 Reprise — a bar too long on E, then A minor together\n2:25 Morning — the sea and the bell\n\nPlay and edit this song in your browser at jonborchardt.github.io/strudel-bench — press play, drag a slider, change a note, hear it immediately. Nothing to install. \n\nEvery song here is a text file. This one is songs/still-waiting.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and the world it plays in is chosen from the song's own musical features.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nSamples come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
+    "tags": [
+      "modern classical",
+      "neoclassical",
+      "chamber music",
+      "piano and cello",
+      "minimalism",
+      "ambient classical",
+      "Erik Satie",
+      "Arvo Pärt",
+      "Max Richter",
+      "piano",
+      "cello",
+      "humming",
+      "lighthouse",
+      "sea ambience",
+      "A minor",
+      "lament bass",
+      "instrumental",
+      "generative music",
+      "live coding",
+      "strudel",
+      "tidalcycles",
+      "creative coding",
+      "music video"
+    ],
+    "hashtags": [
+      "#neoclassical",
+      "#pianoandcello",
+      "#livecoding"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+ "deploy": true,
+ "license": "Azure AI Speech synthetic voice output; Microsoft product terms",
+ "source": "generated speech (Azure AI Speech), whispered, cut by hand; see LICENSE-ASSETS.md"
+}

@@ -1,0 +1,145 @@
+// still waiting: a small recital for piano and cello, played carefully by two people thoroughly tired of the piece.
+// 60 bpm in 3/4, A minor: a four-bar phrase (Am, Dm, Am over E, E7) that lands on E and waits; A minor only at bar 46.
+// The form: opening, the phrase twice, the restarts, a false ending (the cadence goes to F instead of home), one chord
+// dying away, the lament (the tune over a bass walking down) while it starts to get light, then the reprise, and the morning.
+// They know it so well they hum it. The pianist hums the tune with the mouth shut, an octave under the cello, and alone
+// in the silence of bars 30-31. The cellist walks up into each cadence a third under the cello, and sings
+// the notes the cello leaves out (13, 15). A note a beat with a soft start, the way a person hums a tune: mmm, not doo.
+// The place: the lamp room of a lighthouse, before morning. Stone walls (a church impulse cut short), the sea below as a
+// slow swell of noise every two bars, drifting side to side with the beam every four, a bell buoy somewhere out on it.
+// By the reprise it is getting light: the sea brightens, and it is what is left after the last note.
+// The playing: the piano holds its pedal to each bar line, leans on the bass note and grows through each phrase; the
+// cello swells into its long notes and only they get vibrato; and every
+// waiting E bar arrives a little later than it should, the last ones later still.
+// Piano and cello are raw parts (plain note().s()), so nothing puts a synth envelope on them. No drums, no effects.
+
+// ---------- the knobs ----------
+const BPM = 60;
+// parts: raw = piano, raw2 = cello, raw3 = the closed hum, raw4 = the open voice, raw5 = the sea, raw7 = the bell buoy
+const LEVELS = { piano: .75, cello: 1.13, hum: 1.4, oohs: .9, sea: .63, bell: 2 };
+// the room every part shares: ir is a sound of the rooms pack (room, wood, church, hall...), size cuts its tail, seconds
+const ROOM = { ir: 'church', size: 1.3 };
+// the low-pass that shuts the hummer's mouth, Hz
+const HUM_CLOSED = 900;
+// how the voices start and move: seconds of fade-in on every note (0 = the hard doo), and vibrato depth in semitones
+const VOICE_ATTACK = .18, VOICE_VIBRATO = .12;
+// how late a waiting bar arrives, in bars (.04 = 120 ms), one number per bar of the section; all 0 plays it straight
+const WAIT = { opening: '0 0 0 .04', phrase: '0 0 0 .04 0 0 0 .05', restarts: '0 0 0 0 0 0 0 .05', false: '.1 0 0 .04 0 0 0 .05', decay: '0', lament: '0 0 0 .04 0 0 0 .05', reprise: '0 0 0 .05 .08 .1 0 0' };
+// dynamics: the three beats of a bar (the bass note, then the softer chords), and the four bars of a phrase
+const BEAT = '[1 .72 .66]', SHAPE = '<.86 .94 1 .8>';
+
+const played = { timingMs: 10, velocity: .08, correlation: 'phrase' };
+const R = '~';
+const bars = (list) => '<' + list.join(' ') + '>';
+const timed = (pat, wait) => pat.late('<' + wait + '>');
+const span = (h) => [h.whole.begin.valueOf(), h.whole.end.valueOf() - h.whole.begin.valueOf()];
+
+// ---------- piano: one bar each, bass note then the chord ----------
+// the pedal: every note rings to its bar line and is damped there; a chord that fills its bar rings `ring` bars
+const pedal = (pat, ring) => pat.withHap((h) => {
+  const [at, len] = span(h), until = len > .99 ? at + ring : Math.floor(at + 1e-6) + 1;
+  return h.withValue((v) => ({ ...v, clip: (until - at) / len * .97, release: .3 }));
+});
+const piano = (list, wait, ring = 1) => ({ pattern: timed(pedal(note(bars(list)).s('piano'), ring).velocity(BEAT).gain(SHAPE), wait), level: LEVELS.piano, position: -.3, space: .65, humanize: played });
+// the waiting chord is E7: the D on top of it is what wants the C of A minor
+const Am = '[a2 [c4,e4] [c4,e4]]', Dm = '[d3 [a3,f4] [a3,f4]]', AmE = '[e3 [a3,c4] [a3,c4]]', E = '[e2 [gs3,d4,e4]@2]';
+const Am_ = '[a2 e4 c4]', Dm_ = '[d3 f4 a3]', AmE_ = '[e3 c4 a3]', E_ = '[e2 [gs3,d4]@2]'; // the thinner voicing
+// the thin voicing with an inner voice walking down through it, for the repeat: c b | a g | a b | into the E
+// the false ending's F, and A minor over a G for the lament's bass on its way down
+const F = '[f2 [a3,c4] [a3,c4]]', F_ = '[f2 c4 a3]', AmG = '[g2 [c4,e4] [c4,e4]]';
+const Am_i = '[a2 e4 [c4 b3]]', Dm_i = '[d3 f4 [a3 g3]]', AmE_i = '[e3 c4 [a3 b3]]';
+
+// ---------- cello: the phrase circles e-d-c down to a B that wants the A it does not get ----------
+// the bow: notes run into each other; a note of two beats or more starts soft, swells, and has the vibrato
+const bow = (pat) => pat.withHap((h) => {
+  const long = span(h)[1] > .6;
+  return h.withValue((v) => ({ ...v, clip: 1.06, release: .18, attack: long ? .3 : .06, ...(long ? { vib: 5.5, vibmod: .18 } : {}) }));
+});
+// each note doubled an octave under itself, a little darker: the body of the instrument, not only the string
+const bowed = (list) => bow(note(bars(list)).s('gm_cello'));
+const cello = (list, wait) => ({ pattern: timed(stack(bowed(list), bowed(list).transpose(-12).gain(.5)).lpf(2600).velocity(SHAPE), wait), level: LEVELS.cello, position: .3, space: .55, humanize: played });
+const C1 = '[e4@2 c4]', C2 = '[d4@2 f4]', C3 = '[e4 d4 c4]', C4 = 'b3';
+
+// ---------- the humming: the GM voice-oohs soundfont, closed (low-passed, mouth shut) and open ----------
+const voice = (list, wait) => timed(note(bars(list)).s('gm_voice_oohs').clip(.85).attack(VOICE_ATTACK).release(.25).vib(5).vibmod(VOICE_VIBRATO), wait);
+const hum  = (list, wait) => ({ pattern: voice(list, wait).lpf(HUM_CLOSED), level: LEVELS.hum, position: -.3, space: .5, humanize: played });
+const oohs = (list, wait) => ({ pattern: voice(list, wait), level: LEVELS.oohs, position: .3, space: .5, humanize: played });
+// hummed the way a person hums a tune: a note a beat, a passing note, a breath where the long notes would be
+const H1 = '[e3 [e3 d3] c3]', H2 = '[d3 [d3 e3] f3]', H3 = '[e3 d3 c3]', H4 = '[b2 ~ ~]'; // the tune, an octave under the cello
+const O2 = '[~ a3 b3]', O3 = '[c4 b3 a3]', O4 = '[gs3 ~ ~]'; // the other voice: up into the cadence a third under the cello, and off
+
+// ---------- the sea: pink noise in overlapping one-second swells; bright > 1 is daylight coming, lift > 1 is the sea alone ----------
+const sea = (bright = 1, lift = 1) => ({ level: LEVELS.sea * lift, space: .3, pattern: s('pink').struct('x x x').attack(.5).release(.9)
+  .gain(sine.range(.25, 1).slow(2)).lpf(sine.range(350 * bright, 1100 * bright).slow(2)).pan(sine.range(.25, .75).slow(4)) });
+
+// ---------- a bell buoy out on the water, off the beat and not in anyone's time: one low E, left to ring ----------
+const bell = (list) => ({ pattern: note(bars(list)).s('tubularbells').lpf(1800).gain(1.26), level: LEVELS.bell, position: -.6, space: .9 });
+const BELL = '[~ [~ e3] ~]';
+
+song({ bpm: BPM, meter: '3/4', key: 'A:minor', seed: 3, packs: ['rooms'], room: ROOM, visual: { world: 'kookoo', composition: 'single' } }, [
+  // bars 1-4: a beat of room, the piano alone, the cello late with the first notes of the tune
+  section('opening', 4, { role: 'establish', progression: 'i iv i V7',
+    raw:  { ...piano(['[~ a2 [c4,e4]]', Dm, AmE, E], WAIT.opening) },
+    raw2: { ...cello([R, R, '[~ e4 c4]', C4], WAIT.opening) },
+    raw3: { ...hum([R, R, '[~ e3 c3]', H4], WAIT.opening) },
+    raw4: { ...oohs([R, O2, O3, O4], WAIT.opening) },
+    raw5: { ...sea() },
+  }),
+  // bars 5-12: the phrase twice; the second time thinner with an inner voice moving, the cadence left on E
+  section('phrase', 8, { role: 'develop', progression: 'i iv i V7',
+    raw:  { ...piano([Am, Dm, AmE, E, Am_i, Dm_i, AmE_i, E_], WAIT.phrase) },
+    raw2: { ...cello([C1, C2, C3, C4, C1, C2, C3, '[b3 gs3@2]'], WAIT.phrase) },
+    raw3: { ...hum([H1, H2, H3, H4, R, R, H3, '[b2 gs2 ~]'], WAIT.phrase) },
+    raw4: { ...oohs([R, O2, O3, O4, R, O2, O3, O4], WAIT.phrase) },
+    raw5: { ...sea() },
+    raw7: { ...bell([R, BELL, R, R, R, R, R, R]) },
+  }),
+  // bars 13-20: the piano keeps restarting; the cello starts, leaves a rest, comes in late, finally finishes
+  section('restarts', 8, { role: 'climax', progression: 'i i i i i iv i V7',
+    raw:  { ...piano([Am, '[a2 [c4,e4] ~]', Am, '[a2 ~ ~]', Am, Dm, AmE, E], WAIT.restarts) },
+    raw2: { ...cello([R, '[e4@2 ~]', R, '[~ ~ e4]', C1, C2, C3, C4], WAIT.restarts) },
+    raw3: { ...hum([R, R, R, R, '[~ e3 d3]', '[c3 d3 ~]', H3, H4], WAIT.restarts) },
+    raw4: { ...oohs(['[e3 [e3 d3] c3]', R, '[~ d3 d3]', R, R, O2, O3, O4], WAIT.restarts) },
+    raw5: { ...sea() },
+    raw7: { ...bell([R, BELL, R, R, R, R, R, R]) },
+  }),
+  // bars 21-28: the false ending. The cadence resolves at last, a beat late, to F instead of A minor: the cello gets its A
+  // over the wrong chord. It tries the A once more, gives up, and they are back on the waiting E
+  section('false', 8, { role: 'develop', progression: 'VI iv i V7',
+    raw:  { ...piano([F, Dm, AmE, E, F_, Dm_, AmE_, E_], WAIT.false) },
+    raw2: { ...cello(['[a3@2 c4]', C2, C3, C4, '[a3@2 ~]', R, C3, '[b3 gs3@2]'], WAIT.false) },
+    raw3: { ...hum([R, H2, H3, H4, '[a2 ~ ~]', R, H3, '[b2 gs2 ~]'], WAIT.false) },
+    raw4: { ...oohs([R, O2, O3, O4, R, O2, O3, O4], WAIT.false) },
+    raw5: { ...sea() },
+  }),
+  // bars 29-32: one chord left to die away; someone hums the start of the tune into the silence; a soft pickup
+  section('decay', 4, { role: 'release', progression: 'VM',
+    raw:  { ...piano(['[e2,gs3,b3,e4]', R, R, R], WAIT.decay, 4) },
+    raw2: { ...cello([R, R, R, '[~ ~ d4]'], WAIT.decay) },
+    raw3: { ...hum([R, H1, '[d3 d3 ~]', R], WAIT.decay) },
+    raw4: { ...oohs([R, R, '[~ ~ f3]', R], WAIT.decay) },
+    raw5: { ...sea() },
+    raw7: { ...bell([R, BELL, R, R]) },
+  }),
+  // bars 33-40: the lament. The tune over a bass that walks down, A, G, F, E, the oldest sad thing there is; then the
+  // cello answers itself a step lower each bar down to the waiting E. Still A minor; it is getting light anyway
+  section('lament', 8, { role: 'develop', progression: 'i i7 VI V7 iv iv i V7',
+    raw:  { ...piano([Am, AmG, F, E, Dm, Dm_, AmE, E], WAIT.lament) },
+    raw2: { ...cello([C1, '[e4@2 d4]', '[c4@2 a3]', C4, C2, '[f4 e4 d4]', C3, C4], WAIT.lament) },
+    raw3: { ...hum([H1, '[e3 e3 d3]', '[c3 [c3 b2] a2]', H4, R, R, H3, H4], WAIT.lament) },
+    raw4: { ...oohs([R, O2, O3, O4, R, O2, O3, O4], WAIT.lament) },
+    raw5: { ...sea(1.35) },
+    raw7: { ...bell([R, BELL, R, R, R, R, R, R]) },
+  }),
+  // bars 41-48: the phrase more simply, a bar longer on E than anyone wants, then A minor together, the piano's
+  // lowest A under it for the first time, and time after
+  section('reprise', 8, { role: 'resolve', progression: 'i iv i V7 VM i i i',
+    raw:  { ...piano([Am_, Dm_, AmE_, E_, '[e2 ~ ~]', '[a1,a2,e3,c4,e4]', R, R], WAIT.reprise, 2) },
+    raw2: { ...cello([C1, C2, C3, C4, '[b3@2 gs3]', 'a3', R, R], WAIT.reprise) },
+    raw3: { ...hum([H1, H2, H3, H4, R, '[a2 ~ ~]', '[~ e3 [e3 d3]]', R], WAIT.reprise) }, // bar 47: habit, the tune starting again; it stops
+    raw4: { ...oohs([R, O2, O3, O4, '[~ gs3 ~]', '[a3@2 ~]', R, R], WAIT.reprise) },
+    raw5: { ...sea(1.7) },
+  }),
+  // morning: six bars of the sea alone, brighter still, and the bell twice
+  section('after', 6, { role: 'release', progression: 'i', raw5: { ...sea(2, 1.8) }, raw7: { ...bell([BELL, R, R, BELL, R, R]) } }),
+])

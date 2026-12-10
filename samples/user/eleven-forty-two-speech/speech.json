@@ -1,0 +1,501 @@
+{
+ "eleven": {
+  "text": "Eleven forty-two.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "params": {
+   "rate": "-6%",
+   "pitch": "-1st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewMultilingualNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Eleven forty-two.</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "Eleven",
+    "start": 0.106375,
+    "end": 0.438812
+   },
+   {
+    "text": "forty-two",
+    "start": 0.438833,
+    "end": 1.130312
+   }
+  ],
+  "seconds": 1.82,
+  "chars": 17,
+  "wavSha256": "d9c8eef371840ad2f35a43f0dcd76300b04f4b95fcf7c758ebe433007fd33c62",
+  "made": "2026-12-10T04:42:19.332Z",
+  "config": {
+   "cps": 0.5333,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "hesaid": {
+  "text": "He said he left at eleven.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "params": {
+   "rate": "-6%",
+   "pitch": "-1st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewMultilingualNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">He said he left at eleven.</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "He",
+    "start": 0.119687,
+    "end": 0.186166
+   },
+   {
+    "text": "said",
+    "start": 0.186166,
+    "end": 0.42552
+   },
+   {
+    "text": "he",
+    "start": 0.425541,
+    "end": 0.545228
+   },
+   {
+    "text": "left",
+    "start": 0.55852,
+    "end": 0.970749
+   },
+   {
+    "text": "at",
+    "start": 0.97075,
+    "end": 1.023937
+   },
+   {
+    "text": "eleven",
+    "start": 1.023937,
+    "end": 1.436166
+   }
+  ],
+  "seconds": 1.82,
+  "chars": 26,
+  "wavSha256": "5d6f343e4cca4f868ae66625c93c779269104cc43a8801ca9271bfc987a1c971",
+  "made": "2026-12-10T04:42:24.588Z",
+  "config": {
+   "cps": 0.5333,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "playthat": {
+  "text": "Play that again.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "params": {
+   "rate": "-6%",
+   "pitch": "-1st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewMultilingualNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Play that again.</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "Play",
+    "start": 0.119687,
+    "end": 0.265957
+   },
+   {
+    "text": "that",
+    "start": 0.265958,
+    "end": 0.398937
+   },
+   {
+    "text": "again",
+    "start": 0.412229,
+    "end": 0.77127
+   }
+  ],
+  "seconds": 1.82,
+  "chars": 16,
+  "wavSha256": "6809a5c2eb704c1b3524e7cb2976048cdb4c0fda2487b492f3afd3c24f194da6",
+  "made": "2026-12-10T04:42:30.058Z",
+  "config": {
+   "cps": 0.5333,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "light": {
+  "text": "The light was still on.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "params": {
+   "rate": "-6%",
+   "pitch": "-1st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewMultilingualNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">The light was still on.</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "The",
+    "start": 0.106375,
+    "end": 0.172854
+   },
+   {
+    "text": "light",
+    "start": 0.172875,
+    "end": 0.49202
+   },
+   {
+    "text": "was",
+    "start": 0.505312,
+    "end": 0.664895
+   },
+   {
+    "text": "still",
+    "start": 0.664895,
+    "end": 0.957457
+   },
+   {
+    "text": "on",
+    "start": 0.97075,
+    "end": 1.25
+   }
+  ],
+  "seconds": 1.82,
+  "chars": 23,
+  "wavSha256": "8e14cd63e03fcb7154cf675397cefb796b5f00d7d7095bd14ce8660b47960c21",
+  "made": "2026-12-10T04:49:00.173Z",
+  "config": {
+   "cps": 0.5333,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "call": {
+  "text": "The call lasts nine seconds.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "params": {
+   "rate": "-6%",
+   "pitch": "-1st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewMultilingualNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">The call lasts nine seconds.</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "The",
+    "start": 0.106375,
+    "end": 0.172854
+   },
+   {
+    "text": "call",
+    "start": 0.186166,
+    "end": 0.49202
+   },
+   {
+    "text": "lasts",
+    "start": 0.49202,
+    "end": 0.890957
+   },
+   {
+    "text": "nine",
+    "start": 0.90425,
+    "end": 1.276583
+   },
+   {
+    "text": "seconds",
+    "start": 1.276604,
+    "end": 1.981395
+   }
+  ],
+  "seconds": 2.313625,
+  "chars": 28,
+  "wavSha256": "84acc1564f1e137aac137b5df6d51013250902b529786107152909d1b94d8d70",
+  "made": "2026-12-10T04:49:16.384Z",
+  "config": {
+   "cps": 0.5333,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "key": {
+  "text": "Nobody else had a key.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "params": {
+   "rate": "-6%",
+   "pitch": "-1st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewMultilingualNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Nobody else had a key.</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "Nobody",
+    "start": 0.106375,
+    "end": 0.42552
+   },
+   {
+    "text": "else",
+    "start": 0.438833,
+    "end": 0.691478
+   },
+   {
+    "text": "had",
+    "start": 0.691479,
+    "end": 0.837749
+   },
+   {
+    "text": "a",
+    "start": 0.83777,
+    "end": 0.890957
+   },
+   {
+    "text": "key",
+    "start": 0.90425,
+    "end": 1.316479
+   }
+  ],
+  "seconds": 1.82,
+  "chars": 22,
+  "wavSha256": "b1cf52e368f95bacd1cbb6db8e436e29592be7f1e707bd40de85fcb04e04c1d9",
+  "made": "2026-12-10T04:49:24.845Z",
+  "config": {
+   "cps": 0.5333,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "notwhat": {
+  "text": "That's not what he said.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "params": {
+   "rate": "-6%",
+   "pitch": "-1st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewMultilingualNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">That's not what he said.</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "That's",
+    "start": 0.119687,
+    "end": 0.252666
+   },
+   {
+    "text": "not",
+    "start": 0.252666,
+    "end": 0.412249
+   },
+   {
+    "text": "what",
+    "start": 0.425541,
+    "end": 0.505311
+   },
+   {
+    "text": "he",
+    "start": 0.505312,
+    "end": 0.585103
+   },
+   {
+    "text": "said",
+    "start": 0.585104,
+    "end": 0.970749
+   }
+  ],
+  "seconds": 1.82,
+  "chars": 24,
+  "wavSha256": "861c646476d1a7ff76b275a9001d81c624665de4f8dcd37fa012998e66f81c71",
+  "made": "2026-12-10T04:49:31.671Z",
+  "config": {
+   "cps": 0.5333,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "car": {
+  "text": "The car doesn't move until two.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "params": {
+   "rate": "-6%",
+   "pitch": "-1st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewMultilingualNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">The car doesn't move until two.</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "The",
+    "start": 0.119687,
+    "end": 0.172874
+   },
+   {
+    "text": "car",
+    "start": 0.172875,
+    "end": 0.359041
+   },
+   {
+    "text": "doesn't",
+    "start": 0.359041,
+    "end": 0.624999
+   },
+   {
+    "text": "move",
+    "start": 0.625,
+    "end": 0.97075
+   },
+   {
+    "text": "until",
+    "start": 0.984041,
+    "end": 1.276603
+   },
+   {
+    "text": "two",
+    "start": 1.276604,
+    "end": 1.728729
+   }
+  ],
+  "seconds": 2.0344166666666665,
+  "chars": 31,
+  "wavSha256": "7b4a916bb2a1cad73e036c5ed3f175be966c966e5940cdcb01576261004199b9",
+  "made": "2026-12-10T04:49:43.068Z",
+  "config": {
+   "cps": 0.5333,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "whose": {
+  "text": "So whose voice is that?",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "params": {
+   "rate": "-6%",
+   "pitch": "-1st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewMultilingualNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">So whose voice is that?</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "So",
+    "start": 0.106375,
+    "end": 0.239354
+   },
+   {
+    "text": "whose",
+    "start": 0.239354,
+    "end": 0.505312
+   },
+   {
+    "text": "voice",
+    "start": 0.518625,
+    "end": 0.997333
+   },
+   {
+    "text": "is",
+    "start": 0.997333,
+    "end": 1.143603
+   },
+   {
+    "text": "that",
+    "start": 1.156916,
+    "end": 1.542561
+   }
+  ],
+  "seconds": 1.8748333333333334,
+  "chars": 23,
+  "wavSha256": "8c3dce83616c0a2977ca0151d5dae31bd19b316fb292d399e2d3d71ecfff48fd",
+  "made": "2026-12-10T04:49:53.565Z",
+  "config": {
+   "cps": 0.5333,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "goback": {
+  "text": "Go back.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "params": {
+   "rate": "-6%",
+   "pitch": "-1st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewMultilingualNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Go back.</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "Go",
+    "start": 0.079791,
+    "end": 0.21277
+   },
+   {
+    "text": "back",
+    "start": 0.21277,
+    "end": 0.624999
+   }
+  ],
+  "seconds": 1.82,
+  "chars": 8,
+  "wavSha256": "cdebffdd2f2b9fce13890dd18818bb7a6acb854ea64e4bb52aafd08a849b6655",
+  "made": "2026-12-10T04:50:02.683Z",
+  "config": {
+   "cps": 0.5333,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "never": {
+  "text": "He never left.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "params": {
+   "rate": "-6%",
+   "pitch": "-1st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewMultilingualNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">He never left.</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "He",
+    "start": 0.119687,
+    "end": 0.172874
+   },
+   {
+    "text": "never",
+    "start": 0.186166,
+    "end": 0.465416
+   },
+   {
+    "text": "left",
+    "start": 0.465416,
+    "end": 0.917541
+   }
+  ],
+  "seconds": 1.82,
+  "chars": 14,
+  "wavSha256": "d4fafb2e3d2f1ca3d8aded5bdbb153d0153d28fb2f2165d3e2a251a067fdd55a",
+  "made": "2026-12-10T04:50:13.401Z",
+  "config": {
+   "cps": 0.5333,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ }
+}
