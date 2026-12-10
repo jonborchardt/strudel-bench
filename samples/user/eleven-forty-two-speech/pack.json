@@ -1,0 +1,62 @@
+{
+ "deploy": true,
+ "license": "Azure AI Speech synthetic voice output; Microsoft product terms",
+ "source": "generated speech (utter, Azure AI Speech); text and settings per clip in speech.json",
+ "samples": {
+  "eleven": {
+   "begin": 0.058448,
+   "end": 0.621051,
+   "bars": 0.546066
+  },
+  "hesaid": {
+   "begin": 0.065762,
+   "end": 0.789102,
+   "bars": 0.702078
+  },
+  "playthat": {
+   "begin": 0.065762,
+   "end": 0.423775,
+   "bars": 0.347489
+  },
+  "light": {
+   "begin": 0.058448,
+   "end": 0.686813,
+   "bars": 0.609895
+  },
+  "call": {
+   "begin": 0.045978,
+   "end": 0.856403,
+   "bars": 0.999948
+  },
+  "key": {
+   "begin": 0.058448,
+   "end": 0.72334,
+   "bars": 0.645348
+  },
+  "notwhat": {
+   "begin": 0.065762,
+   "end": 0.533379,
+   "bars": 0.453871
+  },
+  "car": {
+   "begin": 0.058831,
+   "end": 0.849742,
+   "bars": 0.858102
+  },
+  "whose": {
+   "begin": 0.056738,
+   "end": 0.822772,
+   "bars": 0.765918
+  },
+  "goback": {
+   "begin": 0.043841,
+   "end": 0.343406,
+   "bars": 0.290759
+  },
+  "never": {
+   "begin": 0.065762,
+   "end": 0.504143,
+   "bars": 0.425496
+  }
+ }
+}

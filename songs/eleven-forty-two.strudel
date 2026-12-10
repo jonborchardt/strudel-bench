@@ -1,0 +1,117 @@
+// eleven forty-two: dark minimal techno, 128 BPM, one two-note loop (F to G-flat) and a voice reviewing evidence.
+// The loop never changes rhythm: F short on beat one, the second note ringing on the offbeat after beat two, the rest
+// of the bar empty. sparse -> build (parts arriving every eight bars, the filter opening) -> break (F alone) -> drop
+// (kick, the loop an octave down, G-flat moved to E-flat) -> bridge (kick out, the half-step as a chord, a roll)
+// -> break2 -> drop2 (everything, both octaves of the loop, two acid lines) -> outro -> the verdict, over the first loop.
+// The voice is one reader, eleven clips in samples/user/eleven-forty-two-speech (npm run say, --cps .5333 --rate=-6%
+// --pitch=-1st), every one a raw part at the pitch it was spoken. Muted, the track still stands.
+const loop = (a, b) => note(a + ' ~@5 ' + b + '@3 ~@7').s('sawtooth').release(.06);
+const TICK = 'Xooo'.repeat(4);
+// g evens the clips out: each one's gain to -16.4 dB rms, from the pack's meta.json
+const say = (name, b, e, g = 1) => s(name).begin(b).end(e).gain(g);
+// a clip once in an n-bar section, on sixteenth `step` of bar `bar`
+const at = (clip, n, bar, step) => clip.late(step / 16).mask('<' + Array.from({ length: n }, (_, i) => +(i === bar)).join(' ') + '>');
+const eleven = say('eleven', 0.05845, 0.62105), hesaid = say('hesaid', 0.06576, 0.7891), playthat = say('playthat', 0.06576, 0.42378);
+const light = say('light', 0.05845, 0.68681, 1.13), call = say('call', 0.04598, 0.8564, .73), key = say('key', 0.05845, 0.72334, .9);
+const notwhat = say('notwhat', 0.06576, 0.53338, 1.11), car = say('car', 0.05883, 0.84974, .79), whose = say('whose', 0.05674, 0.82277, .93);
+const goback = say('goback', 0.04384, 0.34341, 1.17), never = say('never', 0.06576, 0.50414);
+// single words lifted out: "eleven", "forty-two"
+const w11 = say('eleven', 0.05295, 0.24112), w42 = say('eleven', 0.24111, 0.63204);
+const tape = (p) => p.lpf(1700).hpf(350).mul(gain(.9));          // a piece of recorded audio
+const THUD = { template: { bd: 'x...............|................|..........x.....|................' }, brightness: .2, weight: .7, level: .7 };
+const KICK = { template: { bd: 'x...x...x...x...' }, brightness: .3, weight: .8, articulation: .6, postgain: .8 };
+const SUB = { sound: 'sine', density: .8, weight: .7, articulation: .7, duck: 'drums', duckDepth: .3, duckAttack: .15 };
+song({ bpm: 128, key: 'F:phrygian', seed: 1142, kit: 'RolandTR909', packs: ['eleven-forty-two-speech'],
+  visual: { world: 'caseboard', composition: 'single' } }, [
+  section('sparse', 16, { role: 'establish', progression: 'i',
+    drums:  THUD,
+    drums2: { position: -.2, template: { rim: TICK }, articulation: .8, brightness: .6, level: .35 },
+    raw:    { level: .7, pattern: loop('f3', 'gb3').lpf(500).lpq(6) },
+    // close, dry, almost bored
+    raw2:   { level: 1, pattern: stack(at(eleven, 16, 4, 4), at(light, 16, 12, 4)) },
+  }),
+  section('build', 24, { role: 'develop', progression: 'i',
+    drums:  THUD,
+    drums2: { position: -.2, template: { rim: TICK }, articulation: .8, brightness: .6, level: .4 },
+    drums3: { template: { hh: '..x...x...x...x.' }, enter: 8, articulation: .8, level: .55 },
+    bass:   { sound: 'sine', density: .8, notes: '0 ~ ~ 0 ~ ~ 0 ~', weight: .7, articulation: .7 },
+    // the same two notes, the filter opening over the whole section
+    raw:    { level: .7, pattern: loop('f3', 'gb3').lpf(saw.range(500, 4200).slow(24)).lpq(saw.range(6, 14).slow(24)) },
+    // a high C answering in the empty half of the bar, with the only echo so far
+    raw3:   { enter: 16, level: .8, position: .3, pattern: note('~@10 c5 ~@5').s('triangle').release(.08).delay(.4).delaytime(.3516).delayfeedback(.4) },
+    // the statement, band-passed like a recording and running across the bar line; then the reader, dry
+    raw2:   { level: 1.1, pattern: stack(tape(at(hesaid, 24, 8, 10)), at(call, 24, 16, 4)) },
+  }),
+  section('break', 4, { role: 'breakdown', progression: 'i',
+    // F alone: the G-flat never comes
+    raw:    { level: .7, pattern: note('f3 ~@15').s('sawtooth').release(.06).lpf(4200).lpq(14) },
+    // bar 2 beat two, then silence; bar 4, ending on the bar line where the kick enters
+    raw2:   { level: 1, pattern: stack(at(playthat, 4, 1, 4), at(eleven, 4, 3, 7)) },
+  }),
+  section('drop', 32, { role: 'develop', progression: 'i',
+    drums:  KICK,
+    drums2: { position: -.2, template: { rim: TICK, hh: '..x...x...x...x.' }, articulation: .8, brightness: .6, level: .4 },
+    bass:   { ...SUB, notes: '0 ~ ~ 0 ~ ~ 0 ~' },
+    // an octave down, and the half-step is gone: F to E-flat, same rhythm
+    raw:    { level: .8, pattern: loop('f2', 'eb2').lpf(1100).lpq(4).hpf(110) },
+    // a plucked line creeps in under the second half
+    melody: { enter: 16, sound: 'square', patch: 'pluck', notes: '0 ~ ~ 7 ~ ~ 0 ~', brightness: ramp(.25, .5), register: .5, level: .5, position: -.25 },
+    raw2:   { level: .9, pattern: at(key, 32, 24, 4) },
+    // "eleven", late in every fourth bar
+    raw3:   { enter: 8, level: 1, position: .2, pattern: w11.late(10 / 16).mask('<0 0 0 1>') },
+  }),
+  section('bridge', 16, { role: 'breakdown', progression: 'i@6 II@2',
+    drums:  THUD,
+    drums2: { position: -.2, template: { rim: TICK }, articulation: .8, brightness: .6, level: .3 },
+    // the roll: eighths, then sixteenths
+    drums3: { template: { sd: 'x.x.x.x.x.x.x.x.|x.x.x.x.x.x.x.x.|xxxxxxxxxxxxxxxx|xxxxxxxxxxxxxxxx' }, enter: 12, articulation: .8, level: .45 },
+    bass:   { sound: 'sine', density: .8, notes: '0 ~ ~ ~ ~ ~ ~ ~', weight: .7, exit: 4 },
+    // the pad grows a little every bar, sixteen even steps from a fifth of its level to all of it, and brightens as it goes
+    pad:    { patch: 'hollow', width: .7, brightness: ramp(.25, .75), register: .35, space: .6, level: 1.6, velocity: '<.20 .25 .31 .36 .41 .47 .52 .57 .63 .68 .73 .79 .84 .89 .95 1.00>' },
+    // the half-step is back, opening further than it ever has
+    raw:    { level: .7, pattern: loop('f3', 'gb3').lpf(saw.range(400, 5000).slow(16)).lpq(10) },
+    raw2:   { level: 1.1, pattern: stack(tape(at(hesaid, 16, 0, 4)), at(notwhat, 16, 4, 4), at(car, 16, 8, 4)) },
+    fx:     { riser: 4, level: .6 },
+  }),
+  section('break2', 4, { role: 'breakdown', progression: 'i',
+    raw:    { level: .7, pattern: note('f3 ~@15').s('sawtooth').release(.06).lpf(5000).lpq(10) },
+    raw2:   { level: 1.1, pattern: stack(at(goback, 4, 1, 4), at(playthat, 4, 3, 4)) },
+  }),
+  section('drop2', 32, { role: 'climax', progression: 'i',
+    drums:  { ...KICK, weight: .9, postgain: .7 },
+    drums2: { position: -.2, template: { rim: TICK, hh: 'oo.ooo.ooo.ooo.o', oh: '..x...x...x...x.' }, density: .9, articulation: .8, brightness: .65, level: .45 },
+    // a snare on two and four with ghosts running round it
+    drums3: { template: { sd: '....X..o.o..X.oo' }, articulation: .7, level: .65 },
+    bass:   { ...SUB, notes: '0 ~ 0 0 ~ 0 7 1' },
+    // both loops at once: E-flat below, G-flat above, F between them
+    raw:    { level: 1, pattern: stack(loop('f2', 'eb2').lpf(1200).lpq(4).hpf(110), loop('f3', 'gb3').lpf(sine.range(900, 3500).slow(8)).lpq(8).gain(.6)) },
+    melody: { sound: 'square', patch: 'pluck', phrase: 2, notes: '0 ~ 0 7 ~ 1 0 ~ 0 ~ 0 7 ~ 6 4 ~', brightness: ramp(.5, .85), register: .8, level: 1.2, position: -.3,
+      velocity: '1 .8 .85 1 .8 .9 .85 .8' },
+    // an F minor stab on the last offbeat, echoing in dotted eighths
+    raw3:   { level: .6, position: .3, pattern: note('~@6 [f4,ab4,c5] ~@7 [f4,ab4,c5] ~').s('sawtooth').release(.08).lpf(2200).delay(.45).delaytime(.3516).delayfeedback(.45) },
+    raw2:   { level: 1.6, pattern: at(whose, 32, 20, 4) },
+    // eleven ... eleven ... eleven ... forty-two, over eight bars
+    raw4:   { level: 1.7, position: .2, pattern: stack(w11.late(10 / 16).mask('<0 1 0 1 0 1 0 0>'), w42.late(.5).mask('<0 0 0 0 0 0 0 1>')) },
+    // sixteenths that never stop, the filter sweeping every four bars
+    // it steps back under the spoken line
+    raw5:   { level: .45, position: .3, duck: 'raw2', duckDepth: .7, duckAttack: .8, pattern: note('f3 f4 f3 gb3 f3 f4 eb4 f3 f3 f4 ab3 f3 gb3 f4 f3 c4').s('square').release(.04).lpf(sine.range(500, 3200).slow(4)).lpq(12) },
+    fx:     { impact: true, level: .6 },
+  }),
+  section('outro', 6, { role: 'release', progression: 'i',
+    drums:  KICK,
+    drums2: { position: -.2, template: { rim: TICK, hh: '..x...x...x...x.' }, articulation: .8, brightness: .6, level: .4 },
+    bass:   { ...SUB, notes: '0 ~ ~ 0 ~ ~ 0 ~', exit: 2 },
+    // the first loop again, the filter closing back to where it started
+    raw:    { level: .7, pattern: loop('f3', 'gb3').lpf(saw.range(3000, 500).slow(6)).lpq(6) },
+    raw2:   { level: 1, pattern: at(eleven, 6, 2, 4) },
+  }),
+  // the kick stops mid-phrase and the room from the first bars comes back; the verdict lands in it and it carries on after
+  section('end', 8, { role: 'release', progression: 'i',
+    drums:  THUD,
+    drums2: { position: -.2, template: { rim: TICK }, articulation: .8, brightness: .6, level: .35 },
+    bass:   { sound: 'sine', density: .8, notes: '0 ~ ~ ~ ~ ~ ~ ~', weight: .7 },
+    pad:    { patch: 'hollow', width: .7, brightness: .3, register: .35, space: .6, level: .7 },
+    raw:    { level: .7, pattern: loop('f3', 'gb3').lpf(500).lpq(6) },
+    raw2:   { level: 1.1, pattern: at(never, 8, 2, 4) },
+  }),
+])
