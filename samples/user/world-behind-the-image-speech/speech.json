@@ -3,46 +3,46 @@
   "text": "A picture is not a place.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">A picture is not a place.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A picture is not a place.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
     "start": 0.05,
-    "end": 0.220458
+    "end": 0.2
    },
    {
     "text": "picture",
-    "start": 0.234666,
-    "end": 0.660811
+    "start": 0.2125,
+    "end": 0.5875
    },
    {
     "text": "is",
-    "start": 0.675,
-    "end": 0.90227
+    "start": 0.6,
+    "end": 0.8
    },
    {
     "text": "not",
-    "start": 0.916479,
-    "end": 1.172166
+    "start": 0.8125,
+    "end": 1.0375
    },
    {
     "text": "a",
-    "start": 1.186354,
-    "end": 1.257374
+    "start": 1.05,
+    "end": 1.1125
    },
    {
     "text": "place",
-    "start": 1.271583,
-    "end": 1.853978
+    "start": 1.125,
+    "end": 1.6375
    }
   ],
-  "seconds": 2.7804375,
+  "seconds": 2.45,
   "chars": 25,
-  "wavSha256": "6a961e3d63bf622c3012c935ff2fe70585fbf517c6e75803a4bceaf04fd37367",
-  "made": "2026-12-16T02:48:05.364Z",
+  "wavSha256": "661c4e804d1295a2c8c268f7d052ec4ce58e2c960f6eff0ade84a99b3d5aec53",
+  "made": "2026-12-16T03:06:13.655Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -57,41 +57,41 @@
   "text": "But it came from one.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">But it came from one.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">But it came from one.</prosody></voice></speak>",
   "words": [
    {
     "text": "But",
     "start": 0.05,
-    "end": 0.234666
+    "end": 0.2125
    },
    {
     "text": "it",
-    "start": 0.248854,
-    "end": 0.334083
+    "start": 0.225,
+    "end": 0.3
    },
    {
     "text": "came",
-    "start": 0.348291,
-    "end": 0.632374
+    "start": 0.3125,
+    "end": 0.5625
    },
    {
     "text": "from",
-    "start": 0.646583,
-    "end": 0.859645
+    "start": 0.575,
+    "end": 0.7625
    },
    {
     "text": "one",
-    "start": 0.873854,
-    "end": 1.257374
+    "start": 0.775,
+    "end": 1.1125
    }
   ],
-  "seconds": 2.18425,
+  "seconds": 1.925,
   "chars": 21,
-  "wavSha256": "a2712f35944ccf855f914b68c1387da8badb38c82b55b878bdf6b40aeda9bf56",
-  "made": "2026-12-16T02:48:07.034Z",
+  "wavSha256": "1da68591d327ccab31f279ec1c5185ea9f0a0515eaf5c875464a3e210fe8a285",
+  "made": "2026-12-16T03:06:15.488Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -106,41 +106,41 @@
   "text": "Every surface has a direction.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">Every surface has a direction.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Every surface has a direction.</prosody></voice></speak>",
   "words": [
    {
     "text": "Every",
     "start": 0.05,
-    "end": 0.376708
+    "end": 0.3375
    },
    {
     "text": "surface",
-    "start": 0.390916,
-    "end": 0.944895
+    "start": 0.35,
+    "end": 0.8375
    },
    {
     "text": "has",
-    "start": 0.959083,
-    "end": 1.115333
+    "start": 0.85,
+    "end": 0.9875
    },
    {
     "text": "a",
-    "start": 1.129541,
-    "end": 1.21477
+    "start": 1,
+    "end": 1.075
    },
    {
     "text": "direction",
-    "start": 1.228979,
-    "end": 1.981812
+    "start": 1.0875,
+    "end": 1.75
    }
   ],
-  "seconds": 2.908333333333333,
+  "seconds": 2.5625,
   "chars": 30,
-  "wavSha256": "0e88a5876d354a90241d2d77e345e61686f900f7c4689d44666b57e672896699",
-  "made": "2026-12-16T02:48:08.756Z",
+  "wavSha256": "4f3f61420cbd25e0e5874e46ef059273761cf74ef7f87c8bdca03a7f4ccff4b8",
+  "made": "2026-12-16T03:06:17.199Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -155,36 +155,36 @@
   "text": "Every object occupies space.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">Every object occupies space.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Every object occupies space.</prosody></voice></speak>",
   "words": [
    {
     "text": "Every",
     "start": 0.05,
-    "end": 0.461937
+    "end": 0.4125
    },
    {
     "text": "object",
-    "start": 0.476145,
-    "end": 0.987499
+    "start": 0.425,
+    "end": 0.875
    },
    {
     "text": "occupies",
-    "start": 1.001708,
-    "end": 1.626708
+    "start": 0.8875,
+    "end": 1.4375
    },
    {
     "text": "space",
-    "start": 1.640916,
-    "end": 2.251707
+    "start": 1.45,
+    "end": 1.9875
    }
   ],
-  "seconds": 3.1777291666666665,
+  "seconds": 2.8,
   "chars": 28,
-  "wavSha256": "1d73b1ecc5e3a9186a494efa7f194f30193f3141eab85a4f71952d95e8f67d9f",
-  "made": "2026-12-16T02:48:10.358Z",
+  "wavSha256": "0eb1f06684b93d74d8d2232720067b9265e447fab932dba21977e88b55e61786",
+  "made": "2026-12-16T03:06:19.193Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -199,41 +199,41 @@
   "text": "Every point has a distance.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">Every point has a distance.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Every point has a distance.</prosody></voice></speak>",
   "words": [
    {
     "text": "Every",
     "start": 0.05,
-    "end": 0.405104
+    "end": 0.3625
    },
    {
     "text": "point",
-    "start": 0.419312,
-    "end": 0.731812
+    "start": 0.375,
+    "end": 0.65
    },
    {
     "text": "has",
-    "start": 0.74602,
-    "end": 0.90227
+    "start": 0.6625,
+    "end": 0.8
    },
    {
     "text": "a",
-    "start": 0.916479,
-    "end": 1.001708
+    "start": 0.8125,
+    "end": 0.8875
    },
    {
     "text": "distance",
-    "start": 1.015916,
-    "end": 1.740353
+    "start": 0.9,
+    "end": 1.5375
    }
   ],
-  "seconds": 2.6667708333333335,
+  "seconds": 2.35,
   "chars": 27,
-  "wavSha256": "252cc1757782ef2cfe25558b13b58f4cc186c7421d0fa7d486e2345bd34014d5",
-  "made": "2026-12-16T02:48:12.148Z",
+  "wavSha256": "6d0080e712210b0c42fee3aa25a1eea5c59759d4216387ac20e45b6c95c2e4e2",
+  "made": "2026-12-16T03:06:21.120Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -248,36 +248,36 @@
   "text": "Every perspective hides something.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">Every perspective hides something.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Every perspective hides something.</prosody></voice></speak>",
   "words": [
    {
     "text": "Every",
     "start": 0.05,
-    "end": 0.405104
+    "end": 0.3625
    },
    {
     "text": "perspective",
-    "start": 0.419312,
-    "end": 1.015895
+    "start": 0.375,
+    "end": 0.9
    },
    {
     "text": "hides",
-    "start": 1.030104,
-    "end": 1.427833
+    "start": 0.9125,
+    "end": 1.2625
    },
    {
     "text": "something",
-    "start": 1.442041,
-    "end": 2.052832
+    "start": 1.275,
+    "end": 1.8125
    }
   ],
-  "seconds": 2.979125,
+  "seconds": 2.625,
   "chars": 34,
-  "wavSha256": "a6a730853767c872e383481ca0f9f196cb201cc0a1809815a05a31af230240cf",
-  "made": "2026-12-16T02:48:14.102Z",
+  "wavSha256": "090c7822967f482f407993459c92649b434e69428a589f076cfb89a1573a69b7",
+  "made": "2026-12-16T03:06:23.113Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -292,66 +292,66 @@
   "text": "To recognize the world [250ms] is not yet to understand it.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">To recognize the world <break time=\"250ms\"/> is not yet to understand it.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">To recognize the world <break time=\"250ms\"/> is not yet to understand it.</prosody></voice></speak>",
   "words": [
    {
     "text": "To",
     "start": 0.05,
-    "end": 0.220458
+    "end": 0.2
    },
    {
     "text": "recognize",
-    "start": 0.234666,
-    "end": 0.944895
+    "start": 0.2125,
+    "end": 0.8375
    },
    {
     "text": "the",
-    "start": 0.959083,
-    "end": 1.044312
+    "start": 0.85,
+    "end": 0.925
    },
    {
     "text": "world  is not yet to understand it.",
-    "start": 1.05852,
+    "start": 0.9375,
     "end": 1.625
    },
    {
     "text": "is",
-    "start": 2.146583,
-    "end": 2.388062
+    "start": 1.925,
+    "end": 2.1375
    },
    {
     "text": "not",
-    "start": 2.40227,
-    "end": 2.657957
+    "start": 2.15,
+    "end": 2.375
    },
    {
     "text": "yet",
-    "start": 2.672166,
-    "end": 2.899436
+    "start": 2.3875,
+    "end": 2.5875
    },
    {
     "text": "to",
-    "start": 2.913645,
-    "end": 3.041478
+    "start": 2.6,
+    "end": 2.7125
    },
    {
     "text": "understand",
-    "start": 3.055687,
-    "end": 3.723291
+    "start": 2.725,
+    "end": 3.3125
    },
    {
     "text": "it",
-    "start": 3.7375,
-    "end": 3.993187
+    "start": 3.325,
+    "end": 3.55
    }
   ],
-  "seconds": 4.8620833333333335,
+  "seconds": 4.3125,
   "chars": 59,
-  "wavSha256": "5faa8e16002e8a61bf52f71317751a08b43c4058d71a30e245e7690060f748db",
-  "made": "2026-12-16T02:48:16.023Z",
+  "wavSha256": "cc09441a13eee5e4374dfdb81bdfad21da59a05d0edd583d03580b05c81c5375",
+  "made": "2026-12-16T03:06:25.120Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -366,26 +366,26 @@
   "text": "Molmo Three.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">Molmo Three.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Molmo Three.</prosody></voice></speak>",
   "words": [
    {
     "text": "Molmo",
     "start": 0.05,
-    "end": 0.532958
+    "end": 0.475
    },
    {
     "text": "Three",
-    "start": 0.547166,
-    "end": 1.129561
+    "start": 0.4875,
+    "end": 1
    }
   ],
-  "seconds": 2.0564791666666666,
+  "seconds": 1.82,
   "chars": 12,
-  "wavSha256": "f8a07fbbe5f3f2e2d3b0a521ea09fed19e0515c44400decfa2a40548d31245e0",
-  "made": "2026-12-16T02:48:17.852Z",
+  "wavSha256": "b37d6f9cd15efba6e4f507e17ed9b99f779ac0d18f766ef8a94d9597430479f8",
+  "made": "2026-12-16T03:06:26.946Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -400,36 +400,36 @@
   "text": "Show me a room.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Show me a room.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Show me a room.</prosody></voice></speak>",
   "words": [
    {
     "text": "Show",
-    "start": 0.078125,
-    "end": 0.364583
+    "start": 0.075,
+    "end": 0.35
    },
    {
     "text": "me",
-    "start": 0.377604,
-    "end": 0.546874
+    "start": 0.3625,
+    "end": 0.525
    },
    {
     "text": "a",
-    "start": 0.559895,
-    "end": 0.624999
+    "start": 0.5375,
+    "end": 0.6
    },
    {
     "text": "room",
-    "start": 0.63802,
-    "end": 1.11979
+    "start": 0.6125,
+    "end": 1.075
    }
   ],
   "seconds": 1.82,
   "chars": 15,
-  "wavSha256": "3c74879f3db045f5c615e73d8d7056d6761c24f3a83941c09afc522238f7edfe",
-  "made": "2026-12-16T02:48:19.730Z",
+  "wavSha256": "ceb12e609c7cadff060a5d46db87e94fa72e094f4560a088648f2e9695ceb96e",
+  "made": "2026-12-16T03:02:50.155Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -444,41 +444,41 @@
   "text": "Tell me what you see.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Tell me what you see.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Tell me what you see.</prosody></voice></speak>",
   "words": [
    {
     "text": "Tell",
-    "start": 0.065104,
-    "end": 0.312499
+    "start": 0.0625,
+    "end": 0.3
    },
    {
     "text": "me",
-    "start": 0.32552,
-    "end": 0.468749
+    "start": 0.3125,
+    "end": 0.45
    },
    {
     "text": "what",
-    "start": 0.48177,
-    "end": 0.729165
+    "start": 0.4625,
+    "end": 0.7
    },
    {
     "text": "you",
-    "start": 0.742187,
-    "end": 0.859374
+    "start": 0.7125,
+    "end": 0.825
    },
    {
     "text": "see",
-    "start": 0.872395,
-    "end": 1.367186
+    "start": 0.8375,
+    "end": 1.3125
    }
   ],
   "seconds": 1.82,
   "chars": 21,
-  "wavSha256": "13e490a8f718b1f69b3d8c8d1b71b0fc6b9b24cf39a399e6fe458dc2a6ae99f8",
-  "made": "2026-12-16T02:48:21.539Z",
+  "wavSha256": "c8a59a1594c8d5b1732b045c0474753ff8d33897bb455ad36dd600f096a50bf5",
+  "made": "2026-12-16T03:02:52.065Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -493,36 +493,36 @@
   "text": "A window. [150ms] A table.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">A window. <break time=\"150ms\"/> A table.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A window. <break time=\"150ms\"/> A table.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.065104,
-    "end": 0.156249
+    "start": 0.0625,
+    "end": 0.15
    },
    {
     "text": "window",
-    "start": 0.16927,
-    "end": 0.833332
+    "start": 0.1625,
+    "end": 0.8
    },
    {
     "text": "A",
-    "start": 1.373958,
-    "end": 1.491145
+    "start": 1.325,
+    "end": 1.4375
    },
    {
     "text": "table",
-    "start": 1.504166,
-    "end": 2.142186
+    "start": 1.45,
+    "end": 2.0625
    }
   ],
-  "seconds": 2.4675,
+  "seconds": 2.375,
   "chars": 26,
-  "wavSha256": "554986dd7b4183dc9bb48301cf04acd2fdb77743a90ceeb30de079c95ec8367e",
-  "made": "2026-12-16T02:48:23.286Z",
+  "wavSha256": "51a24fbb55d7094bb9b57d0a1b83e5b89b36b0bbdbbd1cf471e4f394a6640fc2",
+  "made": "2026-12-16T03:02:54.861Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -537,36 +537,36 @@
   "text": "A chair. [150ms] A tree.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">A chair. <break time=\"150ms\"/> A tree.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A chair. <break time=\"150ms\"/> A tree.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.065104,
-    "end": 0.182291
+    "start": 0.0625,
+    "end": 0.175
    },
    {
     "text": "chair",
-    "start": 0.195312,
-    "end": 0.690103
+    "start": 0.1875,
+    "end": 0.6625
    },
    {
     "text": "A",
-    "start": 1.230729,
-    "end": 1.347916
+    "start": 1.1875,
+    "end": 1.3
    },
    {
     "text": "tree",
-    "start": 1.3609369,
-    "end": 1.9078119
+    "start": 1.3125,
+    "end": 1.8375
    }
   ],
-  "seconds": 2.2330833333333335,
+  "seconds": 2.15,
   "chars": 24,
-  "wavSha256": "6bd7ea6c97d68ad37a0f54cc82e703b093a0e9bc80390e9a1a98f1598d01bfea",
-  "made": "2026-12-16T02:48:24.948Z",
+  "wavSha256": "b55795b8368612f562f964899f664774d5e1753698f9d3048cf59bd3d3dc59c7",
+  "made": "2026-12-16T03:02:56.741Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -581,46 +581,46 @@
   "text": "But how far is the window?",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">But how far is the window?</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">But how far is the window?</prosody></voice></speak>",
   "words": [
    {
     "text": "But",
-    "start": 0.079791,
-    "end": 0.186166
+    "start": 0.075,
+    "end": 0.175
    },
    {
     "text": "how",
-    "start": 0.199458,
-    "end": 0.42552
+    "start": 0.1875,
+    "end": 0.4
    },
    {
     "text": "far",
-    "start": 0.438833,
-    "end": 0.877666
+    "start": 0.4125,
+    "end": 0.825
    },
    {
     "text": "is",
-    "start": 0.890958,
-    "end": 1.063833
+    "start": 0.8375,
+    "end": 1
    },
    {
     "text": "the",
-    "start": 1.077125,
-    "end": 1.196812
+    "start": 1.0125,
+    "end": 1.125
    },
    {
     "text": "window",
-    "start": 1.210104,
-    "end": 1.755312
+    "start": 1.1375,
+    "end": 1.65
    }
   ],
-  "seconds": 2.0875833333333333,
+  "seconds": 1.9625,
   "chars": 26,
-  "wavSha256": "b9ad59bffff74f56c0d40a0db959aeb3364e45c869fcd3c23177c1024a7c3489",
-  "made": "2026-12-16T02:48:26.773Z",
+  "wavSha256": "e46c953a5ad4cc8a5782ec81763a59b28663189ad4653433cc13b6f97f7d4cfc",
+  "made": "2026-12-16T03:02:59.064Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -635,41 +635,41 @@
   "text": "Which way does it face?",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Which way does it face?</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Which way does it face?</prosody></voice></speak>",
   "words": [
    {
     "text": "Which",
-    "start": 0.079791,
-    "end": 0.279249
+    "start": 0.075,
+    "end": 0.2625
    },
    {
     "text": "way",
-    "start": 0.292562,
-    "end": 0.49202
+    "start": 0.275,
+    "end": 0.4625
    },
    {
     "text": "does",
-    "start": 0.505312,
-    "end": 0.691478
+    "start": 0.475,
+    "end": 0.65
    },
    {
     "text": "it",
-    "start": 0.704791,
-    "end": 0.83777
+    "start": 0.6625,
+    "end": 0.7875
    },
    {
     "text": "face",
-    "start": 0.851062,
-    "end": 1.409582
+    "start": 0.8,
+    "end": 1.325
    }
   ],
   "seconds": 1.82,
   "chars": 23,
-  "wavSha256": "e7cdc736651a91bd5e20b3bbb2bfa41e0bd6b016e27764adef554a38f1d16c24",
-  "made": "2026-12-16T02:48:28.469Z",
+  "wavSha256": "037e23d05d3747ec331f7a4d9d7dc30b3428490e07f680e79b51a3f42fdd7f5d",
+  "made": "2026-12-16T03:03:01.002Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -684,41 +684,41 @@
   "text": "How much of the image",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">How much of the image</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">How much of the image</prosody></voice></speak>",
   "words": [
    {
     "text": "How",
-    "start": 0.093083,
-    "end": 0.292541
+    "start": 0.0875,
+    "end": 0.275
    },
    {
     "text": "much",
-    "start": 0.305854,
-    "end": 0.611708
+    "start": 0.2875,
+    "end": 0.575
    },
    {
     "text": "of",
-    "start": 0.625,
-    "end": 0.77127
+    "start": 0.5875,
+    "end": 0.725
    },
    {
     "text": "the",
-    "start": 0.784583,
-    "end": 0.851062
+    "start": 0.7375,
+    "end": 0.8
    },
    {
     "text": "image",
-    "start": 0.864354,
-    "end": 1.502645
+    "start": 0.8125,
+    "end": 1.4125
    }
   ],
-  "seconds": 1.8349583333333332,
+  "seconds": 1.82,
   "chars": 21,
-  "wavSha256": "cc9f055a5511c696755db56f05b93cc82acebacee15a3bfe23a165646a0266f1",
-  "made": "2026-12-16T02:48:30.182Z",
+  "wavSha256": "c9f62a34ef5ce8aaf33a8f3a3f599b626f804630544b7202d6a905e259a9fac0",
+  "made": "2026-12-16T03:03:03.189Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -733,31 +733,31 @@
   "text": "represents empty space?",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">represents empty space?</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">represents empty space?</prosody></voice></speak>",
   "words": [
    {
     "text": "represents",
-    "start": 0.093083,
-    "end": 0.77127
+    "start": 0.0875,
+    "end": 0.725
    },
    {
     "text": "empty",
-    "start": 0.83777,
-    "end": 1.103728
+    "start": 0.7875,
+    "end": 1.0375
    },
    {
     "text": "space",
-    "start": 1.11702,
-    "end": 1.728728
+    "start": 1.05,
+    "end": 1.625
    }
   ],
-  "seconds": 2.0609583333333332,
+  "seconds": 1.9375,
   "chars": 23,
-  "wavSha256": "c17f8da295411ff8b0a95506672f1d75f6466677810c82fa8f839621c04fd9df",
-  "made": "2026-12-16T02:48:31.884Z",
+  "wavSha256": "231c233afb99f0cf2966977263b401559ac378b711968e70a2ef8f4d92f75869",
+  "made": "2026-12-16T03:03:05.299Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -772,31 +772,31 @@
   "text": "Find the object.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Find the object.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Find the object.</prosody></voice></speak>",
   "words": [
    {
     "text": "Find",
-    "start": 0.065104,
-    "end": 0.533854
+    "start": 0.0625,
+    "end": 0.5125
    },
    {
     "text": "the",
-    "start": 0.546875,
-    "end": 0.690104
+    "start": 0.525,
+    "end": 0.6625
    },
    {
     "text": "object",
-    "start": 0.703125,
-    "end": 1.41927
+    "start": 0.675,
+    "end": 1.3625
    }
   ],
   "seconds": 1.82,
   "chars": 16,
-  "wavSha256": "ceb1493f01bc422557e9b338e53f22d33eb58a3068845c4fa6cbd41a326462be",
-  "made": "2026-12-16T02:48:33.575Z",
+  "wavSha256": "63ac651f42c512b43e7a746bfe74fbf78ddd1e1699bd9db9eeb146c746f013e1",
+  "made": "2026-12-16T03:03:07.418Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -811,31 +811,31 @@
   "text": "Follow its outline.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Follow its outline.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Follow its outline.</prosody></voice></speak>",
   "words": [
    {
     "text": "Follow",
-    "start": 0.078125,
-    "end": 0.533854
+    "start": 0.075,
+    "end": 0.5125
    },
    {
     "text": "its",
-    "start": 0.546875,
-    "end": 0.768229
+    "start": 0.525,
+    "end": 0.7375
    },
    {
     "text": "outline",
-    "start": 0.78125,
-    "end": 1.484375
+    "start": 0.75,
+    "end": 1.425
    }
   ],
   "seconds": 1.82,
   "chars": 19,
-  "wavSha256": "1f984aa213d0b4d2c747490e877c4d0591fd698b02f529daa5d7ddebe07670fc",
-  "made": "2026-12-16T02:48:35.285Z",
+  "wavSha256": "c5873380f01236a3713460041ef65bf670eda524641089bad27073728e0e9a46",
+  "made": "2026-12-16T03:03:09.943Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -850,31 +850,31 @@
   "text": "Separate the foreground.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Separate the foreground.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Separate the foreground.</prosody></voice></speak>",
   "words": [
    {
     "text": "Separate",
-    "start": 0.065104,
-    "end": 0.729166
+    "start": 0.0625,
+    "end": 0.7
    },
    {
     "text": "the",
-    "start": 0.742187,
-    "end": 0.846353
+    "start": 0.7125,
+    "end": 0.8125
    },
    {
     "text": "foreground",
-    "start": 0.859375,
-    "end": 1.692708
+    "start": 0.825,
+    "end": 1.625
    }
   ],
-  "seconds": 2.018,
+  "seconds": 1.9375,
   "chars": 24,
-  "wavSha256": "a97725bad9ba4f23b010657d9cb005696bb8995d16246c3336766eda83de5f08",
-  "made": "2026-12-16T02:48:37.281Z",
+  "wavSha256": "6391a48ab315f44942b4a3685a854b568e5e5850ef1aee8266fd86c6e84331da",
+  "made": "2026-12-16T03:03:11.851Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -889,41 +889,41 @@
   "text": "Locate it in three dimensions.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Locate it in three dimensions.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Locate it in three dimensions.</prosody></voice></speak>",
   "words": [
    {
     "text": "Locate",
-    "start": 0.065104,
-    "end": 0.585937
+    "start": 0.0625,
+    "end": 0.5625
    },
    {
     "text": "it",
-    "start": 0.598958,
-    "end": 0.79427
+    "start": 0.575,
+    "end": 0.7625
    },
    {
     "text": "in",
-    "start": 0.807291,
-    "end": 0.989582
+    "start": 0.775,
+    "end": 0.95
    },
    {
     "text": "three",
-    "start": 1.002604,
-    "end": 1.26302
+    "start": 0.9625,
+    "end": 1.2125
    },
    {
     "text": "dimensions",
-    "start": 1.276041,
-    "end": 2.252603
+    "start": 1.225,
+    "end": 2.1625
    }
   ],
-  "seconds": 2.5777916666666667,
+  "seconds": 2.475,
   "chars": 30,
-  "wavSha256": "80b3644341ce4a6a8fb6e9b2ee01ed1844255af627de745a21b47283a1103c11",
-  "made": "2026-12-16T02:48:39.022Z",
+  "wavSha256": "93c7658d1b62bb6b64a93c9b2b3fa2f667fab6e78c71e9c380bed9a3e6125546",
+  "made": "2026-12-16T03:03:14.152Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -938,31 +938,31 @@
   "text": "Not only what.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Not only what.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Not only what.</prosody></voice></speak>",
   "words": [
    {
     "text": "Not",
-    "start": 0.078125,
-    "end": 0.351562
+    "start": 0.075,
+    "end": 0.3375
    },
    {
     "text": "only",
-    "start": 0.364583,
-    "end": 0.63802
+    "start": 0.35,
+    "end": 0.6125
    },
    {
     "text": "what",
-    "start": 0.651041,
-    "end": 1.184895
+    "start": 0.625,
+    "end": 1.1375
    }
   ],
   "seconds": 1.82,
   "chars": 14,
-  "wavSha256": "5a09d05d0725435128c825b5f5ccd3e0abb552dad227044ec6ff3445de8f3e18",
-  "made": "2026-12-16T02:48:40.620Z",
+  "wavSha256": "aa7e6d94fb5afa4655cc68e8e4159ae55aacf6d47bc1016d634f341589ea423e",
+  "made": "2026-12-16T03:03:16.107Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -977,31 +977,31 @@
   "text": "Not only where.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Not only where.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Not only where.</prosody></voice></speak>",
   "words": [
    {
     "text": "Not",
-    "start": 0.078125,
-    "end": 0.351562
+    "start": 0.075,
+    "end": 0.3375
    },
    {
     "text": "only",
-    "start": 0.364583,
-    "end": 0.651041
+    "start": 0.35,
+    "end": 0.625
    },
    {
     "text": "where",
-    "start": 0.664062,
-    "end": 1.10677
+    "start": 0.6375,
+    "end": 1.0625
    }
   ],
   "seconds": 1.82,
   "chars": 15,
-  "wavSha256": "4b07f87ef5ddfc5a8d0fb23f171cb01e99e98502a74cd23bb9d3ee5c734b0bbf",
-  "made": "2026-12-16T02:48:42.554Z",
+  "wavSha256": "80bf33874c03a6d26c270c52846842cb6701b20c50e45d2c35eb7802f1520e03",
+  "made": "2026-12-16T03:03:18.299Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1016,26 +1016,26 @@
   "text": "The geometry",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">The geometry</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">The geometry</prosody></voice></speak>",
   "words": [
    {
     "text": "The",
-    "start": 0.091145,
-    "end": 0.234374
+    "start": 0.0875,
+    "end": 0.225
    },
    {
     "text": "geometry",
-    "start": 0.247395,
-    "end": 1.067707
+    "start": 0.2375,
+    "end": 1.025
    }
   ],
   "seconds": 1.82,
   "chars": 12,
-  "wavSha256": "9523bf4a99a3063d292755c5782da1690fae4a177ba5ba878e4fe26f928d0933",
-  "made": "2026-12-16T02:48:44.388Z",
+  "wavSha256": "c6df3b1ff1094c20da2a82e18473e16ffedd69d9df4bf5b8b1c0518b37085080",
+  "made": "2026-12-16T03:03:20.556Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1050,31 +1050,31 @@
   "text": "of everything there.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">of everything there.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">of everything there.</prosody></voice></speak>",
   "words": [
    {
     "text": "of",
-    "start": 0.078125,
-    "end": 0.234375
+    "start": 0.075,
+    "end": 0.225
    },
    {
     "text": "everything",
-    "start": 0.247395,
-    "end": 0.80729
+    "start": 0.2375,
+    "end": 0.775
    },
    {
     "text": "there",
-    "start": 0.820312,
-    "end": 1.197916
+    "start": 0.7875,
+    "end": 1.15
    }
   ],
   "seconds": 1.82,
   "chars": 20,
-  "wavSha256": "2e86fe097992c2b61ebe3b66207e44b6b150406791352cb1b98ede2e58303c3a",
-  "made": "2026-12-16T02:48:45.907Z",
+  "wavSha256": "668b8da0fd411d82e212dd324cf24526e80bcd2bc7424e024cff4a146d3e9b1d",
+  "made": "2026-12-16T03:03:23.054Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1089,31 +1089,31 @@
   "text": "Where is it?",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Where is it?</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Where is it?</prosody></voice></speak>",
   "words": [
    {
     "text": "Where",
-    "start": 0.054354,
-    "end": 0.35327
+    "start": 0.05,
+    "end": 0.325
    },
    {
     "text": "is",
-    "start": 0.366854,
-    "end": 0.543479
+    "start": 0.3375,
+    "end": 0.5
    },
    {
     "text": "it",
-    "start": 0.557062,
-    "end": 0.828791
+    "start": 0.5125,
+    "end": 0.7625
    }
   ],
   "seconds": 1.82,
   "chars": 12,
-  "wavSha256": "4fa4930ab7f14b98904219e233362d63a2a93e7c47060be635c52ed8f83febd1",
-  "made": "2026-12-16T02:48:47.463Z",
+  "wavSha256": "5f881d38752f954ac0d3b3048dbc5d0da6323a0a6389d20ab46b370ae6bfe553",
+  "made": "2026-12-16T03:03:25.553Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1128,26 +1128,26 @@
   "text": "How far?",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">How far?</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">How far?</prosody></voice></speak>",
   "words": [
    {
     "text": "How",
-    "start": 0.054354,
-    "end": 0.244562
+    "start": 0.05,
+    "end": 0.225
    },
    {
     "text": "far",
-    "start": 0.271729,
-    "end": 0.815208
+    "start": 0.25,
+    "end": 0.75
    }
   ],
   "seconds": 1.82,
   "chars": 8,
-  "wavSha256": "d2f0454d98c7de3a1ce30d3bc28d6fcbe40ac5c75d20fcc2066f97b16b0bdfd9",
-  "made": "2026-12-16T02:48:49.466Z",
+  "wavSha256": "d5d67ffd3a7b8345b85094c2877e080099de88daa5fbb4d4e4dd6032764f12af",
+  "made": "2026-12-16T03:03:27.444Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1162,26 +1162,26 @@
   "text": "Which way?",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Which way?</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Which way?</prosody></voice></speak>",
   "words": [
    {
     "text": "Which",
-    "start": 0.054354,
-    "end": 0.326083
+    "start": 0.05,
+    "end": 0.3
    },
    {
     "text": "way",
-    "start": 0.35327,
-    "end": 0.828811
+    "start": 0.325,
+    "end": 0.7625
    }
   ],
   "seconds": 1.82,
   "chars": 10,
-  "wavSha256": "87a98391147765300603631eae7164a658afe4bc4f2258055e919906e9ee6c50",
-  "made": "2026-12-16T02:48:50.950Z",
+  "wavSha256": "68e1dd89bea09b98f8955f5cb7393b135219e864783afc6c7f7aaf1d3156faa0",
+  "made": "2026-12-16T03:03:29.952Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1196,26 +1196,26 @@
   "text": "What next?",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">What next?</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">What next?</prosody></voice></speak>",
   "words": [
    {
     "text": "What",
-    "start": 0.054354,
-    "end": 0.326083
+    "start": 0.05,
+    "end": 0.3
    },
    {
     "text": "next",
-    "start": 0.35327,
-    "end": 0.869582
+    "start": 0.325,
+    "end": 0.8
    }
   ],
   "seconds": 1.82,
   "chars": 10,
-  "wavSha256": "a9da011f0a05ccfbf88773a7a22ca2a6f26e2e894b98c07cbed4fb98ab444aae",
-  "made": "2026-12-16T02:48:52.656Z",
+  "wavSha256": "3f6f6320aa291957eff4b043bf2c46f015ae826f9e15b5be1971548cd011552a",
+  "made": "2026-12-16T03:03:32.456Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1230,21 +1230,21 @@
   "text": "Point.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Point.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Point.</prosody></voice></speak>",
   "words": [
    {
     "text": "Point",
-    "start": 0.054354,
-    "end": 0.611416
+    "start": 0.05,
+    "end": 0.5625
    }
   ],
   "seconds": 1.82,
   "chars": 6,
-  "wavSha256": "6a26413661e96e6f0f169fdd50e34962e506bfcc0c2e4e93987f534cf6df6df3",
-  "made": "2026-12-16T02:48:54.098Z",
+  "wavSha256": "8a0ab61ae4daf941b2446ba23e64f124a73a5808c994fa6e1b5847f3494446b2",
+  "made": "2026-12-16T03:03:34.326Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1259,21 +1259,21 @@
   "text": "Depth.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Depth.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Depth.</prosody></voice></speak>",
   "words": [
    {
     "text": "Depth",
-    "start": 0.054354,
-    "end": 0.611416
+    "start": 0.05,
+    "end": 0.5625
    }
   ],
   "seconds": 1.82,
   "chars": 6,
-  "wavSha256": "be6762bf89b436d8e5745cb0e909f381f9d496de04c1b5fbf0b55f07b3d94549",
-  "made": "2026-12-16T02:48:55.729Z",
+  "wavSha256": "9d174039312194fa2376f1725be0f8e0ef8abc37127b6d7f96c05810927befc2",
+  "made": "2026-12-16T03:03:36.074Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1288,21 +1288,21 @@
   "text": "Direction.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Direction.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Direction.</prosody></voice></speak>",
   "words": [
    {
     "text": "Direction",
-    "start": 0.054354,
-    "end": 0.869562
+    "start": 0.05,
+    "end": 0.8
    }
   ],
   "seconds": 1.82,
   "chars": 10,
-  "wavSha256": "d16dc41b20776cafc47ddf25303ead36b7b21710fdaec27b6a3bfcf8308bb1f0",
-  "made": "2026-12-16T02:48:57.303Z",
+  "wavSha256": "7ecee1459ac43dc63c0d5dde6a52cf23bc798ea32e1454e54468ef3d167340bf",
+  "made": "2026-12-16T03:03:38.067Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1317,21 +1317,21 @@
   "text": "Perception.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Perception.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Perception.</prosody></voice></speak>",
   "words": [
    {
     "text": "Perception",
-    "start": 0.054354,
-    "end": 0.937499
+    "start": 0.05,
+    "end": 0.8625
    }
   ],
   "seconds": 1.82,
   "chars": 11,
-  "wavSha256": "a6b174c248aa36b59bc9cd70ba674c3db4dc558e3cc0aa143e008870e3ffc9ba",
-  "made": "2026-12-16T02:48:58.802Z",
+  "wavSha256": "3ffcec954ef07dc1d4d2ad911cf55509527c1077794dea1dfffc8edfe7cdf0bb",
+  "made": "2026-12-16T03:03:39.780Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1346,31 +1346,31 @@
   "text": "Beyond the image.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Beyond the image.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Beyond the image.</prosody></voice></speak>",
   "words": [
    {
     "text": "Beyond",
-    "start": 0.054354,
-    "end": 0.584249
+    "start": 0.05,
+    "end": 0.5375
    },
    {
     "text": "the",
-    "start": 0.611416,
-    "end": 0.720103
+    "start": 0.5625,
+    "end": 0.6625
    },
    {
     "text": "image",
-    "start": 0.733687,
-    "end": 1.290749
+    "start": 0.675,
+    "end": 1.1875
    }
   ],
-  "seconds": 2.185020833333333,
+  "seconds": 2.0125,
   "chars": 17,
-  "wavSha256": "16b24315e380276ad3726686da28533879835bbe501860e5b24d7d363ddd3ca9",
-  "made": "2026-12-16T02:49:00.231Z",
+  "wavSha256": "28fca774576432153d1f8e406873ae4b169ad091278a9da44a88ec4da79bed8c",
+  "made": "2026-12-16T03:03:41.397Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1385,31 +1385,31 @@
   "text": "Into the scene.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Into the scene.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Into the scene.</prosody></voice></speak>",
   "words": [
    {
     "text": "Into",
-    "start": 0.054354,
-    "end": 0.434791
+    "start": 0.05,
+    "end": 0.4
    },
    {
     "text": "the",
-    "start": 0.461958,
-    "end": 0.597833
+    "start": 0.425,
+    "end": 0.55
    },
    {
     "text": "scene",
-    "start": 0.611416,
-    "end": 1.141311
+    "start": 0.5625,
+    "end": 1.05
    }
   ],
-  "seconds": 2.0356666666666667,
+  "seconds": 1.875,
   "chars": 15,
-  "wavSha256": "b68629a8f391c1b607669345a8aaa14b37bbc110ddf5db1f649968cb30768fcc",
-  "made": "2026-12-16T02:49:01.753Z",
+  "wavSha256": "07b3c1750c7a4b96141aefd24495077e5f64cd19c1027c4cdc771b72637e88af",
+  "made": "2026-12-16T03:03:43.335Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1424,26 +1424,26 @@
   "text": "Molmo Three.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Molmo Three.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Molmo Three.</prosody></voice></speak>",
   "words": [
    {
     "text": "Molmo",
-    "start": 0.054354,
-    "end": 0.597833
+    "start": 0.05,
+    "end": 0.55
    },
    {
     "text": "Three",
-    "start": 0.625,
-    "end": 1.209229
+    "start": 0.575,
+    "end": 1.1125
    }
   ],
-  "seconds": 2.089958333333333,
+  "seconds": 1.925,
   "chars": 12,
-  "wavSha256": "19a398381cafeb07c68b7dd18c9f949a7da36b4399220ee59f51662624e87767",
-  "made": "2026-12-16T02:49:03.347Z",
+  "wavSha256": "9a5ff6f9e40b13a0da989536628f24ea8cf8fbec7f38e229daee620cb8356eea",
+  "made": "2026-12-16T03:03:45.830Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1458,41 +1458,41 @@
   "text": "A point becomes a measurement.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">A point becomes a measurement.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A point becomes a measurement.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.091145,
-    "end": 0.18229
+    "start": 0.0875,
+    "end": 0.175
    },
    {
     "text": "point",
-    "start": 0.195312,
-    "end": 0.664062
+    "start": 0.1875,
+    "end": 0.6375
    },
    {
     "text": "becomes",
-    "start": 0.677083,
-    "end": 1.10677
+    "start": 0.65,
+    "end": 1.0625
    },
    {
     "text": "a",
-    "start": 1.119791,
-    "end": 1.171874
+    "start": 1.075,
+    "end": 1.125
    },
    {
     "text": "measurement",
-    "start": 1.184895,
-    "end": 1.940103
+    "start": 1.1375,
+    "end": 1.8625
    }
   ],
-  "seconds": 2.2653333333333334,
+  "seconds": 2.175,
   "chars": 30,
-  "wavSha256": "c482300b140f8cb7b44fae62cfc8553925171a1cb34d8c9fe14a499093c0522b",
-  "made": "2026-12-16T02:49:04.981Z",
+  "wavSha256": "7bcecb8700f2b2485467e1626570760f3f326c513dd77e59dae81e3af7b42a53",
+  "made": "2026-12-16T03:03:47.757Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1507,41 +1507,41 @@
   "text": "A surface has a normal.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">A surface has a normal.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A surface has a normal.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.091145,
-    "end": 0.18229
+    "start": 0.0875,
+    "end": 0.175
    },
    {
     "text": "surface",
-    "start": 0.195312,
-    "end": 0.79427
+    "start": 0.1875,
+    "end": 0.7625
    },
    {
     "text": "has",
-    "start": 0.807291,
-    "end": 1.002603
+    "start": 0.775,
+    "end": 0.9625
    },
    {
     "text": "a",
-    "start": 1.015625,
-    "end": 1.067708
+    "start": 0.975,
+    "end": 1.025
    },
    {
     "text": "normal",
-    "start": 1.080729,
-    "end": 1.666666
+    "start": 1.0375,
+    "end": 1.6
    }
   ],
-  "seconds": 1.9919583333333333,
+  "seconds": 1.9125,
   "chars": 23,
-  "wavSha256": "08c9b3053f9082c3570cb1b837acfb7688cd98792270dfb2d482224e05b4194c",
-  "made": "2026-12-16T02:49:06.729Z",
+  "wavSha256": "516577ca0deae1ac098642cf3530a57d9a3057d34a4bf492928932b6a5c7e214",
+  "made": "2026-12-16T03:03:50.138Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1556,41 +1556,41 @@
   "text": "An object has an orientation.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">An object has an orientation.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">An object has an orientation.</prosody></voice></speak>",
   "words": [
    {
     "text": "An",
-    "start": 0.065104,
-    "end": 0.221354
+    "start": 0.0625,
+    "end": 0.2125
    },
    {
     "text": "object",
-    "start": 0.234375,
-    "end": 0.768229
+    "start": 0.225,
+    "end": 0.7375
    },
    {
     "text": "has",
-    "start": 0.78125,
-    "end": 1.002604
+    "start": 0.75,
+    "end": 0.9625
    },
    {
     "text": "an",
-    "start": 1.015625,
-    "end": 1.132812
+    "start": 0.975,
+    "end": 1.0875
    },
    {
     "text": "orientation",
-    "start": 1.145833,
-    "end": 2.174478
+    "start": 1.1,
+    "end": 2.0875
    }
   ],
-  "seconds": 2.4974583333333333,
+  "seconds": 2.4,
   "chars": 29,
-  "wavSha256": "8c28d758deff1123a81f1cf87abad51b78b5572293ca7c0501d3cb955bfa5679",
-  "made": "2026-12-16T02:49:08.665Z",
+  "wavSha256": "7b2d0b7fd2146a50c9e4e65f27820efc590e5ca3ce06f24210b2bb585f9b1f63",
+  "made": "2026-12-16T03:03:53.051Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1605,51 +1605,51 @@
   "text": "A camera has a field of view.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">A camera has a field of view.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A camera has a field of view.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.078125,
-    "end": 0.16927
+    "start": 0.075,
+    "end": 0.1625
    },
    {
     "text": "camera",
-    "start": 0.182291,
-    "end": 0.651041
+    "start": 0.175,
+    "end": 0.625
    },
    {
     "text": "has",
-    "start": 0.664062,
-    "end": 0.898437
+    "start": 0.6375,
+    "end": 0.8625
    },
    {
     "text": "a",
-    "start": 0.911458,
-    "end": 0.976562
+    "start": 0.875,
+    "end": 0.9375
    },
    {
     "text": "field",
-    "start": 0.989583,
-    "end": 1.354166
+    "start": 0.95,
+    "end": 1.3
    },
    {
     "text": "of",
-    "start": 1.3671869,
-    "end": 1.4843739
+    "start": 1.3125,
+    "end": 1.425
    },
    {
     "text": "view",
-    "start": 1.497395,
-    "end": 1.966145
+    "start": 1.4375,
+    "end": 1.8875
    }
   ],
-  "seconds": 2.291375,
+  "seconds": 2.2,
   "chars": 29,
-  "wavSha256": "3a0563b8199d10c4b00463ff348d9ab94daba426c59789974681084e8c71f52a",
-  "made": "2026-12-16T02:49:10.355Z",
+  "wavSha256": "b3c109093c0e940f1f5fab61409b6656d473f95c789ef7fa0c3580fca0b0b3f1",
+  "made": "2026-12-16T03:03:55.784Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1664,21 +1664,21 @@
   "text": "Horizontal.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Horizontal.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Horizontal.</prosody></voice></speak>",
   "words": [
    {
     "text": "Horizontal",
-    "start": 0.079791,
-    "end": 0.930853
+    "start": 0.075,
+    "end": 0.875
    }
   ],
   "seconds": 1.82,
   "chars": 11,
-  "wavSha256": "38eb3ee040007b56110da283edc5b103d30c783dfd741ba73a3a32e280bd3ab2",
-  "made": "2026-12-16T02:49:11.910Z",
+  "wavSha256": "58e8815533000deb33c7750702ca3588186865172fb48e07a4c3bf1c05ad1664",
+  "made": "2026-12-16T03:03:57.972Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1693,21 +1693,21 @@
   "text": "Vertical.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Vertical.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Vertical.</prosody></voice></speak>",
   "words": [
    {
     "text": "Vertical",
-    "start": 0.093083,
-    "end": 0.757978
+    "start": 0.0875,
+    "end": 0.7125
    }
   ],
   "seconds": 1.82,
   "chars": 9,
-  "wavSha256": "5db9cab8218adb5835f9a8f08ecc12b847d4109155c252ce212ffc39c5e99bec",
-  "made": "2026-12-16T02:49:13.678Z",
+  "wavSha256": "5107e50e94b389b4c74beaba5ecc1c25edce7c0bc299002b7f919ad585d4bb11",
+  "made": "2026-12-16T03:03:59.875Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1722,31 +1722,31 @@
   "text": "Distance in meters.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Distance in meters.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Distance in meters.</prosody></voice></speak>",
   "words": [
    {
     "text": "Distance",
-    "start": 0.079791,
-    "end": 0.638311
+    "start": 0.075,
+    "end": 0.6
    },
    {
     "text": "in",
-    "start": 0.651604,
-    "end": 0.824479
+    "start": 0.6125,
+    "end": 0.775
    },
    {
     "text": "meters",
-    "start": 0.83777,
-    "end": 1.46277
+    "start": 0.7875,
+    "end": 1.375
    }
   ],
   "seconds": 1.82,
   "chars": 19,
-  "wavSha256": "29fabbb162d20f18386c4e988b1f50257e2bf4910b74278dbdd4f117f6e7b632",
-  "made": "2026-12-16T02:49:15.349Z",
+  "wavSha256": "3d20821fe06d68547998b99eae3520f5a64aaf2f46d1a45b4a8b8938a92d3c9c",
+  "made": "2026-12-16T03:04:01.946Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1761,31 +1761,31 @@
   "text": "Position in space.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Position in space.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Position in space.</prosody></voice></speak>",
   "words": [
    {
     "text": "Position",
-    "start": 0.079791,
-    "end": 0.611707
+    "start": 0.075,
+    "end": 0.575
    },
    {
     "text": "in",
-    "start": 0.625,
-    "end": 0.77127
+    "start": 0.5875,
+    "end": 0.725
    },
    {
     "text": "space",
-    "start": 0.784583,
-    "end": 1.422874
+    "start": 0.7375,
+    "end": 1.3375
    }
   ],
   "seconds": 1.82,
   "chars": 18,
-  "wavSha256": "c4187bd749f8bed8fe2e8087e1c68f7a6a45a1f499681fa04781213265064cc0",
-  "made": "2026-12-16T02:49:17.293Z",
+  "wavSha256": "f97037fbe6b42ecbd651865a58db9b7c4128ca96e141d793e404ffff30a3ed61",
+  "made": "2026-12-16T03:04:03.680Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1800,31 +1800,31 @@
   "text": "Change the angle.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Change the angle.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Change the angle.</prosody></voice></speak>",
   "words": [
    {
     "text": "Change",
-    "start": 0.065104,
-    "end": 0.494791
+    "start": 0.0625,
+    "end": 0.475
    },
    {
     "text": "the",
-    "start": 0.507812,
-    "end": 0.677082
+    "start": 0.4875,
+    "end": 0.65
    },
    {
     "text": "angle",
-    "start": 0.690104,
-    "end": 1.249999
+    "start": 0.6625,
+    "end": 1.2
    }
   ],
   "seconds": 1.82,
   "chars": 17,
-  "wavSha256": "7031f57c095d4f990783a38595b7714e14f65e029cfca2ea489d35e1aac38bcb",
-  "made": "2026-12-16T02:49:19.966Z",
+  "wavSha256": "044df3dd9cff950d73a7b39fdd013abae5ebf239d26314f4940af6e68ef6a709",
+  "made": "2026-12-16T03:04:05.595Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1839,31 +1839,31 @@
   "text": "Move the camera.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Move the camera.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Move the camera.</prosody></voice></speak>",
   "words": [
    {
     "text": "Move",
-    "start": 0.091145,
-    "end": 0.416665
+    "start": 0.0875,
+    "end": 0.4
    },
    {
     "text": "the",
-    "start": 0.429687,
-    "end": 0.533853
+    "start": 0.4125,
+    "end": 0.5125
    },
    {
     "text": "camera",
-    "start": 0.546875,
-    "end": 1.158854
+    "start": 0.525,
+    "end": 1.1125
    }
   ],
   "seconds": 1.82,
   "chars": 16,
-  "wavSha256": "700ccbb4c6fadf04bab9cf2fa9f3b717be962a32f15eaa0c8cfd89d605fd305a",
-  "made": "2026-12-16T02:49:21.897Z",
+  "wavSha256": "4880ddb3095f139fda74962b5a41a9830c69ea10128484fae38e3f7db97f3d51",
+  "made": "2026-12-16T03:04:07.459Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1878,36 +1878,36 @@
   "text": "Find the same point",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Find the same point</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Find the same point</prosody></voice></speak>",
   "words": [
    {
     "text": "Find",
-    "start": 0.065104,
-    "end": 0.48177
+    "start": 0.0625,
+    "end": 0.4625
    },
    {
     "text": "the",
-    "start": 0.494791,
-    "end": 0.611978
+    "start": 0.475,
+    "end": 0.5875
    },
    {
     "text": "same",
-    "start": 0.625,
-    "end": 0.9375
+    "start": 0.6,
+    "end": 0.9
    },
    {
     "text": "point",
-    "start": 0.95052,
-    "end": 1.523436
+    "start": 0.9125,
+    "end": 1.4625
    }
   ],
-  "seconds": 1.8487083333333334,
+  "seconds": 1.82,
   "chars": 19,
-  "wavSha256": "0de14347493614e595f99b011e6ae8034279e16d402562510dba2b36f07a2799",
-  "made": "2026-12-16T02:49:23.702Z",
+  "wavSha256": "9ebfff4c140b223a1aa63bc5b5316032dd4a2bf383f97f9640dbacce9769155a",
+  "made": "2026-12-16T03:04:09.318Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1922,31 +1922,31 @@
   "text": "from another perspective.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">from another perspective.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">from another perspective.</prosody></voice></speak>",
   "words": [
    {
     "text": "from",
-    "start": 0.065104,
-    "end": 0.32552
+    "start": 0.0625,
+    "end": 0.3125
    },
    {
     "text": "another",
-    "start": 0.338541,
-    "end": 0.729166
+    "start": 0.325,
+    "end": 0.7
    },
    {
     "text": "perspective",
-    "start": 0.742187,
-    "end": 1.640624
+    "start": 0.7125,
+    "end": 1.575
    }
   ],
-  "seconds": 1.9659166666666668,
+  "seconds": 1.8875,
   "chars": 25,
-  "wavSha256": "6a123a2689776e3b42dffac076dbe3ba37a8b08278e3b155992cefa5467fa8f7",
-  "made": "2026-12-16T02:49:25.723Z",
+  "wavSha256": "a0c3142040d2f652e1e41ec7548b27fea487f72b2cb79f69600e2d8f97ab3ff5",
+  "made": "2026-12-16T03:04:11.359Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -1961,71 +1961,71 @@
   "text": "If it disappears behind a wall, [200ms] the world has not changed.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">If it disappears behind a wall, <break time=\"200ms\"/> the world has not changed.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">If it disappears behind a wall, <break time=\"200ms\"/> the world has not changed.</prosody></voice></speak>",
   "words": [
    {
     "text": "If",
     "start": 0.05,
-    "end": 0.27727
+    "end": 0.25
    },
    {
     "text": "it",
-    "start": 0.291479,
-    "end": 0.419312
+    "start": 0.2625,
+    "end": 0.375
    },
    {
     "text": "disappears",
-    "start": 0.43352,
-    "end": 1.015915
+    "start": 0.3875,
+    "end": 0.9
    },
    {
     "text": "behind",
-    "start": 1.030104,
-    "end": 1.470437
+    "start": 0.9125,
+    "end": 1.3
    },
    {
     "text": "a",
-    "start": 1.484666,
-    "end": 1.52727
+    "start": 1.3125,
+    "end": 1.35
    },
    {
     "text": "wall",
-    "start": 1.541479,
-    "end": 1.981812
+    "start": 1.3625,
+    "end": 1.75
    },
    {
     "text": "the",
-    "start": 2.465916,
-    "end": 2.636374
+    "start": 2.2,
+    "end": 2.35
    },
    {
     "text": "world",
-    "start": 2.650562,
-    "end": 3.048291
+    "start": 2.3625,
+    "end": 2.7125
    },
    {
     "text": "has",
-    "start": 3.0625,
-    "end": 3.247166
+    "start": 2.725,
+    "end": 2.8875
    },
    {
     "text": "not",
-    "start": 3.261354,
-    "end": 3.559645
+    "start": 2.9,
+    "end": 3.1625
    },
    {
     "text": "changed",
-    "start": 3.573854,
-    "end": 4.255666
+    "start": 3.175,
+    "end": 3.775
    }
   ],
-  "seconds": 5.123708333333333,
+  "seconds": 4.5375,
   "chars": 66,
-  "wavSha256": "20d15d47281dd8516a1968b90fbc17c7f423c66e08c0944b7b53e261cb0eff1c",
-  "made": "2026-12-16T02:49:28.273Z",
+  "wavSha256": "7dfe2289199cbc7fcfb68ae2ea7d5023b94977d8af4a026f133111b4514800d9",
+  "made": "2026-12-16T03:06:28.974Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2040,31 +2040,31 @@
   "text": "What was visible",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">What was visible</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">What was visible</prosody></voice></speak>",
   "words": [
    {
     "text": "What",
     "start": 0.05,
-    "end": 0.291479
+    "end": 0.2625
    },
    {
     "text": "was",
-    "start": 0.305687,
-    "end": 0.461937
+    "start": 0.275,
+    "end": 0.4125
    },
    {
     "text": "visible",
-    "start": 0.476145,
-    "end": 1.044332
+    "start": 0.425,
+    "end": 0.925
    }
   ],
-  "seconds": 1.97125,
+  "seconds": 1.82,
   "chars": 16,
-  "wavSha256": "2db3d6cd57d7302f3b58d72c0bc1e3e55800ea1c94df36980302522ae2027be9",
-  "made": "2026-12-16T02:49:30.339Z",
+  "wavSha256": "94565f51f10947a56d5106677161f9b22a901f80ecfeba5b5671e04768882b21",
+  "made": "2026-12-16T03:06:30.865Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2079,31 +2079,31 @@
   "text": "is now concealed.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">is now concealed.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">is now concealed.</prosody></voice></speak>",
   "words": [
    {
     "text": "is",
     "start": 0.05,
-    "end": 0.291479
+    "end": 0.2625
    },
    {
     "text": "now",
-    "start": 0.305687,
-    "end": 0.490353
+    "start": 0.275,
+    "end": 0.4375
    },
    {
     "text": "concealed",
-    "start": 0.504541,
-    "end": 1.456249
+    "start": 0.45,
+    "end": 1.2875
    }
   ],
-  "seconds": 2.3830833333333334,
+  "seconds": 2.1,
   "chars": 17,
-  "wavSha256": "9c2bd8287a8f1a006ac7e9c9d3ad63a43d4bbc5349a89d8eb402b1643959ddc0",
-  "made": "2026-12-16T02:49:32.824Z",
+  "wavSha256": "4f1cbca7a621bbfa8752610218b6a7aab09f5ae8396fc8a0b16e4d06c9fd275d",
+  "made": "2026-12-16T03:06:32.697Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2118,36 +2118,36 @@
   "text": "Show me the handle.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Show me the handle.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Show me the handle.</prosody></voice></speak>",
   "words": [
    {
     "text": "Show",
-    "start": 0.091145,
-    "end": 0.377603
+    "start": 0.0875,
+    "end": 0.3625
    },
    {
     "text": "me",
-    "start": 0.390625,
-    "end": 0.546875
+    "start": 0.375,
+    "end": 0.525
    },
    {
     "text": "the",
-    "start": 0.559895,
-    "end": 0.664061
+    "start": 0.5375,
+    "end": 0.6375
    },
    {
     "text": "handle",
-    "start": 0.677083,
-    "end": 1.302083
+    "start": 0.65,
+    "end": 1.25
    }
   ],
   "seconds": 1.82,
   "chars": 19,
-  "wavSha256": "4534828c7e0bf2ff98621058df9b763648669d4811b2920a71d7db59d9d4afc0",
-  "made": "2026-12-16T02:49:35.519Z",
+  "wavSha256": "e6f0707eb07a0fa12aea448dd14f2913f289160f15635eee55c99f597d6a4f03",
+  "made": "2026-12-16T03:04:13.396Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2162,41 +2162,41 @@
   "text": "Tell me where to reach.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Tell me where to reach.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Tell me where to reach.</prosody></voice></speak>",
   "words": [
    {
     "text": "Tell",
-    "start": 0.065104,
-    "end": 0.312499
+    "start": 0.0625,
+    "end": 0.3
    },
    {
     "text": "me",
-    "start": 0.32552,
-    "end": 0.48177
+    "start": 0.3125,
+    "end": 0.4625
    },
    {
     "text": "where",
-    "start": 0.494791,
-    "end": 0.742186
+    "start": 0.475,
+    "end": 0.7125
    },
    {
     "text": "to",
-    "start": 0.755208,
-    "end": 0.924478
+    "start": 0.725,
+    "end": 0.8875
    },
    {
     "text": "reach",
-    "start": 0.9375,
-    "end": 1.484375
+    "start": 0.9,
+    "end": 1.425
    }
   ],
   "seconds": 1.82,
   "chars": 23,
-  "wavSha256": "2100c6e1881827874005f7780ba2e3b597a0e1caf97f2222afdb58f2dd41c770",
-  "made": "2026-12-16T02:49:38.202Z",
+  "wavSha256": "0968e894f8af0a336388d1bf13362692fa854c32de8651ba639ea814ef5ef79f",
+  "made": "2026-12-16T03:04:15.201Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2211,41 +2211,41 @@
   "text": "Show me where to grip.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Show me where to grip.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Show me where to grip.</prosody></voice></speak>",
   "words": [
    {
     "text": "Show",
-    "start": 0.078125,
-    "end": 0.364583
+    "start": 0.075,
+    "end": 0.35
    },
    {
     "text": "me",
-    "start": 0.377604,
-    "end": 0.546874
+    "start": 0.3625,
+    "end": 0.525
    },
    {
     "text": "where",
-    "start": 0.559895,
-    "end": 0.79427
+    "start": 0.5375,
+    "end": 0.7625
    },
    {
     "text": "to",
-    "start": 0.807291,
-    "end": 0.963541
+    "start": 0.775,
+    "end": 0.925
    },
    {
     "text": "grip",
-    "start": 0.976562,
-    "end": 1.445312
+    "start": 0.9375,
+    "end": 1.3875
    }
   ],
   "seconds": 1.82,
   "chars": 22,
-  "wavSha256": "fe31597c079bce853733ef0c2584e36be13ce13a495d30f009cef4ce93bfacb1",
-  "made": "2026-12-16T02:49:40.650Z",
+  "wavSha256": "976dd41f0ca2d392c6306948c9aa10db622fc339157796e628bfda6521a173a5",
+  "made": "2026-12-16T03:04:16.943Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2260,46 +2260,46 @@
   "text": "Show me which way to turn.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Show me which way to turn.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Show me which way to turn.</prosody></voice></speak>",
   "words": [
    {
     "text": "Show",
-    "start": 0.091145,
-    "end": 0.364582
+    "start": 0.0875,
+    "end": 0.35
    },
    {
     "text": "me",
-    "start": 0.377604,
-    "end": 0.559895
+    "start": 0.3625,
+    "end": 0.5375
    },
    {
     "text": "which",
-    "start": 0.572916,
-    "end": 0.833332
+    "start": 0.55,
+    "end": 0.8
    },
    {
     "text": "way",
-    "start": 0.846354,
-    "end": 1.028645
+    "start": 0.8125,
+    "end": 0.9875
    },
    {
     "text": "to",
-    "start": 1.041666,
-    "end": 1.184895
+    "start": 1,
+    "end": 1.1375
    },
    {
     "text": "turn",
-    "start": 1.197916,
-    "end": 1.718749
+    "start": 1.15,
+    "end": 1.65
    }
   ],
-  "seconds": 2.044,
+  "seconds": 1.9625,
   "chars": 26,
-  "wavSha256": "ff4d3efeba9b9bc4b1ecfffb452803a7b63f4224bb149de4013c7c6b3cd0cc77",
-  "made": "2026-12-16T02:49:43.127Z",
+  "wavSha256": "651b0c132de3c51ff3335ff20295292f7656fa445bcbdb73cfb9180c5e42c7a4",
+  "made": "2026-12-16T03:04:18.814Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2314,36 +2314,36 @@
   "text": "What can be moved?",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">What can be moved?</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">What can be moved?</prosody></voice></speak>",
   "words": [
    {
     "text": "What",
-    "start": 0.079791,
-    "end": 0.21277
+    "start": 0.075,
+    "end": 0.2
    },
    {
     "text": "can",
-    "start": 0.226062,
-    "end": 0.398937
+    "start": 0.2125,
+    "end": 0.375
    },
    {
     "text": "be",
-    "start": 0.412229,
-    "end": 0.545208
+    "start": 0.3875,
+    "end": 0.5125
    },
    {
     "text": "moved",
-    "start": 0.55852,
-    "end": 1.130332
+    "start": 0.525,
+    "end": 1.0625
    }
   ],
   "seconds": 1.82,
   "chars": 18,
-  "wavSha256": "94748751db4acc8aad829214aa4f6064f9bee9a00b62a6102733da3e57adba1d",
-  "made": "2026-12-16T02:49:45.159Z",
+  "wavSha256": "489798182049a70fc24b7b2d86dff0de79fecb901007f0813e2cde73d64074d7",
+  "made": "2026-12-16T03:04:20.574Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2358,36 +2358,36 @@
   "text": "What can be opened?",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">What can be opened?</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">What can be opened?</prosody></voice></speak>",
   "words": [
    {
     "text": "What",
-    "start": 0.079791,
-    "end": 0.21277
+    "start": 0.075,
+    "end": 0.2
    },
    {
     "text": "can",
-    "start": 0.226062,
-    "end": 0.398937
+    "start": 0.2125,
+    "end": 0.375
    },
    {
     "text": "be",
-    "start": 0.412229,
-    "end": 0.598395
+    "start": 0.3875,
+    "end": 0.5625
    },
    {
     "text": "opened",
-    "start": 0.611708,
-    "end": 1.170228
+    "start": 0.575,
+    "end": 1.1
    }
   ],
   "seconds": 1.82,
   "chars": 19,
-  "wavSha256": "5dbd59998a9864cb7aff668ae761fa8ee4370bc825683456ba7eeebd3892ccb4",
-  "made": "2026-12-16T02:49:47.068Z",
+  "wavSha256": "10ff03cfadb914632f27e083a9cdc5696351048cdaac2b69378d95e9aa6f1d64",
+  "made": "2026-12-16T03:04:22.235Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2402,41 +2402,41 @@
   "text": "Where does the motion begin?",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Where does the motion begin?</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Where does the motion begin?</prosody></voice></speak>",
   "words": [
    {
     "text": "Where",
-    "start": 0.093083,
-    "end": 0.265958
+    "start": 0.0875,
+    "end": 0.25
    },
    {
     "text": "does",
-    "start": 0.27925,
-    "end": 0.465416
+    "start": 0.2625,
+    "end": 0.4375
    },
    {
     "text": "the",
-    "start": 0.478729,
-    "end": 0.585104
+    "start": 0.45,
+    "end": 0.55
    },
    {
     "text": "motion",
-    "start": 0.598395,
-    "end": 1.130311
+    "start": 0.5625,
+    "end": 1.0625
    },
    {
     "text": "begin",
-    "start": 1.143625,
-    "end": 1.702145
+    "start": 1.075,
+    "end": 1.6
    }
   ],
-  "seconds": 2.034375,
+  "seconds": 1.9125,
   "chars": 28,
-  "wavSha256": "7af29e97c4a31c377a33fca25070449cfaa145a196ec067fa5dac031cf425ab0",
-  "made": "2026-12-16T02:49:48.921Z",
+  "wavSha256": "3a30d3f9cc199439dffaa9a0ea16de0ffa2226386107d9c7c3a9278826a5584c",
+  "made": "2026-12-16T03:04:24.138Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2451,36 +2451,36 @@
   "text": "Where should it end?",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Where should it end?</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Where should it end?</prosody></voice></speak>",
   "words": [
    {
     "text": "Where",
-    "start": 0.079791,
-    "end": 0.265957
+    "start": 0.075,
+    "end": 0.25
    },
    {
     "text": "should",
-    "start": 0.27925,
-    "end": 0.518604
+    "start": 0.2625,
+    "end": 0.4875
    },
    {
     "text": "it",
-    "start": 0.531916,
-    "end": 0.678186
+    "start": 0.5,
+    "end": 0.6375
    },
    {
     "text": "end",
-    "start": 0.691479,
-    "end": 1.103708
+    "start": 0.65,
+    "end": 1.0375
    }
   ],
   "seconds": 1.82,
   "chars": 20,
-  "wavSha256": "678be983f18aa0ae888a14ee9a2927a407e1bfb3702ddbbce0a276fa85748387",
-  "made": "2026-12-16T02:49:50.953Z",
+  "wavSha256": "3cbedbc6432e8e9c806d47f202392272fe53580921f3be45efb5303793a73dee",
+  "made": "2026-12-16T03:04:26.034Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2495,36 +2495,36 @@
   "text": "A point of contact.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">A point of contact.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A point of contact.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.052083,
-    "end": 0.16927
+    "start": 0.05,
+    "end": 0.1625
    },
    {
     "text": "point",
-    "start": 0.182291,
-    "end": 0.494791
+    "start": 0.175,
+    "end": 0.475
    },
    {
     "text": "of",
-    "start": 0.507812,
-    "end": 0.624999
+    "start": 0.4875,
+    "end": 0.6
    },
    {
     "text": "contact",
-    "start": 0.63802,
-    "end": 1.445311
+    "start": 0.6125,
+    "end": 1.3875
    }
   ],
   "seconds": 1.82,
   "chars": 19,
-  "wavSha256": "a94aab125a79de036cbcb81e7c996b8614cd11d982da36fa708fc34dafa0da0c",
-  "made": "2026-12-16T02:49:52.945Z",
+  "wavSha256": "28c056327ec7c30a020c9dfd7781b0439ecad461b6a16db9f97bf4389d3d7e65",
+  "made": "2026-12-16T03:04:27.893Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2539,36 +2539,36 @@
   "text": "A direction of motion.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">A direction of motion.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A direction of motion.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.078125,
-    "end": 0.16927
+    "start": 0.075,
+    "end": 0.1625
    },
    {
     "text": "direction",
-    "start": 0.182291,
-    "end": 0.820311
+    "start": 0.175,
+    "end": 0.7875
    },
    {
     "text": "of",
-    "start": 0.833333,
-    "end": 0.963541
+    "start": 0.8,
+    "end": 0.925
    },
    {
     "text": "motion",
-    "start": 0.976562,
-    "end": 1.614582
+    "start": 0.9375,
+    "end": 1.55
    }
   ],
-  "seconds": 1.9398333333333333,
+  "seconds": 1.8625,
   "chars": 22,
-  "wavSha256": "9cf91a982db4eb2cb8fd1ba1e89b744000014393545b5c5a778bb2736c63b77f",
-  "made": "2026-12-16T02:49:54.828Z",
+  "wavSha256": "604279a1e8cccaeca57f0d256e2ebc07a304b43b6995f7d4cfc60a4851e34acb",
+  "made": "2026-12-16T03:04:30.040Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2583,36 +2583,36 @@
   "text": "A sequence of actions.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">A sequence of actions.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A sequence of actions.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.091145,
-    "end": 0.16927
+    "start": 0.0875,
+    "end": 0.1625
    },
    {
     "text": "sequence",
-    "start": 0.182291,
-    "end": 0.755207
+    "start": 0.175,
+    "end": 0.725
    },
    {
     "text": "of",
-    "start": 0.768229,
-    "end": 0.872395
+    "start": 0.7375,
+    "end": 0.8375
    },
    {
     "text": "actions",
-    "start": 0.885416,
-    "end": 1.666666
+    "start": 0.85,
+    "end": 1.6
    }
   ],
-  "seconds": 1.98975,
+  "seconds": 1.9125,
   "chars": 22,
-  "wavSha256": "127c6501ecaa712429c60b1bd1138b5a2a3ea9db14b6e6fd737f4a4021c80ff1",
-  "made": "2026-12-16T02:49:56.466Z",
+  "wavSha256": "7a6fd4cb7161d5752f7d18c34fc0ef28020bd9c787c67ada5a50e5b541999c06",
+  "made": "2026-12-16T03:04:32.280Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2627,31 +2627,31 @@
   "text": "A predicted trajectory.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">A predicted trajectory.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A predicted trajectory.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.065104,
-    "end": 0.195312
+    "start": 0.0625,
+    "end": 0.1875
    },
    {
     "text": "predicted",
-    "start": 0.208333,
-    "end": 0.885416
+    "start": 0.2,
+    "end": 0.85
    },
    {
     "text": "trajectory",
-    "start": 0.898437,
-    "end": 1.718749
+    "start": 0.8625,
+    "end": 1.65
    }
   ],
-  "seconds": 2.0417916666666667,
+  "seconds": 1.9625,
   "chars": 23,
-  "wavSha256": "ee0c9309436687fbecdb752cb5847b1f7fb03a220161e4a108d59ca904ec0f92",
-  "made": "2026-12-16T02:49:58.483Z",
+  "wavSha256": "a0ed62b7a708a4878d43d0ac2013c54dcf999f9f0b588caee217cbe3b36ec250",
+  "made": "2026-12-16T03:04:34.285Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2666,36 +2666,36 @@
   "text": "From recognition to geometry.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">From recognition to geometry.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">From recognition to geometry.</prosody></voice></speak>",
   "words": [
    {
     "text": "From",
     "start": 0.05,
-    "end": 0.390916
+    "end": 0.35
    },
    {
     "text": "recognition",
-    "start": 0.405104,
-    "end": 1.101124
+    "start": 0.3625,
+    "end": 0.975
    },
    {
     "text": "to",
-    "start": 1.115333,
-    "end": 1.228978
+    "start": 0.9875,
+    "end": 1.0875
    },
    {
     "text": "geometry",
-    "start": 1.2431869,
-    "end": 2.0386449
+    "start": 1.1,
+    "end": 1.8
    }
   ],
-  "seconds": 2.965125,
+  "seconds": 2.6125,
   "chars": 29,
-  "wavSha256": "8163085a99fe8622bff0a4a4f0f2f9161c88f78be01a785c1d427dcf5dbce48b",
-  "made": "2026-12-16T02:50:01.114Z",
+  "wavSha256": "7d13ed24d08997e8cab916acf2f454ac04f21e9529e87e5f7f62b32d56e3ddbc",
+  "made": "2026-12-16T03:06:34.632Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2710,36 +2710,36 @@
   "text": "From geometry to reasoning.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">From geometry to reasoning.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">From geometry to reasoning.</prosody></voice></speak>",
   "words": [
    {
     "text": "From",
     "start": 0.05,
-    "end": 0.3625
+    "end": 0.325
    },
    {
     "text": "geometry",
-    "start": 0.376708,
-    "end": 1.072728
+    "start": 0.3375,
+    "end": 0.95
    },
    {
     "text": "to",
-    "start": 1.0869369,
-    "end": 1.2289779
+    "start": 0.9625,
+    "end": 1.0875
    },
    {
     "text": "reasoning",
-    "start": 1.2431869,
-    "end": 1.9534159
+    "start": 1.1,
+    "end": 1.725
    }
   ],
-  "seconds": 2.8799375,
+  "seconds": 2.5375,
   "chars": 27,
-  "wavSha256": "26f1b061242cba93ef6a00a3bc138f36c7cbd5246e71d429d2e7c7287c189a83",
-  "made": "2026-12-16T02:50:03.388Z",
+  "wavSha256": "569d12badf998590ece937f8e51c6992d086918fd9ea8195d6f257c86477d56d",
+  "made": "2026-12-16T03:06:36.485Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2754,36 +2754,36 @@
   "text": "From reasoning to action.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">From reasoning to action.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">From reasoning to action.</prosody></voice></speak>",
   "words": [
    {
     "text": "From",
     "start": 0.05,
-    "end": 0.390916
+    "end": 0.35
    },
    {
     "text": "reasoning",
-    "start": 0.405104,
-    "end": 0.888062
+    "start": 0.3625,
+    "end": 0.7875
    },
    {
     "text": "to",
-    "start": 0.90227,
-    "end": 1.030103
+    "start": 0.8,
+    "end": 0.9125
    },
    {
     "text": "action",
-    "start": 1.0443119,
-    "end": 1.6267069
+    "start": 0.925,
+    "end": 1.4375
    }
   ],
-  "seconds": 2.5534791666666665,
+  "seconds": 2.25,
   "chars": 25,
-  "wavSha256": "ac590cf320eb0917bf9898a58918ee0a4abcefd3c60251d7df644c978c44c46e",
-  "made": "2026-12-16T02:50:05.050Z",
+  "wavSha256": "02feb938301858a9631e3006e81f06f0124381bf51d60cc6e47f917095950733",
+  "made": "2026-12-16T03:06:38.352Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2798,36 +2798,36 @@
   "text": "From observation to interaction.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">From observation to interaction.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">From observation to interaction.</prosody></voice></speak>",
   "words": [
    {
     "text": "From",
     "start": 0.05,
-    "end": 0.3625
+    "end": 0.325
    },
    {
     "text": "observation",
-    "start": 0.376708,
-    "end": 1.030124
+    "start": 0.3375,
+    "end": 0.9125
    },
    {
     "text": "to",
-    "start": 1.0443119,
-    "end": 1.1579569
+    "start": 0.925,
+    "end": 1.025
    },
    {
     "text": "interaction",
-    "start": 1.172166,
-    "end": 1.981832
+    "start": 1.0375,
+    "end": 1.75
    }
   ],
-  "seconds": 2.9083125,
+  "seconds": 2.5625,
   "chars": 32,
-  "wavSha256": "23b24347d14e2979cff367f716f93d5feb041543dc77f37c8aea13b4bbfb60e4",
-  "made": "2026-12-16T02:50:06.867Z",
+  "wavSha256": "9a7c52fd90058be6bfbe448f743398196d50d2489cf066beb77921f75f6155ec",
+  "made": "2026-12-16T03:06:40.667Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2842,31 +2842,31 @@
   "text": "Four billion parameters.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Four billion parameters.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Four billion parameters.</prosody></voice></speak>",
   "words": [
    {
     "text": "Four",
-    "start": 0.093083,
-    "end": 0.292541
+    "start": 0.0875,
+    "end": 0.275
    },
    {
     "text": "billion",
-    "start": 0.305854,
-    "end": 0.744687
+    "start": 0.2875,
+    "end": 0.7
    },
    {
     "text": "parameters",
-    "start": 0.757979,
-    "end": 1.635645
+    "start": 0.7125,
+    "end": 1.5375
    }
   ],
-  "seconds": 1.967875,
+  "seconds": 1.85,
   "chars": 24,
-  "wavSha256": "86902cedf594965690edf2ffbe95bfba44d15b5462e27aa114802d3f0266871b",
-  "made": "2026-12-16T02:50:08.672Z",
+  "wavSha256": "c8b5667aaa54262bed10652bf943342da11a3ec0157bc7e17917d88350e778f8",
+  "made": "2026-12-16T03:04:35.943Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2881,31 +2881,31 @@
   "text": "Eight billion parameters.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">Eight billion parameters.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Eight billion parameters.</prosody></voice></speak>",
   "words": [
    {
     "text": "Eight",
     "start": 0.05,
-    "end": 0.43352
+    "end": 0.3875
    },
    {
     "text": "billion",
-    "start": 0.447729,
-    "end": 0.831249
+    "start": 0.4,
+    "end": 0.7375
    },
    {
     "text": "parameters",
-    "start": 0.845458,
-    "end": 1.726145
+    "start": 0.75,
+    "end": 1.525
    }
   ],
-  "seconds": 2.6527291666666666,
+  "seconds": 2.3375,
   "chars": 25,
-  "wavSha256": "795aff1d5863a13a168f123853ffe3dbd3ae41e3c49f4573e8d8ae0d25d87915",
-  "made": "2026-12-16T02:50:10.460Z",
+  "wavSha256": "04c2bb77f6d8f90bd967538df00cbdfafded4893d24c5bd32e2bc2213d73b3d5",
+  "made": "2026-12-16T03:06:42.663Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2920,31 +2920,31 @@
   "text": "Eleven new datasets.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Eleven new datasets.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Eleven new datasets.</prosody></voice></speak>",
   "words": [
    {
     "text": "Eleven",
-    "start": 0.066479,
-    "end": 0.531895
+    "start": 0.0625,
+    "end": 0.5
    },
    {
     "text": "new",
-    "start": 0.545208,
-    "end": 0.784562
+    "start": 0.5125,
+    "end": 0.7375
    },
    {
     "text": "datasets",
-    "start": 0.797875,
-    "end": 1.648937
+    "start": 0.75,
+    "end": 1.55
    }
   ],
-  "seconds": 1.9811666666666667,
+  "seconds": 1.8625,
   "chars": 20,
-  "wavSha256": "40da059b98c3c6a0d522d7a901ff6ab53ba3a9d437a7fb30ba9e795708ca0143",
-  "made": "2026-12-16T02:50:12.234Z",
+  "wavSha256": "7ba1dec84618cf695cb124653ed487f2f632275dff544632628c02296bf23c77",
+  "made": "2026-12-16T03:04:37.699Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -2959,51 +2959,51 @@
   "text": "More than twenty-two million unique training examples.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">More than twenty-two million unique training examples.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">More than twenty-two million unique training examples.</prosody></voice></speak>",
   "words": [
    {
     "text": "More",
     "start": 0.05,
-    "end": 0.319895
+    "end": 0.2875
    },
    {
     "text": "than",
-    "start": 0.334083,
-    "end": 0.504541
+    "start": 0.3,
+    "end": 0.45
    },
    {
     "text": "twenty-two",
-    "start": 0.51875,
-    "end": 1.21477
+    "start": 0.4625,
+    "end": 1.075
    },
    {
     "text": "million",
-    "start": 1.228979,
-    "end": 1.697729
+    "start": 1.0875,
+    "end": 1.5
    },
    {
     "text": "unique",
-    "start": 1.711937,
-    "end": 2.194895
+    "start": 1.5125,
+    "end": 1.9375
    },
    {
     "text": "training",
-    "start": 2.209083,
-    "end": 2.663624
+    "start": 1.95,
+    "end": 2.35
    },
    {
     "text": "examples",
-    "start": 2.677833,
-    "end": 3.501687
+    "start": 2.3625,
+    "end": 3.0875
    }
   ],
-  "seconds": 4.427645833333333,
+  "seconds": 3.9,
   "chars": 54,
-  "wavSha256": "1bd083360a85ccf614508b09e1f6e89acf205280238048bba5d886257a31a236",
-  "made": "2026-12-16T02:50:14.169Z",
+  "wavSha256": "fdcfa0c4d9666a037cddb245c6b8bb00c65a74f423ebbe81b04552b1ca06855f",
+  "made": "2026-12-16T03:06:44.953Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3018,21 +3018,21 @@
   "text": "Images.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Images.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Images.</prosody></voice></speak>",
   "words": [
    {
     "text": "Images",
-    "start": 0.052395,
-    "end": 0.703999
+    "start": 0.05,
+    "end": 0.6625
    }
   ],
   "seconds": 1.82,
   "chars": 7,
-  "wavSha256": "b86f007cc6d9eb56da32282937c9ddbfdcfa35599be8cc1ed0cac9992a7c6c0b",
-  "made": "2026-12-16T02:50:15.733Z",
+  "wavSha256": "e7cb5aa23b636b93edaa6a2ed9ccdc3a9fb9b51ffa9ca515c44e6e939dfd37b9",
+  "made": "2026-12-16T03:04:39.542Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3047,21 +3047,21 @@
   "text": "Video.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">Video.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Video.</prosody></voice></speak>",
   "words": [
    {
     "text": "Video",
     "start": 0.05,
-    "end": 0.731812
+    "end": 0.65
    }
   ],
   "seconds": 1.82,
   "chars": 6,
-  "wavSha256": "70a76ea7490d4b99558010fc8509954c8dce4fc89b2b91bd75081b633eaae507",
-  "made": "2026-12-16T02:50:17.214Z",
+  "wavSha256": "b2b459589a7c6a6228957a7d8a5a5e9b44382d21979c1e4be33ae2e2b6542619",
+  "made": "2026-12-16T03:06:46.780Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3076,21 +3076,21 @@
   "text": "Geometry.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Geometry.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Geometry.</prosody></voice></speak>",
   "words": [
    {
     "text": "Geometry",
-    "start": 0.066479,
-    "end": 0.877645
+    "start": 0.0625,
+    "end": 0.825
    }
   ],
   "seconds": 1.82,
   "chars": 9,
-  "wavSha256": "cb4d066c3ca89a9f8e1f43915f26c5ab7e363c88f180d7af7cbabfb8a84823bf",
-  "made": "2026-12-16T02:50:19.141Z",
+  "wavSha256": "3702cbbd195dc5964f83fb81803904abd3c188a1573adec39c2da9624825eaf7",
+  "made": "2026-12-16T03:04:41.163Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3105,21 +3105,21 @@
   "text": "Language.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">Language.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Language.</prosody></voice></speak>",
   "words": [
    {
     "text": "Language",
     "start": 0.05,
-    "end": 0.90227
+    "end": 0.8
    }
   ],
-  "seconds": 1.8292708333333334,
+  "seconds": 1.82,
   "chars": 9,
-  "wavSha256": "45301f409d367e00ec08999904fe4b8d68b5a68ca1eee3ec463145de94dd3f53",
-  "made": "2026-12-16T02:50:21.179Z",
+  "wavSha256": "0508e428aac88f81b3b9e70336cf78d82f16723d85a695549b6ba5ce809e3c87",
+  "made": "2026-12-16T03:06:48.862Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3134,36 +3134,36 @@
   "text": "The weights are open.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">The weights are open.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">The weights are open.</prosody></voice></speak>",
   "words": [
    {
     "text": "The",
-    "start": 0.066479,
-    "end": 0.159562
+    "start": 0.0625,
+    "end": 0.15
    },
    {
     "text": "weights",
-    "start": 0.172875,
-    "end": 0.571812
+    "start": 0.1625,
+    "end": 0.5375
    },
    {
     "text": "are",
-    "start": 0.585104,
-    "end": 0.797874
+    "start": 0.55,
+    "end": 0.75
    },
    {
     "text": "open",
-    "start": 0.811166,
-    "end": 1.303186
+    "start": 0.7625,
+    "end": 1.225
    }
   ],
   "seconds": 1.82,
   "chars": 21,
-  "wavSha256": "04317e37546e78b01bafaa03f76f4d2b3abde3b30538c6a28ee7249f5a8e88cd",
-  "made": "2026-12-16T02:50:23.035Z",
+  "wavSha256": "efdba008b1e0c5bfcfc11b898045f6e3c0745a09ce8e6c903bb1f67c6e469b68",
+  "made": "2026-12-16T03:04:43.039Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3178,36 +3178,36 @@
   "text": "The data is open.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">The data is open.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">The data is open.</prosody></voice></speak>",
   "words": [
    {
     "text": "The",
     "start": 0.05,
-    "end": 0.234666
+    "end": 0.2125
    },
    {
     "text": "data",
-    "start": 0.248854,
-    "end": 0.632374
+    "start": 0.225,
+    "end": 0.5625
    },
    {
     "text": "is",
-    "start": 0.646583,
-    "end": 0.831249
+    "start": 0.575,
+    "end": 0.7375
    },
    {
     "text": "open",
-    "start": 0.845458,
-    "end": 1.328416
+    "start": 0.75,
+    "end": 1.175
    }
   ],
-  "seconds": 2.2551875,
+  "seconds": 1.9875,
   "chars": 17,
-  "wavSha256": "793494a488dffbf780636b61f54aab5331a2822c16ddcf8d2c25617912e49809",
-  "made": "2026-12-16T02:50:24.810Z",
+  "wavSha256": "2a97674acfc1631c8c416726d38f7dcc8ed7408a0c5c7549cb3c1b21ca203f70",
+  "made": "2026-12-16T03:06:50.755Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3222,41 +3222,41 @@
   "text": "The training code is open.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">The training code is open.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">The training code is open.</prosody></voice></speak>",
   "words": [
    {
     "text": "The",
-    "start": 0.053187,
-    "end": 0.119666
+    "start": 0.05,
+    "end": 0.1125
    },
    {
     "text": "training",
-    "start": 0.132979,
-    "end": 0.55852
+    "start": 0.125,
+    "end": 0.525
    },
    {
     "text": "code",
-    "start": 0.571812,
-    "end": 0.944145
+    "start": 0.5375,
+    "end": 0.8875
    },
    {
     "text": "is",
-    "start": 0.957437,
-    "end": 1.143603
+    "start": 0.9,
+    "end": 1.075
    },
    {
     "text": "open",
-    "start": 1.156916,
-    "end": 1.675541
+    "start": 1.0875,
+    "end": 1.575
    }
   ],
-  "seconds": 2.00775,
+  "seconds": 1.8875,
   "chars": 26,
-  "wavSha256": "778302d2fd1ac92bd0899b51a42d12fe1139f903a5c2ed0924e0aa9d65b9a335",
-  "made": "2026-12-16T02:50:27.322Z",
+  "wavSha256": "ddb905ae19762639964f8ba323f0ca102b1db8dd6e50ed337063fff15d60eba2",
+  "made": "2026-12-16T03:04:45.281Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3271,26 +3271,26 @@
   "text": "Study it.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">Study it.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Study it.</prosody></voice></speak>",
   "words": [
    {
     "text": "Study",
     "start": 0.05,
-    "end": 0.603979
+    "end": 0.5375
    },
    {
     "text": "it",
-    "start": 0.618187,
-    "end": 0.930687
+    "start": 0.55,
+    "end": 0.825
    }
   ],
-  "seconds": 1.8575,
+  "seconds": 1.82,
   "chars": 9,
-  "wavSha256": "66ea3993d895727e9f21d194aa7b0bd15cf656eaf0d67ad534bcca0131ccdc10",
-  "made": "2026-12-16T02:50:29.082Z",
+  "wavSha256": "1d6a7ea8018171c36ca64f2f715cf187729d5b6dead0f9082f3f3827c428a9b5",
+  "made": "2026-12-16T03:06:52.423Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3305,26 +3305,26 @@
   "text": "Measure it.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Measure it.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Measure it.</prosody></voice></speak>",
   "words": [
    {
     "text": "Measure",
-    "start": 0.053187,
-    "end": 0.49202
+    "start": 0.05,
+    "end": 0.4625
    },
    {
     "text": "it",
-    "start": 0.505312,
-    "end": 0.77127
+    "start": 0.475,
+    "end": 0.725
    }
   ],
   "seconds": 1.82,
   "chars": 11,
-  "wavSha256": "0050a6f7adc4c35eb8e29558591ce2cf1634cc3cb6df64948dba577e0e201c4c",
-  "made": "2026-12-16T02:50:30.889Z",
+  "wavSha256": "07f822f338928e6b4d0ff70215637504d8c4a22960cf795b70ad0389713738a9",
+  "made": "2026-12-16T03:04:47.052Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3339,26 +3339,26 @@
   "text": "Challenge it.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">Challenge it.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Challenge it.</prosody></voice></speak>",
   "words": [
    {
     "text": "Challenge",
     "start": 0.05,
-    "end": 0.603979
+    "end": 0.5375
    },
    {
     "text": "it",
-    "start": 0.618187,
-    "end": 0.930687
+    "start": 0.55,
+    "end": 0.825
    }
   ],
-  "seconds": 1.8575833333333334,
+  "seconds": 1.82,
   "chars": 13,
-  "wavSha256": "8de97b9489d6b0ebff751f6a007422dfbfa9e99177e6e84f0419c3ec51d3994f",
-  "made": "2026-12-16T02:50:33.174Z",
+  "wavSha256": "0499bf3b77974151a3f0d97334508cf9c308ed1b7b84b2abe5918c3e601824dc",
+  "made": "2026-12-16T03:06:54.312Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3373,31 +3373,31 @@
   "text": "Build upon it.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">Build upon it.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Build upon it.</prosody></voice></speak>",
   "words": [
    {
     "text": "Build",
-    "start": 0.093083,
-    "end": 0.359041
+    "start": 0.0875,
+    "end": 0.3375
    },
    {
     "text": "upon",
-    "start": 0.372333,
-    "end": 0.757978
+    "start": 0.35,
+    "end": 0.7125
    },
    {
     "text": "it",
-    "start": 0.77127,
-    "end": 1.05052
+    "start": 0.725,
+    "end": 0.9875
    }
   ],
   "seconds": 1.82,
   "chars": 14,
-  "wavSha256": "bdc67fc5b5cfd30e239f37402f9e76b6d99809161bb52a2eabe0d6188ce47454",
-  "made": "2026-12-16T02:50:34.945Z",
+  "wavSha256": "e807aea5bdd182d7d8b8252fdec22917df5dbd43c869b6ce96816dc17772f601",
+  "made": "2026-12-16T03:04:48.937Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3412,21 +3412,21 @@
   "text": "Locate.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Locate.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Locate.</prosody></voice></speak>",
   "words": [
    {
     "text": "Locate",
-    "start": 0.054354,
-    "end": 0.937499
+    "start": 0.05,
+    "end": 0.8625
    }
   ],
   "seconds": 1.82,
   "chars": 7,
-  "wavSha256": "775506b9b79acab29e4ffdb2775810287739c0e7ce59283e52ad5afd65a6cf60",
-  "made": "2026-12-16T02:50:36.688Z",
+  "wavSha256": "b77d6a193b28f12740d9105c05e3db72f8b82bb280b07a53466e697a4aaa0946",
+  "made": "2026-12-16T03:04:50.831Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3441,21 +3441,21 @@
   "text": "Segment.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Segment.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Segment.</prosody></voice></speak>",
   "words": [
    {
     "text": "Segment",
-    "start": 0.054354,
-    "end": 1.005437
+    "start": 0.05,
+    "end": 0.925
    }
   ],
-  "seconds": 1.8726666666666667,
+  "seconds": 1.82,
   "chars": 8,
-  "wavSha256": "8e4db94e17a57f614de948f73bf9ac180145b492da8de7d996d4c913bba0a155",
-  "made": "2026-12-16T02:50:38.472Z",
+  "wavSha256": "f69b9680dc6d6c4c298a75397be27fa3ab057752e8b17dd1c136bc882400f919",
+  "made": "2026-12-16T03:04:52.552Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3470,21 +3470,21 @@
   "text": "Measure.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Measure.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Measure.</prosody></voice></speak>",
   "words": [
    {
     "text": "Measure",
-    "start": 0.054354,
-    "end": 0.720124
+    "start": 0.05,
+    "end": 0.6625
    }
   ],
   "seconds": 1.82,
   "chars": 8,
-  "wavSha256": "c4ecab69a8d2092c45d0d0f5718d8a810a6b3aec2d133aff0e545f58b74b5ec6",
-  "made": "2026-12-16T02:50:40.095Z",
+  "wavSha256": "9ee4d7847cfc823f3646d2978f057ad414df7bc0e358075757ec91996861049e",
+  "made": "2026-12-16T03:04:54.580Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3499,21 +3499,21 @@
   "text": "Track.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Track.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Track.</prosody></voice></speak>",
   "words": [
    {
     "text": "Track",
-    "start": 0.054354,
-    "end": 0.638583
+    "start": 0.05,
+    "end": 0.5875
    }
   ],
   "seconds": 1.82,
   "chars": 6,
-  "wavSha256": "5c7d58dff14cb41b5da885d1ae7fd732d3ddf9d410623b31bdba32abd68ebbc4",
-  "made": "2026-12-16T02:50:41.736Z",
+  "wavSha256": "7d8715007e761c45e48f6ac21d02246d7968632656fccd98dc30b14ccc1ab958",
+  "made": "2026-12-16T03:04:56.677Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3528,26 +3528,26 @@
   "text": "A point.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">A point.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A point.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.091145,
-    "end": 0.18229
+    "start": 0.0875,
+    "end": 0.175
    },
    {
     "text": "point",
-    "start": 0.195312,
-    "end": 0.807291
+    "start": 0.1875,
+    "end": 0.775
    }
   ],
   "seconds": 1.82,
   "chars": 8,
-  "wavSha256": "65e8ae08ae3da73eaa69b99335704af1488c40ee29a9f586cee8c756c2982f53",
-  "made": "2026-12-16T02:50:43.473Z",
+  "wavSha256": "f2f9fcefd6b6560a6242492f582f356aa1c01a3ec2a9f3fa714f3aeb91a99239",
+  "made": "2026-12-16T03:04:59.019Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3562,26 +3562,26 @@
   "text": "A mask.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">A mask.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A mask.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.053187,
-    "end": 0.106374
+    "start": 0.05,
+    "end": 0.1
    },
    {
     "text": "mask",
-    "start": 0.119687,
-    "end": 0.664895
+    "start": 0.1125,
+    "end": 0.625
    }
   ],
   "seconds": 1.82,
   "chars": 7,
-  "wavSha256": "4418d92f5ab7ff17c061200db19674069833724796a64c623d03f858aeedeaea",
-  "made": "2026-12-16T02:50:45.000Z",
+  "wavSha256": "278096e13847b54dac64bfee126c5450f75b5052c4703946da88b9474c82b163",
+  "made": "2026-12-16T03:05:01.441Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3596,26 +3596,26 @@
   "text": "A volume.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">A volume.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A volume.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.05052,
-    "end": 0.20677
+    "start": 0.05,
+    "end": 0.2
    },
    {
     "text": "volume",
-    "start": 0.219791,
-    "end": 0.883853
+    "start": 0.2125,
+    "end": 0.85
    }
   ],
   "seconds": 1.82,
   "chars": 9,
-  "wavSha256": "a8a2b22594a485616cde9a16003c1aba6f2c889e4a93433066511cff63cf8869",
-  "made": "2026-12-16T02:50:46.543Z",
+  "wavSha256": "2b1f2f17db88eb6e33990e86fb1c0c9c72e6c45f7ced3395d968f1c8522ceb73",
+  "made": "2026-12-16T03:05:04.023Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3630,26 +3630,26 @@
   "text": "A path.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">A path.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A path.</prosody></voice></speak>",
   "words": [
    {
     "text": "A",
-    "start": 0.053187,
-    "end": 0.093082
+    "start": 0.05,
+    "end": 0.0875
    },
    {
     "text": "path",
-    "start": 0.106375,
-    "end": 0.505312
+    "start": 0.1,
+    "end": 0.475
    }
   ],
-  "seconds": 1.82,
+  "seconds": 0.7875,
   "chars": 7,
-  "wavSha256": "4622fa6442b6e5b22d6535738921e1772775bb3724b945c2f90442e09dc05914",
-  "made": "2026-12-16T02:50:48.384Z",
+  "wavSha256": "65715a2653cfa809dbb5ac33da8b26f5db7c48efa1113a9dba3f1252e145b863",
+  "made": "2026-12-16T03:05:05.968Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3664,26 +3664,26 @@
   "text": "One object.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">One object.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">One object.</prosody></voice></speak>",
   "words": [
    {
     "text": "One",
     "start": 0.05,
-    "end": 0.390916
+    "end": 0.35
    },
    {
     "text": "object",
-    "start": 0.405104,
-    "end": 1.086916
+    "start": 0.3625,
+    "end": 0.9625
    }
   ],
-  "seconds": 2.0136875,
+  "seconds": 1.82,
   "chars": 11,
-  "wavSha256": "8a818f74ea95ac2ddac0ef81438b65e68a5016915808eeba0b572ba1612c190e",
-  "made": "2026-12-16T02:50:49.899Z",
+  "wavSha256": "42de673dc3735f5d06dd1e59bbe7a79421186dc7b25a291add4d8e3b6385ffb8",
+  "made": "2026-12-16T03:06:56.034Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3698,26 +3698,26 @@
   "text": "Another perspective.",
   "voice": "en-GB-SoniaNeural",
   "params": {
-   "rate": "-4%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"-4%\" pitch=\"-1st\">Another perspective.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-SoniaNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Another perspective.</prosody></voice></speak>",
   "words": [
    {
     "text": "Another",
-    "start": 0.065104,
-    "end": 0.533854
+    "start": 0.0625,
+    "end": 0.5125
    },
    {
     "text": "perspective",
-    "start": 0.546875,
-    "end": 1.445312
+    "start": 0.525,
+    "end": 1.3875
    }
   ],
   "seconds": 1.82,
   "chars": 20,
-  "wavSha256": "fb4de91c4a79e7880618ad937511211f37db76d9f9fabd43d0357c4bbc8c8c6f",
-  "made": "2026-12-16T02:50:51.530Z",
+  "wavSha256": "74e324b80bbed0246fa1810e7d0ad5b6cb756c2cf3eacdc93f0db953b6602039",
+  "made": "2026-12-16T03:05:07.978Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3732,31 +3732,31 @@
   "text": "The same world.",
   "voice": "en-US-BrianNeural",
   "params": {
-   "rate": "-6%",
-   "pitch": "-1st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"-6%\" pitch=\"-1st\">The same world.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">The same world.</prosody></voice></speak>",
   "words": [
    {
     "text": "The",
-    "start": 0.066479,
-    "end": 0.132958
+    "start": 0.0625,
+    "end": 0.125
    },
    {
     "text": "same",
-    "start": 0.14627,
-    "end": 0.49202
+    "start": 0.1375,
+    "end": 0.4625
    },
    {
     "text": "world",
-    "start": 0.505312,
-    "end": 1.063832
+    "start": 0.475,
+    "end": 1
    }
   ],
   "seconds": 1.82,
   "chars": 15,
-  "wavSha256": "57394bd200c74af84a9bd4cab67bb14e92e627b75a74d313fde4cf893eb716eb",
-  "made": "2026-12-16T02:50:53.315Z",
+  "wavSha256": "89fa7b0632133e66ac36688dda22b611306ff547833b4ec00df24e782ace06ae",
+  "made": "2026-12-16T03:05:09.945Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3771,26 +3771,26 @@
   "text": "Beyond recognition.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Beyond recognition.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Beyond recognition.</prosody></voice></speak>",
   "words": [
    {
     "text": "Beyond",
-    "start": 0.054354,
-    "end": 0.584249
+    "start": 0.05,
+    "end": 0.5375
    },
    {
     "text": "recognition",
-    "start": 0.611416,
-    "end": 1.426624
+    "start": 0.5625,
+    "end": 1.3125
    }
   ],
-  "seconds": 2.3208333333333333,
+  "seconds": 2.1375,
   "chars": 19,
-  "wavSha256": "0f0c2d108d0609e55fff3fe90b2d360b328d0b5e826594fe563d7ba90044ed1a",
-  "made": "2026-12-16T02:50:54.953Z",
+  "wavSha256": "f5aa847f15efdff2f50e9eba0e74dede5c10d32b69fd94e76c8a89e89e1c1e78",
+  "made": "2026-12-16T03:05:11.861Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3805,26 +3805,26 @@
   "text": "Beyond description.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Beyond description.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Beyond description.</prosody></voice></speak>",
   "words": [
    {
     "text": "Beyond",
-    "start": 0.054354,
-    "end": 0.597833
+    "start": 0.05,
+    "end": 0.55
    },
    {
     "text": "description",
-    "start": 0.625,
-    "end": 1.399458
+    "start": 0.575,
+    "end": 1.2875
    }
   ],
-  "seconds": 2.280125,
+  "seconds": 2.1,
   "chars": 19,
-  "wavSha256": "d40ee0f39860f1f671afa1dddb349205593cdc9ac913c4b399b5ad01e8c50c94",
-  "made": "2026-12-16T02:50:56.489Z",
+  "wavSha256": "6c07fb14579cf5a85efcf18f461f9af1897eaf5ecbb3895fa9aa95baacd957ad",
+  "made": "2026-12-16T03:05:13.967Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3839,31 +3839,31 @@
   "text": "Into three dimensions.",
   "voice": "en-US-GuyNeural",
   "params": {
-   "rate": "-8%",
-   "pitch": "-3st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"-8%\" pitch=\"-3st\">Into three dimensions.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Into three dimensions.</prosody></voice></speak>",
   "words": [
    {
     "text": "Into",
-    "start": 0.054354,
-    "end": 0.434791
+    "start": 0.05,
+    "end": 0.4
    },
    {
     "text": "three",
-    "start": 0.461958,
-    "end": 0.815228
+    "start": 0.425,
+    "end": 0.75
    },
    {
     "text": "dimensions",
-    "start": 0.842395,
-    "end": 1.630436
+    "start": 0.775,
+    "end": 1.5
    }
   ],
-  "seconds": 2.511,
+  "seconds": 2.3125,
   "chars": 22,
-  "wavSha256": "0c34fd9118a2bdd08d7601a234a7b0c0bf20fe2a3a30b7bb8fe3d4e45c2f72ae",
-  "made": "2026-12-16T02:50:58.129Z",
+  "wavSha256": "ed739bdd8ab6684c01abe321786ce2ecfd4052ffc08919bd4de80731694a67f2",
+  "made": "2026-12-16T03:05:15.721Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3878,71 +3878,71 @@
   "text": "There is more to an image [150ms] than the things we recognize.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">There is more to an image <break time=\"150ms\"/> than the things we recognize.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">There is more to an image <break time=\"150ms\"/> than the things we recognize.</prosody></voice></speak>",
   "words": [
    {
     "text": "There",
     "start": 0.05,
-    "end": 0.27727
+    "end": 0.25
    },
    {
     "text": "is",
-    "start": 0.291479,
-    "end": 0.461937
+    "start": 0.2625,
+    "end": 0.4125
    },
    {
     "text": "more",
-    "start": 0.476145,
-    "end": 0.717624
+    "start": 0.425,
+    "end": 0.6375
    },
    {
     "text": "to",
-    "start": 0.731812,
-    "end": 0.959082
+    "start": 0.65,
+    "end": 0.85
    },
    {
     "text": "an",
-    "start": 0.973291,
-    "end": 1.05852
+    "start": 0.8625,
+    "end": 0.9375
    },
    {
     "text": "image  than the things we recognize.",
-    "start": 1.072729,
-    "end": 1.4749999
+    "start": 0.95,
+    "end": 1.475
    },
    {
     "text": "than",
-    "start": 1.876145,
-    "end": 2.117624
+    "start": 1.675,
+    "end": 1.8875
    },
    {
     "text": "the",
-    "start": 2.131812,
-    "end": 2.217041
+    "start": 1.9,
+    "end": 1.975
    },
    {
     "text": "things",
-    "start": 2.23125,
-    "end": 2.628979
+    "start": 1.9875,
+    "end": 2.3375
    },
    {
     "text": "we",
-    "start": 2.643187,
-    "end": 2.77102
+    "start": 2.35,
+    "end": 2.4625
    },
    {
     "text": "recognize",
-    "start": 2.785229,
-    "end": 3.807958
+    "start": 2.475,
+    "end": 3.375
    }
   ],
-  "seconds": 4.677708333333333,
+  "seconds": 4.1375,
   "chars": 63,
-  "wavSha256": "86b3fa97da2d2e646a6ebafda9aaa3d77764f479b66b3446c1944ac0618ebb91",
-  "made": "2026-12-16T02:51:00.077Z",
+  "wavSha256": "f4d11457f95dc8bb620d65394b8f594ed47b6a4d2080aa9517c7eb65dfd15109",
+  "made": "2026-12-16T03:06:57.970Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3957,31 +3957,31 @@
   "text": "There is distance.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">There is distance.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">There is distance.</prosody></voice></speak>",
   "words": [
    {
     "text": "There",
     "start": 0.05,
-    "end": 0.291479
+    "end": 0.2625
    },
    {
     "text": "is",
-    "start": 0.305687,
-    "end": 0.447728
+    "start": 0.275,
+    "end": 0.4
    },
    {
     "text": "distance",
-    "start": 0.461937,
-    "end": 1.200582
+    "start": 0.4125,
+    "end": 1.0625
    }
   ],
-  "seconds": 2.1273541666666667,
+  "seconds": 1.875,
   "chars": 18,
-  "wavSha256": "293a05dd1f869856bd01b0b6766eef14f080d5f1c444bfa9fd4abaae4b06c4b3",
-  "made": "2026-12-16T02:51:01.747Z",
+  "wavSha256": "b466d217eac2769eebf36af79bcf90fed0493a3ee251f4aff5e69fbcec524e77",
+  "made": "2026-12-16T03:06:59.882Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -3996,31 +3996,31 @@
   "text": "There is structure.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">There is structure.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">There is structure.</prosody></voice></speak>",
   "words": [
    {
     "text": "There",
     "start": 0.05,
-    "end": 0.291479
+    "end": 0.2625
    },
    {
     "text": "is",
-    "start": 0.305687,
-    "end": 0.476145
+    "start": 0.275,
+    "end": 0.425
    },
    {
     "text": "structure",
-    "start": 0.490333,
-    "end": 1.172145
+    "start": 0.4375,
+    "end": 1.0375
    }
   ],
-  "seconds": 2.0989583333333335,
+  "seconds": 1.85,
   "chars": 19,
-  "wavSha256": "96188cb9332f5aa20574c3332875b7b27d79d1d85000cb84100bb7473196be46",
-  "made": "2026-12-16T02:51:03.332Z",
+  "wavSha256": "a70215699318552fc7136196a7a62fad7f855f3f324931cc3d0e6d3b1176e84b",
+  "made": "2026-12-16T03:07:01.700Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -4035,31 +4035,31 @@
   "text": "There is perspective.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">There is perspective.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">There is perspective.</prosody></voice></speak>",
   "words": [
    {
     "text": "There",
     "start": 0.05,
-    "end": 0.27727
+    "end": 0.25
    },
    {
     "text": "is",
-    "start": 0.291479,
-    "end": 0.461937
+    "start": 0.2625,
+    "end": 0.4125
    },
    {
     "text": "perspective",
-    "start": 0.476145,
-    "end": 1.342624
+    "start": 0.425,
+    "end": 1.1875
    }
   ],
-  "seconds": 2.2694375,
+  "seconds": 2,
   "chars": 21,
-  "wavSha256": "9fae255d9109ad66d2c029d9c89d531da2e4b17129507a97126413860e550f2b",
-  "made": "2026-12-16T02:51:04.923Z",
+  "wavSha256": "d57b3b394de71d9120e86391f3056383c7fb6d4d1509deecb4dbdb3a51fe0686",
+  "made": "2026-12-16T03:07:03.458Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -4074,31 +4074,31 @@
   "text": "There is possibility.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">There is possibility.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">There is possibility.</prosody></voice></speak>",
   "words": [
    {
     "text": "There",
     "start": 0.05,
-    "end": 0.291479
+    "end": 0.2625
    },
    {
     "text": "is",
-    "start": 0.305687,
-    "end": 0.504541
+    "start": 0.275,
+    "end": 0.45
    },
    {
     "text": "possibility",
-    "start": 0.51875,
-    "end": 1.399437
+    "start": 0.4625,
+    "end": 1.2375
    }
   ],
-  "seconds": 2.32625,
+  "seconds": 2.05,
   "chars": 21,
-  "wavSha256": "b10c02a82fd1cfaab5615f36b1268e0cd4f4f950a671d875cfe42b89d62a602e",
-  "made": "2026-12-16T02:51:06.504Z",
+  "wavSha256": "2b547cccddc0cca9c3d4601b9f7900b8a51224bc7a7adfc5d6c54672fdd467b0",
+  "made": "2026-12-16T03:07:05.301Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
@@ -4113,36 +4113,36 @@
   "text": "From A I 2.",
   "voice": "en-GB-RyanNeural",
   "params": {
-   "rate": "-12%",
-   "pitch": "-4st"
+   "rate": "+0%",
+   "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"-12%\" pitch=\"-4st\">From A I 2.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">From A I 2.</prosody></voice></speak>",
   "words": [
    {
     "text": "From",
     "start": 0.05,
-    "end": 0.405104
+    "end": 0.3625
    },
    {
     "text": "A",
-    "start": 0.419312,
-    "end": 0.618166
+    "start": 0.375,
+    "end": 0.55
    },
    {
     "text": "I",
-    "start": 0.632395,
-    "end": 0.817061
+    "start": 0.5625,
+    "end": 0.725
    },
    {
     "text": "2",
-    "start": 0.83125,
-    "end": 1.356812
+    "start": 0.7375,
+    "end": 1.2
    }
   ],
-  "seconds": 2.2836458333333334,
+  "seconds": 2.0125,
   "chars": 11,
-  "wavSha256": "f6c1b13c49d48c8f504cb3382a4d23e638ebea61a9cbdc29df08c3671c78e6f1",
-  "made": "2026-12-16T02:51:08.531Z",
+  "wavSha256": "4baff84b7df8d1d915f1769a71291b614577918d729a61154ba187a329093e0d",
+  "made": "2026-12-16T03:07:07.245Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
