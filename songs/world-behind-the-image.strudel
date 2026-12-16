@@ -9,8 +9,8 @@ const METAL = stack(
   note('~ ~ ~ ~ ~ ~ ~ ~ ~ ~ d2 ~ ~ ~ ~ ~').s('gm_taiko_drum').gain(1.6));
 // a pulse of sixteenths, the machine under the second verse: three notes cycling against the bar's four beats
 const PULSE = note('d3 a2 f3 d3 a2 f3 d3 a2 f3 d3 a2 f3 d3 a2 f3 c3').s('square').release(.04).hpf(180);
-// the hook: a question (root, a leap to the fifth, climbing to a held sixth) and an answer (down from the octave to the root)
-const HOOK = '0 ~ ~ 4 ~ ~ 3 ~ 4 ~ 6@2 ~ ~ 4 ~ 7 ~ ~ 6 ~ ~ 4 ~ 3@3 ~ 2 ~ 0@2 ~';
+// the hook: a root struck three-three-two then climbing to a held fifth; the answer leaps to the octave, struck twice off the beat, and falls home
+const HOOK = '0 ~ ~ 0 ~ ~ 0 ~ 2 ~ 3 ~ 4@2 ~ ~ ~ 7 ~ 7 ~ ~ 5 ~ 4@4 ~ 2 0@2';
 // the bass: two detuned squares through a lightly driven ladder, a clean sub under it
 const BASS = { sound: 'square', patch: { unison: 2, detune: .4, ftype: 'ladder', drive: .5, lpq: .3 }, density: .75, sub: .4, duck: 'drums', duckDepth: .35, duckAttack: .15 };
 // the lead: a square through a hot ladder whose filter snaps shut after each stab

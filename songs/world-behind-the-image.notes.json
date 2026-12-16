@@ -73,6 +73,17 @@
           "why": "notes, new hook: a question (root, a leap to the fifth, climbing to a held sixth) and an answer (down from the octave to the root); the old hook landed badly on the new i iv v VI chords"
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "write a new hook",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "notes, a third hook: the root struck three-three-two climbing to a held fifth, answered by the octave struck twice off the beat falling home; the second hook was not liked"
+        }
+      ]
     }
   ]
 }
