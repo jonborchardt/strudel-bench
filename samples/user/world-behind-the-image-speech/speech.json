@@ -1382,41 +1382,41 @@
   }
  },
  "hinto": {
-  "text": "Into the scene.",
+  "text": "Into the [120ms] scene.",
   "voice": "en-US-GuyNeural",
   "params": {
    "rate": "+0%",
    "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Into the scene.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Into the <break time=\"120ms\"/> scene.</prosody></voice></speak>",
   "words": [
    {
     "text": "Into",
     "start": 0.05,
-    "end": 0.4
+    "end": 0.5625
    },
    {
     "text": "the",
-    "start": 0.425,
-    "end": 0.55
+    "start": 0.5875,
+    "end": 0.9375
    },
    {
     "text": "scene",
-    "start": 0.5625,
-    "end": 1.05
+    "start": 1.07,
+    "end": 1.6075
    }
   ],
-  "seconds": 1.875,
-  "chars": 15,
-  "wavSha256": "07b3c1750c7a4b96141aefd24495077e5f64cd19c1027c4cdc771b72637e88af",
-  "made": "2026-12-16T03:03:43.335Z",
+  "seconds": 2.4075,
+  "chars": 23,
+  "wavSha256": "cb22cfc4e8613c182faa0ded2754d16d690f596eab3d9293a4280c365b3c6ec8",
+  "made": "2026-12-16T03:55:39.897Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
    "words": false,
    "pad": {
     "lead": 10,
-    "tail": 160
+    "tail": 20
    }
   }
  },

@@ -31,7 +31,7 @@ const C = {
   hwhere: [0.02747, 0.50137, 1.7], hfar: [0.02747, 0.49451, 1.84], hway: [0.02747, 0.50137, 1.57],
   hnext: [0.02747, 0.52198, 1.86], hpoint: [0.02747, 0.39148, 2], hdepth: [0.02747, 0.39148, 2],
   hdirection: [0.02747, 0.52198, 1.51], hperception: [0.02747, 0.55632, 1.72], hbeyond: [0.02484, 0.6646, 1.57],
-  hinto: [0.02667, 0.64, 1.72], hmolmo: [0.02597, 0.65584, 1.45], tmeasurement: [0.04023, 0.92529, 0.97],
+  hinto: [0.02077, 0.73001, 1.58], hmolmo: [0.02597, 0.65584, 1.45], tmeasurement: [0.04023, 0.92529, 0.97],
   tnormal: [0.04575, 0.91503, 0.85], torient: [0.02604, 0.93229, 0.89], tfov: [0.03409, 0.92614, 0.86],
   qhorizontal: [0.04121, 0.56319, 1.26], qvertical: [0.04808, 0.4739, 1.45], qmeters: [0.04121, 0.83791, 1],
   qposition: [0.04121, 0.81731, 1.16], tangle: [0.03434, 0.74176, 0.83], tcamera: [0.04808, 0.69368, 0.73],
@@ -59,7 +59,7 @@ const C = {
 const N = (x) => x.hpf(70);
 const T = (x) => x.hpf(140);
 const Q = (x) => x.hpf(220).lpf(7500);
-const H = (x) => x.crush(9).hpf(200).lpf(5200);
+const H = (x) => x.crush(10).hpf(120).lpf(6500);       // light enough to keep a final n
 const LAB = (fx) => (x) => fx(x).hpf(350).lpf(3400);      // a reader as if recorded in the lab: band-limited
 // read(n, reader, 'clip@bar clip@bar:step ...'): each clip once in an n-bar section, on sixteenth `step` of `bar` (0-based)
 const read = (n, fx, cues) => stack(...cues.trim().split(/\s+/).map((cue) => {
@@ -143,16 +143,16 @@ song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'r
     raw3:   { level: 1.8, position: -.2, pattern: read(16, LAB(N), 'neight@3 nmillion@6:8 nvideo@9:8 nlanguage@10:8 ndata@13 neverything@15:2') },
   }),
   section('drop3', 32, { role: 'climax', progression: 'i iv v VI',
-    drums:  { template: DROP, brightness: .65, articulation: .65, weight: .75, level: .38, variation: .7 },
+    drums:  { template: DROP, brightness: .65, articulation: .65, weight: .75, level: .38 },
     drums2: { template: { bd: 'x...x...x..xx...' }, sounds: { bd: 'RolandTR909_bd' }, brightness: .3, weight: .8, articulation: .6, level: .22 },
     bass:   { ...BASS, notes: '0 ~ 0 3', weight: .85, brightness: .55 },
     // the strings dark and left, the pulse right: they share the mids, so they share the room by side
     pad:    { sound: 'gm_tremolo_strings', width: .5, position: -.3, brightness: .3, register: .4, space: .6, level: .45 },
-    melody: { ...LEAD, phrase: 2, notes: HOOK, follow: true, register: .35, articulation: .7, brightness: .35, level: 1.5, duck: 'raw4', duckDepth: .5, duckAttack: .1 },
+    melody: { ...LEAD, phrase: 2, notes: HOOK, follow: true, register: .35, articulation: .7, brightness: .35, level: 1.5 },
     // the counter-line, bells, in the gaps the lead leaves
     melody2: { sound: 'gm_tubular_bells', phrase: 2, notes: '~ ~ 4 ~ ~ ~ ~ 6 ~ ~ 5 ~ ~ ~ 2 ~', follow: true, register: .6, level: 2, position: .35 },
-    // the lead and the pulse step back under the technician; the pulse stays out of the speech band
-    raw:    { level: .3, position: .3, duck: 'raw4', duckDepth: .7, duckAttack: .1, pattern: PULSE.lpf(sine.range(400, 1400).slow(4)).lpq(6) },
+    // the pulse stays under the speech band (no duck here: drop3 is at the audio thread's limit)
+    raw:    { level: .3, position: .3, pattern: PULSE.lpf(sine.range(400, 1400).slow(4)).lpq(6) },
     raw2:   { level: 2, position: -.3, pattern: METAL },
     fx:     { impact: true, level: .6, position: .25 },
     // every voice: the questions and the verbs on the hook, the nouns traded between two readers, the questions again
