@@ -1,0 +1,35 @@
+{
+  "prompt": "cinematic drum and bass at 172 BPM with industrial techno, a scientific documentary in four spoken voices on the difference between recognizing an image and understanding the space it represents (Molmo 3)",
+  "requests": [
+    {
+      "date": "2026-12-16",
+      "ask": "make a new song: cinematic DnB 172, industrial techno, rhythmic spoken word in four Microsoft voices, the Molmo 3 lyric and timeline",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "drums",
+          "axis": "level",
+          "from": 0.9,
+          "to": 0.5,
+          "why": "the garden kit measured 0.2 dB under the whole mix; down so the voice and the hook can sit over it"
+        },
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "axis": "level",
+          "from": 0.9,
+          "to": 2,
+          "why": "the brass hook measured 26 dB under the mix, inaudible; at its maximum it is support (about 17 dB under)"
+        },
+        {
+          "section": "drop1",
+          "layer": "raw6",
+          "axis": "level",
+          "from": 0.9,
+          "to": 1.3,
+          "why": "the crushed hook voice is the chorus; 8.8 dB under the mix, foreground"
+        }
+      ]
+    }
+  ]
+}
