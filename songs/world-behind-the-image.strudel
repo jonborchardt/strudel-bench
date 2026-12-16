@@ -89,8 +89,8 @@ song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'r
   section('drop1', 16, { role: 'climax', progression: 'i iv v VI',
     drums:  { template: DROP, brightness: .55, articulation: .65, weight: .65, level: .35 },
     bass:   { ...BASS, notes: '0 ~ 0 3', weight: .75, brightness: .45 },
-    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .45, register: .4, space: .6, level: .6 },
-    melody: { sound: 'gm_fx_sci_fi', phrase: 4, notes: HOOK, register: .6, width: .25, weight: .3, articulation: .5, brightness: .4, level: 1.875 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .3, register: .25, space: .6, level: .6 },
+    melody: { sound: 'gm_fx_sci_fi', postgain: 1.6, phrase: 4, notes: HOOK, register: .6, width: .25, weight: .3, articulation: .5, brightness: .4, level: 1.875 },
     fx:     { impact: true, level: .5, position: .25 },
     // the chorus: short words with space between them
     raw6:   { level: 1.3, pattern: read(16, H, QUESTIONS) },
@@ -111,8 +111,8 @@ song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'r
   section('drop2', 16, { role: 'climax', progression: 'i iv v VI',
     drums:  { template: DROP, brightness: .6, articulation: .65, weight: .7, level: .35 },
     bass:   { ...BASS, notes: '0 ~ 0 3', weight: .8, brightness: .5 },
-    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .45, register: .4, space: .6, level: .6 },
-    melody: { sound: 'gm_fx_sci_fi', phrase: 4, notes: HOOK, register: .6, width: .25, weight: .3, articulation: .5, brightness: .42, level: 1.875 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .3, register: .25, space: .6, level: .6 },
+    melody: { sound: 'gm_fx_sci_fi', postgain: 1.6, phrase: 4, notes: HOOK, register: .6, width: .25, weight: .3, articulation: .5, brightness: .42, level: 1.875 },
     raw2:   { level: 2, position: -.3, pattern: METAL },
     fx:     { impact: true, level: .5, position: .25 },
     raw6:   { level: 1.3, pattern: read(16, H, QUESTIONS) },
@@ -145,8 +145,8 @@ song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'r
     drums:  { template: DROP, brightness: .65, articulation: .75, weight: .65, level: .38 },
     bass:   { ...BASS, notes: '0 ~ 0 3', weight: .85, brightness: .55 },
     // the strings dark and left, the pulse right: they share the mids, so they share the room by side
-    pad:    { sound: 'gm_tremolo_strings', width: .5, position: -.3, brightness: .3, register: .4, space: .6, level: .45 },
-    melody: { sound: 'gm_fx_sci_fi', phrase: 4, notes: HOOK, register: .6, width: .25, weight: .3, articulation: .5, brightness: .45, level: 1.875 },
+    pad:    { sound: 'gm_tremolo_strings', width: .5, position: -.3, brightness: .3, register: .25, space: .6, level: .45 },
+    melody: { sound: 'gm_fx_sci_fi', postgain: 1.6, phrase: 4, notes: HOOK, register: .6, width: .25, weight: .3, articulation: .5, brightness: .45, level: 1.875 },
     raw2:   { level: 2, position: -.3, pattern: METAL },
     fx:     { impact: true, level: .6, position: .25 },
     // every voice: the questions and the verbs on the hook, the nouns traded between two readers, the questions again

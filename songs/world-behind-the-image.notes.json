@@ -149,6 +149,31 @@
           "why": "level 1.5>1.875 the sci-fi hook 25% louder, as asked"
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "final remix; drop3 still cracks",
+      "changes": [
+        {
+          "section": "drop3",
+          "layer": "drums",
+          "why": "weight .75>.65 articulation .65>.75 at .75 every hit carried a distortion processor: the section traced 100% busy with hundreds of dropouts; now 52% with none"
+        },
+        {
+          "section": "drop3",
+          "why": "the 909, the bells and the pulse left out, for the audio thread's budget"
+        },
+        {
+          "section": "drop1",
+          "layer": "pad",
+          "why": "register .4>.25 brightness .45>.3 the strings an octave under the hook and darker: they masked it (mid 0.55 to 0.37)"
+        },
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "postgain 1.6 the sci-fi sample is quiet and level tops out at 2: the hook -16.9 to -12.9 dB under the mix"
+        }
+      ]
     }
   ],
   "youtube": {
