@@ -1,0 +1,166 @@
+// a world behind the image: cinematic drum and bass at 172 BPM with industrial techno under it, and a scientific documentary read over it.
+// intro -> verse1 (a breakbeat developing) -> drop1 -> verse2 (mechanical, busier) -> drop2 -> verse3 (darker, heavier)
+// -> breakdown (no drums) -> drop3 (everything) -> outro (the percussion stripped away). Times follow the brief: 16/32-bar blocks.
+const TWO = { bd: 'x.........x.x...', sd: '....X.......X..o' };                        // the two-step, its kick pushed
+const DROP = { bd: 'x.........x.x..x', sd: '....X..o..o.X...', hh: 'xxoxxoxxoxxoxxox', oh: '.......x.....x..', rim: '..x..x...x...x.x' };
+// the industrial floor: clanks of noise through a narrow resonant band, and a taiko under the second half of the bar
+const METAL = stack(
+  s('~ ~ ~ white ~ ~ white ~ ~ ~ ~ ~ white ~ ~ white').bpf(2600).bpq(14).decay(.06).sustain(0).gain(1.6),
+  note('~ ~ ~ ~ ~ ~ ~ ~ ~ ~ d2 ~ ~ ~ ~ ~').s('gm_taiko_drum').gain(1.6));
+// a pulse of sixteenths, the machine under the second verse: three notes cycling against the bar's four beats
+const PULSE = note('d3 a2 f3 d3 a2 f3 d3 a2 f3 d3 a2 f3 d3 a2 f3 c3').s('square').release(.04).hpf(180);
+// the hook: one figure (D D F G F) said twice, the third time on E over A minor and reaching up to A (E E F A G), then falling
+// home F E D; every note held to the next, on the GM sci-fi voice
+const HOOK = '0@3 0@3 2@2 3@4 2@4 0@3 0@3 2@2 3@4 2@4 1@3 1@3 2@2 4@4 3@4 2@6 1@2 0@8';
+// the bass: two detuned squares through a lightly driven ladder, a clean sub under it
+const BASS = { sound: 'square', patch: { unison: 2, detune: .4, ftype: 'ladder', drive: .5, lpq: .3 }, density: .75, sub: .4, duck: 'drums', duckDepth: .35, duckAttack: .15 };
+// The voice: 101 lines in samples/user/world-behind-the-image-speech (npm run say, --cps .71667), each a raw hit at the
+// pitch it was spoken. Four readers, by the first letter of the clip: n the narrator (en-GB Ryan: deep,
+// calm), t the technician (en-GB Sonia: precise, rhythmic), q the clinician (en-US Brian: questions and facts), h the
+// hook (en-US Guy, crushed, no echo). Each entry: [begin, end (the last word plus 150 ms, so a final consonant is kept), gain to an even -16 dB rms].
+const C = {
+  npicture: [0.02041, 0.72959, 1.24], ncame: [0.02597, 0.65584, 1.2], nsurface: [0.01951, 0.74146, 1.17],
+  nobject: [0.01786, 0.76339, 1.2], npoint: [0.02128, 0.71809, 1.22], npersp: [0.01905, 0.74762, 1.36],
+  nrecog: [0.01159, 0.85797, 1.2], nmolmo: [0.02747, 0.63187, 1], troom: [0.04121, 0.67308, 0.67],
+  ttell: [0.03434, 0.80357, 0.67], twindow: [0.02632, 0.93158, 0.74], tchair: [0.02907, 0.92442, 1.06],
+  qfar: [0.03822, 0.9172, 1.26], qface: [0.04121, 0.81044, 1.2], qmuch: [0.04808, 0.85852, 1.27],
+  qempty: [0.04294, 0.92025, 1.23], tfind: [0.03434, 0.83104, 0.71], tfollow: [0.04121, 0.86538, 0.99],
+  tseparate: [0.03226, 0.91613, 1], tlocate: [0.02525, 0.93434, 0.89], tnotwhat: [0.04121, 0.70742, 0.71],
+  tnotwhere: [0.04121, 0.66621, 0.68], tgeometry: [0.04808, 0.6456, 0.79], teverything: [0.04121, 0.71429, 1.05],
+  hwhere: [0.02747, 0.50137, 1.7], hfar: [0.02747, 0.49451, 1.84], hway: [0.02747, 0.50137, 1.57],
+  hnext: [0.02747, 0.52198, 1.86], hpoint: [0.02747, 0.39148, 2], hdepth: [0.02747, 0.39148, 2],
+  hdirection: [0.02747, 0.52198, 1.51], hperception: [0.02747, 0.55632, 1.72], hbeyond: [0.02484, 0.6646, 1.57],
+  hinto: [0.02581, 0.65161, 1.48], hmolmo: [0.02597, 0.65584, 1.45], tmeasurement: [0.04023, 0.92529, 0.97],
+  tnormal: [0.04575, 0.91503, 0.85], torient: [0.02604, 0.93229, 0.89], tfov: [0.03409, 0.92614, 0.86],
+  qhorizontal: [0.04121, 0.56319, 1.26], qvertical: [0.04808, 0.4739, 1.45], qmeters: [0.04121, 0.83791, 1],
+  qposition: [0.04121, 0.81731, 1.16], tangle: [0.03434, 0.74176, 0.83], tcamera: [0.04808, 0.69368, 0.73],
+  tsame: [0.03434, 0.88599, 0.8], tanother: [0.03311, 0.91391, 0.73], nwall: [0.01102, 0.86501, 1.23],
+  nvisible: [0.02747, 0.59066, 1.14], nconcealed: [0.02381, 0.68452, 1.12], thandle: [0.04808, 0.76923, 0.73],
+  treach: [0.03434, 0.86538, 0.71], tgrip: [0.04121, 0.84478, 0.72], tturn: [0.04459, 0.9172, 0.68],
+  qmoved: [0.04121, 0.66621, 1.01], qopened: [0.04121, 0.68681, 1.24], qlifted: [0.04121, 0.71429, 1.1], qpushed: [0.04121, 0.67995, 1.35], qbegin: [0.04575, 0.91503, 1.22],
+  qend: [0.04121, 0.65247, 1.24], tcontact: [0.02747, 0.84478, 0.79], tmotion: [0.04027, 0.91275, 1.16],
+  tsequence: [0.04575, 0.91503, 1.11], ttrajectory: [0.03185, 0.9172, 1.1], nfromrec: [0.01914, 0.74641, 1.1],
+  nfromgeo: [0.0197, 0.73892, 1.15], nfromreason: [0.02222, 0.70556, 1.26], nfromobs: [0.01951, 0.74146, 1.3],
+  qfour: [0.04762, 0.91156, 1.06], neight: [0.02139, 0.71658, 1.53], qeleven: [0.03356, 0.91275, 0.99],
+  nmillion: [0.01282, 0.83013, 1], qimages: [0.02747, 0.44643, 1.22], nvideo: [0.02747, 0.43956, 1.43],
+  qgeometry: [0.03434, 0.53571, 1.1], nlanguage: [0.02747, 0.52198, 1.1], qweights: [0.03434, 0.75549, 1.41],
+  ndata: [0.02516, 0.66667, 1.1], neverything: [0.02581, 0.65806, 1.22], qcode: [0.02649, 0.91391, 1.17], nstudy: [0.02747, 0.53571, 1.19],
+  qmeasure: [0.02747, 0.48077, 1.16], nchallenge: [0.02747, 0.53571, 1.12], qbuild: [0.04808, 0.625, 1.26],
+  hlocate: [0.02747, 0.55632, 1.74], hsegment: [0.02747, 0.59066, 1.66], hmeasure: [0.02747, 0.44643, 2],
+  htrack: [0.02747, 0.40522, 1.95], tapoint: [0.04808, 0.50824, 1.08], qamask: [0.02747, 0.42582, 1.33],
+  tavolume: [0.02747, 0.54945, 1.14], qapath: [0.06349, 0.79365, 2], noneobject: [0.02747, 0.61126, 1.14],
+  tanotherp: [0.03434, 0.84478, 0.82], qsameworld: [0.03434, 0.63187, 1.24], hbeyondrec: [0.02339, 0.68421, 1.43],
+  hbeyonddesc: [0.02381, 0.68452, 1.46], hthree: [0.02162, 0.71351, 1.76], nmore: [0.01209, 0.85196, 1.16],
+  ndistance: [0.02667, 0.64667, 1.11], nstructure: [0.02703, 0.64189, 1.15], nperspective: [0.025, 0.66875, 1.1],
+  npossibility: [0.02439, 0.67683, 1.11], nai2: [0.02747, 0.57005, 1.33],
+};
+// how each reader is treated
+const N = (x) => x.hpf(70);
+const T = (x) => x.hpf(140);
+const Q = (x) => x.hpf(220).lpf(7500);
+const H = (x) => x.crush(10).hpf(120).lpf(6500);       // light enough to keep a final n
+const LAB = (fx) => (x) => fx(x).hpf(350).lpf(3400);      // a reader as if recorded in the lab: band-limited
+// read(n, reader, 'clip@bar clip@bar:step ...'): each clip once in an n-bar section, on sixteenth `step` of `bar` (0-based)
+const read = (n, fx, cues) => stack(...cues.trim().split(/\s+/).map((cue) => {
+  const [k, at] = cue.split('@');
+  const [bar, step = 0] = at.split(':').map(Number);
+  return fx(s(k).begin(C[k][0]).end(C[k][1]).gain(C[k][2])).late(step / 16)
+    .mask('<' + Array.from({ length: n }, (_, i) => +(i === bar)).join(' ') + '>');
+}));
+const QUESTIONS = 'hwhere@0 hfar@2 hway@4 hnext@6 hpoint@8 hdepth@9 hdirection@10 hperception@11 hbeyond@12 hinto@14 hmolmo@15';
+song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'rooms', 'world-behind-the-image-speech'],
+  room: { ir: 'hall', size: 3.2, damping: 4500 }, visual: { world: 'coder2', composition: 'single' } }, [
+  section('intro', 16, { role: 'establish', progression: 'i@8 iv@4 v@4',
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: ramp(.2, .4), register: .35, space: .7, level: .8 },
+    // the pulse emerging: a filtered root in eighths, opening over the section; then one deep kick a bar
+    raw:    { level: .5, pattern: note('d2*8').s('sine').release(.1).lpf(saw.range(120, 900).slow(16)).gain(saw.range(.2, 1).slow(16)) },
+    drums:  { template: { bd: 'x...............|x........x...x..' }, enter: 8, brightness: .2, weight: .7, level: .28 },
+    // one voice: the narrator, a line every two bars, the name landing on the last bar
+    raw3:   { level: 1, pattern: read(16, N, 'npicture@1 ncame@3 nsurface@5 nobject@7 npoint@9 npersp@11 nrecog@12:8 nmolmo@15:4') },
+  }),
+  section('verse1', 32, { role: 'develop', progression: 'i@4 v@4 VI@4 iv@4',
+    drums:  { template: { ...TWO, hh: 'x..xx.x.x..xx.x.' }, brightness: .45, articulation: .65, level: .32, variation: .45 },
+    bass:   { ...BASS, density: .4, notes: '0 ~', weight: .7, brightness: .3, enter: 16 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .35, register: .35, space: .65, level: .7 },
+    // the technician asks and lists on the bar; the clinician's questions answer
+    raw4:   { level: 1.4, position: -.15, pattern: read(32, T, 'troom@1 ttell@2 twindow@3 tchair@5 tfind@17 tfollow@18 tseparate@19 tlocate@21 tnotwhat@23 tnotwhere@24 tgeometry@25 teverything@26') },
+    raw5:   { level: 1, position: .15, pattern: read(32, Q, 'qfar@7 qface@9 qmuch@11 qempty@12:4') },
+  }),
+  section('drop1', 16, { role: 'climax', progression: 'i iv v VI',
+    drums:  { template: DROP, brightness: .55, articulation: .65, weight: .65, level: .35 },
+    bass:   { ...BASS, notes: '0 ~ 0 3', weight: .75, brightness: .45 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .3, register: .25, space: .6, level: .6 },
+    melody: { sound: 'gm_fx_sci_fi', postgain: 1.6, phrase: 4, notes: HOOK, register: .6, width: .25, weight: .3, articulation: .5, brightness: .4, level: 1.875 },
+    fx:     { impact: true, level: .5, position: .25 },
+    // the chorus: short words with space between them
+    raw6:   { level: 1.3, pattern: read(16, H, QUESTIONS) },
+  }),
+  section('verse2', 32, { role: 'develop', progression: 'i@4 v@4 VI@4 iv@4',
+    drums:  { template: { ...TWO, hh: 'xoo.xoo.xoo.xoxo', rim: '...x...x..x...x.' }, brightness: .5, articulation: .7, level: .32, variation: .55 },
+    bass:   { ...BASS, notes: '0 ~ ~ 0', weight: .7, brightness: .35 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .35, register: .35, space: .65, level: .55 },
+    // mechanical: the sixteenth pulse, its filter breathing every four bars, and the metal joining at bar 9
+    // it steps back under the technician, so her words stay on top of the machine
+    raw:    { level: .3, position: .3, duck: 'raw4', duckDepth: .7, duckAttack: .1, pattern: PULSE.lpf(sine.range(300, 1400).slow(4)).lpq(8) },
+    raw2:   { level: 2, position: -.3, enter: 8, pattern: METAL },
+    // more mechanical: the definitions on the bar, the axes ticked off one a bar, then the narrator on what is hidden
+    raw4:   { level: 1.4, position: -.15, pattern: read(32, T, 'tmeasurement@1 tnormal@3 torient@5 tfov@7 tangle@17 tcamera@18 tsame@19 tanother@20:4') },
+    raw5:   { level: 1, position: .15, pattern: read(32, Q, 'qhorizontal@9 qvertical@10 qmeters@11 qposition@12') },
+    raw3:   { level: 1, pattern: read(32, N, 'nwall@23 nvisible@27 nconcealed@28') },
+  }),
+  section('drop2', 16, { role: 'climax', progression: 'i iv v VI',
+    drums:  { template: DROP, brightness: .6, articulation: .65, weight: .7, level: .35 },
+    bass:   { ...BASS, notes: '0 ~ 0 3', weight: .8, brightness: .5 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .3, register: .25, space: .6, level: .6 },
+    melody: { sound: 'gm_fx_sci_fi', postgain: 1.6, phrase: 4, notes: HOOK, register: .6, width: .25, weight: .3, articulation: .5, brightness: .42, level: 1.875 },
+    raw2:   { level: 2, position: -.3, pattern: METAL },
+    fx:     { impact: true, level: .5, position: .25 },
+    raw6:   { level: 1.3, pattern: read(16, H, QUESTIONS) },
+  }),
+  section('verse3', 32, { role: 'develop', progression: 'i@4 iv@4 VI@4 V@4',
+    drums:  { template: { ...TWO, bd: 'x.........x.x..x', hh: 'x...x.x.x...x.xx', rim: '.......x..x.....' }, brightness: .4, articulation: .7, weight: .7, level: .32 },
+    // industrial techno under the break: a 909 kick on the beat with a stutter before the fourth, low and dark
+    drums2: { template: { bd: 'x...x...x..xx...' }, sounds: { bd: 'RolandTR909_bd' }, brightness: .25, weight: .8, articulation: .6, level: .22, enter: 8 },
+    bass:   { ...BASS, notes: '0 ~ 0 ~', weight: .8, brightness: .3 },
+    // the strings and the pulse drier and lower here, out of the voices' way
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .3, register: .3, space: .45, level: .35 },
+    raw:    { level: .25, position: .3, duck: 'raw4', duckDepth: .7, duckAttack: .1, pattern: PULSE.lpf(sine.range(200, 900).slow(8)).lpq(6) },
+    raw2:   { level: 2, position: -.3, pattern: METAL },
+    fx:     { riser: 4, level: .5 },
+    // from perception to action: the requests, the questions, the list, then the narrator's four steps, two bars apart
+    raw4:   { level: 2, position: -.15, pattern: read(32, T, 'thandle@1 treach@2 tgrip@3 tturn@4 tcontact@17 tmotion@18 tsequence@19 ttrajectory@20') },
+    raw5:   { level: 1.8, position: .15, pattern: read(32, Q, 'qmoved@7 qopened@8 qlifted@9 qpushed@10 qbegin@11 qend@12:8') },
+    raw3:   { level: 1.8, pattern: read(32, N, 'nfromrec@23 nfromgeo@25 nfromreason@27 nfromobs@29') },
+  }),
+  section('breakdown', 16, { role: 'breakdown', progression: 'VI@4 III@4 VII@4 i@4',
+    // a readout, not a pitch: the strings held dark and flat, instruments blipping high, the facts as if recorded in the lab
+    pad:    { sound: 'gm_tremolo_strings', width: .75, brightness: .25, register: .35, space: .6, level: 1.1 },
+    raw:    { level: .6, position: .35, pattern: note('d6 ~ ~ a5 ~ ~ ~ ~ f6 ~ ~ ~ d6 ~ ~ ~ ~ ~ c6 ~ ~ ~ a5 ~ ~ ~ ~ ~ ~ ~ ~ ~').slow(2).s('sine').release(.03) },
+    fx:     { riser: 4, level: .9 },
+    // open science: two voices alternating with space between them
+    raw5:   { level: 1.8, position: .2, pattern: read(16, LAB(Q), 'qfour@1 qeleven@5 qimages@9 qgeometry@10 qweights@12 qcode@14') },
+    raw3:   { level: 1.8, position: -.2, pattern: read(16, LAB(N), 'neight@3 nmillion@6:8 nvideo@9:8 nlanguage@10:8 ndata@13 neverything@15:2') },
+  }),
+  section('drop3', 32, { role: 'climax', progression: 'i iv v VI',
+    drums:  { template: DROP, brightness: .65, articulation: .75, weight: .65, level: .38 },
+    bass:   { ...BASS, notes: '0 ~ 0 3', weight: .85, brightness: .55 },
+    // the strings dark and left, the pulse right: they share the mids, so they share the room by side
+    pad:    { sound: 'gm_tremolo_strings', width: .5, position: -.3, brightness: .3, register: .25, space: .6, level: .45 },
+    melody: { sound: 'gm_fx_sci_fi', postgain: 1.6, phrase: 4, notes: HOOK, register: .6, width: .25, weight: .3, articulation: .5, brightness: .45, level: 1.875 },
+    raw2:   { level: 2, position: -.3, pattern: METAL },
+    fx:     { impact: true, level: .6, position: .25 },
+    // every voice: the questions and the verbs on the hook, the nouns traded between two readers, the questions again
+    // overlapped by the narrator, then the name once
+    raw6:   { level: 1.3, pattern: read(32, H, 'hwhere@0 hfar@2 hway@4 hnext@6 hlocate@8 hsegment@9 hmeasure@10 htrack@11 hwhere@16 hfar@17 hway@18 hnext@19 hbeyondrec@20 hbeyonddesc@22 hthree@24 hmolmo@28') },
+    raw4:   { level: 2, position: -.2, pattern: read(32, T, 'tapoint@12 tavolume@13 tanotherp@17:8') },
+    raw5:   { level: 2, position: .2, pattern: read(32, Q, 'qamask@12:8 qapath@13:8 qsameworld@18:8') },
+    raw3:   { level: 1.6, pattern: read(32, N, 'noneobject@16:8') },
+  }),
+  section('outro', 16, { role: 'release', progression: 'i@8 iv@4 i@4',
+    drums:  { template: { bd: 'x.........x.x...', hh: 'x...x.x.x...x.x.' }, exit: 8, brightness: .3, weight: .7, level: .28 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: ramp(.4, .2), register: .35, space: .7, level: .8 },
+    raw:    { level: .4, exit: 12, pattern: note('d2*8').s('sine').release(.1).lpf(saw.range(900, 120).slow(16)) },
+    // the narrator again, the opening lines closing the circle
+    raw3:   { level: 1, pattern: read(16, N, 'nmore@1 ndistance@4 nstructure@5:8 nperspective@7 npossibility@8:8 npicture@11 ncame@12:8 nmolmo@14 nai2@15') },
+  }),
+])

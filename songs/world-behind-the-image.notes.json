@@ -1,0 +1,213 @@
+{
+  "made": "2026-12-15",
+  "prompt": "cinematic drum and bass at 172 BPM with industrial techno, a scientific documentary in four spoken voices on the difference between recognizing an image and understanding the space it represents (Molmo 3)",
+  "requests": [
+    {
+      "date": "2026-12-16",
+      "ask": "make a new song: cinematic DnB 172, industrial techno, rhythmic spoken word in four Microsoft voices, the Molmo 3 lyric and timeline",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "drums",
+          "axis": "level",
+          "from": 0.9,
+          "to": 0.5,
+          "why": "the garden kit measured 0.2 dB under the whole mix; down so the voice and the hook can sit over it"
+        },
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "axis": "level",
+          "from": 0.9,
+          "to": 2,
+          "why": "the brass hook measured 26 dB under the mix, inaudible; at its maximum it is support (about 17 dB under)"
+        },
+        {
+          "section": "drop1",
+          "layer": "raw6",
+          "axis": "level",
+          "from": 0.9,
+          "to": 1.3,
+          "why": "the crushed hook voice is the chorus; 8.8 dB under the mix, foreground"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "do a full remix",
+      "changes": [
+        {
+          "section": "drums",
+          "layer": "level",
+          "why": "-30% in every section; the garden kit measured 1-3 dB under the whole mix, so it was the mix"
+        },
+        {
+          "section": "raw2",
+          "layer": "level",
+          "from": 0.8,
+          "to": 2,
+          "why": "the metal floor measured 24-27 dB under the mix, inaudible; now about 13 under"
+        },
+        {
+          "section": "breakdown",
+          "why": "every part up about 5 dB; the section measured 24 dB under full scale against 10-14 elsewhere"
+        },
+        {
+          "section": "drop3",
+          "layer": "melody2",
+          "why": "register .8>.6 level .7>2 the bells measured 48 dB under the mix; now about 27"
+        },
+        {
+          "section": "drop3",
+          "layer": "pad",
+          "why": "position -.3 brightness .5>.3 the strings and the pulse share the mids, so they take opposite sides"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "the melody in drop1 (and drop2) is worse than before; try a new melody, no copying",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "notes, new hook: a question (root, a leap to the fifth, climbing to a held sixth) and an answer (down from the octave to the root); the old hook landed badly on the new i iv v VI chords"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "write a new hook",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "notes, a third hook: the root struck three-three-two climbing to a held fifth, answered by the octave struck twice off the beat falling home; the second hook was not liked"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "try another (hook)",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "a fourth hook, four bars written in D minor against the chords (no follow), register .35>.5, brightness up .1: the two-bar hooks that followed the chords moved every note at each chord change"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "the hook notes sound random; the sound is too wide, make it thinner",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "notes: a motif hook (D D F G F twice, then reaching to A, then F E D), every note held to the next; the earlier lines were written with rests where holds were meant, so they played as sixteenth blips"
+        },
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "width .5>.25 weight .5>.3 register .5>.6 narrower and lighter, as asked"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "change the instrument, something more tinny; start bar 3 on E E F A G so it starts on a chord tone of A minor",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "sound: a thin GM square lead (gm_lead_1_square) instead of the square through a hot ladder filter"
+        },
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "bar 3 of the hook D D F A G > E E F A G: E is a tone of the A minor chord under it, F a passing note on a weak beat"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "use gm_fx_sci_fi",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "sound gm_lead_1_square > gm_fx_sci_fi, as asked"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "increase its volume by 25%",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "level 1.5>1.875 the sci-fi hook 25% louder, as asked"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "final remix; drop3 still cracks",
+      "changes": [
+        {
+          "section": "drop3",
+          "layer": "drums",
+          "why": "weight .75>.65 articulation .65>.75 at .75 every hit carried a distortion processor: the section traced 100% busy with hundreds of dropouts; now 52% with none"
+        },
+        {
+          "section": "drop3",
+          "why": "the 909, the bells and the pulse left out, for the audio thread's budget"
+        },
+        {
+          "section": "drop1",
+          "layer": "pad",
+          "why": "register .4>.25 brightness .45>.3 the strings an octave under the hook and darker: they masked it (mid 0.55 to 0.37)"
+        },
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "postgain 1.6 the sci-fi sample is quiet and level tops out at 2: the hook -16.9 to -12.9 dB under the mix"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "url": "",
+    "title": "a world behind the image — cinematic drum and bass and industrial techno under a spoken documentary",
+    "description": "Cinematic drum and bass at 172 BPM in D minor over an industrial techno floor: a two-step on a re-amped kit, a detuned square bass, tremolo strings, a sci-fi hook, and four documentary voices on the difference between recognising an image and understanding the space it represents. For fans of Noisia, Ancient Methods and science documentaries.\n4:50. A science documentary that gradually becomes an enormous electronic track — a celebration of Molmo 3 from Ai2.\n\nIt opens with one voice over strings and a pulse that slowly surfaces, a deep kick arriving halfway. The first verse builds a breakbeat under a technician's requests and a clinician's questions; the drops answer with the chorus — four short questions, four nouns — and a four-bar hook on a sci-fi voice: one figure said twice, reaching up the third time, falling home. The second verse turns mechanical, a pulse of three notes cycling against the bar and noise clanks like struck metal; the third goes darker, a 909 kick under the break, and moves from perception to action: what can be moved, opened, lifted, pushed. The breakdown takes the drums away and reads the open-science facts like a lab recording over high instrument blips, ending \"Everything is open.\" The final drop brings every voice back, trading the nouns between readers, before the outro strips the percussion and the narrator closes the circle.\n\nThe four voices are generated speech (Azure AI Speech), each read at its natural speed and pitch: a calm British narrator, a precise technician, a clinical questioner, and a crushed hook voice. Every line is a separate clip placed on the bar, so the speech keeps the beat. The lyric avoids benchmark claims on purpose: it is about the science, not an advert.\n\nAbout Molmo 3 from Ai2:\nThe announcement: https://allenai.org/blog/molmo3\nThe interactive explainer: https://narrative.allen.ai/molmo3\nThe technical report: https://allenai.org/papers/molmo3\n\nKit: Garden by mot4i (re-amped one-shots, credit mot4i, github.com/mot4i/garden), a Roland TR-909 kick from the public Strudel packs, and General MIDI sounds (tremolo strings, taiko, the sci-fi lead) from the Strudel soundfonts. Room: a generated hall impulse shared by every part.\n\nChapters\n0:00 Introduction — one voice, the strings, a pulse emerging: \"A picture is not a place.\"\n0:23 Verse I: Beyond recognition — the breakbeat develops, \"Show me a room.\"\n1:08 Chorus, first drop — \"Where is it? How far? Which way? What next?\"\n1:30 Verse II: Geometry — the machine pulse and the metal, \"A surface has a normal.\"\n2:15 Chorus, second drop\n2:37 Verse III: From perception to action — the 909 under the break, \"What can be moved?\"\n3:22 Breakdown: Open science — the drums gone, the facts read like a lab recording\n3:44 Final drop — every voice: \"Locate. Segment. Measure. Track.\"\n4:29 Outro — the percussion stripped away, the narrator again\n\nPlay and edit this song in your browser at jonborchardt.github.io/strudel-bench — press play, drag a slider, change a note, hear it immediately. Nothing to install. \n\nEvery song here is a text file. This one is songs/world-behind-the-image.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and the world it plays in is chosen from the song's own musical features.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nSamples come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
+    "tags": [
+      "drum and bass",
+      "cinematic drum and bass",
+      "industrial techno",
+      "dnb",
+      "spoken word",
+      "documentary",
+      "172 bpm",
+      "science",
+      "computer vision",
+      "Molmo",
+      "Ai2",
+      "Noisia",
+      "Ancient Methods",
+      "D minor",
+      "text to speech",
+      "generative music",
+      "live coding",
+      "strudel",
+      "tidalcycles",
+      "creative coding",
+      "music video"
+    ],
+    "hashtags": [
+      "#drumandbass",
+      "#industrialtechno",
+      "#livecoding"
+    ]
+  }
+}

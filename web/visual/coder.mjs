@@ -9,6 +9,11 @@
 // section boundary saves the file and opens the next one as a new tab named for the section. Popups are small
 // overlapping windows (a log, the scope, a population chart, the cells), opened by what fires, closed after a few
 // bars, as many at once as the energy allows. Deterministic: randomness only from the state's own generator (kit.mjs).
+// `coderWorld(cfg)` makes a sibling with its own corpus, log lines and window titles (coder2.mjs: one writing a
+// language model); a `logo(a)` (the ASCII rows of a mark turned by `a` radians) adds a window that opens at each
+// boundary and every `logoEvery` bars, and turns once in 3D through that bar, a step on each beat; on some other bars an
+// open window takes focus over it. `extras` (`{ kind: { size: [w, h], draw(ctx, box, s, p, mono) } }`) are windows of
+// the sibling's own: on some bars one of them opens for a few bars, under the same cap as the rest, so they come and go.
 import { clamp, lerp, decay, ease, hsla, seed, rand, paletteOf, DEFAULT_SLOT } from './kit.mjs';
 
 // the corpus: plausible, not compilable; the operator's engine for running a world
@@ -226,7 +231,7 @@ export function forecast(climate, days = 7) {
   return out;
 }`],
 ];
-const KEYWORDS = new Set('#include #define #derive static inline const let var mut pub fn impl struct class def return if else for while in of import from export new this self match matches use as not and or true false None null int double void size_t float f32 u32 u64 usize bool lambda with try except while continue break'.split(' '));
+const KEYWORDS = new Set('async await yield #include #define #derive static inline const let var mut pub fn impl struct class def return if else for while in of import from export new this self match matches use as not and or true false None null int double void size_t float f32 u32 u64 usize bool lambda with try except while continue break'.split(' '));
 const COMMENT = { c: '// ', py: '# ', rs: '// ', js: '// ' };
 const LOG = ['colony %n diverged', 'gen %n: climate drifted', 'checkpoint %n written', 'body %n captured', 'lineage %n extinct', 'storm over lon %n', 'entropy %n.%n%n', 'reseed epoch %n', 'tick %n ok', 'cells alive: %n%n%n'];
 
@@ -243,8 +248,8 @@ export function tokens(text) {
   return out;
 }
 
-const fileAt = (s) => FILES[s.order[s.file % s.order.length]];
-const srcLines = (s) => fileAt(s)[2].split('\n');
+const fileAt = (s, cfg) => cfg.files[s.order[s.file % s.order.length]];
+const srcLines = (s, cfg) => fileAt(s, cfg)[2].split('\n');
 
 /** The line under the cursor and the source it is being typed from. */
 const openLine = (s) => {
@@ -253,8 +258,8 @@ const openLine = (s) => {
 };
 
 /** Type up to `n` characters of the source line into the open line, or one whole token when `word`. */
-function type(s, n, word = false) {
-  const src = srcLines(s), line = openLine(s), from = src[s.srcLine % src.length] ?? '';
+function type(s, cfg, n, word = false) {
+  const src = srcLines(s, cfg), line = openLine(s), from = src[s.srcLine % src.length] ?? '';
   if (line.text.length >= from.length) { s.flash = 1; return; }
   let take = n;
   if (word) { const rest = from.slice(line.text.length), m = /^\s*\S+/.exec(rest); take = m ? m[0].length : 1; }
@@ -263,8 +268,8 @@ function type(s, n, word = false) {
 }
 
 /** Enter: finish the open line, commit it, move the cursor down; scroll when the cursor passes two thirds down. */
-function enter(s) {
-  const src = srcLines(s), line = openLine(s), from = src[s.srcLine % src.length] ?? '';
+function enter(s, cfg) {
+  const src = srcLines(s, cfg), line = openLine(s), from = src[s.srcLine % src.length] ?? '';
   line.text = from; line.done = true; line.hot = 1;
   s.srcLine++;
   if (s.srcLine >= src.length) { s.srcLine = 0; s.buf.push({ text: '', hot: 0, done: true, edited: false }); } // the file wraps around with a blank line between
@@ -274,7 +279,7 @@ function enter(s) {
 }
 
 /** A snare: go back to a visible committed line and retune a number, or comment the line out. */
-function backEdit(s, strength = 1) {
+function backEdit(s, cfg, strength = 1) {
   const lo = Math.max(0, Math.floor(s.top)), hi = s.buf.length - 2;
   if (hi < lo) return;
   const numbered = [], out = []; // lines with a number to retune; lines this world commented out, to put back
@@ -291,24 +296,30 @@ function backEdit(s, strength = 1) {
     line.text = line.text.slice(0, m.index) + now + line.text.slice(m.index + was.length);
     s.edit = { line: i, col: m.index + now.length };
   } else {
-    const ext = fileAt(s)[1], pre = COMMENT[ext];
+    const ext = fileAt(s, cfg)[1], pre = COMMENT[ext];
     line.text = line.text.startsWith(pre.trim()) ? line.text.slice(pre.length) : line.text.replace(/^(\s*)/, `$1${pre}`);
     s.edit = { line: i, col: line.text.length };
   }
   line.hot = 1; line.edited = true;
-  s.log.push(LOG[Math.floor(rand(s) * LOG.length)].replace(/%n/g, () => String(Math.floor(rand(s) * 10 ** Math.ceil(rand(s) * 3)))));
+  s.log.push(cfg.log[Math.floor(rand(s) * cfg.log.length)].replace(/%n/g, () => String(Math.floor(rand(s) * 10 ** Math.ceil(rand(s) * 3)))));
   if (s.log.length > 40) s.log.shift();
 }
 
-/** Open a popup of `kind` if none is open and the energy allows another; refresh its life if one is. */
-function popup(s, kind, bars = 6) {
+/** Open a popup of `kind` if none is open and the energy allows another (the logo is not counted, and always opens;
+ * `evict` closes the oldest other window to make room); refresh its life if one is. */
+function popup(s, kind, bars = 6, size = null, evict = false) {
   const have = s.popups.find((p) => p.kind === kind);
   const life = bars / s.cps;
   if (have) { have.life = Math.max(have.life, life); return have; }
   const max = Math.round(lerp(1, 4, s.energy));
-  if (s.popups.length >= max) return null;
-  const p = { kind, x: 0.38 + rand(s) * 0.36, y: 0.08 + rand(s) * 0.55, w: kind === 'cells' ? 0.36 : 0.42, h: kind === 'log' ? 0.3 : 0.24, life, age: 0, hot: 1 };
-  s.popups.push(p);
+  if (kind !== 'logo' && s.popups.filter((q) => q.kind !== 'logo').length >= max) {
+    if (!evict) return null;
+    s.popups.splice(s.popups.findIndex((q) => q.kind !== 'logo'), 1);
+  }
+  const big = kind === 'logo', p = { kind, x: big ? 0.3 + rand(s) * 0.2 : 0.38 + rand(s) * 0.36, y: big ? 0.1 + rand(s) * 0.3 : 0.08 + rand(s) * 0.55, w: kind === 'cells' ? 0.36 : kind === 'logo' ? 0.58 : 0.42, h: kind === 'log' ? 0.3 : kind === 'logo' ? 0.58 : 0.24, life, age: 0, hot: 1 };
+  if (size) [p.w, p.h] = size;
+  const logo = s.popups.findIndex((q) => q.kind === 'logo');
+  if (logo < 0) s.popups.push(p); else s.popups.splice(logo, 0, p); // under the logo: only a raise (below) puts a window over it
   return p;
 }
 
@@ -324,8 +335,26 @@ function lifeStep(s) {
   s.cells = next;
 }
 
-export default {
-  name: 'coder',
+/** The logo window: open (or keep open), brought to the front, and turn this bar; windows opened later may cover it. */
+function logoSpin(s, clock) { const p = popup(s, 'logo', 8); s.popups = [...s.popups.filter((q) => q !== p), p]; s.logo.bar = clock.bar; s.logo.section = clock.section; }
+
+/** Some bars another open window takes focus, over the logo (a fifth of the bars the logo is open, until its next turn brings it back up). */
+function raise(s) {
+  const others = s.popups.filter((p) => p.kind !== 'logo');
+  if (!others.length || !s.popups.some((p) => p.kind === 'logo') || rand(s) > 0.2) return;
+  const p = others[Math.floor(rand(s) * others.length)];
+  s.popups = [...s.popups.filter((q) => q !== p), p];
+}
+
+/** The logo's angle: a turn through its bar, a quarter (a beat's share) on each beat, snapped in the beat's first half and held. */
+const logoAngle = (s, clock) => {
+  if (clock.bar !== s.logo.bar || clock.section !== s.logo.section) return 0;
+  const p = Math.min(1, clock.beatPhase * 2), snap = p * p * (3 - 2 * p);
+  return (Math.PI * 2 * (clock.beat + snap)) / clock.beats;
+};
+
+export function coderWorld(cfg) { return {
+  name: cfg.name,
 
   init(score, rng, size) {
     const p = score.palette, pal = paletteOf(score, rng);
@@ -338,15 +367,15 @@ export default {
       t: 0, flash: 0, glow: 0, nudge: 0, blink: 0, energy: 0.5, dark: 0, riserAcc: 0,
       popups: [], log: [], hits: [0], scope: { amp: 0, note: 40, phase: 0 },
       cw: 24, ch: 14, cells: [], beat: -1, bar: -1,
-      section: null,
+      section: null, logo: { a: 0, bar: -1, section: null },
     };
     seed(s, rng);
-    const idx = FILES.map((_, i) => i);
+    const idx = cfg.files.map((_, i) => i);
     for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rand(s) * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
     s.order = idx;
     s.cells = Array.from({ length: s.cw * s.ch }, () => (rand(s) < 0.3 ? 1 : 0));
     const first = score.sections[0]?.name ?? 'main';
-    s.tabs.push(`${first}.${fileAt(s)[1]}`);
+    s.tabs.push(`${first}.${fileAt(s, cfg)[1]}`);
     return s;
   },
 
@@ -359,30 +388,37 @@ export default {
     if (clock.boundary || (s.section !== null && s.section !== clock.section && clock.section !== null)) {
       // save and open the next file as a new tab
       // the buffer stays, so the old file scrolls off the top under the new one rather than the screen going blank
-      if (s.buf.length) { if (!s.buf[s.buf.length - 1].done) enter(s); s.buf.push({ text: '', hot: 0, done: true, edited: false }); }
+      if (s.buf.length) { if (!s.buf[s.buf.length - 1].done) enter(s, cfg); s.buf.push({ text: '', hot: 0, done: true, edited: false }); }
       s.file++; s.srcLine = 0; s.edit = null;
-      s.tabs.push(`${clock.section ?? 'main'}.${fileAt(s)[1]}`); s.tab = s.tabs.length - 1;
+      s.tabs.push(`${clock.section ?? 'main'}.${fileAt(s, cfg)[1]}`); s.tab = s.tabs.length - 1;
       if (s.tabs.length > 6) { s.tabs.shift(); s.tab--; }
       s.log.push(`saved ${s.tabs[s.tab]}`);
+      if (cfg.logo) logoSpin(s, clock);
     }
     s.section = clock.section;
     if (clock.beat !== s.beat) { s.beat = clock.beat; if (s.popups.some((p) => p.kind === 'cells')) lifeStep(s); }
-    if (clock.bar !== s.bar) { s.bar = clock.bar; s.hits.push(0); }
+    if (clock.bar !== s.bar) { s.bar = clock.bar; s.hits.push(0); if (cfg.logoEvery && clock.bar % cfg.logoEvery === 0) logoSpin(s, clock); else if (cfg.logo) raise(s);
+      if (cfg.extras && rand(s) < 0.35) { // now and then one of the sibling's own windows, for a few bars
+        const kinds = Object.keys(cfg.extras), k = kinds[Math.floor(rand(s) * kinds.length)];
+        const p = popup(s, k, 3 + Math.floor(rand(s) * 4), cfg.extras[k].size, true);
+        if (p && p.seed == null) p.seed = Math.floor(rand(s) * 1e6);
+      }
+    }
     // the riser: the operator going back up the file, retuning faster and faster toward the drop
     if (clock.riser > 0 && clock.riserBars > 0) {
       s.riserAcc += dt * lerp(1.5, 10, 1 - clock.riser / clock.riserBars);
-      while (s.riserAcc > 1) { s.riserAcc -= 1; backEdit(s, 2); }
+      while (s.riserAcc > 1) { s.riserAcc -= 1; backEdit(s, cfg, 2); }
     } else s.riserAcc = 0;
     for (const e of events) {
       const slot = SLOT_OF(s, e), v = clamp(e.gain * e.velocity, 0, 1.5);
-      if (e.role === 'impact') { backEdit(s); popup(s, 'log'); s.nudge = Math.max(s.nudge, 0.5); continue; }
+      if (e.role === 'impact') { backEdit(s, cfg); popup(s, 'log'); s.nudge = Math.max(s.nudge, 0.5); continue; }
       if (slot === 'ground') { s.scope.amp = Math.min(1.5, s.scope.amp + v); s.scope.note = e.note ?? s.scope.note; popup(s, 'scope'); s.hits[s.hits.length - 1]++; continue; }
       if (slot === 'field') { popup(s, 'cells', 12); for (let i = 0; i < 6; i++) s.cells[Math.floor(rand(s) * s.cells.length)] = 1; continue; }
-      if (slot === 'line' || slot === 'counter') { type(s, 1, true); s.hits[s.hits.length - 1]++; continue; }
+      if (slot === 'line' || slot === 'counter') { type(s, cfg, 1, true); s.hits[s.hits.length - 1]++; continue; }
       if (slot === 'transition') { s.nudge = 1.5; s.flash = 1; continue; }
-      if (e.role === 'grain' || e.role === 'hit' || slot === 'grain') { type(s, 1 + Math.round(v * 2)); s.hits[s.hits.length - 1]++; continue; }
+      if (e.role === 'grain' || e.role === 'hit' || slot === 'grain') { type(s, cfg, 1 + Math.round(v * 2)); s.hits[s.hits.length - 1]++; continue; }
       // a kick, a sample, an impulse with no voice: Enter
-      enter(s); s.hits[s.hits.length - 1]++; popup(s, 'pop', 8);
+      enter(s, cfg); s.hits[s.hits.length - 1]++; popup(s, 'pop', 8);
     }
     if (s.hits.length > 24) s.hits.shift();
     for (const l of s.buf) l.hot = decay(l.hot, 3, dt);
@@ -390,6 +426,7 @@ export default {
     s.scope.phase += dt * s.cps * 4 * Math.PI;
     for (const p of s.popups) { p.age += dt; p.life -= dt; p.hot = decay(p.hot, 6, dt); }
     s.popups = s.popups.filter((p) => p.life > -0.5);
+    if (cfg.logo) s.logo.a = logoAngle(s, clock);
   },
 
   draw(s, ctx, w, h) {
@@ -468,7 +505,7 @@ export default {
       ctx.fillStyle = hsla(pal.hue, pal.sat, 26 + p.hot * 30); ctx.fillRect(px, py, pw, th);
       ctx.strokeStyle = dim(30); ctx.lineWidth = Math.max(1, h / 900); ctx.strokeRect(px, py, pw, ph);
       ctx.fillStyle = dim(88); ctx.font = mono(tfs * 0.9);
-      ctx.fillText({ log: 'universe.log', scope: 'bass carrier', pop: 'population', cells: 'cells' }[p.kind], px + cw, py + (th - tfs * 0.9) / 2);
+      ctx.fillText(cfg.titles[p.kind], px + cw, py + (th - tfs * 0.9) / 2);
       ctx.save(); ctx.beginPath(); ctx.rect(px, py + th, pw, ph - th); ctx.clip();
       const ix = px + cw, iy = py + th + lh * 0.3, iw = pw - cw * 2, ih = ph - th - lh * 0.6;
       if (p.kind === 'log') {
@@ -487,11 +524,18 @@ export default {
         const cs = Math.min(iw / s.cw, ih / s.ch);
         ctx.fillStyle = hsla(pal.field, pal.sat, 60);
         for (let y = 0; y < s.ch; y++) for (let x = 0; x < s.cw; x++) if (s.cells[y * s.cw + x]) ctx.fillRect(ix + x * cs, iy + y * cs, cs * 0.85, cs * 0.85);
-      }
+      } else if (p.kind === 'logo') {
+        const rows = cfg.logo(s.logo.a), gh = Math.min(ih / rows.length, iw / (rows[0].length * 0.6)); // monospace: a cell is ~.6 of its font size wide
+        const ox = ix + (iw - rows[0].length * 0.6 * gh) / 2, oy = iy + (ih - rows.length * gh) / 2; // centred in the square
+        ctx.font = mono(gh); ctx.fillStyle = hsla(cfg.logoHue ?? pal.line, 85, 66);
+        rows.forEach((row, j) => ctx.fillText(row, ox, oy + j * gh));
+      } else if (cfg.extras?.[p.kind]) cfg.extras[p.kind].draw(ctx, { x: ix, y: iy, w: iw, h: ih }, s, p, mono);
       ctx.restore();
       ctx.globalAlpha = 1;
     }
     if (s.dark > 0.02) { ctx.fillStyle = `rgba(0 0 0 / ${s.dark * 0.35})`; ctx.fillRect(0, 0, w, h); }
     ctx.restore();
   },
-};
+}; }
+
+export default coderWorld({ name: 'coder', files: FILES, log: LOG, titles: { log: 'universe.log', scope: 'bass carrier', pop: 'population', cells: 'cells' } });
