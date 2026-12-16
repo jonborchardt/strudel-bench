@@ -142,16 +142,11 @@ song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'r
     raw3:   { level: 1.8, position: -.2, pattern: read(16, LAB(N), 'neight@3 nmillion@6:8 nvideo@9:8 nlanguage@10:8 ndata@13 neverything@15:2') },
   }),
   section('drop3', 32, { role: 'climax', progression: 'i iv v VI',
-    drums:  { template: DROP, brightness: .65, articulation: .65, weight: .75, level: .38 },
-    drums2: { template: { bd: 'x...x...x..xx...' }, sounds: { bd: 'RolandTR909_bd' }, brightness: .3, weight: .8, articulation: .6, level: .22 },
+    drums:  { template: DROP, brightness: .65, articulation: .75, weight: .65, level: .38 },
     bass:   { ...BASS, notes: '0 ~ 0 3', weight: .85, brightness: .55 },
     // the strings dark and left, the pulse right: they share the mids, so they share the room by side
     pad:    { sound: 'gm_tremolo_strings', width: .5, position: -.3, brightness: .3, register: .4, space: .6, level: .45 },
     melody: { sound: 'gm_fx_sci_fi', phrase: 4, notes: HOOK, register: .6, width: .25, weight: .3, articulation: .5, brightness: .45, level: 1.875 },
-    // the counter-line, bells, in the gaps the lead leaves
-    melody2: { sound: 'gm_tubular_bells', phrase: 2, notes: '~ ~ 4 ~ ~ ~ ~ 6 ~ ~ 5 ~ ~ ~ 2 ~', follow: true, register: .6, level: 2, position: .35 },
-    // the pulse stays under the speech band (no duck here: drop3 is at the audio thread's limit)
-    raw:    { level: .3, position: .3, pattern: PULSE.lpf(sine.range(400, 1400).slow(4)).lpq(6) },
     raw2:   { level: 2, position: -.3, pattern: METAL },
     fx:     { impact: true, level: .6, position: .25 },
     // every voice: the questions and the verbs on the hook, the nouns traded between two readers, the questions again
