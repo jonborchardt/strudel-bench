@@ -57,6 +57,7 @@ const N = (x) => x.hpf(70);
 const T = (x) => x.hpf(140);
 const Q = (x) => x.hpf(220).lpf(7500);
 const H = (x) => x.crush(7).hpf(200).lpf(5200);
+const LAB = (fx) => (x) => fx(x).hpf(350).lpf(3400);      // a reader as if recorded in the lab: band-limited
 // read(n, reader, 'clip@bar clip@bar:step ...'): each clip once in an n-bar section, on sixteenth `step` of `bar` (0-based)
 const read = (n, fx, cues) => stack(...cues.trim().split(/\s+/).map((cue) => {
   const [k, at] = cue.split('@');
@@ -130,13 +131,13 @@ song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'r
     raw3:   { level: 1.3, pattern: read(32, N, 'nfromrec@23 nfromgeo@25 nfromreason@27 nfromobs@29') },
   }),
   section('breakdown', 16, { role: 'breakdown', progression: 'VI@4 III@4 VII@4 i@4',
-    pad:    { sound: 'gm_string_ensemble_1', width: .75, brightness: ramp(.3, .6), register: .4, space: .75, level: .9 },
-    // the hook, alone and slow, on the harp
-    melody: { sound: 'gm_orchestral_harp', phrase: 4, notes: HOOK, follow: true, register: .55, space: .7, level: .8, position: .25 },
+    // a readout, not a pitch: the strings held dark and flat, instruments blipping high, the facts as if recorded in the lab
+    pad:    { sound: 'gm_string_ensemble_1', width: .75, brightness: .25, register: .35, space: .6, level: .6 },
+    raw:    { level: .35, position: .35, pattern: note('d6 ~ ~ a5 ~ ~ ~ ~ f6 ~ ~ ~ d6 ~ ~ ~ ~ ~ c6 ~ ~ ~ a5 ~ ~ ~ ~ ~ ~ ~ ~ ~').slow(2).s('sine').release(.03) },
     fx:     { riser: 4, level: .6 },
-    // open science: two voices alternating, the gaps closing toward the drop
-    raw5:   { level: 1, position: .2, pattern: read(16, Q, 'qfour@0:8 qeleven@4 qimages@8:4 qgeometry@9:4 qweights@10 qcode@12 qmeasure@14 qbuild@15') },
-    raw3:   { level: 1, position: -.2, pattern: read(16, N, 'neight@2 nmillion@5:8 nvideo@8:12 nlanguage@9:12 ndata@11 nstudy@13:8 nchallenge@14:8') },
+    // open science: two voices alternating with space between them
+    raw5:   { level: 1, position: .2, pattern: read(16, LAB(Q), 'qfour@1 qeleven@5 qimages@9 qgeometry@10 qweights@12 qcode@14') },
+    raw3:   { level: 1, position: -.2, pattern: read(16, LAB(N), 'neight@3 nmillion@6:8 nvideo@9:8 nlanguage@10:8 ndata@13') },
   }),
   section('drop3', 32, { role: 'climax', progression: 'i VI III VII',
     drums:  { template: DROP, brightness: .65, articulation: .65, weight: .75, level: .55, variation: .7 },
