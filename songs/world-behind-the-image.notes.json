@@ -95,6 +95,22 @@
           "why": "a fourth hook, four bars written in D minor against the chords (no follow), register .35>.5, brightness up .1: the two-bar hooks that followed the chords moved every note at each chord change"
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "the hook notes sound random; the sound is too wide, make it thinner",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "notes: a motif hook (D D F G F twice, then reaching to A, then F E D), every note held to the next; the earlier lines were written with rests where holds were meant, so they played as sixteenth blips"
+        },
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "width .5>.25 weight .5>.3 register .5>.6 narrower and lighter, as asked"
+        }
+      ]
     }
   ]
 }
