@@ -730,34 +730,34 @@
   }
  },
  "qempty": {
-  "text": "represents empty space?",
+  "text": "represents empty space.",
   "voice": "en-US-BrianNeural",
   "params": {
    "rate": "+0%",
    "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">represents empty space?</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">represents empty space.</prosody></voice></speak>",
   "words": [
    {
     "text": "represents",
     "start": 0.0875,
-    "end": 0.725
+    "end": 0.775
    },
    {
     "text": "empty",
-    "start": 0.7875,
-    "end": 1.0375
+    "start": 0.8125,
+    "end": 1.1125
    },
    {
     "text": "space",
-    "start": 1.05,
-    "end": 1.625
+    "start": 1.125,
+    "end": 1.725
    }
   ],
-  "seconds": 1.9375,
+  "seconds": 2.0375,
   "chars": 23,
-  "wavSha256": "231c233afb99f0cf2966977263b401559ac378b711968e70a2ef8f4d92f75869",
-  "made": "2026-12-16T03:03:05.299Z",
+  "wavSha256": "235bc2a45df23b1abf092fa9f9286a093be8eafbdb8f4e49b16e04ff045859ca",
+  "made": "2026-12-16T03:15:54.953Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
