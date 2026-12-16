@@ -1,17 +1,20 @@
 // a world behind the image: cinematic drum and bass at 172 BPM with industrial techno under it, and a scientific documentary read over it.
 // intro -> verse1 (a breakbeat developing) -> drop1 -> verse2 (mechanical, busier) -> drop2 -> verse3 (darker, heavier)
 // -> breakdown (no drums) -> drop3 (everything) -> outro (the percussion stripped away). Times follow the brief: 16/32-bar blocks.
-const TWO = { bd: 'x.........x.....', sd: '....X.......X...' };                        // the two-step
-const DROP = { bd: 'x.........x..x..', sd: '....X..o.o..X..o', hh: 'xoxxxoxxxoxxxoxx', oh: '......x.......x.', rim: '..x..x....x..x.x' };
-// the industrial floor: an anvil and a brake drum, each cut to its strike
-const anvil = (p) => s(p).n(8).end(.22);
-const brake = (p) => s(p).n(3).end(.25);
-const METAL = stack(anvil('~ ~ ~ ~ ~ ~ ~ ~ ~ ~ anvil ~ ~ ~ ~ ~').gain(.9), brake('~ ~ brakedrum ~ ~ ~ brakedrum ~ ~ ~ ~ ~ ~ brakedrum ~ brakedrum').gain(.7));
-// a pulse of sixteenths, the machine under the second verse
-const PULSE = note('d2 d3 d2 f2 d2 d3 c3 d2 d2 d3 a2 d2 f2 d3 d2 a2').s('square').release(.04).hpf(180);
-// the hook: driven square stabs over two bars, answered on the second
+const TWO = { bd: 'x.........x.x...', sd: '....X.......X..o' };                        // the two-step, its kick pushed
+const DROP = { bd: 'x.........x.x..x', sd: '....X..o..o.X...', hh: 'xxoxxoxxoxxoxxox', oh: '.......x.....x..', rim: '..x..x...x...x.x' };
+// the industrial floor: clanks of noise through a narrow resonant band, and a taiko under the second half of the bar
+const METAL = stack(
+  s('~ ~ ~ white ~ ~ white ~ ~ ~ ~ ~ white ~ ~ white').bpf(2600).bpq(14).decay(.06).sustain(0).gain(.8),
+  note('~ ~ ~ ~ ~ ~ ~ ~ ~ ~ d2 ~ ~ ~ ~ ~').s('gm_taiko_drum').gain(.9));
+// a pulse of sixteenths, the machine under the second verse: three notes cycling against the bar's four beats
+const PULSE = note('d3 a2 f3 d3 a2 f3 d3 a2 f3 d3 a2 f3 d3 a2 f3 c3').s('square').release(.04).hpf(180);
+// the hook: square stabs over two bars, answered on the second
 const HOOK = '0 ~ ~ 0 ~ ~ 3 ~ 2 ~ ~ 2 ~ ~ 0 ~ 0 ~ ~ 0 ~ ~ 5 ~ 4@3 ~ 3 2 ~ ~';
-const REESE = { patch: 'reese', density: .75, sub: .4, duck: 'drums', duckDepth: .35, duckAttack: .15 };
+// the bass: two detuned squares through a lightly driven ladder, a clean sub under it
+const BASS = { sound: 'square', patch: { unison: 2, detune: .4, ftype: 'ladder', drive: .5, lpq: .3 }, density: .75, sub: .4, duck: 'drums', duckDepth: .35, duckAttack: .15 };
+// the lead: a square through a hot ladder whose filter snaps shut after each stab
+const LEAD = { sound: 'square', patch: { ftype: 'ladder', drive: 1, lpq: .45, lpenv: 2, lpdecay: .18 } };
 // The voice: 101 lines in samples/user/world-behind-the-image-speech (npm run say, --cps .71667), each a raw hit at the
 // pitch it was spoken. Four readers, by the first letter of the clip: n the narrator (en-GB Ryan: deep,
 // calm), t the technician (en-GB Sonia: precise, rhythmic), q the clinician (en-US Brian: questions and facts), h the
@@ -67,36 +70,36 @@ const read = (n, fx, cues) => stack(...cues.trim().split(/\s+/).map((cue) => {
 }));
 const QUESTIONS = 'hwhere@0 hfar@2 hway@4 hnext@6 hpoint@8 hdepth@9 hdirection@10 hperception@11 hbeyond@12 hinto@14 hmolmo@15';
 song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'rooms', 'world-behind-the-image-speech'],
-  room: { ir: 'hall', size: 3.2, damping: 4500 }, visual: { world: 'coder', composition: 'single' } }, [
-  section('intro', 16, { role: 'establish', progression: 'i@4 VI@4 III@4 VII@4',
-    pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: ramp(.2, .4), register: .35, space: .7, level: .8 },
+  room: { ir: 'hall', size: 3.2, damping: 4500 }, visual: { world: 'coder2', composition: 'single' } }, [
+  section('intro', 16, { role: 'establish', progression: 'i@8 iv@4 v@4',
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: ramp(.2, .4), register: .35, space: .7, level: .8 },
     // the pulse emerging: a filtered root in eighths, opening over the section; then one deep kick a bar
     raw:    { level: .5, pattern: note('d2*8').s('sine').release(.1).lpf(saw.range(120, 900).slow(16)).gain(saw.range(.2, 1).slow(16)) },
-    drums:  { template: { bd: 'x...............|x.........x.....' }, enter: 8, brightness: .2, weight: .7, level: .4 },
+    drums:  { template: { bd: 'x...............|x........x...x..' }, enter: 8, brightness: .2, weight: .7, level: .4 },
     // one voice: the narrator, a line every two bars, the name landing on the last bar
     raw3:   { level: 1, pattern: read(16, N, 'npicture@1 ncame@3 nsurface@5 nobject@7 npoint@9 npersp@11 nrecog@12:8 nmolmo@15:4') },
   }),
-  section('verse1', 32, { role: 'develop', progression: 'i@4 VI@4 III@4 VII@4',
-    drums:  { template: { ...TWO, hh: 'x.x.x.x.x.x.x.x.' }, brightness: .45, articulation: .65, level: .45, variation: .45 },
-    bass:   { ...REESE, density: .4, notes: '0 ~', weight: .7, brightness: .3, enter: 16 },
-    pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .35, register: .35, space: .65, level: .7 },
+  section('verse1', 32, { role: 'develop', progression: 'i@4 v@4 VI@4 iv@4',
+    drums:  { template: { ...TWO, hh: 'x..xx.x.x..xx.x.' }, brightness: .45, articulation: .65, level: .45, variation: .45 },
+    bass:   { ...BASS, density: .4, notes: '0 ~', weight: .7, brightness: .3, enter: 16 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .35, register: .35, space: .65, level: .7 },
     // the technician asks and lists on the bar; the clinician's questions answer
     raw4:   { level: 1.4, position: -.15, pattern: read(32, T, 'troom@1 ttell@2 twindow@3 tchair@5 tfind@17 tfollow@18 tseparate@19 tlocate@21 tnotwhat@23 tnotwhere@24 tgeometry@25 teverything@26') },
     raw5:   { level: 1, position: .15, pattern: read(32, Q, 'qfar@7 qface@9 qmuch@11 qempty@12:4') },
   }),
-  section('drop1', 16, { role: 'climax', progression: 'i VI III VII',
+  section('drop1', 16, { role: 'climax', progression: 'i iv v VI',
     drums:  { template: DROP, brightness: .55, articulation: .65, weight: .65, level: .5 },
-    bass:   { ...REESE, notes: '0 ~ 0 3', weight: .75, brightness: .45 },
-    pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .45, register: .4, space: .6, level: .6 },
-    melody: { sound: 'square', patch: 'driven', phrase: 2, notes: HOOK, follow: true, register: .35, articulation: .7, brightness: .3, level: 1.5 },
+    bass:   { ...BASS, notes: '0 ~ 0 3', weight: .75, brightness: .45 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .45, register: .4, space: .6, level: .6 },
+    melody: { ...LEAD, phrase: 2, notes: HOOK, follow: true, register: .35, articulation: .7, brightness: .3, level: 1.5 },
     fx:     { impact: true, level: .5 },
     // the chorus: short words with space between them
     raw6:   { level: 1.3, pattern: read(16, H, QUESTIONS) },
   }),
-  section('verse2', 32, { role: 'develop', progression: 'i@4 VI@4 III@4 VII@4',
-    drums:  { template: { ...TWO, hh: 'xoxoxoxoxoxoxoxo', rim: '..x...x...x..x..' }, brightness: .5, articulation: .7, level: .45, variation: .55 },
-    bass:   { ...REESE, notes: '0 ~ ~ 0', weight: .7, brightness: .35 },
-    pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .35, register: .35, space: .65, level: .55 },
+  section('verse2', 32, { role: 'develop', progression: 'i@4 v@4 VI@4 iv@4',
+    drums:  { template: { ...TWO, hh: 'xoo.xoo.xoo.xoxo', rim: '...x...x..x...x.' }, brightness: .5, articulation: .7, level: .45, variation: .55 },
+    bass:   { ...BASS, notes: '0 ~ ~ 0', weight: .7, brightness: .35 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .35, register: .35, space: .65, level: .55 },
     // mechanical: the sixteenth pulse, its filter breathing every four bars, and the metal joining at bar 9
     // it steps back under the technician, so her words stay on top of the machine
     raw:    { level: .3, position: .3, duck: 'raw4', duckDepth: .7, duckAttack: .1, pattern: PULSE.lpf(sine.range(300, 1400).slow(4)).lpq(8) },
@@ -106,22 +109,22 @@ song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'r
     raw5:   { level: 1, position: .15, pattern: read(32, Q, 'qhorizontal@9 qvertical@10 qmeters@11 qposition@12') },
     raw3:   { level: 1, pattern: read(32, N, 'nwall@23 nvisible@27 nconcealed@28') },
   }),
-  section('drop2', 16, { role: 'climax', progression: 'i VI III VII',
+  section('drop2', 16, { role: 'climax', progression: 'i iv v VI',
     drums:  { template: DROP, brightness: .6, articulation: .65, weight: .7, level: .5 },
-    bass:   { ...REESE, notes: '0 ~ 0 3', weight: .8, brightness: .5 },
-    pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .45, register: .4, space: .6, level: .6 },
-    melody: { sound: 'square', patch: 'driven', phrase: 2, notes: HOOK, follow: true, register: .35, articulation: .7, brightness: .32, level: 1.5 },
+    bass:   { ...BASS, notes: '0 ~ 0 3', weight: .8, brightness: .5 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .45, register: .4, space: .6, level: .6 },
+    melody: { ...LEAD, phrase: 2, notes: HOOK, follow: true, register: .35, articulation: .7, brightness: .32, level: 1.5 },
     raw2:   { level: .8, position: -.3, pattern: METAL },
     fx:     { impact: true, level: .5 },
     raw6:   { level: 1.3, pattern: read(16, H, QUESTIONS) },
   }),
   section('verse3', 32, { role: 'develop', progression: 'i@4 iv@4 VI@4 V@4',
-    drums:  { template: { ...TWO, bd: 'x.........x..x..', hh: 'x.x.x.x.x.x.x.x.', rim: '..x.......x.....' }, brightness: .4, articulation: .7, weight: .7, level: .45 },
-    // industrial techno under the break: a 909 kick on every beat, low and dark
-    drums2: { template: { bd: 'x...x...x...x...' }, sounds: { bd: 'RolandTR909_bd' }, brightness: .25, weight: .8, articulation: .6, level: .3, enter: 8 },
-    bass:   { ...REESE, notes: '0 ~ 0 ~', weight: .8, brightness: .3 },
+    drums:  { template: { ...TWO, bd: 'x.........x.x..x', hh: 'x...x.x.x...x.xx', rim: '.......x..x.....' }, brightness: .4, articulation: .7, weight: .7, level: .45 },
+    // industrial techno under the break: a 909 kick on the beat with a stutter before the fourth, low and dark
+    drums2: { template: { bd: 'x...x...x..xx...' }, sounds: { bd: 'RolandTR909_bd' }, brightness: .25, weight: .8, articulation: .6, level: .3, enter: 8 },
+    bass:   { ...BASS, notes: '0 ~ 0 ~', weight: .8, brightness: .3 },
     // the strings and the pulse drier and lower here, out of the voices' way
-    pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .3, register: .3, space: .45, level: .35 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .3, register: .3, space: .45, level: .35 },
     raw:    { level: .25, position: .3, duck: 'raw4', duckDepth: .7, duckAttack: .1, pattern: PULSE.lpf(sine.range(200, 900).slow(8)).lpq(6) },
     raw2:   { level: .8, position: -.3, pattern: METAL },
     fx:     { riser: 4, level: .5 },
@@ -132,34 +135,35 @@ song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'r
   }),
   section('breakdown', 16, { role: 'breakdown', progression: 'VI@4 III@4 VII@4 i@4',
     // a readout, not a pitch: the strings held dark and flat, instruments blipping high, the facts as if recorded in the lab
-    pad:    { sound: 'gm_string_ensemble_1', width: .75, brightness: .25, register: .35, space: .6, level: .6 },
+    pad:    { sound: 'gm_tremolo_strings', width: .75, brightness: .25, register: .35, space: .6, level: .6 },
     raw:    { level: .35, position: .35, pattern: note('d6 ~ ~ a5 ~ ~ ~ ~ f6 ~ ~ ~ d6 ~ ~ ~ ~ ~ c6 ~ ~ ~ a5 ~ ~ ~ ~ ~ ~ ~ ~ ~').slow(2).s('sine').release(.03) },
     fx:     { riser: 4, level: .6 },
     // open science: two voices alternating with space between them
     raw5:   { level: 1, position: .2, pattern: read(16, LAB(Q), 'qfour@1 qeleven@5 qimages@9 qgeometry@10 qweights@12 qcode@14') },
     raw3:   { level: 1, position: -.2, pattern: read(16, LAB(N), 'neight@3 nmillion@6:8 nvideo@9:8 nlanguage@10:8 ndata@13 neverything@15:2') },
   }),
-  section('drop3', 32, { role: 'climax', progression: 'i VI III VII',
+  section('drop3', 32, { role: 'climax', progression: 'i iv v VI',
     drums:  { template: DROP, brightness: .65, articulation: .65, weight: .75, level: .55, variation: .7 },
-    drums2: { template: { bd: 'x...x...x...x...' }, sounds: { bd: 'RolandTR909_bd' }, brightness: .3, weight: .8, articulation: .6, level: .3 },
-    bass:   { ...REESE, notes: '0 ~ 0 3', weight: .85, brightness: .55 },
-    pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .5, register: .4, space: .6, level: .6 },
-    melody: { sound: 'square', patch: 'driven', phrase: 2, notes: HOOK, follow: true, register: .35, articulation: .7, brightness: .35, level: 1.5 },
-    // the counter-line, high, in the gaps the brass leaves
-    melody2: { sound: 'gm_celesta', phrase: 2, notes: '~ 7 ~ ~ 5 ~ ~ ~ ~ 4 ~ ~ 2 ~ ~ ~', follow: true, register: .8, level: .7, position: .35 },
-    raw:    { level: .35, position: .3, pattern: PULSE.lpf(sine.range(400, 3000).slow(4)).lpq(10) },
+    drums2: { template: { bd: 'x...x...x..xx...' }, sounds: { bd: 'RolandTR909_bd' }, brightness: .3, weight: .8, articulation: .6, level: .3 },
+    bass:   { ...BASS, notes: '0 ~ 0 3', weight: .85, brightness: .55 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: .5, register: .4, space: .6, level: .6 },
+    melody: { ...LEAD, phrase: 2, notes: HOOK, follow: true, register: .35, articulation: .7, brightness: .35, level: 1.5, duck: 'raw4', duckDepth: .5, duckAttack: .1 },
+    // the counter-line, bells, in the gaps the lead leaves
+    melody2: { sound: 'gm_tubular_bells', phrase: 2, notes: '~ ~ 4 ~ ~ ~ ~ 6 ~ ~ 5 ~ ~ ~ 2 ~', follow: true, register: .8, level: .7, position: .35 },
+    // the lead and the pulse step back under the technician; the pulse stays out of the speech band
+    raw:    { level: .3, position: .3, duck: 'raw4', duckDepth: .7, duckAttack: .1, pattern: PULSE.lpf(sine.range(400, 1400).slow(4)).lpq(6) },
     raw2:   { level: .8, position: -.3, pattern: METAL },
     fx:     { impact: true, level: .6 },
     // every voice: the questions and the verbs on the hook, the nouns traded between two readers, the questions again
     // overlapped by the narrator, then the name once
     raw6:   { level: 1.3, pattern: read(32, H, 'hwhere@0 hfar@2 hway@4 hnext@6 hlocate@8 hsegment@9 hmeasure@10 htrack@11 hwhere@16 hfar@17 hway@18 hnext@19 hbeyondrec@20 hbeyonddesc@22 hthree@24 hmolmo@28') },
-    raw4:   { level: 1.4, position: -.2, pattern: read(32, T, 'tapoint@12 tavolume@13 tanotherp@17:8') },
-    raw5:   { level: 1, position: .2, pattern: read(32, Q, 'qamask@12:8 qapath@13:8 qsameworld@18:8') },
+    raw4:   { level: 2, position: -.2, pattern: read(32, T, 'tapoint@12 tavolume@13 tanotherp@17:8') },
+    raw5:   { level: 1.6, position: .2, pattern: read(32, Q, 'qamask@12:8 qapath@13:8 qsameworld@18:8') },
     raw3:   { level: 1, pattern: read(32, N, 'noneobject@16:8') },
   }),
-  section('outro', 16, { role: 'release', progression: 'i@4 VI@4 III@4 i@4',
-    drums:  { template: { bd: 'x.........x.....', hh: 'x.x.x.x.x.x.x.x.' }, exit: 8, brightness: .3, weight: .7, level: .4 },
-    pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: ramp(.4, .2), register: .35, space: .7, level: .8 },
+  section('outro', 16, { role: 'release', progression: 'i@8 iv@4 i@4',
+    drums:  { template: { bd: 'x.........x.x...', hh: 'x...x.x.x...x.x.' }, exit: 8, brightness: .3, weight: .7, level: .4 },
+    pad:    { sound: 'gm_tremolo_strings', width: .7, brightness: ramp(.4, .2), register: .35, space: .7, level: .8 },
     raw:    { level: .4, exit: 12, pattern: note('d2*8').s('sine').release(.1).lpf(saw.range(900, 120).slow(16)) },
     // the narrator again, the opening lines closing the circle
     raw3:   { level: 1, pattern: read(16, N, 'nmore@1 ndistance@4 nstructure@5:8 nperspective@7 npossibility@8:8 npicture@11 ncame@12:8 nmolmo@14 nai2@15') },
