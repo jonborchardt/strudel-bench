@@ -1382,34 +1382,34 @@
   }
  },
  "hinto": {
-  "text": "Into the [120ms] scene.",
+  "text": "Into the image.",
   "voice": "en-US-GuyNeural",
   "params": {
    "rate": "+0%",
    "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Into the <break time=\"120ms\"/> scene.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-GuyNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Into the image.</prosody></voice></speak>",
   "words": [
    {
     "text": "Into",
     "start": 0.05,
-    "end": 0.5625
+    "end": 0.425
    },
    {
     "text": "the",
-    "start": 0.5875,
-    "end": 0.9375
+    "start": 0.45,
+    "end": 0.5625
    },
    {
-    "text": "scene",
-    "start": 1.07,
-    "end": 1.6075
+    "text": "image",
+    "start": 0.575,
+    "end": 1.1125
    }
   ],
-  "seconds": 2.4075,
-  "chars": 23,
-  "wavSha256": "cb22cfc4e8613c182faa0ded2754d16d690f596eab3d9293a4280c365b3c6ec8",
-  "made": "2026-12-16T03:55:39.897Z",
+  "seconds": 1.9375,
+  "chars": 15,
+  "wavSha256": "0799e41c5f8adeedd80745cec6cf471a374a968fa3fa36b48e1c37694656267e",
+  "made": "2026-12-16T04:27:27.708Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
