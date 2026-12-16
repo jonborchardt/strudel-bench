@@ -4110,39 +4110,161 @@
   }
  },
  "nai2": {
-  "text": "From A I 2.",
+  "text": "A I 2.",
   "voice": "en-GB-RyanNeural",
   "params": {
    "rate": "+0%",
    "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">From A I 2.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">A I 2.</prosody></voice></speak>",
   "words": [
    {
-    "text": "From",
-    "start": 0.05,
-    "end": 0.3625
-   },
-   {
     "text": "A",
-    "start": 0.375,
-    "end": 0.55
+    "start": 0.05,
+    "end": 0.275
    },
    {
     "text": "I",
-    "start": 0.5625,
-    "end": 0.725
+    "start": 0.2875,
+    "end": 0.4375
    },
    {
     "text": "2",
-    "start": 0.7375,
-    "end": 1.2
+    "start": 0.45,
+    "end": 0.8875
    }
   ],
-  "seconds": 2.0125,
-  "chars": 11,
-  "wavSha256": "4baff84b7df8d1d915f1769a71291b614577918d729a61154ba187a329093e0d",
-  "made": "2026-12-16T03:07:07.245Z",
+  "seconds": 1.82,
+  "chars": 6,
+  "wavSha256": "d8ffde37853c67267e3253d9a1f14b796564f8f5ddb1aeb2bae9790e586612cd",
+  "made": "2026-12-16T03:15:01.119Z",
+  "config": {
+   "cps": 0.71667,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "qlifted": {
+  "text": "What can be lifted?",
+  "voice": "en-US-BrianNeural",
+  "params": {
+   "rate": "+0%",
+   "pitch": "+0st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">What can be lifted?</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "What",
+    "start": 0.075,
+    "end": 0.2125
+   },
+   {
+    "text": "can",
+    "start": 0.225,
+    "end": 0.3875
+   },
+   {
+    "text": "be",
+    "start": 0.4,
+    "end": 0.5375
+   },
+   {
+    "text": "lifted",
+    "start": 0.55,
+    "end": 1.15
+   }
+  ],
+  "seconds": 1.82,
+  "chars": 19,
+  "wavSha256": "d78bd7535a69aea4a278d94782486a85da65b3155973993598ce6a7c5a20b87f",
+  "made": "2026-12-16T03:13:11.819Z",
+  "config": {
+   "cps": 0.71667,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "qpushed": {
+  "text": "What can be pushed?",
+  "voice": "en-US-BrianNeural",
+  "params": {
+   "rate": "+0%",
+   "pitch": "+0st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">What can be pushed?</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "What",
+    "start": 0.075,
+    "end": 0.225
+   },
+   {
+    "text": "can",
+    "start": 0.2375,
+    "end": 0.3875
+   },
+   {
+    "text": "be",
+    "start": 0.4,
+    "end": 0.5375
+   },
+   {
+    "text": "pushed",
+    "start": 0.55,
+    "end": 1.0875
+   }
+  ],
+  "seconds": 1.82,
+  "chars": 19,
+  "wavSha256": "e66055d250b3d0b3a23df34c999fc4d61676117eaf907e47cb97051de0a29440",
+  "made": "2026-12-16T03:13:13.421Z",
+  "config": {
+   "cps": 0.71667,
+   "bars": null,
+   "words": false,
+   "pad": {
+    "lead": 10,
+    "tail": 20
+   }
+  }
+ },
+ "neverything": {
+  "text": "Everything is open.",
+  "voice": "en-GB-RyanNeural",
+  "params": {
+   "rate": "+0%",
+   "pitch": "+0st"
+  },
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-GB\"><voice name=\"en-GB-RyanNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Everything is open.</prosody></voice></speak>",
+  "words": [
+   {
+    "text": "Everything",
+    "start": 0.05,
+    "end": 0.5625
+   },
+   {
+    "text": "is",
+    "start": 0.575,
+    "end": 0.6625
+   },
+   {
+    "text": "open",
+    "start": 0.675,
+    "end": 1.125
+   }
+  ],
+  "seconds": 1.9375,
+  "chars": 19,
+  "wavSha256": "3c8ebab058ffc7159c6ce5ab77f09010ff621dbf00eeccfcb59a51d527c5d682",
+  "made": "2026-12-16T03:14:08.901Z",
   "config": {
    "cps": 0.71667,
    "bars": null,

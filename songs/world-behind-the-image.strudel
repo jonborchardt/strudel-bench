@@ -35,14 +35,14 @@ const C = {
   tsame: [0.03434, 0.80357, 0.8], tanother: [0.03311, 0.83444, 0.73], nwall: [0.01102, 0.83196, 1.23],
   nvisible: [0.02747, 0.50824, 1.14], nconcealed: [0.02381, 0.61309, 1.12], thandle: [0.04808, 0.68681, 0.73],
   treach: [0.03434, 0.78297, 0.71], tgrip: [0.04121, 0.76236, 0.72], tturn: [0.04459, 0.84076, 0.68],
-  qmoved: [0.04121, 0.58379, 1.01], qopened: [0.04121, 0.6044, 1.24], qbegin: [0.04575, 0.8366, 1.22],
+  qmoved: [0.04121, 0.58379, 1.01], qopened: [0.04121, 0.6044, 1.24], qlifted: [0.04121, 0.63187, 1.1], qpushed: [0.04121, 0.59753, 1.35], qbegin: [0.04575, 0.8366, 1.22],
   qend: [0.04121, 0.57005, 1.24], tcontact: [0.02747, 0.76236, 0.79], tmotion: [0.04027, 0.83222, 1.16],
   tsequence: [0.04575, 0.8366, 1.11], ttrajectory: [0.03185, 0.84076, 1.1], nfromrec: [0.01914, 0.689, 1.1],
   nfromgeo: [0.0197, 0.6798, 1.15], nfromreason: [0.02222, 0.63889, 1.26], nfromobs: [0.01951, 0.68293, 1.3],
   qfour: [0.0473, 0.83108, 1.07], neight: [0.02139, 0.65241, 1.53], qeleven: [0.03356, 0.83222, 0.99],
   nmillion: [0.01282, 0.79167, 1], qimages: [0.02747, 0.36401, 1.22], nvideo: [0.02747, 0.35714, 1.43],
   qgeometry: [0.03434, 0.4533, 1.1], nlanguage: [0.02747, 0.43956, 1.1], qweights: [0.03434, 0.67308, 1.41],
-  ndata: [0.02516, 0.5912, 1.1], qcode: [0.02649, 0.83444, 1.17], nstudy: [0.02747, 0.4533, 1.19],
+  ndata: [0.02516, 0.5912, 1.1], neverything: [0.02581, 0.58064, 1.22], qcode: [0.02649, 0.83444, 1.17], nstudy: [0.02747, 0.4533, 1.19],
   qmeasure: [0.02747, 0.39835, 1.16], nchallenge: [0.02747, 0.4533, 1.12], qbuild: [0.04808, 0.54258, 1.26],
   hlocate: [0.02747, 0.4739, 1.74], hsegment: [0.02747, 0.50824, 1.66], hmeasure: [0.02747, 0.36401, 2],
   htrack: [0.02747, 0.3228, 1.95], tapoint: [0.04808, 0.42582, 1.08], qamask: [0.02747, 0.34341, 1.33],
@@ -50,7 +50,7 @@ const C = {
   tanotherp: [0.03434, 0.76236, 0.82], qsameworld: [0.03434, 0.54945, 1.24], hbeyondrec: [0.02339, 0.61403, 1.43],
   hbeyonddesc: [0.02381, 0.61309, 1.46], hthree: [0.02162, 0.64865, 1.76], nmore: [0.01209, 0.81571, 1.16],
   ndistance: [0.02667, 0.56667, 1.11], nstructure: [0.02703, 0.56081, 1.15], nperspective: [0.025, 0.59375, 1.1],
-  npossibility: [0.02439, 0.60366, 1.11], nai2: [0.02484, 0.59627, 1.27],
+  npossibility: [0.02439, 0.60366, 1.11], nai2: [0.02747, 0.48764, 1.33],
 };
 // how each reader is treated
 const N = (x) => x.hpf(70);
@@ -127,7 +127,7 @@ song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'r
     fx:     { riser: 4, level: .5 },
     // from perception to action: the requests, the questions, the list, then the narrator's four steps, two bars apart
     raw4:   { level: 2, position: -.15, pattern: read(32, T, 'thandle@1 treach@2 tgrip@3 tturn@4 tcontact@17 tmotion@18 tsequence@19 ttrajectory@20') },
-    raw5:   { level: 1.8, position: .15, pattern: read(32, Q, 'qmoved@7 qopened@8 qbegin@9 qend@10:8') },
+    raw5:   { level: 1.8, position: .15, pattern: read(32, Q, 'qmoved@7 qopened@8 qlifted@9 qpushed@10 qbegin@11 qend@12:8') },
     raw3:   { level: 1.8, pattern: read(32, N, 'nfromrec@23 nfromgeo@25 nfromreason@27 nfromobs@29') },
   }),
   section('breakdown', 16, { role: 'breakdown', progression: 'VI@4 III@4 VII@4 i@4',
@@ -137,7 +137,7 @@ song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'r
     fx:     { riser: 4, level: .6 },
     // open science: two voices alternating with space between them
     raw5:   { level: 1, position: .2, pattern: read(16, LAB(Q), 'qfour@1 qeleven@5 qimages@9 qgeometry@10 qweights@12 qcode@14') },
-    raw3:   { level: 1, position: -.2, pattern: read(16, LAB(N), 'neight@3 nmillion@6:8 nvideo@9:8 nlanguage@10:8 ndata@13') },
+    raw3:   { level: 1, position: -.2, pattern: read(16, LAB(N), 'neight@3 nmillion@6:8 nvideo@9:8 nlanguage@10:8 ndata@13 neverything@15:2') },
   }),
   section('drop3', 32, { role: 'climax', progression: 'i VI III VII',
     drums:  { template: DROP, brightness: .65, articulation: .65, weight: .75, level: .55, variation: .7 },
