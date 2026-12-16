@@ -1416,7 +1416,7 @@
    "words": false,
    "pad": {
     "lead": 10,
-    "tail": 20
+    "tail": 160
    }
   }
  },
@@ -1450,7 +1450,7 @@
    "words": false,
    "pad": {
     "lead": 10,
-    "tail": 20
+    "tail": 160
    }
   }
  },
