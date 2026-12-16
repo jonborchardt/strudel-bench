@@ -1,0 +1,7 @@
+// a world behind the image: cinematic drum and bass at 172 BPM with industrial techno under it, and a scientific documentary read over it.
+song({ bpm: 172, key: 'D:minor', seed: 3172 }, [
+  section('intro', 16, { role: 'establish', progression: 'i',
+    pad:  { patch: 'hollow', width: .7, brightness: .3, register: .35, space: .7, level: .8 },
+    bass: { sound: 'sine', density: .4, notes: '0 ~', weight: .7 },
+  }),
+])
