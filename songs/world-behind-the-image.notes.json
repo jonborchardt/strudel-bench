@@ -84,6 +84,17 @@
           "why": "notes, a third hook: the root struck three-three-two climbing to a held fifth, answered by the octave struck twice off the beat falling home; the second hook was not liked"
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "try another (hook)",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "a fourth hook, four bars written in D minor against the chords (no follow), register .35>.5, brightness up .1: the two-bar hooks that followed the chords moved every note at each chord change"
+        }
+      ]
     }
   ]
 }
