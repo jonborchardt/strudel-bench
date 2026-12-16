@@ -62,6 +62,17 @@
           "why": "position -.3 brightness .5>.3 the strings and the pulse share the mids, so they take opposite sides"
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "the melody in drop1 (and drop2) is worse than before; try a new melody, no copying",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "notes, new hook: a question (root, a leap to the fifth, climbing to a held sixth) and an answer (down from the octave to the root); the old hook landed badly on the new i iv v VI chords"
+        }
+      ]
     }
   ]
 }
