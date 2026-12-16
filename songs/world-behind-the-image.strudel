@@ -3,49 +3,81 @@
 // -> breakdown (no drums) -> drop3 (everything) -> outro (the percussion stripped away). Times follow the brief: 16/32-bar blocks.
 const TWO = { bd: 'x.........x.....', sd: '....X.......X...' };                        // the two-step
 const DROP = { bd: 'x.........x..x..', sd: '....X..o.o..X..o', hh: 'xoxxxoxxxoxxxoxx', oh: '......x.......x.', rim: '..x..x....x..x.x' };
-song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden'] }, [
+// the industrial floor: an anvil and a brake drum, each cut to its strike
+const anvil = (p) => s(p).n(8).end(.22);
+const brake = (p) => s(p).n(3).end(.25);
+const METAL = stack(anvil('~ ~ ~ ~ ~ ~ ~ ~ ~ ~ anvil ~ ~ ~ ~ ~').gain(.9), brake('~ ~ brakedrum ~ ~ ~ brakedrum ~ ~ ~ ~ ~ ~ brakedrum ~ brakedrum').gain(.7));
+// a pulse of sixteenths, the machine under the second verse
+const PULSE = note('d2 d3 d2 f2 d2 d3 c3 d2 d2 d3 a2 d2 f2 d3 d2 a2').s('square').release(.04).hpf(60);
+// the hook: brass stabs over two bars, answered on the second
+const HOOK = '0 ~ ~ 0 ~ ~ 3 ~ 2 ~ ~ 2 ~ ~ 0 ~ 0 ~ ~ 0 ~ ~ 5 ~ 4@3 ~ 3 2 ~ ~';
+const REESE = { patch: 'reese', density: .75, sub: .4, duck: 'drums', duckDepth: .35, duckAttack: .15 };
+song({ bpm: 172, key: 'D:minor', seed: 3172, kit: 'garden', packs: ['garden', 'rooms'], room: { ir: 'hall', size: 3.2, damping: 4500 } }, [
   section('intro', 16, { role: 'establish', progression: 'i@4 VI@4 III@4 VII@4',
     pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: ramp(.2, .4), register: .35, space: .7, level: .8 },
-    // the pulse emerging: one deep kick a bar, then two
+    // the pulse emerging: a filtered root in eighths, opening over the section; then one deep kick a bar
+    raw:    { level: .5, pattern: note('d2*8').s('sine').release(.1).lpf(saw.range(120, 900).slow(16)).gain(saw.range(.2, 1).slow(16)) },
     drums:  { template: { bd: 'x...............|x.........x.....' }, enter: 8, brightness: .2, weight: .7, level: .6 },
   }),
   section('verse1', 32, { role: 'develop', progression: 'i@4 VI@4 III@4 VII@4',
-    drums:  { template: { ...TWO, hh: 'x.x.x.x.x.x.x.x.' }, brightness: .45, articulation: .65, level: .8 },
-    bass:   { patch: 'reese', density: .4, notes: '0 ~', weight: .7, brightness: .3, enter: 16 },
+    drums:  { template: { ...TWO, hh: 'x.x.x.x.x.x.x.x.' }, brightness: .45, articulation: .65, level: .8, variation: .45 },
+    bass:   { ...REESE, density: .4, notes: '0 ~', weight: .7, brightness: .3, enter: 16 },
     pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .35, register: .35, space: .65, level: .7 },
   }),
   section('drop1', 16, { role: 'climax', progression: 'i VI III VII',
     drums:  { template: DROP, brightness: .55, articulation: .65, weight: .65, level: .9 },
-    bass:   { patch: 'reese', density: .75, notes: '0 ~ 0 3', weight: .75, brightness: .45 },
+    bass:   { ...REESE, notes: '0 ~ 0 3', weight: .75, brightness: .45 },
     pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .45, register: .4, space: .6, level: .6 },
+    melody: { sound: 'gm_brass_section', phrase: 2, notes: HOOK, follow: true, register: .35, articulation: .7, brightness: .55, level: .9 },
+    fx:     { impact: true, level: .5 },
   }),
   section('verse2', 32, { role: 'develop', progression: 'i@4 VI@4 III@4 VII@4',
-    drums:  { template: { ...TWO, hh: 'xoxoxoxoxoxoxoxo', rim: '..x...x...x..x..' }, brightness: .5, articulation: .7, level: .8 },
-    bass:   { patch: 'reese', density: .75, notes: '0 ~ ~ 0', weight: .7, brightness: .35 },
-    pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .35, register: .35, space: .65, level: .6 },
+    drums:  { template: { ...TWO, hh: 'xoxoxoxoxoxoxoxo', rim: '..x...x...x..x..' }, brightness: .5, articulation: .7, level: .8, variation: .55 },
+    bass:   { ...REESE, notes: '0 ~ ~ 0', weight: .7, brightness: .35 },
+    pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .35, register: .35, space: .65, level: .55 },
+    // mechanical: the sixteenth pulse, its filter breathing every four bars, and the metal joining at bar 9
+    raw:    { level: .4, position: .3, pattern: PULSE.lpf(sine.range(300, 2400).slow(4)).lpq(10) },
+    raw2:   { level: .8, position: -.3, enter: 8, pattern: METAL },
   }),
   section('drop2', 16, { role: 'climax', progression: 'i VI III VII',
     drums:  { template: DROP, brightness: .6, articulation: .65, weight: .7, level: .9 },
-    bass:   { patch: 'reese', density: .75, notes: '0 ~ 0 3', weight: .8, brightness: .5 },
+    bass:   { ...REESE, notes: '0 ~ 0 3', weight: .8, brightness: .5 },
     pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .45, register: .4, space: .6, level: .6 },
+    melody: { sound: 'gm_brass_section', phrase: 2, notes: HOOK, follow: true, register: .35, articulation: .7, brightness: .6, level: .9 },
+    raw2:   { level: .8, position: -.3, pattern: METAL },
+    fx:     { impact: true, level: .5 },
   }),
   section('verse3', 32, { role: 'develop', progression: 'i@4 iv@4 VI@4 V@4',
     drums:  { template: { ...TWO, bd: 'x.........x..x..', hh: 'x.x.x.x.x.x.x.x.', rim: '..x.......x.....' }, brightness: .4, articulation: .7, weight: .7, level: .85 },
-    bass:   { patch: 'reese', density: .75, notes: '0 ~ 0 ~', weight: .8, brightness: .3 },
+    // industrial techno under the break: a 909 kick on every beat, low and dark
+    drums2: { template: { bd: 'x...x...x...x...' }, sounds: { bd: 'RolandTR909_bd' }, brightness: .25, weight: .8, articulation: .6, level: .5, enter: 8 },
+    bass:   { ...REESE, notes: '0 ~ 0 ~', weight: .8, brightness: .3 },
     pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .3, register: .3, space: .65, level: .6 },
+    raw:    { level: .35, position: .3, pattern: PULSE.lpf(sine.range(200, 1200).slow(8)).lpq(12) },
+    raw2:   { level: .8, position: -.3, pattern: METAL },
+    fx:     { riser: 4, level: .5 },
   }),
   section('breakdown', 16, { role: 'breakdown', progression: 'VI@4 III@4 VII@4 i@4',
     pad:    { sound: 'gm_string_ensemble_1', width: .75, brightness: ramp(.3, .6), register: .4, space: .75, level: .9 },
+    // the hook, alone and slow, on the harp
+    melody: { sound: 'gm_orchestral_harp', phrase: 4, notes: HOOK, follow: true, register: .55, space: .7, level: .8, position: .25 },
     fx:     { riser: 4, level: .6 },
   }),
   section('drop3', 32, { role: 'climax', progression: 'i VI III VII',
-    drums:  { template: DROP, brightness: .65, articulation: .65, weight: .75, level: .95 },
-    bass:   { patch: 'reese', density: .75, notes: '0 ~ 0 3', weight: .85, brightness: .55 },
+    drums:  { template: DROP, brightness: .65, articulation: .65, weight: .75, level: .95, variation: .7 },
+    drums2: { template: { bd: 'x...x...x...x...' }, sounds: { bd: 'RolandTR909_bd' }, brightness: .3, weight: .8, articulation: .6, level: .45 },
+    bass:   { ...REESE, notes: '0 ~ 0 3', weight: .85, brightness: .55 },
     pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: .5, register: .4, space: .6, level: .6 },
+    melody: { sound: 'gm_brass_section', phrase: 2, notes: HOOK, follow: true, register: .35, articulation: .7, brightness: .65, level: 1 },
+    // the counter-line, high, in the gaps the brass leaves
+    melody2: { sound: 'gm_celesta', phrase: 2, notes: '~ 7 ~ ~ 5 ~ ~ ~ ~ 4 ~ ~ 2 ~ ~ ~', follow: true, register: .8, level: .7, position: .35 },
+    raw:    { level: .35, position: .3, pattern: PULSE.lpf(sine.range(400, 3000).slow(4)).lpq(10) },
+    raw2:   { level: .8, position: -.3, pattern: METAL },
     fx:     { impact: true, level: .6 },
   }),
   section('outro', 16, { role: 'release', progression: 'i@4 VI@4 III@4 i@4',
-    drums:  { template: { bd: 'x.........x.....' }, exit: 8, brightness: .3, weight: .7, level: .6 },
+    drums:  { template: { bd: 'x.........x.....', hh: 'x.x.x.x.x.x.x.x.' }, exit: 8, brightness: .3, weight: .7, level: .6 },
     pad:    { sound: 'gm_string_ensemble_1', width: .7, brightness: ramp(.4, .2), register: .35, space: .7, level: .8 },
+    raw:    { level: .4, exit: 12, pattern: note('d2*8').s('sine').release(.1).lpf(saw.range(900, 120).slow(16)) },
   }),
 ])
