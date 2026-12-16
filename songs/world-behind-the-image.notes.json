@@ -111,6 +111,22 @@
           "why": "width .5>.25 weight .5>.3 register .5>.6 narrower and lighter, as asked"
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "change the instrument, something more tinny; start bar 3 on E E F A G so it starts on a chord tone of A minor",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "sound: a thin GM square lead (gm_lead_1_square) instead of the square through a hot ladder filter"
+        },
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "bar 3 of the hook D D F A G > E E F A G: E is a tone of the A minor chord under it, F a passing note on a weak beat"
+        }
+      ]
     }
   ]
 }
