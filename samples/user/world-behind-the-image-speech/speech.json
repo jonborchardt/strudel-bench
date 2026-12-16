@@ -2839,34 +2839,34 @@
   }
  },
  "qfour": {
-  "text": "Four billion parameters.",
+  "text": "4 billion parameters.",
   "voice": "en-US-BrianNeural",
   "params": {
    "rate": "+0%",
    "pitch": "+0st"
   },
-  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">Four billion parameters.</prosody></voice></speak>",
+  "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-BrianNeural\"><prosody rate=\"+0%\" pitch=\"+0st\">4 billion parameters.</prosody></voice></speak>",
   "words": [
    {
-    "text": "Four",
+    "text": "4",
     "start": 0.0875,
     "end": 0.275
    },
    {
     "text": "billion",
     "start": 0.2875,
-    "end": 0.7
+    "end": 0.6875
    },
    {
     "text": "parameters",
-    "start": 0.7125,
-    "end": 1.5375
+    "start": 0.7,
+    "end": 1.525
    }
   ],
-  "seconds": 1.85,
-  "chars": 24,
-  "wavSha256": "c8b5667aaa54262bed10652bf943342da11a3ec0157bc7e17917d88350e778f8",
-  "made": "2026-12-16T03:04:35.943Z",
+  "seconds": 1.8375,
+  "chars": 21,
+  "wavSha256": "bdfe50108ada3d00637f516c2de69b28c5fc03670adfefa85bd397b084723f38",
+  "made": "2026-12-16T03:18:53.618Z",
   "config": {
    "cps": 0.71667,
    "bars": null,
