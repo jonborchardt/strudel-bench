@@ -1,0 +1,512 @@
+{
+ "deploy": true,
+ "license": "Azure AI Speech synthetic voice output; Microsoft product terms",
+ "source": "generated speech (utter, Azure AI Speech); text and settings per clip in speech.json",
+ "samples": {
+  "npicture": {
+   "begin": 0.017983,
+   "end": 0.666794,
+   "bars": 1.292857
+  },
+  "ncame": {
+   "begin": 0.022891,
+   "end": 0.575655,
+   "bars": 0.865289
+  },
+  "nsurface": {
+   "begin": 0.017192,
+   "end": 0.681425,
+   "bars": 1.384472
+  },
+  "nobject": {
+   "begin": 0.015735,
+   "end": 0.70859,
+   "bars": 1.577897
+  },
+  "npoint": {
+   "begin": 0.018749,
+   "end": 0.652607,
+   "bars": 1.211425
+  },
+  "npersp": {
+   "begin": 0.016783,
+   "end": 0.689072,
+   "bars": 1.43537
+  },
+  "nrecog": {
+   "begin": 0.010284,
+   "end": 0.821291,
+   "bars": 2.825964
+  },
+  "nmolmo": {
+   "begin": 0.024313,
+   "end": 0.549269,
+   "bars": 0.773689
+  },
+  "troom": {
+   "begin": 0.042926,
+   "end": 0.615269,
+   "bars": 0.74653
+  },
+  "ttell": {
+   "begin": 0.035771,
+   "end": 0.751201,
+   "bars": 0.933163
+  },
+  "twindow": {
+   "begin": 0.026385,
+   "end": 0.86816,
+   "bars": 1.488582
+  },
+  "tchair": {
+   "begin": 0.029154,
+   "end": 0.85434,
+   "bars": 1.320613
+  },
+  "qfar": {
+   "begin": 0.038222,
+   "end": 0.840834,
+   "bars": 1.200796
+  },
+  "qface": {
+   "begin": 0.043841,
+   "end": 0.774496,
+   "bars": 0.953021
+  },
+  "qmuch": {
+   "begin": 0.050728,
+   "end": 0.818899,
+   "bars": 1.010191
+  },
+  "qempty": {
+   "begin": 0.045165,
+   "end": 0.838798,
+   "bars": 1.172218
+  },
+  "tfind": {
+   "begin": 0.035771,
+   "end": 0.779819,
+   "bars": 0.97049
+  },
+  "tfollow": {
+   "begin": 0.042926,
+   "end": 0.815591,
+   "bars": 1.007817
+  },
+  "tseparate": {
+   "begin": 0.032262,
+   "end": 0.838805,
+   "bars": 1.166455
+  },
+  "tlocate": {
+   "begin": 0.025256,
+   "end": 0.87385,
+   "bars": 1.567715
+  },
+  "tnotwhat": {
+   "begin": 0.042926,
+   "end": 0.651041,
+   "bars": 0.793189
+  },
+  "tnotwhere": {
+   "begin": 0.042926,
+   "end": 0.608115,
+   "bars": 0.737199
+  },
+  "tgeometry": {
+   "begin": 0.05008,
+   "end": 0.586652,
+   "bars": 0.699873
+  },
+  "teverything": {
+   "begin": 0.042926,
+   "end": 0.658196,
+   "bars": 0.802521
+  },
+  "hwhere": {
+   "begin": 0.029865,
+   "end": 0.45538,
+   "bars": 0.555016
+  },
+  "hfar": {
+   "begin": 0.029865,
+   "end": 0.447916,
+   "bars": 0.545281
+  },
+  "hway": {
+   "begin": 0.029865,
+   "end": 0.455391,
+   "bars": 0.55503
+  },
+  "hnext": {
+   "begin": 0.029865,
+   "end": 0.477792,
+   "bars": 0.584249
+  },
+  "hpoint": {
+   "begin": 0.029865,
+   "end": 0.335943,
+   "bars": 0.39923
+  },
+  "hdepth": {
+   "begin": 0.029865,
+   "end": 0.335943,
+   "bars": 0.39923
+  },
+  "hdirection": {
+   "begin": 0.029865,
+   "end": 0.477781,
+   "bars": 0.584235
+  },
+  "hperception": {
+   "begin": 0.029865,
+   "end": 0.515109,
+   "bars": 0.632924
+  },
+  "hbeyond": {
+   "begin": 0.024876,
+   "end": 0.590726,
+   "bars": 0.886087
+  },
+  "hinto": {
+   "begin": 0.026701,
+   "end": 0.560657,
+   "bars": 0.778989
+  },
+  "hmolmo": {
+   "begin": 0.026007,
+   "end": 0.57859,
+   "bars": 0.827664
+  },
+  "tmeasurement": {
+   "begin": 0.040235,
+   "end": 0.856432,
+   "bars": 1.325093
+  },
+  "tnormal": {
+   "begin": 0.045756,
+   "end": 0.836697,
+   "bars": 1.129129
+  },
+  "torient": {
+   "begin": 0.026068,
+   "end": 0.870676,
+   "bars": 1.511725
+  },
+  "tfov": {
+   "begin": 0.034095,
+   "end": 0.858063,
+   "bars": 1.353087
+  },
+  "qhorizontal": {
+   "begin": 0.043841,
+   "end": 0.511458,
+   "bars": 0.609931
+  },
+  "qvertical": {
+   "begin": 0.051145,
+   "end": 0.416471,
+   "bars": 0.47651
+  },
+  "qmeters": {
+   "begin": 0.043841,
+   "end": 0.80372,
+   "bars": 0.99114
+  },
+  "qposition": {
+   "begin": 0.043841,
+   "end": 0.781799,
+   "bars": 0.962547
+  },
+  "tangle": {
+   "begin": 0.035771,
+   "end": 0.686813,
+   "bars": 0.849179
+  },
+  "tcamera": {
+   "begin": 0.05008,
+   "end": 0.636733,
+   "bars": 0.765195
+  },
+  "tsame": {
+   "begin": 0.035216,
+   "end": 0.824054,
+   "bars": 1.045143
+  },
+  "tanother": {
+   "begin": 0.033116,
+   "end": 0.834534,
+   "bars": 1.129128
+  },
+  "nwall": {
+   "begin": 0.009759,
+   "end": 0.830583,
+   "bars": 3.014075
+  },
+  "nvisible": {
+   "begin": 0.025365,
+   "end": 0.529782,
+   "bars": 0.712608
+  },
+  "nconcealed": {
+   "begin": 0.020981,
+   "end": 0.611078,
+   "bars": 1.007816
+  },
+  "thandle": {
+   "begin": 0.05008,
+   "end": 0.71543,
+   "bars": 0.867843
+  },
+  "treach": {
+   "begin": 0.035771,
+   "end": 0.815591,
+   "bars": 1.017149
+  },
+  "tgrip": {
+   "begin": 0.042926,
+   "end": 0.794127,
+   "bars": 0.979822
+  },
+  "tturn": {
+   "begin": 0.044591,
+   "end": 0.840875,
+   "bars": 1.166455
+  },
+  "qmoved": {
+   "begin": 0.043841,
+   "end": 0.621062,
+   "bars": 0.752891
+  },
+  "qopened": {
+   "begin": 0.043841,
+   "end": 0.642982,
+   "bars": 0.781483
+  },
+  "qbegin": {
+   "begin": 0.045755,
+   "end": 0.836692,
+   "bars": 1.153166
+  },
+  "qend": {
+   "begin": 0.043841,
+   "end": 0.606433,
+   "bars": 0.733811
+  },
+  "tcontact": {
+   "begin": 0.028617,
+   "end": 0.794127,
+   "bars": 0.998485
+  },
+  "tmotion": {
+   "begin": 0.040274,
+   "end": 0.83233,
+   "bars": 1.101133
+  },
+  "tsequence": {
+   "begin": 0.045807,
+   "end": 0.837626,
+   "bars": 1.129129
+  },
+  "ttrajectory": {
+   "begin": 0.031886,
+   "end": 0.841785,
+   "bars": 1.185118
+  },
+  "nfromrec": {
+   "begin": 0.016863,
+   "end": 0.687541,
+   "bars": 1.425202
+  },
+  "nfromgeo": {
+   "begin": 0.017361,
+   "end": 0.678284,
+   "bars": 1.364121
+  },
+  "nfromreason": {
+   "begin": 0.019581,
+   "end": 0.637055,
+   "bars": 1.129979
+  },
+  "nfromobs": {
+   "begin": 0.017192,
+   "end": 0.681437,
+   "bars": 1.384486
+  },
+  "qfour": {
+   "begin": 0.047301,
+   "end": 0.831173,
+   "bars": 1.105508
+  },
+  "neight": {
+   "begin": 0.018849,
+   "end": 0.650705,
+   "bars": 1.201243
+  },
+  "qeleven": {
+   "begin": 0.033555,
+   "end": 0.832306,
+   "bars": 1.1341
+  },
+  "nmillion": {
+   "begin": 0.011293,
+   "end": 0.790869,
+   "bars": 2.473721
+  },
+  "qimages": {
+   "begin": 0.028788,
+   "end": 0.386813,
+   "bars": 0.466985
+  },
+  "nvideo": {
+   "begin": 0.027473,
+   "end": 0.402095,
+   "bars": 0.488634
+  },
+  "qgeometry": {
+   "begin": 0.036527,
+   "end": 0.482223,
+   "bars": 0.581338
+  },
+  "nlanguage": {
+   "begin": 0.027333,
+   "end": 0.49324,
+   "bars": 0.610796
+  },
+  "qweights": {
+   "begin": 0.036527,
+   "end": 0.716036,
+   "bars": 0.886311
+  },
+  "ndata": {
+   "begin": 0.022171,
+   "end": 0.589049,
+   "bars": 0.916202
+  },
+  "qcode": {
+   "begin": 0.026491,
+   "end": 0.834537,
+   "bars": 1.162692
+  },
+  "nstudy": {
+   "begin": 0.026918,
+   "end": 0.501043,
+   "bars": 0.631162
+  },
+  "qmeasure": {
+   "begin": 0.029224,
+   "end": 0.423775,
+   "bars": 0.514629
+  },
+  "nchallenge": {
+   "begin": 0.026917,
+   "end": 0.50102,
+   "bars": 0.631162
+  },
+  "qbuild": {
+   "begin": 0.051145,
+   "end": 0.577209,
+   "bars": 0.686166
+  },
+  "hlocate": {
+   "begin": 0.029865,
+   "end": 0.515109,
+   "bars": 0.632924
+  },
+  "hsegment": {
+   "begin": 0.029025,
+   "end": 0.536901,
+   "bars": 0.681613
+  },
+  "hmeasure": {
+   "begin": 0.029865,
+   "end": 0.395673,
+   "bars": 0.477137
+  },
+  "htrack": {
+   "begin": 0.029865,
+   "end": 0.35087,
+   "bars": 0.418699
+  },
+  "tapoint": {
+   "begin": 0.05008,
+   "end": 0.443566,
+   "bars": 0.51324
+  },
+  "qamask": {
+   "begin": 0.029224,
+   "end": 0.365327,
+   "bars": 0.438393
+  },
+  "tavolume": {
+   "begin": 0.027758,
+   "end": 0.485634,
+   "bars": 0.597225
+  },
+  "qapath": {
+   "begin": 0.029224,
+   "end": 0.277644,
+   "bars": 0.324024
+  },
+  "noneobject": {
+   "begin": 0.02483,
+   "end": 0.539764,
+   "bars": 0.743127
+  },
+  "tanotherp": {
+   "begin": 0.035771,
+   "end": 0.794127,
+   "bars": 0.989154
+  },
+  "qsameworld": {
+   "begin": 0.036527,
+   "end": 0.584523,
+   "bars": 0.714773
+  },
+  "hbeyondrec": {
+   "begin": 0.02342,
+   "end": 0.614703,
+   "bars": 0.983465
+  },
+  "hbeyonddesc": {
+   "begin": 0.023838,
+   "end": 0.613764,
+   "bars": 0.963996
+  },
+  "hthree": {
+   "begin": 0.021646,
+   "end": 0.649317,
+   "bars": 1.129531
+  },
+  "nmore": {
+   "begin": 0.010689,
+   "end": 0.814065,
+   "bars": 2.693216
+  },
+  "ndistance": {
+   "begin": 0.023503,
+   "end": 0.564355,
+   "bars": 0.824588
+  },
+  "nstructure": {
+   "begin": 0.023821,
+   "end": 0.558441,
+   "bars": 0.804208
+  },
+  "nperspective": {
+   "begin": 0.022032,
+   "end": 0.591611,
+   "bars": 0.926385
+  },
+  "npossibility": {
+   "begin": 0.021494,
+   "end": 0.601585,
+   "bars": 0.967101
+  },
+  "nai2": {
+   "begin": 0.021895,
+   "end": 0.594143,
+   "bars": 0.936553
+  }
+ }
+}
