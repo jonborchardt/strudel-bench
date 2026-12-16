@@ -150,5 +150,38 @@
         }
       ]
     }
-  ]
+  ],
+  "youtube": {
+    "url": "",
+    "title": "a world behind the image — cinematic drum and bass and industrial techno under a spoken documentary",
+    "description": "Cinematic drum and bass at 172 BPM in D minor over an industrial techno floor: a two-step on a re-amped kit, a detuned square bass, tremolo strings, a sci-fi hook, and four documentary voices on the difference between recognising an image and understanding the space it represents. For fans of Noisia, Ancient Methods and science documentaries.\n4:50. A science documentary that gradually becomes an enormous electronic track — a celebration of Molmo 3 from Ai2.\n\nIt opens with one voice over strings and a pulse that slowly surfaces, a deep kick arriving halfway. The first verse builds a breakbeat under a technician's requests and a clinician's questions; the drops answer with the chorus — four short questions, four nouns — and a four-bar hook on a sci-fi voice: one figure said twice, reaching up the third time, falling home. The second verse turns mechanical, a pulse of three notes cycling against the bar and noise clanks like struck metal; the third goes darker, a 909 kick under the break, and moves from perception to action: what can be moved, opened, lifted, pushed. The breakdown takes the drums away and reads the open-science facts like a lab recording over high instrument blips, ending \"Everything is open.\" The final drop brings every voice back, trading the nouns between readers, before the outro strips the percussion and the narrator closes the circle.\n\nThe four voices are generated speech (Azure AI Speech), each read at its natural speed and pitch: a calm British narrator, a precise technician, a clinical questioner, and a crushed hook voice. Every line is a separate clip placed on the bar, so the speech keeps the beat. The lyric avoids benchmark claims on purpose: it is about the science, not an advert.\n\nKit: Garden by mot4i (re-amped one-shots, credit mot4i, github.com/mot4i/garden), a Roland TR-909 kick from the public Strudel packs, and General MIDI sounds (tremolo strings, taiko, tubular bells, the sci-fi lead) from the Strudel soundfonts. Room: a generated hall impulse shared by every part.\n\nChapters\n0:00 Introduction — one voice, the strings, a pulse emerging: \"A picture is not a place.\"\n0:23 Verse I: Beyond recognition — the breakbeat develops, \"Show me a room.\"\n1:08 Chorus, first drop — \"Where is it? How far? Which way? What next?\"\n1:30 Verse II: Geometry — the machine pulse and the metal, \"A surface has a normal.\"\n2:15 Chorus, second drop\n2:37 Verse III: From perception to action — the 909 under the break, \"What can be moved?\"\n3:22 Breakdown: Open science — the drums gone, the facts read like a lab recording\n3:44 Final drop — every voice: \"Locate. Segment. Measure. Track.\"\n4:29 Outro — the percussion stripped away, the narrator again\n\nPlay and edit this song in your browser at jonborchardt.github.io/strudel-bench — press play, drag a slider, change a note, hear it immediately. Nothing to install. \n\nEvery song here is a text file. This one is songs/world-behind-the-image.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and the world it plays in is chosen from the song's own musical features.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nSamples come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
+    "tags": [
+      "drum and bass",
+      "cinematic drum and bass",
+      "industrial techno",
+      "dnb",
+      "spoken word",
+      "documentary",
+      "172 bpm",
+      "science",
+      "computer vision",
+      "Molmo",
+      "Ai2",
+      "Noisia",
+      "Ancient Methods",
+      "D minor",
+      "text to speech",
+      "generative music",
+      "live coding",
+      "strudel",
+      "tidalcycles",
+      "creative coding",
+      "music video"
+    ],
+    "hashtags": [
+      "#drumandbass",
+      "#industrialtechno",
+      "#livecoding"
+    ]
+  }
 }
