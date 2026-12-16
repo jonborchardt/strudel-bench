@@ -127,6 +127,17 @@
           "why": "bar 3 of the hook D D F A G > E E F A G: E is a tone of the A minor chord under it, F a passing note on a weak beat"
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "ask": "use gm_fx_sci_fi",
+      "changes": [
+        {
+          "section": "drop1",
+          "layer": "melody",
+          "why": "sound gm_lead_1_square > gm_fx_sci_fi, as asked"
+        }
+      ]
     }
   ]
 }
