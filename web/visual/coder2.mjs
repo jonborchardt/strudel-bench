@@ -1,8 +1,11 @@
 // coder2: coder's editor and its every rule (coder.mjs), but the file being written is a language model: attention,
 // a tokenizer, the training loop, the sampler. The log is a training run, the cells an attention map, the scope the
 // activations; and one window is the Ai2 mark in extruded ASCII, turning once in 3D through every section's first
-// bar and every fourth bar after, a quarter turn snapped onto each beat, at rest between.
+// bar and every fourth bar after, a quarter turn snapped onto each beat, at rest between. Now and then a vision
+// window opens for a few bars, low-fi on purpose: a segmentation (blocky masks drifting, one lit per beat), a camera
+// frustum (wireframe, turning), pointing (a blocky image with Molmo-style point marks and their x,y, re-aimed each beat).
 import { coderWorld } from './coder.mjs';
+import { hsla } from './kit.mjs';
 
 const FILES = [
   ['attention', 'py', `import math
@@ -192,7 +195,58 @@ export function ai2(turn) {
   return rows;
 }
 
+// a hash in 0..1 of two numbers: the windows' looks from their own seed and the beat, nothing stored
+const hash = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+
+/** Segmentation: a 20x12 grid of nearest-of-four blobs drifting, edges lit, the beat's mask brighter. */
+function seg(ctx, b, s, p) {
+  const cols = 20, rows = 12, cw = b.w / cols, ch = b.h / rows, n = 4;
+  const c = Array.from({ length: n }, (_, i) => [hash(p.seed, i) + 0.12 * Math.sin(s.t * 0.7 + i * 2), hash(p.seed + 1, i) + 0.12 * Math.cos(s.t * 0.5 + i)]);
+  const at = (x, y) => { let k = 0, d = Infinity; c.forEach(([u, v], i) => { const e = (x / cols - u) ** 2 + (y / rows - v) ** 2; if (e < d) { d = e; k = i; } }); return k; };
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const k = at(x, y), edge = at(x + 1, y) !== k || at(x, y + 1) !== k, lit = k === ((s.beat % n) + n) % n;
+    ctx.fillStyle = hsla(s.pal.hue + k * 80, 60, edge ? 75 : lit ? 52 : 30, edge ? 0.95 : 0.85);
+    ctx.fillRect(b.x + x * cw, b.y + y * ch, cw * 0.9, ch * 0.9);
+  }
+}
+
+/** Frustum: a camera pyramid in wireframe over a floor grid, turning, a box in its view. */
+function frustum(ctx, b, s, p) {
+  const yaw = s.t * 0.6 + p.seed, cx = b.x + b.w / 2, cy = b.y + b.h * 0.45, k = b.h * 0.9;
+  const pr = ([x, y, z]) => { const X = x * Math.cos(yaw) - z * Math.sin(yaw), Z = x * Math.sin(yaw) + z * Math.cos(yaw) + 4, Y = y - 0.6; return [cx + (X / Z) * k, cy + (Y / Z) * k]; };
+  const seg = (a, c) => { const [x1, y1] = pr(a), [x2, y2] = pr(c); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); };
+  ctx.lineWidth = Math.max(1, b.h / 120);
+  ctx.strokeStyle = hsla(s.pal.hue, 20, 35); ctx.beginPath();
+  for (let i = -2; i <= 2; i++) { seg([i, 1, -2], [i, 1, 2]); seg([-2, 1, i], [2, 1, i]); }
+  ctx.stroke();
+  const far = [[-1, -0.6, 1.8], [1, -0.6, 1.8], [1, 0.6, 1.8], [-1, 0.6, 1.8]], o = [0, 0, -1];
+  ctx.strokeStyle = hsla(s.pal.line, 80, 65); ctx.beginPath();
+  far.forEach((q, i) => { seg(o, q); seg(q, far[(i + 1) % 4]); });
+  ctx.stroke();
+  const box = (x, y, z) => [x * 0.3, 0.4 + y * 0.3, 1 + z * 0.3];
+  ctx.strokeStyle = hsla(s.pal.field, 80, 60); ctx.beginPath();
+  for (const [a, c] of [[0, 1], [1, 3], [3, 2], [2, 0], [4, 5], [5, 7], [7, 6], [6, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) seg(box(a & 1 ? 1 : -1, a & 2 ? 1 : -1, a & 4 ? 1 : -1), box(c & 1 ? 1 : -1, c & 2 ? 1 : -1, c & 4 ? 1 : -1));
+  ctx.stroke();
+}
+
+/** Pointing: a blocky grey image, and three point marks re-aimed on every beat. */
+function point(ctx, b, s, p, mono) {
+  const cols = 16, rows = 9, cw = b.w / cols, ch = b.h / rows;
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    ctx.fillStyle = hsla(s.pal.hue, 10, 12 + 30 * hash(p.seed + x, y)); ctx.fillRect(b.x + x * cw, b.y + y * ch, cw, ch);
+  }
+  const beat = s.bar * 8 + s.beat, r = b.h * 0.05;
+  ctx.font = mono(b.h * 0.075); ctx.lineWidth = Math.max(1, b.h / 120);
+  for (let i = 0; i < 3; i++) {
+    const u = 0.1 + 0.8 * hash(p.seed + beat, i), v = 0.15 + 0.7 * hash(p.seed - beat, i + 5), x = b.x + u * b.w, y = b.y + v * b.h;
+    ctx.strokeStyle = ctx.fillStyle = hsla(s.pal.line + i * 40, 90, 65);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.moveTo(x - r * 2, y); ctx.lineTo(x + r * 2, y); ctx.moveTo(x, y - r * 2); ctx.lineTo(x, y + r * 2); ctx.stroke();
+    ctx.fillText(`${(u * 100).toFixed(0)},${(v * 100).toFixed(0)}`, x + r * 1.5, y + r * 1.5);
+  }
+}
+
 export default coderWorld({
   name: 'coder2', files: FILES, log: LOG, logo: ai2, logoHue: 330, logoEvery: 4,
-  titles: { log: 'train.log', scope: 'activations', pop: 'tokens/s', cells: 'attention', logo: 'ai2' },
+  titles: { log: 'train.log', scope: 'activations', pop: 'tokens/s', cells: 'attention', logo: 'ai2', seg: 'segment', frustum: 'camera', point: 'point' },
+  extras: { seg: { size: [0.42, 0.26], draw: seg }, frustum: { size: [0.36, 0.3], draw: frustum }, point: { size: [0.42, 0.26], draw: point } },
 });

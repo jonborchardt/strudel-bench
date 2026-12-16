@@ -11,7 +11,9 @@
 // bars, as many at once as the energy allows. Deterministic: randomness only from the state's own generator (kit.mjs).
 // `coderWorld(cfg)` makes a sibling with its own corpus, log lines and window titles (coder2.mjs: one writing a
 // language model); a `logo(a)` (the ASCII rows of a mark turned by `a` radians) adds a window that opens at each
-// boundary and every `logoEvery` bars, and turns once in 3D through that bar, a step on each beat.
+// boundary and every `logoEvery` bars, and turns once in 3D through that bar, a step on each beat; on some other bars an
+// open window takes focus over it. `extras` (`{ kind: { size: [w, h], draw(ctx, box, s, p, mono) } }`) are windows of
+// the sibling's own: on some bars one of them opens for a few bars, under the same cap as the rest, so they come and go.
 import { clamp, lerp, decay, ease, hsla, seed, rand, paletteOf, DEFAULT_SLOT } from './kit.mjs';
 
 // the corpus: plausible, not compilable; the operator's engine for running a world
@@ -303,15 +305,21 @@ function backEdit(s, cfg, strength = 1) {
   if (s.log.length > 40) s.log.shift();
 }
 
-/** Open a popup of `kind` if none is open and the energy allows another; refresh its life if one is. */
-function popup(s, kind, bars = 6, force = false) {
+/** Open a popup of `kind` if none is open and the energy allows another (the logo is not counted, and always opens;
+ * `evict` closes the oldest other window to make room); refresh its life if one is. */
+function popup(s, kind, bars = 6, size = null, evict = false) {
   const have = s.popups.find((p) => p.kind === kind);
   const life = bars / s.cps;
   if (have) { have.life = Math.max(have.life, life); return have; }
   const max = Math.round(lerp(1, 4, s.energy));
-  if (s.popups.length >= max) { if (!force) return null; s.popups.shift(); }
-  const big = kind === 'logo', p = { kind, x: big ? 0.3 + rand(s) * 0.2 : 0.38 + rand(s) * 0.36, y: big ? 0.1 + rand(s) * 0.3 : 0.08 + rand(s) * 0.55, w: kind === 'cells' ? 0.36 : kind === 'logo' ? 0.8 : 0.42, h: kind === 'log' ? 0.3 : kind === 'logo' ? 0.5 : 0.24, life, age: 0, hot: 1 };
-  s.popups.push(p);
+  if (kind !== 'logo' && s.popups.filter((q) => q.kind !== 'logo').length >= max) {
+    if (!evict) return null;
+    s.popups.splice(s.popups.findIndex((q) => q.kind !== 'logo'), 1);
+  }
+  const big = kind === 'logo', p = { kind, x: big ? 0.3 + rand(s) * 0.2 : 0.38 + rand(s) * 0.36, y: big ? 0.1 + rand(s) * 0.3 : 0.08 + rand(s) * 0.55, w: kind === 'cells' ? 0.36 : kind === 'logo' ? 0.58 : 0.42, h: kind === 'log' ? 0.3 : kind === 'logo' ? 0.58 : 0.24, life, age: 0, hot: 1 };
+  if (size) [p.w, p.h] = size;
+  const logo = s.popups.findIndex((q) => q.kind === 'logo');
+  if (logo < 0) s.popups.push(p); else s.popups.splice(logo, 0, p); // under the logo: only a raise (below) puts a window over it
   return p;
 }
 
@@ -327,8 +335,16 @@ function lifeStep(s) {
   s.cells = next;
 }
 
-/** The logo window: open (or keep open) and turn this bar. */
-function logoSpin(s, clock) { popup(s, 'logo', 8, true); s.logo.bar = clock.bar; s.logo.section = clock.section; }
+/** The logo window: open (or keep open), brought to the front, and turn this bar; windows opened later may cover it. */
+function logoSpin(s, clock) { const p = popup(s, 'logo', 8); s.popups = [...s.popups.filter((q) => q !== p), p]; s.logo.bar = clock.bar; s.logo.section = clock.section; }
+
+/** Some bars another open window takes focus, over the logo (a fifth of the bars the logo is open, until its next turn brings it back up). */
+function raise(s) {
+  const others = s.popups.filter((p) => p.kind !== 'logo');
+  if (!others.length || !s.popups.some((p) => p.kind === 'logo') || rand(s) > 0.2) return;
+  const p = others[Math.floor(rand(s) * others.length)];
+  s.popups = [...s.popups.filter((q) => q !== p), p];
+}
 
 /** The logo's angle: a turn through its bar, a quarter (a beat's share) on each beat, snapped in the beat's first half and held. */
 const logoAngle = (s, clock) => {
@@ -381,7 +397,13 @@ export function coderWorld(cfg) { return {
     }
     s.section = clock.section;
     if (clock.beat !== s.beat) { s.beat = clock.beat; if (s.popups.some((p) => p.kind === 'cells')) lifeStep(s); }
-    if (clock.bar !== s.bar) { s.bar = clock.bar; s.hits.push(0); if (cfg.logoEvery && clock.bar % cfg.logoEvery === 0) logoSpin(s, clock); }
+    if (clock.bar !== s.bar) { s.bar = clock.bar; s.hits.push(0); if (cfg.logoEvery && clock.bar % cfg.logoEvery === 0) logoSpin(s, clock); else if (cfg.logo) raise(s);
+      if (cfg.extras && rand(s) < 0.35) { // now and then one of the sibling's own windows, for a few bars
+        const kinds = Object.keys(cfg.extras), k = kinds[Math.floor(rand(s) * kinds.length)];
+        const p = popup(s, k, 3 + Math.floor(rand(s) * 4), cfg.extras[k].size, true);
+        if (p && p.seed == null) p.seed = Math.floor(rand(s) * 1e6);
+      }
+    }
     // the riser: the operator going back up the file, retuning faster and faster toward the drop
     if (clock.riser > 0 && clock.riserBars > 0) {
       s.riserAcc += dt * lerp(1.5, 10, 1 - clock.riser / clock.riserBars);
@@ -475,7 +497,7 @@ export function coderWorld(cfg) { return {
     const l = s.buf.length, c = (s.buf[cur]?.text.length ?? 0) + 1;
     ctx.fillText(`${s.tabs[s.tab] ?? ''}   Ln ${l}, Col ${c}   ${s.section ?? 'sim'}   ${(s.energy * 100).toFixed(0)}% load   ${s.dark > 0.5 ? 'halted' : 'running'}`, cw, sy + (status - tfs) / 2);
     // popups, newest on top
-    for (const p of [...s.popups].sort((a, b) => (a.kind === 'logo') - (b.kind === 'logo'))) { // the logo above the rest
+    for (const p of s.popups) {
       const a = clamp(Math.min(p.age * 6, (p.life + 0.5) * 2)), px = p.x * w, py = p.y * h, pw = p.w * h, ph = p.h * h, th = lh * 0.9;
       ctx.globalAlpha = a;
       ctx.fillStyle = 'rgba(0 0 0 / .45)'; ctx.fillRect(px + lh * 0.2, py + lh * 0.2, pw, ph);
@@ -503,10 +525,11 @@ export function coderWorld(cfg) { return {
         ctx.fillStyle = hsla(pal.field, pal.sat, 60);
         for (let y = 0; y < s.ch; y++) for (let x = 0; x < s.cw; x++) if (s.cells[y * s.cw + x]) ctx.fillRect(ix + x * cs, iy + y * cs, cs * 0.85, cs * 0.85);
       } else if (p.kind === 'logo') {
-        const rows = cfg.logo(s.logo.a), gh = ih / rows.length; // monospace: a cell is ~.6 of its font size wide
-        ctx.font = mono(Math.min(gh, iw / (rows[0].length * 0.6))); ctx.fillStyle = hsla(cfg.logoHue ?? pal.line, 85, 66);
-        rows.forEach((row, j) => ctx.fillText(row, ix, iy + j * gh));
-      }
+        const rows = cfg.logo(s.logo.a), gh = Math.min(ih / rows.length, iw / (rows[0].length * 0.6)); // monospace: a cell is ~.6 of its font size wide
+        const ox = ix + (iw - rows[0].length * 0.6 * gh) / 2, oy = iy + (ih - rows.length * gh) / 2; // centred in the square
+        ctx.font = mono(gh); ctx.fillStyle = hsla(cfg.logoHue ?? pal.line, 85, 66);
+        rows.forEach((row, j) => ctx.fillText(row, ox, oy + j * gh));
+      } else if (cfg.extras?.[p.kind]) cfg.extras[p.kind].draw(ctx, { x: ix, y: iy, w: iw, h: ih }, s, p, mono);
       ctx.restore();
       ctx.globalAlpha = 1;
     }
