@@ -1,0 +1,304 @@
+// The Next Thing
+// A day of parents' instructions as an experimental funk piece for a New Orleans brass band: tuba, trombone,
+// trumpets and a swung second-line kit, E minor, 104 bpm, 128 bars (just under five minutes). Four parents, Azure
+// voices at their natural rate and pitch: A Sara (en-US-SaraNeural), B Jason (en-US-JasonNeural), C Davis
+// (en-US-DavisNeural), D Nancy (en-US-NancyNeural); clips in samples/user/next-thing-speech, <parent>_<line>.
+// Settled in the auditions: the brass band; calm takes first and cross ones later; dense talk; the band plays
+// through the voices; dry voices; a refrain built as the answer break (an instruction in the open, the horns shouting
+// its rhythm back); every line a different instruction rather than a chant; the trumpet figure on beat four is the
+// hook; the band does not grow at the peak; the end piles up and cuts off mid word.
+//   intro 4      the tuba groove and the kit
+//   out 20       getting out of the house: patient, quick, overlapping; the hook on four
+//   refrain 8    First we have to do this / Then we can do that, the horns answering; This. Then that. interlocking
+//   home 16      coming home: a new tuba line, Jason leading; a pause, a fill, the same instruction again
+//   fun 12       getting ready for something fun: a walking tuba, the horns climbing, B7 held at the end and not resolved
+//   dinner 16    half time and heavy; short instructions, the trumpets answering "Sit down" and "With soap"
+//   refrain2 8   the refrain over the whole band, the voices overlapping: I already asked you
+//   cleanup 16   the band with a marimba cell growing a note a bar, pizzicato, a second marimba drifting out of phase
+//   bedtime 16   brushes, a soft tuba, piano, a muted trumpet lullaby; weary takes, then good night and I love you
+//   finale 12    the day's instructions in counterpoint, piling up until everything cuts off; silence; "Okay. Let's
+//                try this again."; the opening tuba bar
+
+// ---------------- the band ----------------
+
+const sl = (p) => p.swingBy(.25, 8);
+// a mask string over n bars: 0 for the first `from` bars, 1 after
+const IN = (from, n) => '<' + '0 '.repeat(from) + '1 '.repeat(n - from) + '>';
+// a pattern from one bar string per letter, in the order given: bars('ABAC', { A: '[...]', ... })
+const bars = (order, B) => '<' + [...order].map((k) => B[k]).join(' ') + '>';
+
+// the second-line kit: the bass drum's boom ... boom-boom with a cymbal on it, the snare busy with ghost notes and
+// cracking on two and four
+const KIT = [
+  s('bd ~ ~ ~ ~ ~ bd ~ bd ~ ~ ~ ~ ~ ~ ~'),
+  s('oh ~ ~ ~ ~ ~ oh ~ oh ~ ~ ~ ~ ~ ~ ~').gain(.25).clip(2),
+  s('~ sd ~ sd sd ~ sd ~ ~ sd ~ sd sd ~ sd sd').gain('0 .3 0 .35 1 0 .3 0 0 .3 0 .35 1 0 .4 .5'),
+];
+// the opening tuba line, two bars: up to the fifth, then down through d and b and a chromatic climb home
+const TUBA = '<[e2 ~ ~ e2 ~ ~ g2 ~ a2 ~ ~ a2 ~ b2 ~ ~] [e2 ~ ~ e2 ~ ~ d2 ~ ~ ~ b1 ~ d2 ~ ds2 ~]>';
+// the band: kit, tuba, the trombone smearing up to a held note, and the hook: two trumpets on beat four of every bar
+const band = (m = '1') => ({
+  raw:  { level: .5, pattern: sl(stack(...KIT).bank('jazz')).mask(m) },
+  raw2: { level: 1, pattern: sl(note(TUBA).s('gm_tuba').clip(.8)).mask(m) },
+  raw3: { level: 1, position: -.35, pattern: sl(note('<[~ ~ ~ ~ ~ ~ ~ ~ d3 e3@6 ~] [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ fs3 g3@3] [g3@4 ~ ~ ~ ~ ~ ~ ~ ~ e3 d3 ~ b2] ~>')
+    .s('gm_trombone')).mask(m) },
+  raw9: { level: 1.5, position: .35, velocity: '1 1 1 1 1 1 1 1 1 1 1 1 1 1 .85 .95', pattern: sl(note('<[~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ [g4,b4] ~ [b4,e5] [a4,d5]] [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ [fs4,a4] ~ [g4,b4] ~]>')
+    .s('gm_trumpet').clip(.7)).mask(m) },
+});
+
+// the refrain's horns: the whole section shouts each line's rhythm back a bar after it is said (First we have to do
+// this: six; Then we can do that: five), stabs between the interlocking This / Then that, and Go and do it climbing
+// to B7
+const REFRAIN_HORNS = sl(note('<~ [[e4,g4,b4,e5] ~ [e4,g4,b4,e5] ~ [e4,g4,b4,e5] [e4,g4,b4,e5] [e4,g4,b4,e5] ~ [g4,b4,d5,g5]@2 ~ ~ ~ ~ ~ ~]'
+  + ' ~ [[e4,a4,c5,e5] ~ [e4,a4,c5,e5] ~ [e4,a4,c5,e5] ~ [e4,a4,c5,e5] ~ [e4,g4,b4,e5]@2 ~ ~ ~ ~ ~ ~]'
+  + ' ~ [~ ~ [e4,g4,b4] ~ ~ ~ [g4,b4,d5] ~ ~ ~ [e4,g4,b4] ~ ~ ~ [g4,b4,d5] ~] [~ ~ ~ ~ ~ ~ [b4,ds5,fs5] ~ ~ ~ ~ ~ ~ ~ [b4,ds5,fs5] ~]'
+  + ' [[e4,g4,b4] ~ [g4,b4,d5] ~ [a4,c5,e5] ~ ~ [b4,ds5,fs5,a5] ~ ~ ~ ~ ~ ~ ~ ~]>').s('gm_brass_section').clip(.6));
+// the trombone's way back in: a climb in bar 7, the held g falling in bar 8
+const COMEBACK = sl(note('<~ ~ ~ ~ ~ ~ [~ ~ ~ ~ ~ ~ ~ ~ b2 ~ d3 ~ e3@4] [g3@8 ~ ~ ~ ~ fs3 e3 d3 ~]>').s('gm_trombone'));
+// refrain: the horns drop out and the street beat carries it, the snare pressing sixteenths quietly with two and
+// four on top and rolling into the next section, the tuba down to one note a bar
+const refrain = () => ({
+  raw:  { level: .5, pattern: sl(stack(
+    s('bd ~ ~ ~ ~ ~ bd ~ ~ ~ ~ ~ ~ ~ ~ ~'),
+    s('sd*16').gain('.18 .12 .18 .12 1 .12 .18 .12 .2 .12 .18 .12 1 .12 .25 .3').mask('<1 1 1 1 1 1 1 0>'),
+    s('~ ~ ~ [sd sd sd sd sd sd sd sd]').gain('.3 .4 .5 .6 .7 .8 .9 1').mask('<0 0 0 0 0 0 0 1>'),
+  ).bank('jazz')) },
+  raw2: { level: .45, pattern: sl(note('<e2 e2 a1 a1 e2 e2 [a1 ~ ~ ~ ~ ~ ~ ~ b1 ~ ~ ~ ~ ~ ~ ~] [b1 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]>')
+    .s('gm_tuba').clip(.8)) },
+  raw9: { level: 1.1, position: .1, pattern: REFRAIN_HORNS },
+  raw3: { level: 1, position: -.35, pattern: COMEBACK },
+});
+// refrain2: the same horns over the whole band
+const refrain2 = () => ({ ...band(), raw9: { level: 1.5, position: .1, pattern: REFRAIN_HORNS } });
+
+// home: a new tuba line, Em to Am (down to the fifth under, a climb to g and back), and a snare fill in bar 13 while
+// nobody says anything
+const home = () => ({ ...band(),
+  raw2: { level: 1, pattern: sl(note('<[e2 ~ e2 ~ ~ b1 ~ e2 ~ ~ g2 ~ fs2 ~ e2 ~] [a1 ~ a1 ~ ~ e2 ~ a2 ~ ~ g2 ~ e2 ~ b1 ~]>')
+    .s('gm_tuba').clip(.8)) },
+  raw12: { level: .5, pattern: sl(s('~ ~ [sd ~ sd sd] [sd sd sd sd]').gain('.5 .4 .6 .5 .6 .7 .8 1').bank('jazz')).mask(IN(12, 16).replace('1 1 1 1', '1 0 0 0')) },
+});
+
+// fun: the tuba walks in eighths (i, iv, i, V), the trumpets answer on four a step higher each time, and the last
+// two bars hold B7: the tuba repeating its b, the trombone climbing through the chord, the snare pressing, the
+// trumpets stabbing, and no E minor after it
+const FUN_TUBA = { A: '[e2 ~ g2 ~ a2 ~ b2 ~ e3 ~ d3 ~ b2 ~ a2 ~]', B: '[a1 ~ c2 ~ e2 ~ a2 ~ g2 ~ e2 ~ c2 ~ b1 ~]',
+  C: '[b1 ~ ds2 ~ fs2 ~ a2 ~ b2 ~ a2 ~ fs2 ~ ds2 ~]', D: '[b1 ~ b1 ~ b1 ~ b1 ~ b1 ~ b1 ~ b1 ~ b1 ~]', E: '[b1 ~ b1 ~ b1 ~ b1 ~ b1 b1 b1 b1 b1 b1 b1 b1]' };
+const FUN_TPT = { A: '[~ ~ ~ [[g4,b4] ~ [b4,e5] [a4,d5]]]', B: '[~ ~ ~ [[a4,c5] ~ [c5,e5] ~]]', C: '[~ ~ ~ [[a4,ds5] ~ [b4,fs5] ~]]',
+  D: '[[b4,ds5,fs5] ~ ~ [b4,ds5,fs5] ~ ~ [b4,ds5,fs5] ~]', E: '[[b4,ds5,fs5,a5] ~ [b4,ds5,fs5,a5] ~ [b4,ds5,fs5,a5] [b4,ds5,fs5,a5] [b4,ds5,fs5,a5] [b4,ds5,fs5,a5]]' };
+const FUN_TBN = { A: '~', B: '~', C: '~', D: '[b2@4 ds3@4 fs3@4 a3@4]', E: '[b3@16]' };
+const FUN = 'ABACABACABDE';
+const fun = () => ({
+  raw:  { level: .5, pattern: sl(stack(...KIT, s('sd*16').gain('<.2 .45>').mask(IN(10, 12))).bank('jazz')) },
+  raw2: { level: 1, pattern: sl(note(bars(FUN, FUN_TUBA)).s('gm_tuba').clip(.8)) },
+  raw3: { level: 1, position: -.35, pattern: sl(note(bars(FUN, FUN_TBN)).s('gm_trombone')) },
+  raw9: { level: 1.3, position: .35, pattern: sl(note(bars(FUN, FUN_TPT)).s('gm_trumpet').clip(.7)) },
+});
+
+// dinner: half time and heavy, the bass drum on one and the and of three, the snare on three, the cymbal ringing;
+// the tuba in long low notes (Em, C); the trombones holding a fifth; the trumpets answer "Sit down" and "With soap"
+const dinner = (answers) => ({
+  raw:  { level: .55, pattern: sl(stack(
+    s('bd ~ ~ ~ ~ ~ ~ ~ ~ ~ bd ~ ~ ~ ~ ~'),
+    s('~ ~ ~ ~ ~ ~ ~ ~ sd ~ ~ ~ ~ ~ ~ ~'),
+    s('oh ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~').gain(.25).clip(3),
+    s('hh ~ hh ~ hh ~ hh ~ hh ~ hh ~ hh ~ hh ~').gain(.2),
+  ).bank('jazz')) },
+  raw2: { level: .75, pattern: sl(note('<[e2@4 ~ ~ ~ ~ g2@2 ~ ~ e2@2 ~ ~] [c2@6 ~ ~ b1@4 ~ ~ ~ ~]>').s('gm_tuba').clip(.95)) },
+  raw3: { level: .4, position: -.45, pattern: note('<[e3,b3] [c3,g3]>').s('gm_trombone').clip(.95) },
+  raw9: { level: 1.4, position: .35, pattern: sl(track(answers.map((t, i) => [t, note(['[e4,g4,b4]', '[g4,b4,d5]', '[b4,e5,g5]'][i % 3])]), 16)
+    .s('gm_trumpet').clip(.5)) },
+});
+
+// cleanup: the band and the hook, with the room filling up faster than it is cleaned: a marimba cell growing a note
+// a bar (three notes, then four, ... eight), pizzicato chords off the beat from bar 5, a second marimba a sixteenth
+// behind the first from bar 9 and two from bar 13, pizzicato sixteenths from bar 13
+const CELL = ['e5', 'b4', 'd5', 'fs5', 'a4', 'g5', 'b4', 'e5'];
+const cellOf = (k) => seq(...Array.from({ length: 16 }, (_, i) => CELL[i % k]));
+const cleanup = () => ({ ...band(),
+  raw10: { level: 1, position: .6, pattern: note(cat(...[3, 4, 5, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8].map(cellOf))).s('gm_marimba') },
+  raw4: { level: .6, position: -.5, pattern: note('[~ [g4,b4] ~ [g4,b4] ~ [g4,b4] ~ [fs4,b4]]').s('gm_pizzicato_strings').mask(IN(4, 16)) },
+  raw11: { level: .8, position: -.6, pattern: note(cat(...Array(8).fill(silence), ...[1, 1, 1, 1, 2, 2, 2, 2].map((k) => cellOf(8).late(k / 16))))
+    .s('gm_marimba') },
+  raw12: { level: .5, position: .25, pattern: note('[e4 b4 g4 b4]*4').s('gm_pizzicato_strings').mask(IN(12, 16)) },
+});
+
+// bedtime: the same tempo, almost nothing left. Brushed snare sixteenths and a soft bass drum, gone for the last two
+// bars; the tuba soft and dark in long notes; the piano on Em9 and Cmaj7; a muted trumpet lullaby over four bars
+const bedtime = () => ({
+  raw:  { level: .45, pattern: sl(stack(
+    s('sd*16').gain('.1 .05 .07 .05 .14 .05 .07 .05 .1 .05 .07 .05 .14 .05 .07 .06'),
+    s('bd ~ ~ ~ ~ ~ ~ ~ bd ~ ~ ~ ~ ~ ~ ~').gain(.35),
+  ).bank('jazz').lpf(2500)).mask('<1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0>') },
+  raw2: { level: .4, pattern: note('<[e2@8 b1@8] [c2@8 b1@8]>').s('gm_tuba').clip(.95).lpf(700) },
+  raw3: { level: .5, position: -.25, pattern: note('<[e3,b3,d4,fs4,g4] [c3,g3,b3,e4]>').struct('x ~ ~ ~ ~ x ~ ~').s('gm_piano').clip(2) },
+  raw9: { level: .2, position: .3, pattern: note('<[b4@6 a4@2 g4@4 e4@4] [~ ~ ~ ~ g4@4 fs4@4 e4@4] [d5@6 b4@2 a4@4 g4@4] [fs4@12 ~ ~ ~ ~]>')
+    .s('gm_muted_trumpet').clip(.95) },
+});
+
+// finale: the band and the hook, everything cut on beat three of bar 9; four beats of silence; the opening tuba bar
+const CUT = '<1 1 1 1 1 1 1 1 [1 1 0 0] 0 0 0>';
+const finale = () => ({ ...band(CUT),
+  raw12: { level: 1, pattern: sl(note('<~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ [e2 ~ ~ e2 ~ ~ g2 ~ a2 ~ ~ a2 ~ b2 ~ ~]>').s('gm_tuba').clip(.8)) },
+});
+
+// ---------------- under it all ----------------
+// two layers you feel more than hear, there from the first bar and gone at the finale's cut: French horns far back in
+// the room holding each section's chord, swelling in and out every two bars like a band warming up down the hall; and a
+// bowed contrabass holding the root under the tuba (65-100 Hz, a soft attack so it registers). Each section passes its
+// progression, one symbol a bar as the section writes it (it cycles), its length, and how it colours the layer:
+// dinner darker, cleanup a little thicker, bedtime only the bass.
+const HORN = { i: '[e3,b3,g4]', iv: '[e3,a3,c4]', V: '[fs3,a3,ds4]', VI: '[e3,g3,c4]' };
+const ROOT = { i: 'e2', iv: 'a1', V: 'b1', VI: 'c2' };
+const under = (prog, n, { horns = 1, bass = 1, dark = 1400, m = '1' } = {}) => {
+  const p = prog.split(' ');
+  const chunks = [];                              // [symbol, bars], a change of chord or every two bars
+  for (let b = 0; b < n; b++) {
+    const c = p[b % p.length], last = chunks[chunks.length - 1];
+    if (last && last[0] === c && last[1] < 2) last[1]++; else chunks.push([c, 1]);
+  }
+  const seqOf = (T) => '[' + chunks.map(([c, k]) => T[c] + '@' + k).join(' ') + ']';
+  return {
+    raw13: { level: .1 * horns, position: -.15, pattern: note(seqOf(HORN)).slow(n).s('gm_french_horn').attack(1.4).release(2).lpf(dark).mask(m) },
+    raw14: { level: .25 * bass, position: 0, pattern: note(seqOf(ROOT)).slow(n).s('gm_contrabass').attack(.25).release(1.5).lpf(400).mask(m) },
+  };
+};
+
+// ---------------- the room ----------------
+// every part plays in one recorded room (the live room of a studio, rooms/room.wav, its whole 1.5 s) and sends to it
+// by how far from the microphones it stands: kit and tuba closest, the horns and mallets a step back. Every instrument is played: its timing and dynamics drift together over a phrase or a bar (humanize), the kit
+// tightest, the horns loosest. The voices stay dry: none of them sends to the room.
+const FEEL = {
+  raw: { space: .58, humanize: { timingMs: 6, velocity: .1, correlation: 'bar' } },
+  raw2: { space: .56, velocity: '1 .8 .8 .9 .8 .8 .9 .8 .95 .8 .8 .9 .8 .85 .8 .8', humanize: { timingMs: 9, velocity: .12, correlation: 'phrase' } },
+  raw3: { space: .66, humanize: { timingMs: 14, velocity: .15, correlation: 'phrase' } },
+  raw9: { space: .58, humanize: { timingMs: 12, velocity: .15, correlation: 'phrase' } },
+  raw4: { space: .64, humanize: { timingMs: 8, velocity: .12, correlation: 'bar' } },
+  raw13: { space: .8 }, raw14: { space: .55 },
+  raw10: { space: .64, humanize: { timingMs: 8, velocity: .12, correlation: 'bar' } },
+  raw11: { space: .64, humanize: { timingMs: 8, velocity: .12, correlation: 'bar' } },
+  raw12: { space: .6, humanize: { timingMs: 8, velocity: .1, correlation: 'bar' } },
+};
+const inRoom = (parts) => Object.fromEntries(Object.entries(parts).map(([k, p]) =>
+  [k, k === 'raw10' && p.space !== undefined ? p : { ...(FEEL[k] ?? {}), ...p }]));
+
+// ---------------- the voices ----------------
+const ph = (n) => s(n).begin(.015);                                        // the whole line, from its first word
+const word = (n, b, e) => s(n).begin(b).end(e);                           // part of a line, fractions of the file
+// one bar of `len` steps, hits by step
+const bar = (len, hits) => seq(...Array.from({ length: len }, (_, i) => hits[i] ?? silence));
+// 20 bars of eighths from a cue list: [beat from the start of the section (eighths allowed), hit]
+function track(list, n = 20) {
+  return cat(...Array.from({ length: n }, (_, b) => {
+    const hits = {};
+    for (const [t, x] of list) if (Math.floor(t / 4) === b) hits[Math.round((t % 4) * 2)] = x;
+    return Object.keys(hits).length ? bar(8, hits) : silence;
+  }));
+}
+// a parent's part: dry, a little low end off; cut so a voice never talks over itself
+// [position, cut group, level]: Jason and Nancy speak about 5 dB under Sara and Davis (measured), so they sit higher
+const P = { a: [-.25, 1, 1.1], b: [.25, 2, 1.6], c: [-.1, 3, 1], d: [.1, 4, 1.5] };
+const KEYS = { a: 'raw5', b: 'raw6', c: 'raw7', d: 'raw8' };
+// four parents from one cue list of [beat, clip]: the clip's first letter says whose it is ('this' is Sara's "this",
+// cut from "First this."); lv scales a parent's level; m masks them
+const hit = (n) => (n === 'this' ? word('a_first', .304, .554) : ph(n));
+const parents = (list, lv = {}, m = '1') => Object.fromEntries(['a', 'b', 'c', 'd'].map((who) => [KEYS[who], {
+  level: P[who][2] * (lv[who] ?? 1), position: P[who][0],
+  pattern: track(list.filter(([, n]) => (n === 'this' ? 'a' : n[0]) === who).map(([t, n]) => [t, hit(n)])).hpf(100).cut(P[who][1]).mask(m) }]));
+
+// out (20 bars, voices from bar 1 of the section, after the intro): one thread at a time, each line about three
+// beats after the last and a gap between threads, the way "Buckle up / All the way / Is it clicked" goes; the list
+// without "Shoes." (it followed "Put on your shoes."); the last bars left to the band
+const OUT = [[0, 'a_save'], [3, 'a_tv'], [6, 'a_bath'], [9, 'b_shoes'],
+  [14, 'a_save'], [17, 'a_tv'], [20, 'c_nogame'], [24, 'd_shoes'],
+  [30, 'b_coat1'], [32, 'c_pack1'], [34, 'a_wbottle'],
+  [38, 'a_wcoat'], [41, 'b_wpack'], [44, 'd_othershoe'],
+  [48, 'a_car'], [51, 'b_car'], [54, 'c_carplease'],
+  [58, 'a_buckle'], [60, 'b_allway'], [61.5, 'c_clicked'], [63, 'd_late'], [70, 'c_five']];
+// refrain: a line in the open every other bar, the horns answering; This / Then that one a beat; Have you done it /
+// Go and do it
+const REFRAIN = [[0, 'a_firstwe'], [8, 'b_thenwe'], [16, 'c_cant'], [18, 'd_until'],
+  [20, 'this'], [21, 'b_then'], [22, 'd_this'], [23, 'c_then'], [24, 'a_done'], [26, 'b_go']];
+// home: Jason leads, Nancy finishes his sentences; Your lunchbox / The kitchen twice; a long wait after "Why are your
+// shoes still here?", then the same instruction again, twice, and the word alone
+const HOME = [[0, 'b_takeoff'], [3, 'b_putaway'], [5.5, 'd_notthere'], [7, 'd_where'],
+  [10, 'b_hang'], [12.5, 'd_emptypack'], [15, 'b_lunch'], [16.5, 'd_kitchen'],
+  [19, 'b_ylunch'], [20.5, 'd_thekitchen'], [22, 'b_ylunch'], [23.5, 'd_thekitchen'],
+  [26, 'b_emptyit'], [28, 'd_throw'], [30, 'a_sink'], [32.5, 'a_refill'], [35, 'c_fill'],
+  [39, 'b_why'], [52, 'b_putaway'], [56, 'd_putaway'], [60, 'd_shoe']];
+// fun: Davis offers, everyone hurries; the reassurances; "Are you ready?" three times over the held B7
+const FUNV = [[0, 'c_wantgo'], [2.5, 'c_getready'], [6, 'a_socks'], [8, 'b_findshoes'], [10, 'a_bath'], [12, 'a_getcoat'],
+  [15, 'c_still'], [18, 'a_soon'], [21, 'c_when'], [24, 'd_ready'], [28, 'd_wsocks'],
+  [32, 'a_socks'], [34, 'b_findshoes'], [36, 'c_still'], [40, 'a_ready'], [41.5, 'b_ready'], [43, 'd_ready']];
+// dinner: one short instruction and room after it; Sit down three times, crosser each time; With soap three times, harder each time
+const DINNER = [[0, 'a_table'], [4, 'b_chair'], [8, 'c_putdown'], [12, 'b_fork'],
+  [16, 'a_bite'], [19, 'c_chew'], [22, 'd_swallow'], [26, 'a_another'],
+  [30, 'b_meat'], [33, 'c_veg'], [36, 'a_water'],
+  [40, 'b_sit'], [42, 'c_sit'], [44, 'd_sit'],
+  [48, 'c_finished'], [50, 'd_plate'], [52, 'd_cup'], [54, 'd_wash'], [57, 'd_soap'], [59, 'd_soap2'], [61, 'd_soap3']];
+const DINNER_ANSWERS = [41, 43, 45, 58, 60, 62];
+// refrain2: the refrain's lines overlapping, the new ones cross, the interlock at full speed
+const REFRAIN2 = [[0, 'a_firstwe'], [2, 'b_thenwe'], [4, 'c_cant'], [5.5, 'd_until'],
+  [8, 'a_already'], [10, 'b_just'], [12, 'c_again'],
+  [16, 'this'], [17, 'b_then'], [18, 'd_this'], [19, 'c_then'], [20, 'this'], [21, 'b_then'], [22, 'd_this'], [23, 'c_then'],
+  [24, 'a_done'], [25, 'c_done2'], [26, 'b_go'], [28, 'a_already'], [29.5, 'b_just'], [30.5, 'c_again']];
+// cleanup: Pick it up / Put it away, where things go, the exasperation, and from bar 12 counterpoint: each parent
+// on a pattern of their own
+const CLEANUP = [[0, 'a_pick'], [2, 'a_away'], [4, 'b_pick'], [6, 'b_away'],
+  [8, 'a_books'], [11, 'b_clothes'], [14, 'c_toys'], [17, 'd_garbage'],
+  [21, 'c_doesnt'], [24, 'd_either'], [28, 'a_cleaning'], [31, 'b_notplaying'], [34, 'c_notgetting'],
+  [38, 'a_pick'], [40, 'a_away'], [42, 'd_no'], [43, 'd_dump'],
+  [44, 'c_pick'], [46, 'b_away'], [48, 'a_pick'], [49.5, 'c_doesnt'], [52, 'd_away'], [54, 'b_pick'], [55.5, 'c_doesnt'],
+  [58, 'a_away'], [60, 'd_dump'], [62, 'd_no']];
+// bedtime: weary, one routine after another; the wait after "Did you go to the bathroom?"; good night, and I love you; and on the last beat, the next morning: Get out of bed
+const BEDTIME = [[0, 'a_mess'], [3, 'a_story'], [6, 'a_bed'], [10, 'b_bath'], [12, 'b_pj'], [14, 'b_teeth'],
+  [17, 'c_other'], [19, 'c_back'], [21, 'c_spit'], [23, 'c_rinse'], [26, 'd_book'], [28, 'd_onebook'], [30, 'd_intobed'],
+  [33, 'a_lie'], [35, 'a_pillow'], [38, 'a_covers'], [40, 'b_didyou2'], [45, 'b_bath'],
+  [48, 'c_backbed'], [49.5, 'c_lights'], [51, 'c_nomore'], [53, 'a_gn'], [55, 'd_noq'], [56.5, 'a_gn2'], [58, 'd_nomore'],
+  [60, 'a_love'], [61.5, 'b_sleep'], [63, 'd_getup']];
+// finale: Jason's shoes every two bars, Nancy's backpack every three, Davis's food off the beat, Sara through the rest
+// of the day; then all of it a half beat apart until the cut
+const FINALE = [[0, 'b_shoes'], [2, 'd_emptypack'], [5.5, 'c_food'],
+  [8, 'b_shoes'], [9, 'a_tv'], [11, 'd_wash'], [13, 'a_bath'], [13.5, 'c_food'],
+  [16, 'b_shoes'], [17, 'a_buckle'], [18, 'd_emptypack'], [19.5, 'c_pick'], [21, 'a_away'], [21.5, 'c_food'], [23, 'b_teeth'],
+  [24, 'b_shoes'], [24.5, 'd_wash'], [25, 'a_tv'], [26, 'c_food'], [26.5, 'b_teeth'], [27, 'a_bath'], [27.5, 'd_emptypack'],
+  [28, 'c_pick'], [28.5, 'b_shoes'], [29, 'a_away'], [29.5, 'd_wash'], [30, 'c_food'], [30.5, 'b_teeth'], [31, 'a_buckle'],
+  [31.5, 'd_emptypack'], [32, 'c_pick'], [32.5, 'b_shoes'], [33, 'a_tv'], [33.5, 'd_wash']];
+// after the silence, Sara alone, not under the cut
+const AGAIN = { raw10: { space: .5, level: 1.1, position: -.25, pattern: track([[38, ph('a_okay')]]).hpf(100) } };
+
+// each section's parts, built and put in the room; the sections below name every part so the page shows each one
+const INTRO_PARTS = inRoom({ ...under('i', 4), raw: band().raw, raw2: band().raw2 });
+const OUT_PARTS = inRoom({ ...under('i', 20), ...band(), ...parents(OUT, { a: .7 }) });
+const REFRAIN_PARTS = inRoom({ ...under('i i iv iv i i iv V', 8), ...refrain(), ...parents(REFRAIN) });
+const HOME_PARTS = inRoom({ ...under('i iv', 16), ...home(), ...parents(HOME, { b: .8, c: 1.5, d: .7 }) });
+const FUN_PARTS = inRoom({ ...under('i iv i V i iv i V i iv V V', 12), ...fun(), ...parents(FUNV) });
+const DINNER_PARTS = inRoom({ ...under('i VI', 16, { dark: 800 }), ...dinner(DINNER_ANSWERS), ...parents(DINNER, { c: 1.3 }) });
+const REFRAIN2_PARTS = inRoom({ ...under('i', 8), ...refrain2(), ...parents(REFRAIN2, { b: .8, c: 1.3 }) });
+const CLEANUP_PARTS = inRoom({ ...under('i', 16, { horns: 1.3 }), ...cleanup(), ...parents(CLEANUP, { b: .8, c: 1.3 }) });
+const BEDTIME_PARTS = inRoom({ ...under('i VI', 16, { horns: 0, bass: .9 }), ...bedtime(), ...parents(BEDTIME, { c: 1.6 }) });
+const FINALE_PARTS = inRoom({ ...under('i', 12, { m: CUT }), ...finale(), ...parents(FINALE, {}, CUT), ...AGAIN });
+
+song({ bpm: 104, key: 'E:minor', seed: 104, visual: { composition: 'overlay', worlds: ['combo', 'tunnel'] }, saturate: .25, room: { ir: 'room', size: 1.5, damping: 9000 },
+  packs: ['jazz', 'next-thing-speech', 'rooms'] }, [
+  section('intro', 4, { role: 'establish', progression: 'i',
+    raw: INTRO_PARTS.raw, raw2: INTRO_PARTS.raw2, raw13: INTRO_PARTS.raw13, raw14: INTRO_PARTS.raw14 }),
+  section('out', 20, { role: 'develop', progression: 'i',
+    raw: OUT_PARTS.raw, raw2: OUT_PARTS.raw2, raw3: OUT_PARTS.raw3, raw9: OUT_PARTS.raw9, raw5: OUT_PARTS.raw5, raw6: OUT_PARTS.raw6, raw7: OUT_PARTS.raw7, raw8: OUT_PARTS.raw8, raw13: OUT_PARTS.raw13, raw14: OUT_PARTS.raw14 }),
+  section('refrain', 8, { role: 'release', progression: 'i i iv iv i i iv V',
+    raw: REFRAIN_PARTS.raw, raw2: REFRAIN_PARTS.raw2, raw3: REFRAIN_PARTS.raw3, raw9: REFRAIN_PARTS.raw9, raw5: REFRAIN_PARTS.raw5, raw6: REFRAIN_PARTS.raw6, raw7: REFRAIN_PARTS.raw7, raw8: REFRAIN_PARTS.raw8, raw13: REFRAIN_PARTS.raw13, raw14: REFRAIN_PARTS.raw14 }),
+  section('home', 16, { role: 'develop', progression: 'i iv',
+    raw: HOME_PARTS.raw, raw2: HOME_PARTS.raw2, raw3: HOME_PARTS.raw3, raw9: HOME_PARTS.raw9, raw12: HOME_PARTS.raw12, raw5: HOME_PARTS.raw5, raw6: HOME_PARTS.raw6, raw7: HOME_PARTS.raw7, raw8: HOME_PARTS.raw8, raw13: HOME_PARTS.raw13, raw14: HOME_PARTS.raw14 }),
+  section('fun', 12, { role: 'build', progression: 'i iv i V i iv i V i iv V V',
+    raw: FUN_PARTS.raw, raw2: FUN_PARTS.raw2, raw3: FUN_PARTS.raw3, raw9: FUN_PARTS.raw9, raw5: FUN_PARTS.raw5, raw6: FUN_PARTS.raw6, raw7: FUN_PARTS.raw7, raw8: FUN_PARTS.raw8, raw13: FUN_PARTS.raw13, raw14: FUN_PARTS.raw14 }),
+  section('dinner', 16, { role: 'develop', progression: 'i VI',
+    raw: DINNER_PARTS.raw, raw2: DINNER_PARTS.raw2, raw3: DINNER_PARTS.raw3, raw9: DINNER_PARTS.raw9, raw5: DINNER_PARTS.raw5, raw6: DINNER_PARTS.raw6, raw7: DINNER_PARTS.raw7, raw8: DINNER_PARTS.raw8, raw13: DINNER_PARTS.raw13, raw14: DINNER_PARTS.raw14 }),
+  section('refrain2', 8, { role: 'release', progression: 'i',
+    raw: REFRAIN2_PARTS.raw, raw2: REFRAIN2_PARTS.raw2, raw3: REFRAIN2_PARTS.raw3, raw9: REFRAIN2_PARTS.raw9, raw5: REFRAIN2_PARTS.raw5, raw6: REFRAIN2_PARTS.raw6, raw7: REFRAIN2_PARTS.raw7, raw8: REFRAIN2_PARTS.raw8, raw13: REFRAIN2_PARTS.raw13, raw14: REFRAIN2_PARTS.raw14 }),
+  section('cleanup', 16, { role: 'climax', progression: 'i',
+    raw: CLEANUP_PARTS.raw, raw2: CLEANUP_PARTS.raw2, raw3: CLEANUP_PARTS.raw3, raw9: CLEANUP_PARTS.raw9, raw10: CLEANUP_PARTS.raw10, raw4: CLEANUP_PARTS.raw4, raw11: CLEANUP_PARTS.raw11, raw12: CLEANUP_PARTS.raw12, raw5: CLEANUP_PARTS.raw5, raw6: CLEANUP_PARTS.raw6, raw7: CLEANUP_PARTS.raw7, raw8: CLEANUP_PARTS.raw8, raw13: CLEANUP_PARTS.raw13, raw14: CLEANUP_PARTS.raw14 }),
+  section('bedtime', 16, { role: 'breakdown', progression: 'i VI',
+    raw: BEDTIME_PARTS.raw, raw2: BEDTIME_PARTS.raw2, raw3: BEDTIME_PARTS.raw3, raw9: BEDTIME_PARTS.raw9, raw5: BEDTIME_PARTS.raw5, raw6: BEDTIME_PARTS.raw6, raw7: BEDTIME_PARTS.raw7, raw8: BEDTIME_PARTS.raw8, raw13: BEDTIME_PARTS.raw13, raw14: BEDTIME_PARTS.raw14 }),
+  section('finale', 12, { role: 'outro', progression: 'i',
+    raw: FINALE_PARTS.raw, raw2: FINALE_PARTS.raw2, raw3: FINALE_PARTS.raw3, raw9: FINALE_PARTS.raw9, raw12: FINALE_PARTS.raw12, raw5: FINALE_PARTS.raw5, raw6: FINALE_PARTS.raw6, raw7: FINALE_PARTS.raw7, raw8: FINALE_PARTS.raw8, raw10: FINALE_PARTS.raw10, raw13: FINALE_PARTS.raw13, raw14: FINALE_PARTS.raw14 }),
+]);

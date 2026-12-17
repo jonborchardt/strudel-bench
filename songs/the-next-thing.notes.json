@@ -1,0 +1,296 @@
+{
+  "made": "2026-12-16",
+  "prompt": "A day of parents' instructions as an experimental funk piece for a New Orleans brass band, four Azure voices, 104 bpm, 128 bars",
+  "requests": [
+    {
+      "date": "2026-12-17",
+      "ask": "phase one: cast four Microsoft voices and audition four performance styles (natural, rhythmic, deadpan, escalating) over one groove, same voices and lyrics in each",
+      "changes": [
+        {
+          "section": "song",
+          "why": "four 12-bar audition sections over one groove (finger bass, studio kit, clavinet, muted guitar, marimba); voices Sara, Jason, Davis, Nancy at +0% rate and pitch; styled takes (unfriendly, sad) only in d_exasperation"
+        },
+        {
+          "section": "song",
+          "why": "kit .8>.55, guitar .45>.8, marimba .5>.8, Jason and Nancy 1.1>1.6/1.5: measured on b_rhythmic, the kit sat 3 dB under the mix and the two voices 5 dB under the other two"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "natural is wrong, rhythmic the wrong rhythm, deadpan in the middle, exasperation liked; need two drastically different genres to test whether funk is even the right base",
+      "changes": [
+        {
+          "section": "song",
+          "why": "the exasperation vocal held fixed over three bands: funk, minimalist chamber (piano pulse, phasing marimbas, pizzicato, clarinet, no drums), swing jazz trio (walking bass, jazz kit, piano comping, vibes); natural cut, rhythmic and deadpan kept unplayed"
+        },
+        {
+          "section": "chamber",
+          "why": "piano .45, pizz .7, marimbas 1.1; jazz kit .9, bass .8: measured, so the voices sit 8-12 dB under the mix in all three bands"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "funk beat chamber and jazz; delete those, try two others; then try trip-hop, minimalist chamber, experimental hip-hop, progressive jazz-funk",
+      "changes": [
+        {
+          "section": "song",
+          "why": "chamber and jazz deleted; salsa (son montuno, vcsl congas/claves/cowbell, brass answers) and brass (New Orleans second line: tuba, swung snare, trombone, trumpets) under the exasperation vocal"
+        },
+        {
+          "section": "song",
+          "why": "round four: triphop (84 bpm, boom kit, triangle bass, Rhodes, strings) and a new chamber (additive marimba cell, piano figure, pizzicato) with the deadpan vocal; hiphop (92 bpm, boom-bap, piano chop, word stutters) with the rhythmic vocal; jazzfunk (parts entering at bars 5 and 9, a clav in threes, a marimba in fives) with the exasperation vocal"
+        },
+        {
+          "section": "song",
+          "why": "levels measured per section so the voices sit about 8-12 dB under each mix"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "brass and chamber are best; remove the others, make chamber2 and brass2, and for each include what the break or different part would sound like",
+      "changes": [
+        {
+          "section": "song",
+          "why": "funk, salsa, triphop, hiphop, jazzfunk deleted; brass and chamber kept"
+        },
+        {
+          "section": "brass2",
+          "why": "call and response: trombone riff from bar 1, trumpets answer on four climbing, tambourine and baritone sax from bar 5, snare rolls into the stops, crash and alto sax after the stop"
+        },
+        {
+          "section": "brass2break",
+          "why": "8 bars: horns out, street beat and tuba pedal; one instruction alone every other bar, the horn section shouts its rhythm back"
+        },
+        {
+          "section": "chamber2",
+          "why": "Em C G D, piano triplets against marimba sixteenths, vibraphone phasing a sixteenth further every two bars, woodblock from bar 5, cello line in the last four; voices every line once with the gaps closing"
+        },
+        {
+          "section": "chamber2break",
+          "why": "8 bars: pulse stops, held string chord and a piano clock; the parents finish each other's sentences a word a beat; marimba rebuilds in half time"
+        },
+        {
+          "section": "EXASP/DEADPAN",
+          "why": "Nancy no longer says Shoes twice in a row"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "brass is the winner, with a break; move to brass only and make sections that each ask me a question about the voice etc.",
+      "changes": [
+        {
+          "section": "song",
+          "why": "chamber, chamber2, brass2 deleted; brass kept as the winner"
+        },
+        {
+          "section": "q1-q5",
+          "why": "five A/B questions over the brass band, 8 bars each: plain vs styled takes, sparse vs dense, band plays through vs drops out and answers, dry vs megaphone, answer break vs crowd break"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "q1 calm at start, cross later; q2 dense; q3 through; q4 dry; q5 answer; no never-say-it-twice rule for this song",
+      "changes": [
+        {
+          "section": "chosen-calm/chosen-cross/chosen-break",
+          "why": "round six's answers put together"
+        },
+        {
+          "section": "q6-q9",
+          "why": "round seven: repeat or not, the hook, band size at the climax, the ending"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "q6 varied, q7 horns, q8 band, q9 cutoff",
+      "changes": [
+        {
+          "section": "song",
+          "why": "phase two: ten sections, 128 bars, the brief's lyrics in 114 new clips; brass band base, calm takes first and cross from dinner, dense, band plays through, dry, refrain built as the answer break, trumpet hook on four, cut-off ending then 'Okay. Let's try this again.' and the opening tuba bar"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "listening notes: out too close and unrelated, shoes shoes bad; second put away your shoes another parent; with soap harder each time; bedtime horn too loud; space between ask and statement; add get out of bed",
+      "changes": [
+        {
+          "section": "out",
+          "why": "lines regrouped into the brief's threads, about three beats apart with gaps between threads, the Shoes. after Put on your shoes dropped, the old second pass cut to one line"
+        },
+        {
+          "section": "home",
+          "why": "second Put away your shoes is Nancy"
+        },
+        {
+          "section": "dinner",
+          "why": "With soap at unfriendly .6, 1.2, 2"
+        },
+        {
+          "section": "bedtime",
+          "layer": "raw9",
+          "why": "muted trumpet level .9>.35, too loud"
+        },
+        {
+          "section": "bedtime",
+          "why": "Go to the bathroom five beats after the question; Get out of bed on the last beat"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "sound less flat, like real instruments in a room; bedtime horn still too loud; refrain2 go and do it not connected; visual main combo, secondary ink",
+      "changes": [
+        {
+          "section": "song",
+          "why": "room: Genesis 6 Studio live room (rooms/room.wav, 1.5 s), saturate .25; every part sends to it by distance, every instrument humanized (timing and dynamics drifting over a bar or phrase)"
+        },
+        {
+          "section": "bedtime",
+          "layer": "raw2",
+          "why": "tuba level .7>.4, bedtime.raw9 muted trumpet .35>.2"
+        },
+        {
+          "section": "refrain2",
+          "why": "Jason's Go and do it in the plain take (the styled one has pauses between the words)"
+        },
+        {
+          "section": "song",
+          "why": "visual overlay: combo with ink over it"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "did you add echo to the voice.. i dont like it as much",
+      "changes": [
+        {
+          "section": "song",
+          "why": "voices dry again: no room send on any parent (was space .56)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "change ink to tunnel as the second visual; do a full remix",
+      "changes": [
+        {
+          "section": "song",
+          "why": "visual overlay combo + tunnel"
+        },
+        {
+          "section": "song",
+          "why": "kit .5>.42 under the voices; trumpet hook 1.3>2, drier (space .64>.58), first note accented; tuba velocity leaning on one and three"
+        },
+        {
+          "section": "song",
+          "why": "voices: compressor on each parent (threshold -24, ratio 3; crest was 12-27), parents evened per section (home Davis up, Jason and Nancy down; dinner Nancy down; bedtime Sara down)"
+        },
+        {
+          "section": "dinner",
+          "layer": "raw3",
+          "why": "trombone fifths .6>.4 and further left, they masked the tuba"
+        },
+        {
+          "section": "cleanup",
+          "why": "marimbas at .6 and -.6, wider apart"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "the voice and music seem more disjointed than before the remix",
+      "changes": [
+        {
+          "section": "song",
+          "why": "voices back as before the remix: no compressor, the per-section balance restored; kit .42>.5 again; hook 2>1.5 so it does not sit over the voices; kept: tuba accents, drier hook, dinner trombones, wider marimbas"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "some under sounds that deepen the sound, rumble or far-away background horns that persist, hidden: 1 and 2 together",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "raw13",
+          "why": "distant French horns holding each section's chord far back in the room (space .8), swelling every two bars, about 19 dB under the mix; darker at dinner, a little thicker in cleanup, out at bedtime, cut at the finale"
+        },
+        {
+          "section": "song",
+          "layer": "raw14",
+          "why": "bowed contrabass holding the root under the tuba (e2, a1, b1, c2), soft attack, low-passed at 400 Hz, about 15 dB under; alone at bedtime; cut at the finale"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "ask": "did you go to the bathroom as a statement; 13 a tad quieter (x0.05?); 14 a tad louder (x0.25); final remix, cleanup cracks up",
+      "changes": [
+        {
+          "section": "bedtime",
+          "why": "Jason's 'Did you go to the bathroom.' as a statement (b_didyou2, falling)"
+        },
+        {
+          "section": "song",
+          "layer": "raw13",
+          "why": "horns .16>.1 (x0.05 measured 30 dB under, inaudible)"
+        },
+        {
+          "section": "song",
+          "layer": "raw14",
+          "why": "rumble .15>.25"
+        },
+        {
+          "section": "home",
+          "why": "Davis up (x1.5), he was 15 dB under"
+        },
+        {
+          "section": "song",
+          "why": "cleanup cracked: every raw part in the room had its own 1.5 s convolver (81% busy, 391 dropouts); lib/song.mjs now puts raw parts that send by space under a sized room on the room's one bus: cleanup 21% busy, no dropouts"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "url": "",
+    "title": "The Next Thing — experimental funk for brass band and four parents: tuba, trumpets, spoken word",
+    "description": "Experimental funk for a New Orleans brass band at 104 BPM in E minor: tuba, trombone, trumpets and a swung second-line kit, with marimba, pizzicato strings and distant French horns, under four parents giving a day's worth of instructions. For fans of Rebirth Brass Band, Dirty Dozen Brass Band and Steve Reich.\n4:55. Put on your shoes. Get in the car. Sit down. Pick it up. Good night. Get out of bed.\n\nThe song follows one day. Getting out of the house is patient and quick, the lines overlapping and shrinking to a word a beat: coat, backpack, water bottle. The refrain is built like a second line call: \"First we have to do this,\" said into the open, and the whole horn section shouts its rhythm back; \"This. Then that.\" interlocks between four voices. Coming home brings a new tuba line and an instruction repeated, exactly the same, after a long wait. Getting ready for something fun climbs to a B7 that never resolves. Dinner drops to half time, the trumpets answering \"Sit down\" and \"With soap\" as each gets harder. Cleaning up is the peak: a marimba cell that grows a note a bar while a second marimba drifts out of phase with it, the room filling faster than it is cleaned. Bedtime takes almost everything away for brushes, a soft tuba, piano and a muted trumpet lullaby, and ends on \"I love you.\" The finale brings the whole day back in counterpoint until it all cuts off mid word. Silence. \"Okay. Let's try this again.\" And the tuba starts the morning over.\n\nThe four parents are generated speech (Azure AI Speech), each read at its natural speed and pitch, calm in the morning and crosser by dinner; every line is its own clip placed on the beat, so the instructions play like an instrument. Underneath it all, French horns hold the chords far back in the room and a bowed contrabass holds the root.\n\nKit: tripjazz's Figure Drum Kits (CC0, Freesound). Tuba, trombone, trumpets, horns, marimba, strings and contrabass: General MIDI sounds from the Strudel soundfonts. Room: the live room of Genesis 6 Studio, impulse response by Daniel Johnston, OpenAIR, University of York (CC BY 4.0), shared by every instrument.\n\nChapters\n0:00 Intro — the tuba groove and the kit\n0:10 Getting out of the house — \"Save your game. Turn off the TV.\"\n0:56 Refrain — \"First we have to do this. Then we can do that.\"\n1:15 Coming home — \"Put away your shoes.\"\n1:52 Getting ready for something fun — \"Are you ready?\"\n2:19 Dinner — \"Sit down. Sit down. Sit down.\"\n2:56 Refrain — \"I already asked you.\"\n3:15 Cleaning up — \"Pick it up. Put it away.\"\n3:52 Bedtime — \"Good night. I love you.\"\n4:29 Finale — the whole day at once, then \"Okay. Let's try this again.\"\n\nPlay and edit this song in your browser at jonborchardt.github.io/strudel-bench — press play, drag a slider, change a note, hear it immediately. Nothing to install. \n\nEvery song here is a text file. This one is songs/the-next-thing.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and two worlds play at once, one breathing in over the other.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nSamples come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
+    "tags": [
+      "experimental funk",
+      "brass band",
+      "new orleans brass band",
+      "second line",
+      "spoken word",
+      "funk",
+      "minimalism",
+      "parenting",
+      "Rebirth Brass Band",
+      "Dirty Dozen Brass Band",
+      "Steve Reich",
+      "tuba",
+      "trumpet",
+      "marimba",
+      "E minor",
+      "104 bpm",
+      "text to speech",
+      "generative music",
+      "live coding",
+      "strudel",
+      "tidalcycles",
+      "creative coding",
+      "music video"
+    ],
+    "hashtags": [
+      "#brassband",
+      "#experimentalfunk",
+      "#livecoding"
+    ]
+  }
+}

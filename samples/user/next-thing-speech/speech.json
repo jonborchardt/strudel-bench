@@ -1,0 +1,5206 @@
+{
+  "a_save": {
+    "text": "Save your game.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Save your game.</voice></speak>",
+    "words": [
+      {
+        "text": "Save",
+        "start": 0.05,
+        "end": 0.475
+      },
+      {
+        "text": "your",
+        "start": 0.4875,
+        "end": 0.6375
+      },
+      {
+        "text": "game",
+        "start": 0.65,
+        "end": 1.075
+      }
+    ],
+    "seconds": 1.9,
+    "chars": 15,
+    "wavSha256": "c149d884de9dd970230732fb2f3ce5ddc614640374997990a975a876df967047",
+    "made": "2026-12-17T01:39:22.761Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_tv": {
+    "text": "Turn off the TV.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Turn off the TV.</voice></speak>",
+    "words": [
+      {
+        "text": "Turn",
+        "start": 0.05,
+        "end": 0.3
+      },
+      {
+        "text": "off",
+        "start": 0.3125,
+        "end": 0.5125
+      },
+      {
+        "text": "the",
+        "start": 0.525,
+        "end": 0.625
+      },
+      {
+        "text": "TV",
+        "start": 0.6375,
+        "end": 1.125
+      }
+    ],
+    "seconds": 1.95,
+    "chars": 16,
+    "wavSha256": "ec41131ab29461f48a57755d43974c0e0d724e99a0b25ad268c3e5e187c47b29",
+    "made": "2026-12-17T01:39:24.294Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_bath": {
+    "text": "Go to the bathroom.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Go to the bathroom.</voice></speak>",
+    "words": [
+      {
+        "text": "Go",
+        "start": 0.05,
+        "end": 0.25
+      },
+      {
+        "text": "to",
+        "start": 0.2625,
+        "end": 0.3625
+      },
+      {
+        "text": "the",
+        "start": 0.375,
+        "end": 0.475
+      },
+      {
+        "text": "bathroom",
+        "start": 0.4875,
+        "end": 1.075
+      }
+    ],
+    "seconds": 1.8875,
+    "chars": 19,
+    "wavSha256": "f4722f1413d5cd653c1d42f81b3174b75e570e33a6a2ffaee3eb4f577875097b",
+    "made": "2026-12-17T01:39:25.812Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_shoes": {
+    "text": "Put on your shoes.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Put on your shoes.</voice></speak>",
+    "words": [
+      {
+        "text": "Put",
+        "start": 0.05,
+        "end": 0.2375
+      },
+      {
+        "text": "on",
+        "start": 0.25,
+        "end": 0.35
+      },
+      {
+        "text": "your",
+        "start": 0.3625,
+        "end": 0.475
+      },
+      {
+        "text": "shoes",
+        "start": 0.4875,
+        "end": 1.025
+      }
+    ],
+    "seconds": 1.85,
+    "chars": 18,
+    "wavSha256": "ae7ae6dcab4c8e70efdd213aaa1eb82c0d3b60f49f1acd3ff86570ece600ba39",
+    "made": "2026-12-17T01:39:27.470Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_nogame": {
+    "text": "No, don't start another game.",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">No, don't start another game.</voice></speak>",
+    "words": [
+      {
+        "text": "No",
+        "start": 0.05,
+        "end": 0.4875
+      },
+      {
+        "text": "don't",
+        "start": 0.7125,
+        "end": 0.9375
+      },
+      {
+        "text": "start",
+        "start": 0.95,
+        "end": 1.225
+      },
+      {
+        "text": "another",
+        "start": 1.2375,
+        "end": 1.5375
+      },
+      {
+        "text": "game",
+        "start": 1.55,
+        "end": 2.0125
+      }
+    ],
+    "seconds": 2.825,
+    "chars": 29,
+    "wavSha256": "cbcba3fb10e4d54c5a708b4e4657e53401912d248780d32f1a0d7d8fb937a965",
+    "made": "2026-12-17T01:39:32.164Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_five": {
+    "text": "We're leaving in five minutes.",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">We're leaving in five minutes.</voice></speak>",
+    "words": [
+      {
+        "text": "We're",
+        "start": 0.05,
+        "end": 0.25
+      },
+      {
+        "text": "leaving",
+        "start": 0.2625,
+        "end": 0.6
+      },
+      {
+        "text": "in",
+        "start": 0.6125,
+        "end": 0.7125
+      },
+      {
+        "text": "five",
+        "start": 0.725,
+        "end": 1.075
+      },
+      {
+        "text": "minutes",
+        "start": 1.0875,
+        "end": 1.6
+      }
+    ],
+    "seconds": 2.4125,
+    "chars": 30,
+    "wavSha256": "d3a7037f2fa9af801e065e55dd4b2c2b185beca529fde3efeff16a681fe06c76",
+    "made": "2026-12-17T01:39:33.887Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_shoes": {
+    "text": "Put on your shoes.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">Put on your shoes.</voice></speak>",
+    "words": [
+      {
+        "text": "Put",
+        "start": 0.05,
+        "end": 0.25
+      },
+      {
+        "text": "on",
+        "start": 0.2625,
+        "end": 0.4125
+      },
+      {
+        "text": "your",
+        "start": 0.425,
+        "end": 0.5625
+      },
+      {
+        "text": "shoes",
+        "start": 0.575,
+        "end": 1.15
+      }
+    ],
+    "seconds": 1.975,
+    "chars": 18,
+    "wavSha256": "4e433563f6494e51159b3c643775cd3c1b666b9087debcfb3c48df2758d2861d",
+    "made": "2026-12-17T01:39:37.846Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_shoe": {
+    "text": "Shoes.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">Shoes.</voice></speak>",
+    "words": [
+      {
+        "text": "Shoes",
+        "start": 0.05,
+        "end": 0.8
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 6,
+    "wavSha256": "a7f94fe4d1af7a835f1141d90578ad5540dcc7596dd10123764bdfd3d50c8cbb",
+    "made": "2026-12-17T01:39:41.563Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_first": {
+    "text": "First this.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">First this.</voice></speak>",
+    "words": [
+      {
+        "text": "First",
+        "start": 0.05,
+        "end": 0.55
+      },
+      {
+        "text": "this",
+        "start": 0.5625,
+        "end": 0.9875
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 11,
+    "wavSha256": "34860e556eeee580a776783da0ed4873f1d841574d45e26ec37dce0862b14697",
+    "made": "2026-12-17T01:39:43.167Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_done": {
+    "text": "Have you done it?",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Have you done it?</voice></speak>",
+    "words": [
+      {
+        "text": "Have",
+        "start": 0.05,
+        "end": 0.2375
+      },
+      {
+        "text": "you",
+        "start": 0.25,
+        "end": 0.4
+      },
+      {
+        "text": "done",
+        "start": 0.4125,
+        "end": 0.6375
+      },
+      {
+        "text": "it",
+        "start": 0.65,
+        "end": 0.9
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 17,
+    "wavSha256": "441e1e27599520352d1b7893194922dd5cd90f334bb61ac35be8add7cbf52712",
+    "made": "2026-12-17T01:39:46.306Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_then": {
+    "text": "Then that.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Then that.</voice></speak>",
+    "words": [
+      {
+        "text": "Then",
+        "start": 0.05,
+        "end": 0.2625
+      },
+      {
+        "text": "that",
+        "start": 0.275,
+        "end": 0.575
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 10,
+    "wavSha256": "290039a0269a9aedb896f744635724180fb9894a99f46b88568cf9e07b0f7902",
+    "made": "2026-12-17T01:39:50.709Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_go": {
+    "text": "Go and do it.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Go and do it.</voice></speak>",
+    "words": [
+      {
+        "text": "Go",
+        "start": 0.05,
+        "end": 0.2875
+      },
+      {
+        "text": "and",
+        "start": 0.3,
+        "end": 0.375
+      },
+      {
+        "text": "do",
+        "start": 0.3875,
+        "end": 0.5875
+      },
+      {
+        "text": "it",
+        "start": 0.6,
+        "end": 0.8
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 13,
+    "wavSha256": "cf35bff91611496536d046088c4ece9a46cce0429d12ef1cd1160f9c09059c9c",
+    "made": "2026-12-17T01:39:53.715Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_then": {
+    "text": "Then that.",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">Then that.</voice></speak>",
+    "words": [
+      {
+        "text": "Then",
+        "start": 0.05,
+        "end": 0.3625
+      },
+      {
+        "text": "that",
+        "start": 0.375,
+        "end": 0.7375
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 10,
+    "wavSha256": "09a56c572e0855696e68729d89d6a42eedaf27efdf9b200aec863f9cea8d13a2",
+    "made": "2026-12-17T01:39:56.636Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_done2": {
+    "text": "Have you done it?",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.6\">Have you done it?</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Have",
+        "start": 0.05,
+        "end": 0.2
+      },
+      {
+        "text": "you",
+        "start": 0.2125,
+        "end": 0.325
+      },
+      {
+        "text": "done",
+        "start": 0.3375,
+        "end": 0.5625
+      },
+      {
+        "text": "it",
+        "start": 0.575,
+        "end": 0.8
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 17,
+    "wavSha256": "beeccb141ff2354c8e8b0a84482f8b48d916a3585b1f296114bfc4090c7ac5da",
+    "made": "2026-12-17T01:40:27.989Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": true,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_wcoat": {
+    "text": "Where's your coat?",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Where's your coat?</voice></speak>",
+    "words": [
+      {
+        "text": "Where's",
+        "start": 0.05,
+        "end": 0.375
+      },
+      {
+        "text": "your",
+        "start": 0.3875,
+        "end": 0.525
+      },
+      {
+        "text": "coat",
+        "start": 0.5375,
+        "end": 0.9375
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 18,
+    "wavSha256": "b064da684f6f3caf901c9b24bae9ee4bee74edfe9aa58ed5ee217a9e624cdf22",
+    "made": "2026-12-17T04:19:26.897Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_wbottle": {
+    "text": "Water bottle.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Water bottle.</voice></speak>",
+    "words": [
+      {
+        "text": "Water",
+        "start": 0.05,
+        "end": 0.4125
+      },
+      {
+        "text": "bottle",
+        "start": 0.425,
+        "end": 0.875
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 13,
+    "wavSha256": "c416dcc9582adb3e95cba967a71a48aaf064616530eecc77645e1f0771408a12",
+    "made": "2026-12-17T04:19:28.416Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_buckle": {
+    "text": "Buckle up.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Buckle up.</voice></speak>",
+    "words": [
+      {
+        "text": "Buckle",
+        "start": 0.05,
+        "end": 0.425
+      },
+      {
+        "text": "up",
+        "start": 0.4375,
+        "end": 0.6875
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 10,
+    "wavSha256": "2f7f41edc0f113739b663d1bfe8cf30079a1cb8845c07ca4d6474c8f50315814",
+    "made": "2026-12-17T04:19:30.141Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_car": {
+    "text": "Get in the car.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Get in the car.</voice></speak>",
+    "words": [
+      {
+        "text": "Get",
+        "start": 0.05,
+        "end": 0.25
+      },
+      {
+        "text": "in",
+        "start": 0.2625,
+        "end": 0.3625
+      },
+      {
+        "text": "the",
+        "start": 0.375,
+        "end": 0.475
+      },
+      {
+        "text": "car",
+        "start": 0.4875,
+        "end": 0.9375
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 15,
+    "wavSha256": "f43b384bed3cb5cefcabbc69687b981322ac7ce3afcaa8acc083b07a106e6631",
+    "made": "2026-12-17T04:19:31.685Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_coat1": {
+    "text": "Coat.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Coat.</voice></speak>",
+    "words": [
+      {
+        "text": "Coat",
+        "start": 0.05,
+        "end": 0.475
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 5,
+    "wavSha256": "bffaa6953025f7273e42087d1c0b67a69d21500115295b2241c6c9eb71ce0ee5",
+    "made": "2026-12-17T04:19:33.193Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_wpack": {
+    "text": "Where's your backpack?",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Where's your backpack?</voice></speak>",
+    "words": [
+      {
+        "text": "Where's",
+        "start": 0.05,
+        "end": 0.2875
+      },
+      {
+        "text": "your",
+        "start": 0.3,
+        "end": 0.4125
+      },
+      {
+        "text": "backpack",
+        "start": 0.425,
+        "end": 1.0875
+      }
+    ],
+    "seconds": 1.9125,
+    "chars": 22,
+    "wavSha256": "af34fe486ee2f5f21635877f459d5d637fcf4d5dfa4d1e34d53deaff3af6c281",
+    "made": "2026-12-17T04:19:34.861Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_car": {
+    "text": "Get in the car.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Get in the car.</voice></speak>",
+    "words": [
+      {
+        "text": "Get",
+        "start": 0.05,
+        "end": 0.2125
+      },
+      {
+        "text": "in",
+        "start": 0.225,
+        "end": 0.2875
+      },
+      {
+        "text": "the",
+        "start": 0.3,
+        "end": 0.3875
+      },
+      {
+        "text": "car",
+        "start": 0.4,
+        "end": 0.8375
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 15,
+    "wavSha256": "6af7f07b69902c9b1bd4c31d4eabbcc7408f9dc8fb945c866a4d84a0febea798",
+    "made": "2026-12-17T04:19:36.448Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_allway": {
+    "text": "All the way.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">All the way.</voice></speak>",
+    "words": [
+      {
+        "text": "All",
+        "start": 0.05,
+        "end": 0.2625
+      },
+      {
+        "text": "the",
+        "start": 0.275,
+        "end": 0.3625
+      },
+      {
+        "text": "way",
+        "start": 0.375,
+        "end": 0.7
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 12,
+    "wavSha256": "ab1f41a67fefcb3a1baefb8ea8e3c334acb9962a0a2954a2a8796734107d24ae",
+    "made": "2026-12-17T04:19:38.043Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_pack1": {
+    "text": "Backpack.",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">Backpack.</voice></speak>",
+    "words": [
+      {
+        "text": "Backpack",
+        "start": 0.05,
+        "end": 0.7
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 9,
+    "wavSha256": "aad17404374984593b9fdb20080d883cc8d244106ce89965585cae22a9871437",
+    "made": "2026-12-17T04:19:39.769Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_carplease": {
+    "text": "Get in the car, please.",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">Get in the car, please.</voice></speak>",
+    "words": [
+      {
+        "text": "Get",
+        "start": 0.05,
+        "end": 0.2375
+      },
+      {
+        "text": "in",
+        "start": 0.25,
+        "end": 0.325
+      },
+      {
+        "text": "the",
+        "start": 0.3375,
+        "end": 0.425
+      },
+      {
+        "text": "car",
+        "start": 0.4375,
+        "end": 0.825
+      },
+      {
+        "text": "please",
+        "start": 1.0375,
+        "end": 1.575
+      }
+    ],
+    "seconds": 2.3875,
+    "chars": 23,
+    "wavSha256": "00cbd411a4fa7f4f9951e175d223b4853b5d1953fda5fa0d64f5b5aa3e9946ba",
+    "made": "2026-12-17T04:19:42.414Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_clicked": {
+    "text": "Is it clicked?",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">Is it clicked?</voice></speak>",
+    "words": [
+      {
+        "text": "Is",
+        "start": 0.05,
+        "end": 0.2625
+      },
+      {
+        "text": "it",
+        "start": 0.275,
+        "end": 0.4
+      },
+      {
+        "text": "clicked",
+        "start": 0.4125,
+        "end": 0.9125
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 14,
+    "wavSha256": "87961f33da5bf1bbaff25f0c105f90f1f5dd27aad5041a7b7fae210001da283f",
+    "made": "2026-12-17T04:19:43.940Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_othershoe": {
+    "text": "Where's your other shoe?",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">Where's your other shoe?</voice></speak>",
+    "words": [
+      {
+        "text": "Where's",
+        "start": 0.05,
+        "end": 0.4625
+      },
+      {
+        "text": "your",
+        "start": 0.475,
+        "end": 0.65
+      },
+      {
+        "text": "other",
+        "start": 0.6625,
+        "end": 0.8875
+      },
+      {
+        "text": "shoe",
+        "start": 0.9,
+        "end": 1.3625
+      }
+    ],
+    "seconds": 2.175,
+    "chars": 24,
+    "wavSha256": "f7e9874b2659647a306628482a5307a724f803af96de4907375b7724763976f1",
+    "made": "2026-12-17T04:19:45.464Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_late": {
+    "text": "We're going to be late.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">We're going to be late.</voice></speak>",
+    "words": [
+      {
+        "text": "We're",
+        "start": 0.05,
+        "end": 0.325
+      },
+      {
+        "text": "going",
+        "start": 0.3375,
+        "end": 0.6
+      },
+      {
+        "text": "to",
+        "start": 0.6125,
+        "end": 0.7
+      },
+      {
+        "text": "be",
+        "start": 0.7125,
+        "end": 0.8625
+      },
+      {
+        "text": "late",
+        "start": 0.875,
+        "end": 1.4625
+      }
+    ],
+    "seconds": 2.2875,
+    "chars": 23,
+    "wavSha256": "5adb0532110085ce8a204dca26218efcc44e60117e03356d8cdb04e065a80f64",
+    "made": "2026-12-17T04:19:47.169Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_firstwe": {
+    "text": "First we have to do this.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">First we have to do this.</voice></speak>",
+    "words": [
+      {
+        "text": "First",
+        "start": 0.05,
+        "end": 0.475
+      },
+      {
+        "text": "we",
+        "start": 0.4875,
+        "end": 0.575
+      },
+      {
+        "text": "have",
+        "start": 0.5875,
+        "end": 0.8
+      },
+      {
+        "text": "to",
+        "start": 0.8125,
+        "end": 0.9
+      },
+      {
+        "text": "do",
+        "start": 0.9125,
+        "end": 1.0875
+      },
+      {
+        "text": "this",
+        "start": 1.1,
+        "end": 1.5375
+      }
+    ],
+    "seconds": 2.35,
+    "chars": 25,
+    "wavSha256": "525b76dda1d20f4ec01789442030f757aac1ecc42ad002be21f67dc40f56012f",
+    "made": "2026-12-17T04:19:48.780Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_thenwe": {
+    "text": "Then we can do that.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Then we can do that.</voice></speak>",
+    "words": [
+      {
+        "text": "Then",
+        "start": 0.05,
+        "end": 0.25
+      },
+      {
+        "text": "we",
+        "start": 0.2625,
+        "end": 0.35
+      },
+      {
+        "text": "can",
+        "start": 0.3625,
+        "end": 0.5
+      },
+      {
+        "text": "do",
+        "start": 0.5125,
+        "end": 0.675
+      },
+      {
+        "text": "that",
+        "start": 0.6875,
+        "end": 1
+      }
+    ],
+    "seconds": 1.825,
+    "chars": 20,
+    "wavSha256": "a934b1a9ab3537a5ed1e1658f79fe43cafcd1e7f44ff3aa9a5bcd29f3f51e106",
+    "made": "2026-12-17T04:19:50.304Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_cant": {
+    "text": "We can't do that",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">We can't do that</voice></speak>",
+    "words": [
+      {
+        "text": "We",
+        "start": 0.05,
+        "end": 0.2375
+      },
+      {
+        "text": "can't",
+        "start": 0.25,
+        "end": 0.5125
+      },
+      {
+        "text": "do",
+        "start": 0.525,
+        "end": 0.675
+      },
+      {
+        "text": "that",
+        "start": 0.6875,
+        "end": 0.9875
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 16,
+    "wavSha256": "459bbc73cdee0c74f01d8dbee81fdd2d7e9123226f129dcd526cb7acab0fd3b9",
+    "made": "2026-12-17T04:19:51.878Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_until": {
+    "text": "until we've done this.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">until we've done this.</voice></speak>",
+    "words": [
+      {
+        "text": "until",
+        "start": 0.05,
+        "end": 0.475
+      },
+      {
+        "text": "we've",
+        "start": 0.4875,
+        "end": 0.725
+      },
+      {
+        "text": "done",
+        "start": 0.7375,
+        "end": 1.025
+      },
+      {
+        "text": "this",
+        "start": 1.0375,
+        "end": 1.475
+      }
+    ],
+    "seconds": 2.2875,
+    "chars": 22,
+    "wavSha256": "9030c732e047d0be5028291ee2fb0f463dbb6b001ccf06c321944028b4231bb8",
+    "made": "2026-12-17T04:19:53.446Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_this": {
+    "text": "This.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">This.</voice></speak>",
+    "words": [
+      {
+        "text": "This",
+        "start": 0.05,
+        "end": 0.75
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 5,
+    "wavSha256": "e82cedba8fa0d58a39eb801c3dec050a976d1e80fc055b497f62f22cd8d868de",
+    "made": "2026-12-17T04:19:56.620Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_takeoff": {
+    "text": "Take off your shoes.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Take off your shoes.</voice></speak>",
+    "words": [
+      {
+        "text": "Take",
+        "start": 0.05,
+        "end": 0.3
+      },
+      {
+        "text": "off",
+        "start": 0.3125,
+        "end": 0.475
+      },
+      {
+        "text": "your",
+        "start": 0.4875,
+        "end": 0.6
+      },
+      {
+        "text": "shoes",
+        "start": 0.6125,
+        "end": 1.1375
+      }
+    ],
+    "seconds": 1.9625,
+    "chars": 20,
+    "wavSha256": "8ffee76e6487020058a2e38b177f0b7de4599d00297d7aff681c42936798d017",
+    "made": "2026-12-17T04:19:58.125Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_putaway": {
+    "text": "Put away your shoes.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Put away your shoes.</voice></speak>",
+    "words": [
+      {
+        "text": "Put",
+        "start": 0.05,
+        "end": 0.2125
+      },
+      {
+        "text": "away",
+        "start": 0.225,
+        "end": 0.4125
+      },
+      {
+        "text": "your",
+        "start": 0.425,
+        "end": 0.5625
+      },
+      {
+        "text": "shoes",
+        "start": 0.575,
+        "end": 1.125
+      }
+    ],
+    "seconds": 1.95,
+    "chars": 20,
+    "wavSha256": "c825463e9f641df4c4e7eb47ecaf6b5e76e6073fbcc1e227640fa5575a8d7c47",
+    "made": "2026-12-17T04:19:59.710Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_hang": {
+    "text": "Hang up your coat.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Hang up your coat.</voice></speak>",
+    "words": [
+      {
+        "text": "Hang",
+        "start": 0.05,
+        "end": 0.2625
+      },
+      {
+        "text": "up",
+        "start": 0.275,
+        "end": 0.3625
+      },
+      {
+        "text": "your",
+        "start": 0.375,
+        "end": 0.5
+      },
+      {
+        "text": "coat",
+        "start": 0.5125,
+        "end": 0.8625
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 18,
+    "wavSha256": "57d996f362d8cfdf2ee38d25a9dd046514ddbde9f92cf949f644c78b4afa1d2a",
+    "made": "2026-12-17T04:20:01.285Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_lunch": {
+    "text": "Take your lunchbox",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Take your lunchbox</voice></speak>",
+    "words": [
+      {
+        "text": "Take",
+        "start": 0.05,
+        "end": 0.275
+      },
+      {
+        "text": "your",
+        "start": 0.2875,
+        "end": 0.4125
+      },
+      {
+        "text": "lunchbox",
+        "start": 0.425,
+        "end": 1.2
+      }
+    ],
+    "seconds": 2.0125,
+    "chars": 18,
+    "wavSha256": "5f361b0b0a8feb7b607247d13b9467105381ee49775d033c9a6b7cc809de0608",
+    "made": "2026-12-17T04:20:02.781Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_ylunch": {
+    "text": "Your lunchbox.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Your lunchbox.</voice></speak>",
+    "words": [
+      {
+        "text": "Your",
+        "start": 0.05,
+        "end": 0.2625
+      },
+      {
+        "text": "lunchbox",
+        "start": 0.275,
+        "end": 1.0875
+      }
+    ],
+    "seconds": 1.9,
+    "chars": 14,
+    "wavSha256": "af0cd84462a31d6b11a1ba0296507df08500a9e1895448276aededae15e697c4",
+    "made": "2026-12-17T04:20:04.397Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_emptyit": {
+    "text": "Empty it out.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Empty it out.</voice></speak>",
+    "words": [
+      {
+        "text": "Empty",
+        "start": 0.05,
+        "end": 0.35
+      },
+      {
+        "text": "it",
+        "start": 0.3625,
+        "end": 0.45
+      },
+      {
+        "text": "out",
+        "start": 0.4625,
+        "end": 0.7875
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 13,
+    "wavSha256": "dd3aafe880a9c7d7e196ff64650364b0f8a314a0ac95fdffea583733be338fab",
+    "made": "2026-12-17T04:20:05.970Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_why": {
+    "text": "Why are your shoes still here?",
+    "voice": "en-US-JasonNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.4
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.4\">Why are your shoes still here?</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Why",
+        "start": 0.05,
+        "end": 0.2375
+      },
+      {
+        "text": "are",
+        "start": 0.25,
+        "end": 0.325
+      },
+      {
+        "text": "your",
+        "start": 0.3375,
+        "end": 0.4875
+      },
+      {
+        "text": "shoes",
+        "start": 0.5,
+        "end": 0.775
+      },
+      {
+        "text": "still",
+        "start": 0.7875,
+        "end": 1.075
+      },
+      {
+        "text": "here",
+        "start": 1.0875,
+        "end": 1.4625
+      }
+    ],
+    "seconds": 2.2875,
+    "chars": 30,
+    "wavSha256": "aff2aabe79999626cc7851d0529d98c94e609e9e047ed36e52ce47e0ab6fb38f",
+    "made": "2026-12-17T04:20:07.447Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_notthere": {
+    "text": "Not there.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">Not there.</voice></speak>",
+    "words": [
+      {
+        "text": "Not",
+        "start": 0.05,
+        "end": 0.4625
+      },
+      {
+        "text": "there",
+        "start": 0.475,
+        "end": 0.9125
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 10,
+    "wavSha256": "d349fb6fe575a8464dcb047bef0100d7ab49cccf759ee1c739b21dff0141d1df",
+    "made": "2026-12-17T04:20:08.915Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_where": {
+    "text": "Where your shoes go.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">Where your shoes go.</voice></speak>",
+    "words": [
+      {
+        "text": "Where",
+        "start": 0.05,
+        "end": 0.35
+      },
+      {
+        "text": "your",
+        "start": 0.3625,
+        "end": 0.5125
+      },
+      {
+        "text": "shoes",
+        "start": 0.525,
+        "end": 0.8875
+      },
+      {
+        "text": "go",
+        "start": 0.9,
+        "end": 1.2875
+      }
+    ],
+    "seconds": 2.1125,
+    "chars": 20,
+    "wavSha256": "5625ffab4f6a7bfb35c4e5189a8e9a6e4f7bc6dcaa890f17d22089364aa86844",
+    "made": "2026-12-17T04:20:10.499Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_emptypack": {
+    "text": "Empty your backpack.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">Empty your backpack.</voice></speak>",
+    "words": [
+      {
+        "text": "Empty",
+        "start": 0.05,
+        "end": 0.4375
+      },
+      {
+        "text": "your",
+        "start": 0.45,
+        "end": 0.6375
+      },
+      {
+        "text": "backpack",
+        "start": 0.65,
+        "end": 1.45
+      }
+    ],
+    "seconds": 2.275,
+    "chars": 20,
+    "wavSha256": "b591d4eae37cd934ab8830e89ca063100c44f1a460fc26bd8aa570bf99108d64",
+    "made": "2026-12-17T04:20:12.096Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_kitchen": {
+    "text": "to the kitchen.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">to the kitchen.</voice></speak>",
+    "words": [
+      {
+        "text": "to",
+        "start": 0.05,
+        "end": 0.2
+      },
+      {
+        "text": "the",
+        "start": 0.2125,
+        "end": 0.35
+      },
+      {
+        "text": "kitchen",
+        "start": 0.3625,
+        "end": 1.0125
+      }
+    ],
+    "seconds": 1.825,
+    "chars": 15,
+    "wavSha256": "2a1b900633b577b8ea887ea86fdba5ff0b52ee99cbfc5cd924cc5b33bcc5168b",
+    "made": "2026-12-17T04:20:13.657Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_thekitchen": {
+    "text": "The kitchen.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">The kitchen.</voice></speak>",
+    "words": [
+      {
+        "text": "The",
+        "start": 0.05,
+        "end": 0.2125
+      },
+      {
+        "text": "kitchen",
+        "start": 0.225,
+        "end": 0.875
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 12,
+    "wavSha256": "45f7ef827ad2a0a6376a0174e518dbd9fd233a3df1e4a749c9102c796bacacdb",
+    "made": "2026-12-17T04:20:15.155Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_throw": {
+    "text": "Throw that away.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">Throw that away.</voice></speak>",
+    "words": [
+      {
+        "text": "Throw",
+        "start": 0.05,
+        "end": 0.4125
+      },
+      {
+        "text": "that",
+        "start": 0.425,
+        "end": 0.6375
+      },
+      {
+        "text": "away",
+        "start": 0.65,
+        "end": 1.1625
+      }
+    ],
+    "seconds": 1.9875,
+    "chars": 16,
+    "wavSha256": "30c7666afcc84e4434339d48621612f46a835c362b2dc69b172cafe77a1233b1",
+    "made": "2026-12-17T04:20:16.655Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_sink": {
+    "text": "Put that in the sink.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Put that in the sink.</voice></speak>",
+    "words": [
+      {
+        "text": "Put",
+        "start": 0.05,
+        "end": 0.3125
+      },
+      {
+        "text": "that",
+        "start": 0.325,
+        "end": 0.5
+      },
+      {
+        "text": "in",
+        "start": 0.5125,
+        "end": 0.6125
+      },
+      {
+        "text": "the",
+        "start": 0.625,
+        "end": 0.725
+      },
+      {
+        "text": "sink",
+        "start": 0.7375,
+        "end": 1.225
+      }
+    ],
+    "seconds": 2.05,
+    "chars": 21,
+    "wavSha256": "81dc463e2d1bf5504f947406385c86aac5e422d0016faa737ed9efc408299223",
+    "made": "2026-12-17T04:20:18.218Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_refill": {
+    "text": "Refill your lunchbox.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Refill your lunchbox.</voice></speak>",
+    "words": [
+      {
+        "text": "Refill",
+        "start": 0.05,
+        "end": 0.4875
+      },
+      {
+        "text": "your",
+        "start": 0.5,
+        "end": 0.65
+      },
+      {
+        "text": "lunchbox",
+        "start": 0.6625,
+        "end": 1.45
+      }
+    ],
+    "seconds": 2.275,
+    "chars": 21,
+    "wavSha256": "f1d3b8bbe1c83eb504c46ae046c856122dea6aa9053a5c6baebc3f8cc9bfd8b7",
+    "made": "2026-12-17T04:20:19.854Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_fill": {
+    "text": "Fill up your water bottle.",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">Fill up your water bottle.</voice></speak>",
+    "words": [
+      {
+        "text": "Fill",
+        "start": 0.05,
+        "end": 0.35
+      },
+      {
+        "text": "up",
+        "start": 0.3625,
+        "end": 0.475
+      },
+      {
+        "text": "your",
+        "start": 0.4875,
+        "end": 0.65
+      },
+      {
+        "text": "water",
+        "start": 0.6625,
+        "end": 0.9375
+      },
+      {
+        "text": "bottle",
+        "start": 0.95,
+        "end": 1.3875
+      }
+    ],
+    "seconds": 2.2,
+    "chars": 26,
+    "wavSha256": "e2b2c37edbbee53cf054c29efeee40508e57147f7740f54779be468f66662fdd",
+    "made": "2026-12-17T04:20:21.334Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_wantgo": {
+    "text": "Do you want to go?",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "cheerful",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"cheerful\" styledegree=\"0.6\">Do you want to go?</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Do",
+        "start": 0.05,
+        "end": 0.175
+      },
+      {
+        "text": "you",
+        "start": 0.1875,
+        "end": 0.2875
+      },
+      {
+        "text": "want",
+        "start": 0.3,
+        "end": 0.4875
+      },
+      {
+        "text": "to",
+        "start": 0.5,
+        "end": 0.5625
+      },
+      {
+        "text": "go",
+        "start": 0.575,
+        "end": 0.975
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 18,
+    "wavSha256": "4d3cd9c73c3065bfebca445cb0bd8ae2fc5e76574c5f3a59239605d1c50de239",
+    "made": "2026-12-17T04:20:22.788Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_getready": {
+    "text": "Okay, then get ready.",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">Okay, then get ready.</voice></speak>",
+    "words": [
+      {
+        "text": "Okay",
+        "start": 0.05,
+        "end": 0.5375
+      },
+      {
+        "text": "then",
+        "start": 0.775,
+        "end": 0.9875
+      },
+      {
+        "text": "get",
+        "start": 1,
+        "end": 1.1875
+      },
+      {
+        "text": "ready",
+        "start": 1.2,
+        "end": 1.5625
+      }
+    ],
+    "seconds": 2.375,
+    "chars": 21,
+    "wavSha256": "3ce917be9cbd0afdabe4ab31fb1921b6fc2cbc9cf5b74a2c6d9879f9ded36079",
+    "made": "2026-12-17T04:20:24.403Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_still": {
+    "text": "Yes, we're still going.",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">Yes, we're still going.</voice></speak>",
+    "words": [
+      {
+        "text": "Yes",
+        "start": 0.05,
+        "end": 0.5375
+      },
+      {
+        "text": "we're",
+        "start": 0.7125,
+        "end": 0.8625
+      },
+      {
+        "text": "still",
+        "start": 0.875,
+        "end": 1.1875
+      },
+      {
+        "text": "going",
+        "start": 1.2,
+        "end": 1.6625
+      }
+    ],
+    "seconds": 2.475,
+    "chars": 23,
+    "wavSha256": "163182b3438820e1cf2a9964bb3744e7ef195104b5df2e1111a2b9617c500898",
+    "made": "2026-12-17T04:20:25.998Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_when": {
+    "text": "We're going when you're ready.",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">We're going when you're ready.</voice></speak>",
+    "words": [
+      {
+        "text": "We're",
+        "start": 0.05,
+        "end": 0.225
+      },
+      {
+        "text": "going",
+        "start": 0.2375,
+        "end": 0.5125
+      },
+      {
+        "text": "when",
+        "start": 0.525,
+        "end": 0.6375
+      },
+      {
+        "text": "you're",
+        "start": 0.65,
+        "end": 0.825
+      },
+      {
+        "text": "ready",
+        "start": 0.8375,
+        "end": 1.2
+      }
+    ],
+    "seconds": 2.0125,
+    "chars": 30,
+    "wavSha256": "97d3da46d27779de44adc2b1ee0b6da24c461261d1b212c5bc78dd9d78fe0b44",
+    "made": "2026-12-17T04:20:27.748Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_socks": {
+    "text": "Find your socks.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Find your socks.</voice></speak>",
+    "words": [
+      {
+        "text": "Find",
+        "start": 0.05,
+        "end": 0.4125
+      },
+      {
+        "text": "your",
+        "start": 0.425,
+        "end": 0.5375
+      },
+      {
+        "text": "socks",
+        "start": 0.55,
+        "end": 1.1875
+      }
+    ],
+    "seconds": 2.0125,
+    "chars": 16,
+    "wavSha256": "baef7160e8e25713a4e407ea667e097a039267df481988bf6e48193402d8b49c",
+    "made": "2026-12-17T04:20:29.319Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_findshoes": {
+    "text": "Find your shoes.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Find your shoes.</voice></speak>",
+    "words": [
+      {
+        "text": "Find",
+        "start": 0.05,
+        "end": 0.3125
+      },
+      {
+        "text": "your",
+        "start": 0.325,
+        "end": 0.4375
+      },
+      {
+        "text": "shoes",
+        "start": 0.45,
+        "end": 0.975
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 16,
+    "wavSha256": "31a3716e970df51a22a41e88d73bc28bdfd30977e942a017576ca5b2bae6a1fb",
+    "made": "2026-12-17T04:20:30.883Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_getcoat": {
+    "text": "Get your coat.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Get your coat.</voice></speak>",
+    "words": [
+      {
+        "text": "Get",
+        "start": 0.05,
+        "end": 0.2625
+      },
+      {
+        "text": "your",
+        "start": 0.275,
+        "end": 0.4375
+      },
+      {
+        "text": "coat",
+        "start": 0.45,
+        "end": 0.8625
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 14,
+    "wavSha256": "f2349f30b80dbd829e9769c5ed036553c05f54968ae6daa1dd49e28a01c090fe",
+    "made": "2026-12-17T04:20:32.413Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_soon": {
+    "text": "Yes, we're going soon.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Yes, we're going soon.</voice></speak>",
+    "words": [
+      {
+        "text": "Yes",
+        "start": 0.05,
+        "end": 0.525
+      },
+      {
+        "text": "we're",
+        "start": 0.6875,
+        "end": 0.85
+      },
+      {
+        "text": "going",
+        "start": 0.8625,
+        "end": 1.1625
+      },
+      {
+        "text": "soon",
+        "start": 1.175,
+        "end": 1.625
+      }
+    ],
+    "seconds": 2.4375,
+    "chars": 22,
+    "wavSha256": "e6239ed7022110506f235574c859f9a753e77702089f5549d50e22680106ccdd",
+    "made": "2026-12-17T04:20:33.915Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_ready": {
+    "text": "Are you ready?",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "hopeful",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"hopeful\" styledegree=\"0.6\">Are you ready?</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Are",
+        "start": 0.05,
+        "end": 0.2875
+      },
+      {
+        "text": "you",
+        "start": 0.3,
+        "end": 0.55
+      },
+      {
+        "text": "ready",
+        "start": 0.5625,
+        "end": 1.0875
+      }
+    ],
+    "seconds": 1.9125,
+    "chars": 14,
+    "wavSha256": "a25ed6f273562fd04510b9bce214e383172e9dd25af6dea2da103bcce5cb5833",
+    "made": "2026-12-17T04:20:35.464Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_wsocks": {
+    "text": "Where are your socks?",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.3
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.3\">Where are your socks?</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Where",
+        "start": 0.05,
+        "end": 0.4125
+      },
+      {
+        "text": "are",
+        "start": 0.425,
+        "end": 0.525
+      },
+      {
+        "text": "your",
+        "start": 0.5375,
+        "end": 0.6875
+      },
+      {
+        "text": "socks",
+        "start": 0.7,
+        "end": 1.3875
+      }
+    ],
+    "seconds": 2.2,
+    "chars": 21,
+    "wavSha256": "14b082f502c5b27de62b55ce00c6db95bb07a69d40bb6dbb267f95e6381f4bf4",
+    "made": "2026-12-17T04:20:36.986Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_ready": {
+    "text": "Are you ready?",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Are you ready?</voice></speak>",
+    "words": [
+      {
+        "text": "Are",
+        "start": 0.05,
+        "end": 0.225
+      },
+      {
+        "text": "you",
+        "start": 0.2375,
+        "end": 0.3875
+      },
+      {
+        "text": "ready",
+        "start": 0.4,
+        "end": 0.8
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 14,
+    "wavSha256": "326aea27b29a2dd8ad0ee09ef61cb88d84bdd8702a47a63f750618b0bf6cb679",
+    "made": "2026-12-17T04:20:38.680Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_ready": {
+    "text": "Are you ready?",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Are you ready?</voice></speak>",
+    "words": [
+      {
+        "text": "Are",
+        "start": 0.05,
+        "end": 0.2375
+      },
+      {
+        "text": "you",
+        "start": 0.25,
+        "end": 0.375
+      },
+      {
+        "text": "ready",
+        "start": 0.3875,
+        "end": 0.7875
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 14,
+    "wavSha256": "127da13d51fe2cc407d558fb5c2465e1faa523a228ecc8d6a95e6e3777f9bd84",
+    "made": "2026-12-17T04:20:40.393Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_table": {
+    "text": "Come to the table.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Come to the table.</voice></speak>",
+    "words": [
+      {
+        "text": "Come",
+        "start": 0.05,
+        "end": 0.3
+      },
+      {
+        "text": "to",
+        "start": 0.3125,
+        "end": 0.4125
+      },
+      {
+        "text": "the",
+        "start": 0.425,
+        "end": 0.5375
+      },
+      {
+        "text": "table",
+        "start": 0.55,
+        "end": 1.0375
+      }
+    ],
+    "seconds": 1.85,
+    "chars": 18,
+    "wavSha256": "3ef5dc8c989f0379f476a000455d41cd1f1ec973b3e7221acef047f234f1f50d",
+    "made": "2026-12-17T04:20:42.078Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_chair": {
+    "text": "Sit in your chair.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Sit in your chair.</voice></speak>",
+    "words": [
+      {
+        "text": "Sit",
+        "start": 0.05,
+        "end": 0.3125
+      },
+      {
+        "text": "in",
+        "start": 0.325,
+        "end": 0.4
+      },
+      {
+        "text": "your",
+        "start": 0.4125,
+        "end": 0.525
+      },
+      {
+        "text": "chair",
+        "start": 0.5375,
+        "end": 0.975
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 18,
+    "wavSha256": "cb179464b540aaffabbce7acbc1171e8d664a93135ff1317a8fffe91685d5600",
+    "made": "2026-12-17T04:20:43.606Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_putdown": {
+    "text": "Put that down.",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">Put that down.</voice></speak>",
+    "words": [
+      {
+        "text": "Put",
+        "start": 0.05,
+        "end": 0.2625
+      },
+      {
+        "text": "that",
+        "start": 0.275,
+        "end": 0.4875
+      },
+      {
+        "text": "down",
+        "start": 0.5,
+        "end": 1
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 14,
+    "wavSha256": "e79a67c6b068909c82a9e7ae923af00d1a43364da557bcf7788f92d0124338f2",
+    "made": "2026-12-17T04:20:45.195Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_fork": {
+    "text": "Pick up your fork.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Pick up your fork.</voice></speak>",
+    "words": [
+      {
+        "text": "Pick",
+        "start": 0.05,
+        "end": 0.275
+      },
+      {
+        "text": "up",
+        "start": 0.2875,
+        "end": 0.4
+      },
+      {
+        "text": "your",
+        "start": 0.4125,
+        "end": 0.5375
+      },
+      {
+        "text": "fork",
+        "start": 0.55,
+        "end": 1.025
+      }
+    ],
+    "seconds": 1.85,
+    "chars": 18,
+    "wavSha256": "174125b3d5fdec1137a1573c9a0aa678f41a6159b216cf46f640a338a25cef0c",
+    "made": "2026-12-17T04:20:46.785Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_bite": {
+    "text": "Take a bite.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Take a bite.</voice></speak>",
+    "words": [
+      {
+        "text": "Take",
+        "start": 0.05,
+        "end": 0.3125
+      },
+      {
+        "text": "a",
+        "start": 0.325,
+        "end": 0.4125
+      },
+      {
+        "text": "bite",
+        "start": 0.425,
+        "end": 0.775
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 12,
+    "wavSha256": "ecc7b140c8a063665bc33fef4672df255063516f30e9c1675e2b23cd2a1ee239",
+    "made": "2026-12-17T04:20:48.270Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_chew": {
+    "text": "Chew your food.",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">Chew your food.</voice></speak>",
+    "words": [
+      {
+        "text": "Chew",
+        "start": 0.05,
+        "end": 0.2625
+      },
+      {
+        "text": "your",
+        "start": 0.275,
+        "end": 0.4375
+      },
+      {
+        "text": "food",
+        "start": 0.45,
+        "end": 0.9125
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 15,
+    "wavSha256": "668b9e4333d802428594148eca84802f1f5bd09987b955082f4f25ef8916069c",
+    "made": "2026-12-17T04:20:49.825Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_swallow": {
+    "text": "Swallow your food.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">Swallow your food.</voice></speak>",
+    "words": [
+      {
+        "text": "Swallow",
+        "start": 0.05,
+        "end": 0.625
+      },
+      {
+        "text": "your",
+        "start": 0.6375,
+        "end": 0.8125
+      },
+      {
+        "text": "food",
+        "start": 0.825,
+        "end": 1.325
+      }
+    ],
+    "seconds": 2.1375,
+    "chars": 18,
+    "wavSha256": "fb56b2ae0383823d8b60d682626e674a1c3772e7237def7bbe8c55f40344deab",
+    "made": "2026-12-17T04:20:51.672Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_another": {
+    "text": "Take another bite.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Take another bite.</voice></speak>",
+    "words": [
+      {
+        "text": "Take",
+        "start": 0.05,
+        "end": 0.2875
+      },
+      {
+        "text": "another",
+        "start": 0.3,
+        "end": 0.65
+      },
+      {
+        "text": "bite",
+        "start": 0.6625,
+        "end": 1.0125
+      }
+    ],
+    "seconds": 1.8375,
+    "chars": 18,
+    "wavSha256": "624c10b397d45f0e5a399134b8fc5bd9cbef9adebf297e18ffc8e0bb441e2908",
+    "made": "2026-12-17T04:20:53.159Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_meat": {
+    "text": "Finish your meat.",
+    "voice": "en-US-JasonNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.4
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.4\">Finish your meat.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Finish",
+        "start": 0.05,
+        "end": 0.475
+      },
+      {
+        "text": "your",
+        "start": 0.4875,
+        "end": 0.575
+      },
+      {
+        "text": "meat",
+        "start": 0.5875,
+        "end": 0.975
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 17,
+    "wavSha256": "45d86c175a8923433922e7564e2d79f85ada2880e357134003ba01183ba33841",
+    "made": "2026-12-17T04:20:54.718Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_veg": {
+    "text": "Eat your vegetables.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.5\">Eat your vegetables.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Eat",
+        "start": 0.05,
+        "end": 0.2625
+      },
+      {
+        "text": "your",
+        "start": 0.275,
+        "end": 0.3875
+      },
+      {
+        "text": "vegetables",
+        "start": 0.4,
+        "end": 1.175
+      }
+    ],
+    "seconds": 2,
+    "chars": 20,
+    "wavSha256": "6b19910d3d3363c9ba51878fe07d5047a9a92aa3c131102ef37f800675c60dff",
+    "made": "2026-12-17T04:20:56.297Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_water": {
+    "text": "Have some water.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.3
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.3\">Have some water.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Have",
+        "start": 0.05,
+        "end": 0.3625
+      },
+      {
+        "text": "some",
+        "start": 0.375,
+        "end": 0.675
+      },
+      {
+        "text": "water",
+        "start": 0.6875,
+        "end": 1.225
+      }
+    ],
+    "seconds": 2.0375,
+    "chars": 16,
+    "wavSha256": "bbc4dbeffde8457c95d46226b4559b17fd507a2ec56df6c2f369087fe3206b94",
+    "made": "2026-12-17T04:20:57.954Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_sit": {
+    "text": "Sit down.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Sit down.</voice></speak>",
+    "words": [
+      {
+        "text": "Sit",
+        "start": 0.05,
+        "end": 0.3125
+      },
+      {
+        "text": "down",
+        "start": 0.325,
+        "end": 0.7875
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 9,
+    "wavSha256": "6fc9a166d89ef20b97a7b78a8edef530963ceb71ce39a4786bd6ba9595d3cb0c",
+    "made": "2026-12-17T04:20:59.633Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_sit": {
+    "text": "Sit down.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.6\">Sit down.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Sit",
+        "start": 0.05,
+        "end": 0.3875
+      },
+      {
+        "text": "down",
+        "start": 0.4,
+        "end": 0.8
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 9,
+    "wavSha256": "fb747df77fc5360c39e25b7105406730bbe9e49dfdbf2d921847b45a9be5fa93",
+    "made": "2026-12-17T04:21:01.418Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_sit": {
+    "text": "Sit down.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 1
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"1\">Sit down.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Sit",
+        "start": 0.05,
+        "end": 0.5125
+      },
+      {
+        "text": "down",
+        "start": 0.525,
+        "end": 1.0625
+      }
+    ],
+    "seconds": 1.875,
+    "chars": 9,
+    "wavSha256": "9fe2f86e675fea73372add7afc35a3f774fcb6abfd7d4ce5ffba8899e5cfdcf0",
+    "made": "2026-12-17T04:21:03.018Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_finished": {
+    "text": "Are you finished?",
+    "voice": "en-US-DavisNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\">Are you finished?</voice></speak>",
+    "words": [
+      {
+        "text": "Are",
+        "start": 0.05,
+        "end": 0.2125
+      },
+      {
+        "text": "you",
+        "start": 0.225,
+        "end": 0.3625
+      },
+      {
+        "text": "finished",
+        "start": 0.375,
+        "end": 0.95
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 17,
+    "wavSha256": "772a9ffedd6a4eb7c81267f33051cc07b8a60e1618d66141e0e7428d2c38732f",
+    "made": "2026-12-17T04:21:04.800Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_plate": {
+    "text": "Clear your plate.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.4
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.4\">Clear your plate.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Clear",
+        "start": 0.05,
+        "end": 0.425
+      },
+      {
+        "text": "your",
+        "start": 0.4375,
+        "end": 0.625
+      },
+      {
+        "text": "plate",
+        "start": 0.6375,
+        "end": 1.25
+      }
+    ],
+    "seconds": 2.075,
+    "chars": 17,
+    "wavSha256": "a6b67c8d3d5283f21e4a30f2d11b0d9356d415840174f737ae2c6f53022682ea",
+    "made": "2026-12-17T04:21:06.364Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_cup": {
+    "text": "Clear your cup.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.4
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.4\">Clear your cup.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Clear",
+        "start": 0.05,
+        "end": 0.425
+      },
+      {
+        "text": "your",
+        "start": 0.4375,
+        "end": 0.625
+      },
+      {
+        "text": "cup",
+        "start": 0.6375,
+        "end": 1.125
+      }
+    ],
+    "seconds": 1.95,
+    "chars": 15,
+    "wavSha256": "616c367a328255c9c6ce620db0d56b326deffd0c19bb7482ad7ca448f800a169",
+    "made": "2026-12-17T04:21:07.871Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_wash": {
+    "text": "Wash your hands.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.5\">Wash your hands.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Wash",
+        "start": 0.05,
+        "end": 0.425
+      },
+      {
+        "text": "your",
+        "start": 0.4375,
+        "end": 0.575
+      },
+      {
+        "text": "hands",
+        "start": 0.5875,
+        "end": 1.225
+      }
+    ],
+    "seconds": 2.0375,
+    "chars": 16,
+    "wavSha256": "636dad786d1d4b44a7b518ccf12b12357db8e5651b911bfbed92d5a1cbbb39dc",
+    "made": "2026-12-17T04:21:09.454Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_soap": {
+    "text": "With soap.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.6\">With soap.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "With",
+        "start": 0.05,
+        "end": 0.3375
+      },
+      {
+        "text": "soap",
+        "start": 0.35,
+        "end": 0.9125
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 10,
+    "wavSha256": "508d6f8b8f9a0d3d08481e579bd04c69dbc9b3839f868650c399ab9199da2ef1",
+    "made": "2026-12-17T04:21:11.007Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_already": {
+    "text": "I already asked you.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.6\">I already asked you.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "I",
+        "start": 0.05,
+        "end": 0.25
+      },
+      {
+        "text": "already",
+        "start": 0.2625,
+        "end": 0.6875
+      },
+      {
+        "text": "asked",
+        "start": 0.7,
+        "end": 1.1
+      },
+      {
+        "text": "you",
+        "start": 1.1125,
+        "end": 1.4625
+      }
+    ],
+    "seconds": 2.275,
+    "chars": 20,
+    "wavSha256": "b5c3d2a4403282f22831cef6e8b7e377e29a0faedc084a0b8deb458d7b65031f",
+    "made": "2026-12-17T04:21:12.645Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_just": {
+    "text": "I just asked you.",
+    "voice": "en-US-JasonNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.8
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.8\">I just asked you.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "I",
+        "start": 0.05,
+        "end": 0.1625
+      },
+      {
+        "text": "just",
+        "start": 0.175,
+        "end": 0.425
+      },
+      {
+        "text": "asked",
+        "start": 0.4375,
+        "end": 0.75
+      },
+      {
+        "text": "you",
+        "start": 0.7625,
+        "end": 1.0625
+      }
+    ],
+    "seconds": 1.8875,
+    "chars": 17,
+    "wavSha256": "47e3a1b898ed388f340627dd3b3b0c16880d2047599d0652f67163050135faf9",
+    "made": "2026-12-17T04:21:14.302Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_again": {
+    "text": "I'm asking you again.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.8
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.8\">I'm asking you again.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "I'm",
+        "start": 0.05,
+        "end": 0.2
+      },
+      {
+        "text": "asking",
+        "start": 0.2125,
+        "end": 0.625
+      },
+      {
+        "text": "you",
+        "start": 0.6375,
+        "end": 0.775
+      },
+      {
+        "text": "again",
+        "start": 0.7875,
+        "end": 1.2625
+      }
+    ],
+    "seconds": 2.075,
+    "chars": 21,
+    "wavSha256": "c79a55d7e25e4509acfa0d15335b93ca0760f7ea5ac03708170641afe0de828d",
+    "made": "2026-12-17T04:21:15.997Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_pick": {
+    "text": "Pick it up.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.7
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.7\">Pick it up.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Pick",
+        "start": 0.05,
+        "end": 0.3375
+      },
+      {
+        "text": "it",
+        "start": 0.35,
+        "end": 0.475
+      },
+      {
+        "text": "up",
+        "start": 0.4875,
+        "end": 0.8875
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 11,
+    "wavSha256": "f48f3a30817308bd66505451238c56e81a1d676e42fe0194e14d31c671d410cc",
+    "made": "2026-12-17T04:21:17.560Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_away": {
+    "text": "Put it away.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.7
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.7\">Put it away.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Put",
+        "start": 0.05,
+        "end": 0.3
+      },
+      {
+        "text": "it",
+        "start": 0.3125,
+        "end": 0.4375
+      },
+      {
+        "text": "away",
+        "start": 0.45,
+        "end": 1.1375
+      }
+    ],
+    "seconds": 1.95,
+    "chars": 12,
+    "wavSha256": "51329fe7109ab9a2fe940aad45976df5f7073db8e0a5bc2c3450b918a5dae061",
+    "made": "2026-12-17T04:21:19.115Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_pick": {
+    "text": "Pick it up.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Pick it up.</voice></speak>",
+    "words": [
+      {
+        "text": "Pick",
+        "start": 0.05,
+        "end": 0.275
+      },
+      {
+        "text": "it",
+        "start": 0.2875,
+        "end": 0.3875
+      },
+      {
+        "text": "up",
+        "start": 0.4,
+        "end": 0.65
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 11,
+    "wavSha256": "3d9a00cfe1ed145821087944e221f9f6c3abe45077f1ff2ade231d45150eb29c",
+    "made": "2026-12-17T04:21:20.716Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_away": {
+    "text": "Put it away.",
+    "voice": "en-US-JasonNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\">Put it away.</voice></speak>",
+    "words": [
+      {
+        "text": "Put",
+        "start": 0.05,
+        "end": 0.2375
+      },
+      {
+        "text": "it",
+        "start": 0.25,
+        "end": 0.3375
+      },
+      {
+        "text": "away",
+        "start": 0.35,
+        "end": 0.7625
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 12,
+    "wavSha256": "358aa6e7c36bccf8d0afbca7815ecf976c99129bd4df3fa062e481e9eb83298e",
+    "made": "2026-12-17T04:21:22.450Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_pick": {
+    "text": "Pick it up.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.9
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.9\">Pick it up.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Pick",
+        "start": 0.05,
+        "end": 0.275
+      },
+      {
+        "text": "it",
+        "start": 0.2875,
+        "end": 0.375
+      },
+      {
+        "text": "up",
+        "start": 0.3875,
+        "end": 0.625
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 11,
+    "wavSha256": "a37f4ea60f3b67df570697799c29a2ef44afb58a9b7dfcb5be0a92734403e99d",
+    "made": "2026-12-17T04:21:23.966Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_away": {
+    "text": "Put it away.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.9
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.9\">Put it away.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Put",
+        "start": 0.05,
+        "end": 0.3
+      },
+      {
+        "text": "it",
+        "start": 0.3125,
+        "end": 0.4125
+      },
+      {
+        "text": "away",
+        "start": 0.425,
+        "end": 1.025
+      }
+    ],
+    "seconds": 1.8375,
+    "chars": 12,
+    "wavSha256": "d37b8e6b453274445e26452c83ff22707a779b7f856ab720eb1e8a70db39da77",
+    "made": "2026-12-17T04:21:25.498Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_books": {
+    "text": "The books go on the shelf.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.5\">The books go on the shelf.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "The",
+        "start": 0.05,
+        "end": 0.2125
+      },
+      {
+        "text": "books",
+        "start": 0.225,
+        "end": 0.5625
+      },
+      {
+        "text": "go",
+        "start": 0.575,
+        "end": 0.8
+      },
+      {
+        "text": "on",
+        "start": 0.8125,
+        "end": 0.925
+      },
+      {
+        "text": "the",
+        "start": 0.9375,
+        "end": 1
+      },
+      {
+        "text": "shelf",
+        "start": 1.0125,
+        "end": 1.6
+      }
+    ],
+    "seconds": 2.4125,
+    "chars": 26,
+    "wavSha256": "867de5e45767faed5091d77765851519dba4688011249fec7f592622bf7a068a",
+    "made": "2026-12-17T04:21:27.271Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_clothes": {
+    "text": "The clothes go in the hamper.",
+    "voice": "en-US-JasonNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.5\">The clothes go in the hamper.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "The",
+        "start": 0.05,
+        "end": 0.175
+      },
+      {
+        "text": "clothes",
+        "start": 0.1875,
+        "end": 0.625
+      },
+      {
+        "text": "go",
+        "start": 0.6375,
+        "end": 0.8375
+      },
+      {
+        "text": "in",
+        "start": 0.85,
+        "end": 0.9125
+      },
+      {
+        "text": "the",
+        "start": 0.925,
+        "end": 1
+      },
+      {
+        "text": "hamper",
+        "start": 1.0125,
+        "end": 1.55
+      }
+    ],
+    "seconds": 2.375,
+    "chars": 29,
+    "wavSha256": "f738fa5b9ad330151b732760d8b21b6fc96d8d9ce25d13d15e2456bd947f3e28",
+    "made": "2026-12-17T04:21:28.760Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_toys": {
+    "text": "The toys go in the box.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.5\">The toys go in the box.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "The",
+        "start": 0.05,
+        "end": 0.1875
+      },
+      {
+        "text": "toys",
+        "start": 0.2,
+        "end": 0.55
+      },
+      {
+        "text": "go",
+        "start": 0.5625,
+        "end": 0.725
+      },
+      {
+        "text": "in",
+        "start": 0.7375,
+        "end": 0.8
+      },
+      {
+        "text": "the",
+        "start": 0.8125,
+        "end": 0.9
+      },
+      {
+        "text": "box",
+        "start": 0.9125,
+        "end": 1.4875
+      }
+    ],
+    "seconds": 2.3,
+    "chars": 23,
+    "wavSha256": "33391556ed2e675ba3b28ab8475e677c332a21692a30f80be099469109311961",
+    "made": "2026-12-17T04:21:30.333Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_garbage": {
+    "text": "The garbage goes in the garbage.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.5\">The garbage goes in the garbage.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "The",
+        "start": 0.05,
+        "end": 0.2
+      },
+      {
+        "text": "garbage",
+        "start": 0.2125,
+        "end": 0.7
+      },
+      {
+        "text": "goes",
+        "start": 0.7125,
+        "end": 0.9875
+      },
+      {
+        "text": "in",
+        "start": 1,
+        "end": 1.075
+      },
+      {
+        "text": "the",
+        "start": 1.0875,
+        "end": 1.1875
+      },
+      {
+        "text": "garbage",
+        "start": 1.2,
+        "end": 1.9125
+      }
+    ],
+    "seconds": 2.725,
+    "chars": 32,
+    "wavSha256": "702d3a949cd2a85efd47196055e96779aa989ad27ba72350cbaa624e10f18603",
+    "made": "2026-12-17T04:21:32.173Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_doesnt": {
+    "text": "That doesn't go there.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.7
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.7\">That doesn't go there.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "That",
+        "start": 0.05,
+        "end": 0.2375
+      },
+      {
+        "text": "doesn't",
+        "start": 0.25,
+        "end": 0.525
+      },
+      {
+        "text": "go",
+        "start": 0.5375,
+        "end": 0.7125
+      },
+      {
+        "text": "there",
+        "start": 0.725,
+        "end": 1.0875
+      }
+    ],
+    "seconds": 1.9125,
+    "chars": 22,
+    "wavSha256": "b8722e37891711eb9f6410224b22137fdce1e14200757c0db36160db083a34ec",
+    "made": "2026-12-17T04:21:33.717Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_either": {
+    "text": "That doesn't go there either.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.8
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.8\">That doesn't go there either.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "That",
+        "start": 0.05,
+        "end": 0.4125
+      },
+      {
+        "text": "doesn't",
+        "start": 0.425,
+        "end": 0.7875
+      },
+      {
+        "text": "go",
+        "start": 0.8,
+        "end": 1.0125
+      },
+      {
+        "text": "there",
+        "start": 1.025,
+        "end": 1.25
+      },
+      {
+        "text": "either",
+        "start": 1.2625,
+        "end": 1.7875
+      }
+    ],
+    "seconds": 2.6,
+    "chars": 29,
+    "wavSha256": "346bbca029947dfed031b2dba96095d8e53cb4b5271dd2de5d3f045dec83dde9",
+    "made": "2026-12-17T04:21:35.330Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_cleaning": {
+    "text": "We're cleaning up.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.9
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.9\">We're cleaning up.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "We're",
+        "start": 0.05,
+        "end": 0.425
+      },
+      {
+        "text": "cleaning",
+        "start": 0.4375,
+        "end": 0.9125
+      },
+      {
+        "text": "up",
+        "start": 0.925,
+        "end": 1.2625
+      }
+    ],
+    "seconds": 2.0875,
+    "chars": 18,
+    "wavSha256": "1f1c0d2777d35188485d104eaaa495a421174b15eab70f83585bde59c9532b76",
+    "made": "2026-12-17T04:21:36.892Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_notplaying": {
+    "text": "We're not playing with it.",
+    "voice": "en-US-JasonNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.9
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.9\">We're not playing with it.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "We're",
+        "start": 0.05,
+        "end": 0.175
+      },
+      {
+        "text": "not",
+        "start": 0.1875,
+        "end": 0.4
+      },
+      {
+        "text": "playing",
+        "start": 0.4125,
+        "end": 0.725
+      },
+      {
+        "text": "with",
+        "start": 0.7375,
+        "end": 0.9
+      },
+      {
+        "text": "it",
+        "start": 0.9125,
+        "end": 1.1125
+      }
+    ],
+    "seconds": 1.9375,
+    "chars": 26,
+    "wavSha256": "45913e9e0012fbff574599bd7881b90529af3229715defe750d7b964ffc6b4c1",
+    "made": "2026-12-17T04:21:38.707Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_notgetting": {
+    "text": "We're not getting something else out.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 1
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"sad\" styledegree=\"1\">We're not getting something else out.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "We're",
+        "start": 0.05,
+        "end": 0.2
+      },
+      {
+        "text": "not",
+        "start": 0.2125,
+        "end": 0.4375
+      },
+      {
+        "text": "getting",
+        "start": 0.45,
+        "end": 0.725
+      },
+      {
+        "text": "something",
+        "start": 0.7375,
+        "end": 1.1625
+      },
+      {
+        "text": "else",
+        "start": 1.175,
+        "end": 1.45
+      },
+      {
+        "text": "out",
+        "start": 1.4625,
+        "end": 1.7875
+      }
+    ],
+    "seconds": 2.6,
+    "chars": 37,
+    "wavSha256": "1baca7d0d97e86d6afb87d9cdbfedd9afe42095712ba81e6c845547774629133",
+    "made": "2026-12-17T04:21:40.308Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_no": {
+    "text": "No.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 1
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"1\">No.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "No.",
+        "start": 0.05,
+        "end": 0.7125
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 3,
+    "wavSha256": "b6170a3f54f423e9ac80d7e1c0a77b72d6a43a29cdb63158718eba71d280fe8e",
+    "made": "2026-12-17T04:21:42.117Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_dump": {
+    "text": "Don't dump it out again.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 1
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"1\">Don't dump it out again.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Don't",
+        "start": 0.05,
+        "end": 0.4125
+      },
+      {
+        "text": "dump",
+        "start": 0.425,
+        "end": 0.7
+      },
+      {
+        "text": "it",
+        "start": 0.7125,
+        "end": 0.775
+      },
+      {
+        "text": "out",
+        "start": 0.7875,
+        "end": 0.925
+      },
+      {
+        "text": "again",
+        "start": 0.9375,
+        "end": 1.4625
+      }
+    ],
+    "seconds": 2.2875,
+    "chars": 24,
+    "wavSha256": "5e8649467835de7193030a6a58331b14ff1d87af3eba3dce09d4909aece8c6fd",
+    "made": "2026-12-17T04:21:43.794Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_mess": {
+    "text": "Clean up this mess.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.6\">Clean up this mess.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Clean",
+        "start": 0.05,
+        "end": 0.425
+      },
+      {
+        "text": "up",
+        "start": 0.4375,
+        "end": 0.6
+      },
+      {
+        "text": "this",
+        "start": 0.6125,
+        "end": 0.8625
+      },
+      {
+        "text": "mess",
+        "start": 0.875,
+        "end": 1.425
+      }
+    ],
+    "seconds": 2.25,
+    "chars": 19,
+    "wavSha256": "eb5c10ff739c4ad80d92fd0286c47c6f96280a25c569c92dfbf7fd6d68b3e8f3",
+    "made": "2026-12-17T04:21:45.639Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_story": {
+    "text": "It's time for a story.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.5\">It's time for a story.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "It's",
+        "start": 0.05,
+        "end": 0.325
+      },
+      {
+        "text": "time",
+        "start": 0.3375,
+        "end": 0.75
+      },
+      {
+        "text": "for",
+        "start": 0.7625,
+        "end": 0.9375
+      },
+      {
+        "text": "a",
+        "start": 0.95,
+        "end": 1.0125
+      },
+      {
+        "text": "story",
+        "start": 1.025,
+        "end": 1.625
+      }
+    ],
+    "seconds": 2.4375,
+    "chars": 22,
+    "wavSha256": "7b816a8ea46a8237fdd8a1fe41518f127dd8dad00fb212b31fe8ec8fc47b167d",
+    "made": "2026-12-17T04:21:47.267Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_bed": {
+    "text": "It's time for bed.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.5\">It's time for bed.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "It's",
+        "start": 0.05,
+        "end": 0.3125
+      },
+      {
+        "text": "time",
+        "start": 0.325,
+        "end": 0.7375
+      },
+      {
+        "text": "for",
+        "start": 0.75,
+        "end": 0.975
+      },
+      {
+        "text": "bed",
+        "start": 0.9875,
+        "end": 1.4125
+      }
+    ],
+    "seconds": 2.2375,
+    "chars": 18,
+    "wavSha256": "c4437ad2ea7c66a7940e057f308f4b546949966ace0b5be5d48d646de9c801a7",
+    "made": "2026-12-17T04:21:48.894Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_bath": {
+    "text": "Go to the bathroom.",
+    "voice": "en-US-JasonNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.6\">Go to the bathroom.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Go",
+        "start": 0.05,
+        "end": 0.225
+      },
+      {
+        "text": "to",
+        "start": 0.2375,
+        "end": 0.325
+      },
+      {
+        "text": "the",
+        "start": 0.3375,
+        "end": 0.425
+      },
+      {
+        "text": "bathroom",
+        "start": 0.4375,
+        "end": 1.0625
+      }
+    ],
+    "seconds": 1.875,
+    "chars": 19,
+    "wavSha256": "07dae17c9642fe121477b3dd418212ff9cb669e30c8263fad3f2930d5388d06e",
+    "made": "2026-12-17T04:21:50.464Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_pj": {
+    "text": "Put on your pajamas.",
+    "voice": "en-US-JasonNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.6\">Put on your pajamas.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Put",
+        "start": 0.05,
+        "end": 0.25
+      },
+      {
+        "text": "on",
+        "start": 0.2625,
+        "end": 0.3875
+      },
+      {
+        "text": "your",
+        "start": 0.4,
+        "end": 0.525
+      },
+      {
+        "text": "pajamas",
+        "start": 0.5375,
+        "end": 1.25
+      }
+    ],
+    "seconds": 2.0625,
+    "chars": 20,
+    "wavSha256": "3b859b1ba6681ba9d382fdb87c258734ab2b8ea590163de88e712715fd0d3771",
+    "made": "2026-12-17T04:21:52.299Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_teeth": {
+    "text": "Brush your teeth.",
+    "voice": "en-US-JasonNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.5\">Brush your teeth.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Brush",
+        "start": 0.05,
+        "end": 0.3375
+      },
+      {
+        "text": "your",
+        "start": 0.35,
+        "end": 0.5
+      },
+      {
+        "text": "teeth",
+        "start": 0.5125,
+        "end": 0.9375
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 17,
+    "wavSha256": "483b0478a826825fa95bbf43571cba58eb0c837a193a8bd15e414069de7cab35",
+    "made": "2026-12-17T04:21:53.740Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_other": {
+    "text": "Brush the other side.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.5\">Brush the other side.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Brush",
+        "start": 0.05,
+        "end": 0.3625
+      },
+      {
+        "text": "the",
+        "start": 0.375,
+        "end": 0.4875
+      },
+      {
+        "text": "other",
+        "start": 0.5,
+        "end": 0.7625
+      },
+      {
+        "text": "side",
+        "start": 0.775,
+        "end": 1.275
+      }
+    ],
+    "seconds": 2.1,
+    "chars": 21,
+    "wavSha256": "97f94bef9b36e4c6fc8b36822fd08db507bcea395e6fab19b62fa2641c4d1571",
+    "made": "2026-12-17T04:21:55.427Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_back": {
+    "text": "Brush the back.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.5\">Brush the back.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Brush",
+        "start": 0.05,
+        "end": 0.375
+      },
+      {
+        "text": "the",
+        "start": 0.3875,
+        "end": 0.4875
+      },
+      {
+        "text": "back",
+        "start": 0.5,
+        "end": 0.9375
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 15,
+    "wavSha256": "6763a0edbac741f0da4bc9428ea96438e7c69f5fa81d9aa8f627e32c9b84de4d",
+    "made": "2026-12-17T04:21:57.003Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_spit": {
+    "text": "Spit it out.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.5\">Spit it out.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Spit",
+        "start": 0.05,
+        "end": 0.4375
+      },
+      {
+        "text": "it",
+        "start": 0.45,
+        "end": 0.525
+      },
+      {
+        "text": "out",
+        "start": 0.5375,
+        "end": 0.9
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 12,
+    "wavSha256": "43180e159d6ee30911a44850e236d592cc73611caa1f23a1ca073b09c92c91c4",
+    "made": "2026-12-17T04:21:58.515Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_rinse": {
+    "text": "Rinse your toothbrush.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.5\">Rinse your toothbrush.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Rinse",
+        "start": 0.05,
+        "end": 0.35
+      },
+      {
+        "text": "your",
+        "start": 0.3625,
+        "end": 0.5
+      },
+      {
+        "text": "toothbrush",
+        "start": 0.5125,
+        "end": 1.25
+      }
+    ],
+    "seconds": 2.075,
+    "chars": 22,
+    "wavSha256": "23c560ffe4e5208ab2d06f1d9d1bca35c56244b11690e93a26bc004e5272e0c5",
+    "made": "2026-12-17T04:22:00.081Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_book": {
+    "text": "Pick a book.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.6\">Pick a book.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Pick",
+        "start": 0.05,
+        "end": 0.3875
+      },
+      {
+        "text": "a",
+        "start": 0.4,
+        "end": 0.5125
+      },
+      {
+        "text": "book",
+        "start": 0.525,
+        "end": 1.1625
+      }
+    ],
+    "seconds": 2,
+    "chars": 12,
+    "wavSha256": "22e4331ea64126feae12bb26d3304d482d415054562fabaa53d23708d9e165a3",
+    "made": "2026-12-17T04:22:01.721Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_onebook": {
+    "text": "One book.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.6\">One book.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "One",
+        "start": 0.05,
+        "end": 0.4875
+      },
+      {
+        "text": "book",
+        "start": 0.5,
+        "end": 1.075
+      }
+    ],
+    "seconds": 1.9,
+    "chars": 9,
+    "wavSha256": "e232499fc1bc3eb4824c031298acb304a6fc0cc5c8b752a6d162f9e2e1962aaa",
+    "made": "2026-12-17T04:22:03.256Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_intobed": {
+    "text": "Get into bed.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.6\">Get into bed.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Get",
+        "start": 0.05,
+        "end": 0.35
+      },
+      {
+        "text": "into",
+        "start": 0.3625,
+        "end": 0.7
+      },
+      {
+        "text": "bed",
+        "start": 0.7125,
+        "end": 1.2375
+      }
+    ],
+    "seconds": 2.0625,
+    "chars": 13,
+    "wavSha256": "65334ba0fdaa85b05b1918bb417edba17665b72d711ab9a73c85c05ec406d1f9",
+    "made": "2026-12-17T04:22:05.109Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_lie": {
+    "text": "Lie down.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.5\">Lie down.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Lie",
+        "start": 0.05,
+        "end": 0.425
+      },
+      {
+        "text": "down",
+        "start": 0.4375,
+        "end": 1.025
+      }
+    ],
+    "seconds": 1.8375,
+    "chars": 9,
+    "wavSha256": "213bdca9259f457d391c4ca5ccf5c4b8f60b92bf6576a309ba7967d181b1545c",
+    "made": "2026-12-17T04:22:06.671Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_pillow": {
+    "text": "Put your head on the pillow.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.5\">Put your head on the pillow.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Put",
+        "start": 0.05,
+        "end": 0.275
+      },
+      {
+        "text": "your",
+        "start": 0.2875,
+        "end": 0.4375
+      },
+      {
+        "text": "head",
+        "start": 0.45,
+        "end": 0.7625
+      },
+      {
+        "text": "on",
+        "start": 0.775,
+        "end": 0.8875
+      },
+      {
+        "text": "the",
+        "start": 0.9,
+        "end": 1
+      },
+      {
+        "text": "pillow",
+        "start": 1.0125,
+        "end": 1.5625
+      }
+    ],
+    "seconds": 2.375,
+    "chars": 28,
+    "wavSha256": "5b9658cdbbcdcf0b27935a25be5c7b3c742ed65b5d982dca100c95c902609030",
+    "made": "2026-12-17T04:22:08.296Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_covers": {
+    "text": "Pull up your covers.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.5
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.5\">Pull up your covers.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Pull",
+        "start": 0.05,
+        "end": 0.35
+      },
+      {
+        "text": "up",
+        "start": 0.3625,
+        "end": 0.4875
+      },
+      {
+        "text": "your",
+        "start": 0.5,
+        "end": 0.675
+      },
+      {
+        "text": "covers",
+        "start": 0.6875,
+        "end": 1.4375
+      }
+    ],
+    "seconds": 2.25,
+    "chars": 20,
+    "wavSha256": "dd13f7fdf6127da6586bbd237ebe09838023e57bed1679737de0be2113dcf9ea",
+    "made": "2026-12-17T04:22:09.834Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_backbed": {
+    "text": "Back in bed.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.7
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.7\">Back in bed.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Back",
+        "start": 0.05,
+        "end": 0.3375
+      },
+      {
+        "text": "in",
+        "start": 0.35,
+        "end": 0.4875
+      },
+      {
+        "text": "bed",
+        "start": 0.5,
+        "end": 0.9125
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 12,
+    "wavSha256": "d49a963e97f0f2d3ff5eb29771811a40bb55f8358e59ba331ef4346a56e58694",
+    "made": "2026-12-17T04:22:13.053Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_lights": {
+    "text": "Lights out.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.7
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.7\">Lights out.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Lights",
+        "start": 0.05,
+        "end": 0.4
+      },
+      {
+        "text": "out",
+        "start": 0.4125,
+        "end": 0.775
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 11,
+    "wavSha256": "540d87c82ecd2358cb9feea5b91d17785b154fafcbc2dc7176851e909f031879",
+    "made": "2026-12-17T04:22:14.589Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_nomore": {
+    "text": "No more talking.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.7
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.7\">No more talking.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "No",
+        "start": 0.05,
+        "end": 0.25
+      },
+      {
+        "text": "more",
+        "start": 0.2625,
+        "end": 0.5
+      },
+      {
+        "text": "talking",
+        "start": 0.5125,
+        "end": 1.0625
+      }
+    ],
+    "seconds": 1.875,
+    "chars": 16,
+    "wavSha256": "76d928880162a9b703de5c270d2ad8cc383f839ede64fcf2924f238f0cc84fe2",
+    "made": "2026-12-17T04:22:16.242Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_gn": {
+    "text": "Good night.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "friendly",
+      "styleDegree": 0.6
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"friendly\" styledegree=\"0.6\">Good night.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Good",
+        "start": 0.05,
+        "end": 0.3
+      },
+      {
+        "text": "night",
+        "start": 0.3125,
+        "end": 0.8375
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 11,
+    "wavSha256": "947d7b304867baf68415e367ba20f69b71f02c30bef617d68be781985285dcdb",
+    "made": "2026-12-17T04:22:17.802Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_noq": {
+    "text": "No more questions.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.8
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.8\">No more questions.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "No",
+        "start": 0.05,
+        "end": 0.375
+      },
+      {
+        "text": "more",
+        "start": 0.3875,
+        "end": 0.65
+      },
+      {
+        "text": "questions",
+        "start": 0.6625,
+        "end": 1.675
+      }
+    ],
+    "seconds": 2.5,
+    "chars": 18,
+    "wavSha256": "5e6650abbbac5e366a76698b7012fd3f1bec52f203c12c34f29f38c700bd3dd9",
+    "made": "2026-12-17T04:22:19.639Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_gn2": {
+    "text": "Good night.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "whispering",
+      "styleDegree": 1
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"whispering\" styledegree=\"1\">Good night.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Good",
+        "start": 0.05,
+        "end": 0.3
+      },
+      {
+        "text": "night",
+        "start": 0.3125,
+        "end": 0.925
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 11,
+    "wavSha256": "9ffbd27a0ae40ffe07c2d5e512a74ff10c9c60708136905d96c8eee6486a269b",
+    "made": "2026-12-17T04:22:21.339Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_nomore": {
+    "text": "No more talking.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.9
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.9\">No more talking.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "No",
+        "start": 0.05,
+        "end": 0.425
+      },
+      {
+        "text": "more",
+        "start": 0.4375,
+        "end": 0.7375
+      },
+      {
+        "text": "talking",
+        "start": 0.75,
+        "end": 1.55
+      }
+    ],
+    "seconds": 2.375,
+    "chars": 16,
+    "wavSha256": "0f4fd4fe4ba5ed5e3576de84cf747378897844c76fe3e3fd611e05f4af1ef909",
+    "made": "2026-12-17T04:22:22.789Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_love": {
+    "text": "I love you.",
+    "voice": "en-US-SaraNeural",
+    "params": {
+      "style": "friendly",
+      "styleDegree": 0.8
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\"><mstts:express-as style=\"friendly\" styledegree=\"0.8\">I love you.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "I",
+        "start": 0.05,
+        "end": 0.2625
+      },
+      {
+        "text": "love",
+        "start": 0.275,
+        "end": 0.675
+      },
+      {
+        "text": "you",
+        "start": 0.6875,
+        "end": 1.125
+      }
+    ],
+    "seconds": 1.95,
+    "chars": 11,
+    "wavSha256": "c76b87ceb6adedff1e6e738052ce0c2764c2c062e2bbc94ce6cfab6b4313641d",
+    "made": "2026-12-17T04:22:24.442Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_sleep": {
+    "text": "Go to sleep.",
+    "voice": "en-US-JasonNeural",
+    "params": {
+      "style": "whispering",
+      "styleDegree": 1
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\"><mstts:express-as style=\"whispering\" styledegree=\"1\">Go to sleep.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Go",
+        "start": 0.05,
+        "end": 0.1875
+      },
+      {
+        "text": "to",
+        "start": 0.2,
+        "end": 0.2875
+      },
+      {
+        "text": "sleep",
+        "start": 0.3,
+        "end": 0.875
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 12,
+    "wavSha256": "81d3630d43f50e2bc6454f371544ac95f1c1c7dc463769712bd4f8a5ba8af900",
+    "made": "2026-12-17T04:22:25.965Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "c_food": {
+    "text": "Finish your food.",
+    "voice": "en-US-DavisNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 0.4
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-DavisNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"0.4\">Finish your food.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Finish",
+        "start": 0.05,
+        "end": 0.45
+      },
+      {
+        "text": "your",
+        "start": 0.4625,
+        "end": 0.5875
+      },
+      {
+        "text": "food",
+        "start": 0.6,
+        "end": 1.0375
+      }
+    ],
+    "seconds": 1.85,
+    "chars": 17,
+    "wavSha256": "4434cc6d16816d795123cc02729f9abf08cc9d0922aab49b7492b124b4311dfd",
+    "made": "2026-12-17T04:22:27.460Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "a_okay": {
+    "text": "Okay. [700ms] Let's try this again.",
+    "voice": "en-US-SaraNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-SaraNeural\">Okay. <break time=\"700ms\"/> Let's try this again.</voice></speak>",
+    "words": [
+      {
+        "text": "Okay",
+        "start": 0.05,
+        "end": 0.6375
+      },
+      {
+        "text": "Let's",
+        "start": 2.1875,
+        "end": 2.475
+      },
+      {
+        "text": "try",
+        "start": 2.4875,
+        "end": 2.725
+      },
+      {
+        "text": "this",
+        "start": 2.7375,
+        "end": 2.9625
+      },
+      {
+        "text": "again",
+        "start": 2.975,
+        "end": 3.425
+      }
+    ],
+    "seconds": 4.2375,
+    "chars": 35,
+    "wavSha256": "6f49ae26accc99921a64449ffb37a1abfc47f05a266f4fe20061dc18697f03b8",
+    "made": "2026-12-17T04:22:29.051Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_putaway": {
+    "text": "Put away your shoes.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">Put away your shoes.</voice></speak>",
+    "words": [
+      {
+        "text": "Put",
+        "start": 0.05,
+        "end": 0.225
+      },
+      {
+        "text": "away",
+        "start": 0.2375,
+        "end": 0.5
+      },
+      {
+        "text": "your",
+        "start": 0.5125,
+        "end": 0.7
+      },
+      {
+        "text": "shoes",
+        "start": 0.7125,
+        "end": 1.275
+      }
+    ],
+    "seconds": 2.1,
+    "chars": 20,
+    "wavSha256": "cd4e3e3579c1de42c5b088609d3e3c40811679d65d6addcbfb90fca40b227132",
+    "made": "2026-12-17T04:47:13.176Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_soap2": {
+    "text": "With soap.",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 1.2
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"1.2\">With soap.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "With",
+        "start": 0.05,
+        "end": 0.3375
+      },
+      {
+        "text": "soap",
+        "start": 0.35,
+        "end": 0.9875
+      }
+    ],
+    "seconds": 1.82,
+    "chars": 10,
+    "wavSha256": "7bb0451206daeebf8c683e2a1cc30f021cf217180e2ea660ef56811704c89b1a",
+    "made": "2026-12-17T04:47:14.737Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_soap3": {
+    "text": "With soap!",
+    "voice": "en-US-NancyNeural",
+    "params": {
+      "style": "unfriendly",
+      "styleDegree": 2
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\"><mstts:express-as style=\"unfriendly\" styledegree=\"2\">With soap!</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "With",
+        "start": 0.05,
+        "end": 0.4
+      },
+      {
+        "text": "soap",
+        "start": 0.4125,
+        "end": 1.1625
+      }
+    ],
+    "seconds": 1.9875,
+    "chars": 10,
+    "wavSha256": "61e2c67368627888e20035690da1cd126bdbbc764c43a23aa9427dfdb527d44d",
+    "made": "2026-12-17T04:47:16.432Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "d_getup": {
+    "text": "Get out of bed.",
+    "voice": "en-US-NancyNeural",
+    "params": {},
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-NancyNeural\">Get out of bed.</voice></speak>",
+    "words": [
+      {
+        "text": "Get",
+        "start": 0.05,
+        "end": 0.325
+      },
+      {
+        "text": "out",
+        "start": 0.3375,
+        "end": 0.4875
+      },
+      {
+        "text": "of",
+        "start": 0.5,
+        "end": 0.625
+      },
+      {
+        "text": "bed",
+        "start": 0.6375,
+        "end": 1.1125
+      }
+    ],
+    "seconds": 1.925,
+    "chars": 15,
+    "wavSha256": "51f0f076330109ed82269fd035eaada7659707092fa3d86f8295168abffc11f1",
+    "made": "2026-12-17T04:47:18.171Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  },
+  "b_didyou2": {
+    "text": "Did you go to the bathroom.",
+    "voice": "en-US-JasonNeural",
+    "params": {
+      "style": "sad",
+      "styleDegree": 0.8
+    },
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts=\"http://www.w3.org/2001/mstts\" xml:lang=\"en-US\"><voice name=\"en-US-JasonNeural\"><mstts:express-as style=\"sad\" styledegree=\"0.8\">Did you go to the bathroom.</mstts:express-as></voice></speak>",
+    "words": [
+      {
+        "text": "Did",
+        "start": 0.05,
+        "end": 0.225
+      },
+      {
+        "text": "you",
+        "start": 0.2375,
+        "end": 0.3375
+      },
+      {
+        "text": "go",
+        "start": 0.35,
+        "end": 0.525
+      },
+      {
+        "text": "to",
+        "start": 0.5375,
+        "end": 0.6
+      },
+      {
+        "text": "the",
+        "start": 0.6125,
+        "end": 0.7
+      },
+      {
+        "text": "bathroom",
+        "start": 0.7125,
+        "end": 1.375
+      }
+    ],
+    "seconds": 2.1875,
+    "chars": 27,
+    "wavSha256": "30ad70241a622cbba9ccd163835944c855e0d97c0db91ca1ee34469052bd7193",
+    "made": "2026-12-17T07:15:00.283Z",
+    "config": {
+      "cps": 0.43333,
+      "bars": null,
+      "words": false,
+      "pad": {
+        "lead": 10,
+        "tail": 20
+      }
+    }
+  }
+}
