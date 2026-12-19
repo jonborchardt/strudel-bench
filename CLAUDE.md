@@ -37,6 +37,7 @@ Song flags are comment lines: `// @hidden` keeps a song off the song dropdown (`
     npm run lint -- --measure renders/x.s.measure.json      # mix lint over that: no headroom, inaudible/dominant part, flat stage, masking low/mid, no depth contrast
     npm run trace -- songs/x.strudel <section> [--seconds n]   # the audio thread's real busy share while the section plays headless (PORT, default 3041)
     npm run ir -- <in.wav> <name> [--seconds 4] [--predelay 10] [--keep-direct]   # a recorded impulse response into samples/user/rooms/
+    npm run world -- songs/x.strudel <world> frames|flicker|profile <seconds,...>   # a stage world without a screen: PNGs, a flicker map or draw timings into renders/world/ (own server and headless page; the world skill)
     npm run headless -- songs/x.strudel   # opens the page in a headless Chromium (playwright-core, or CHROME=<binary>) so render/verify run with no window; starts the server if none answers
 
 Axis workflow (page must be open for anything that renders; a render stops playback first):
@@ -73,6 +74,10 @@ The `strudel` skill (`.claude/skills/strudel/`: `SKILL.md`, `reference/sample-ba
 ## Borrowed sounds (the sound store)
 
 `E:\github2\strudle-pack` is a catalog of real recordings (Nine Inch Nails multitracks, CC BY-NC-SA 3.0, licensed for use here and checked in) cut into loops, hits and transcribed vocal phrases, tagged with this repo's own axis words. Its `find` and `export` (its CLAUDE.md and `.claude/skills/sound-store/SKILL.md` have the commands) drop a few clips into `samples/user/<song>-cuts/` as an ordinary local pack. **Use it sparingly: never build a song around it.** A song is written from this repo's layers and packs first. A borrowed clip then fills one named gap the built-in sounds cannot. Atmosphere comes first: a drone, held strings or an echo texture under written parts, as in `songs/black-ice.strudel`. A voice is rarer: a breath or wordless fragment used as an instrument, always over other parts, never the main attraction. After that come a played riff or a recorded loop low under the kit. The test: with every borrowed part muted, the song still stands on its written parts. The failed first try (2026-09-21, since deleted) shows why: its tempo, key and lyric were chosen to fit five songs' clips, and the result was a collage, not a song. The how is in the strudel skill ("Borrowing a voice or a riff"). The short form: loops bind the tempo (and a loop's `bars` are its source song's, six beats in *Demon Seed* and *Ghosts 38*), phrases bind the pitch, a riff brings its chords, and borrowed words mean someone else's thing, so use one line as a motif or chop it into an instrument. Commit only the clips the song plays, with the export's `LICENSE-ASSETS.md`, so the song checks clean on a fresh clone.
+
+**A remix is the stated exception**: a song whose point is a record's own vocal stem, with every instrument written new under it (`songs/lights-in-the-sky-orchestral.strudel`, `songs/demon-seed-ferrous-remix.strudel`). The `remix` skill (`.claude/skills/remix/`, with its scripts) is the workflow: the tempo and grid come from the multitrack's own `Markers and Tempo.mid`, a clip moves only by whole bars of the record, the chords are read from what is sung, lyrics are never written into any file, and each such song owns one `<song>-voice` pack.
+
+**A remix is the stated exception**: a song whose point is a record's own vocal stem, with every instrument written new under it (`songs/lights-in-the-sky-orchestral.strudel`, `songs/demon-seed-ferrous-remix.strudel`). The `remix` skill (`.claude/skills/remix/`, with its scripts) is the workflow: the tempo and grid come from the multitrack's own `Markers and Tempo.mid`, a clip moves only by whole bars of the record, the chords are read from what is sung, lyrics are never written into any file, and each such song owns one `<song>-voice` pack.
 
 ## Generated speech (utter, `npm run say`)
 
@@ -122,7 +127,7 @@ A song can be written declaratively: `song({ cps, key, seed, kit, visual, satura
 - `lib/index.mjs` loads all of it into the current scope and defines `song`, `section`, `strudelLib` and one global per layer (`drums({ density: .8 })` returns just that layer's pattern) on `globalThis`.
 - Vocabulary is data, not code: `lib/descriptors.json` (control words), `lib/overlays.json` (emotions/genres), `lib/harmony.json` (progression and mode words), `lib/verbs.json` (the arrangement verbs `applyVerb` runs: a phrase, a material change, a part cut), `lib/motion.json` (motion words → the `wobble`/`drift`/`pulse`/`swell`/`rise`/`fall` movements in `lib/axes.mjs`). Node reads them eagerly, the page fetches them via `/lib/`. Add words there, then `npm run vocab`.
 
-README.md carries the rules, the axis table, the phase order and the harmony contract, because `docs/` and `.claude/` (except the `strudel` and `limner-harden` skills) are gitignored here.
+README.md carries the rules, the axis table, the phase order and the harmony contract, because `docs/` and `.claude/` (except the `strudel`, `remix`, `world` and `limner-harden` skills) are gitignored here.
 
 ## Deliberate deferrals
 

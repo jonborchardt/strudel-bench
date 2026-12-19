@@ -1,0 +1,63 @@
+{
+  "made": "2026-12-18",
+  "prompt": "A copy of lights-in-the-sky-ferrous with its voice swapped for the lead vocal of Nine Inch Nails' \"Demon Seed\": dark, hypnotic industrial techno at 110, the vocal passages whole and unaltered in pitch and time.",
+  "requests": [
+    {
+      "date": "2026-12-19",
+      "ask": "mix and master",
+      "changes": [
+        {
+          "section": "verse",
+          "layer": "raw2",
+          "from": 0.9,
+          "to": 0.7,
+          "why": "the held bass was most of the verse"
+        },
+        {
+          "section": "verse",
+          "layer": "raw4",
+          "why": "removed: an empty voice part, verse has no voice"
+        },
+        {
+          "section": "hollow",
+          "layer": "raw2",
+          "from": 0.8,
+          "to": 0.55,
+          "why": "the held bass over the organ pedal; whole song peak .621, flood loudest at -13.3 dBFS"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "url": "",
+    "title": "Nine Inch Nails - Demon Seed (Ferrous Remix) — hypnotic industrial techno, a 909 and a pipe organ",
+    "description": "A remix of Nine Inch Nails' \"Demon Seed\" as dark, hypnotic industrial techno: 3 minutes 40 in C minor at 110 BPM, the harmony moving at half that, under a four-on-the-floor TR-909 kick, a square-wave bass, a sawtooth sequence, a pipe-organ pedal, tubular bells, scraped brake drums and an anvil.\n\nThe only thing taken from the record is its lead vocal stem. It is cut into whole passages, each played once, unclipped, unstretched and at its own pitch, ending before the next begins, and placed by how hard it is sung rather than in the record's order: a whisper over the opening drone, the quiet start of the long chant over the first kick, its yelling end heard as if through a wall in the first chorus, a fragment far back in the breakdown, the opening couplet late in the second verse, one shout twice in the turn (once behind the wall, once driven to ruin), and the two climbing passages under the flood. The chords were written for a different voice and the vocal is not repitched to them, so where it rubs, it rubs. The dissonance the song saves is a Db against a held C organ pedal, first in the turn and again in the last chorus.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nChapters\n0:00 Dust — a C organ pedal, two bowed brake drums, a whisper\n0:27 Verse — the held bass and the sequence creep in, no kick\n0:45 Pulse — the kick arrives, metal ticks halfway\n1:20 Lights — the first chorus: rolling bass, the clap, the voice behind a wall\n1:54 Hollow — the floor goes: organ, held bass, the room\n2:12 Return — the second verse, a bowed vibraphone answering the voice\n2:47 Machine — the turn: Db against the C pedal, the shout twice\n3:04 Flood — everything, the bell on the downbeat\n3:22 Last — the wall runs on, stops, and leaves the organ holding the C\n\nThe vocal comes from the official multitrack of \"Demon Seed\" (The Slip, 2008), released by Nine Inch Nails under CC BY-NC-SA 3.0, and this track is shared under the same license: attribution to Nine Inch Nails, non-commercial, share-alike.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nhttps://www.nin.com/\n\nEvery song here is a text file. This one is songs/demon-seed-ferrous-remix.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and the world it plays in is chosen from the song's own musical features.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe 909 kit, the organ, the bells, the vibraphone and the brake drums come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
+    "tags": [
+      "nine inch nails",
+      "nin remix",
+      "demon seed",
+      "the slip",
+      "remix",
+      "industrial techno",
+      "dark techno",
+      "hypnotic techno",
+      "industrial",
+      "tr-909",
+      "pipe organ",
+      "creative commons",
+      "cc by-nc-sa",
+      "C minor",
+      "generative music",
+      "live coding",
+      "strudel",
+      "tidalcycles",
+      "creative coding",
+      "music video"
+    ],
+    "hashtags": [
+      "#nineinchnails",
+      "#industrialtechno",
+      "#livecoding"
+    ]
+  }
+}

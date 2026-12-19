@@ -1,0 +1,158 @@
+// Lights in the Sky (orchestral): a cinematic score in F minor at 55 under the whole vocal of Nine Inch Nails' "Lights in the Sky"
+// (The Slip multitracks, CC BY-NC-SA 3.0): the 21 passages of the release's vocal stem (samples/user/lights-in-the-sky-orchestral-voice),
+// each played once, whole, at the instant it is sung on the record. Cello, double bass, a bass clarinet, swelling strings, timpani
+// and a concert bass drum; nothing else from the record is used.
+//
+// TIME. The record runs at 55 and this song does too, so the record's seconds are this song's seconds and its bars are these bars:
+// every verse line starts half a bar in (the third beat) and every fourth bar of a verse is empty. The orchestra answers in those
+// empty bars and holds still under the lines.
+//
+// PITCH. Read from the stem, bar by bar: the verse lines circle Bb and C over an Ab below and end on an A natural, the chorus leans on
+// F, Ab, C and Eb and holds a long F. So the key is F minor and each verse runs Db, Bb minor, F major, F minor: the line's own A
+// natural is the major chord, the empty bar after it falls back to minor. The chorus is Ab, F minor, Bb, Db, Gb, Ab: the Bb major
+// is the D the voice sings there, the Gb the Gb it touches. The song ends on the F major the verses kept reaching for.
+
+const BAR = 240 / 55;
+// [clip, start on the stem in seconds = start in this song, makeup gain toward -30 dB rms, capped at 3.5]
+const V = [
+  ['voice_01', 10.71, 2.43], ['voice_02', 17.06, 2.24], ['voice_03', 28.38, 2.48], ['voice_04', 34.58, 2.82],
+  ['voice_05', 45.85, 1.72], ['voice_06', 52.12, 3.50], ['voice_07', 63.25, 2.34], ['voice_08', 69.14, 3.24],
+  ['voice_09', 73.69, 1.74], ['voice_10', 80.09, 1.33], ['voice_11', 114.93, 2.07], ['voice_12', 121.56, 3.50],
+  ['voice_13', 132.78, 1.72], ['voice_14', 138.28, 3.50], ['voice_15', 148.34, 2.40], ['voice_16', 156.27, 3.50],
+  ['voice_17', 167.68, 2.88], ['voice_18', 177.64, 1.76], ['voice_19', 185.40, 1.35], ['voice_20', 197.48, 2.04],
+  ['voice_21', 201.70, 1.43],
+];
+// the clips that start inside bars [s0, s0 + bars), each fired once at its own instant and left to ring out; a little of the
+// same hall the orchestra plays in, so the voice stands in front of it rather than in another room
+const voice = (s0, bars, level = 1.2) => ({ level, space: .3, width: .3,
+  pattern: stack(silence, ...V.filter(([, t]) => t >= s0 * BAR && t < (s0 + bars) * BAR)
+    .map(([n, t, g]) => s(n).gain(g).slow(bars).late(t / BAR - s0))) });
+
+// ---- harmony: a chord name per bar; the voicings keep out of the voice's octave (Ab2..F3) ----
+const B = (xs) => '<' + xs.join(' ') + '>';
+const per = (chords, map) => B(chords.map((c) => map[c] ?? '~'));
+const LOW = { Fm: 'f2', F: 'f2', Db: 'db2', Bbm: 'bb1', Bb: 'bb1', Ab: 'ab1', Gb: 'gb1', Cm: 'c2' };
+const FIFTH = { Fm: 'c2', F: 'c2', Db: 'ab1', Bbm: 'f1', Bb: 'f1', Ab: 'eb2', Gb: 'db2', Cm: 'g1' };
+const HIGH = { Fm: '[c4,f4,ab4]', F: '[c4,f4,a4]', Db: '[c4,f4,ab4,db5]', Bbm: '[db4,f4,bb4]', Bb: '[d4,f4,bb4]',
+  Ab: '[c4,eb4,ab4]', Gb: '[db4,gb4,bb4]', Cm: '[c4,eb4,g4]' };
+const TOP = { Fm: 'c5', F: 'a4', Db: 'f5', Bbm: 'db5', Bb: 'd5', Ab: 'eb5', Gb: 'bb4', Cm: 'g4' };
+
+// ---- the low strings: the double bass holds the root a bar at a time; the cello doubles it, or bows the fifth under it ----
+const bass = (ch, gain = .7, len = 1) => ({ level: 1, space: .35, width: .3,
+  pattern: note(per(ch, LOW)).s('gm_contrabass').clip(len).attack(.25).release(1.2).gain(gain) });
+const cello = (ch, map = LOW, gain = .6, position = -.25) => ({ level: 1, space: .4, width: .3, position,
+  pattern: note(per(ch, map)).s('gm_cello').attack(.6).release(1.5).gain(gain) });
+// the 3+3+2 ostinato that drives the rise and the last chorus: the root in eighths, accented on the three
+const drive = (ch, gain = .55) => ({ level: 1, space: .3, width: .4, position: -.2,
+  pattern: note(per(ch, LOW).replace(/([a-g]b?\d)/g, '[$1 $1 $1 $1 $1 $1 $1 $1]')).s('gm_cello').clip(.7).release(.15)
+    .velocity('1 .6 .6 1 .6 .6 1 .7').gain(gain) });
+
+// ---- the upper strings: a chord swelling in over each bar, or trembling under the last verse ----
+const swell = (ch, gain = .45, attack = 2.2) => ({ level: 1, space: .75, width: .75, position: .15,
+  pattern: note(per(ch, HIGH)).s('gm_string_ensemble_1').attack(attack).release(2.5).lpf(2600).gain(gain) });
+const tremolo = (ch, gain = .35) => ({ level: 1, space: .75, width: .8, position: .25,
+  pattern: note(per(ch, HIGH)).s('gm_tremolo_strings').attack(1).release(2).lpf(2600).gain(gain) });
+const violins = (ch, gain = .4) => ({ level: 1, space: .7, width: .6, position: .35,
+  pattern: note(per(ch, TOP)).s('gm_string_ensemble_2').attack(1.2).release(2.5).lpf(3500).gain(gain) });
+
+// ---- the answers: a bass clarinet (and once the cello, up high) in the bars the voice leaves empty ----
+const reed = (line, gain = .75) => ({ level: 1, space: .5, width: .3, position: .3,
+  pattern: note(B(line)).s('gm_clarinet').attack(.08).release(.6).gain(gain) });
+const sing = (line, gain = .6) => ({ level: 1, space: .5, width: .3, position: -.3,
+  pattern: note(B(line)).s('gm_cello').attack(.15).release(.8).gain(gain) });
+
+// ---- the drums: timpani on the root, a concert bass drum for the arrivals ----
+const timp = (line, gain = .8) => ({ level: 1, space: .45, width: .4, position: -.35, pattern: note(B(line)).s('gm_timpani').gain(gain) });
+const drum = (line, gain = 1) => ({ level: 1, space: .5, width: .5, position: .2, pattern: s(B(line)).gain(gain) });
+
+const VERSE = ['Db', 'Bbm', 'F', 'Fm'];
+
+song({ cps: 55 / 240, key: 'F:minor', seed: 27, saturate: .1, visual: { world: 'permafrost', composition: 'single' },
+       packs: ['lights-in-the-sky-orchestral-voice', 'rooms'],
+       room: { ir: 'hall', size: 3.2, damping: 4500 } }, [
+
+  // 0:00 the cello alone on F, the first two lines over it; the bass clarinet answers in the empty bars
+  section('night', 6, { role: 'establish', progression: 'i i VI iv I i',
+    raw:  cello(['Fm', 'Fm', 'Db', 'Bbm', 'F', 'Fm'], LOW, .33, 0),
+    raw2: { ...reed(['~', '[~ ~ c4 ~ db4 c4 ab3@2]', '~', '~', '~', '[~ ~ ab3 ~ bb3 ab3 f3@2]'], .45), space: .7 },
+    raw3: voice(0, 6),
+  }),
+
+  // 0:26 the double bass under the cello; the answer climbs a step
+  section('reeds', 4, { role: 'develop', progression: 'VI iv I i',
+    raw:  bass(VERSE, .28, .5),
+    raw2: cello(VERSE, FIFTH, .26),
+    raw3: reed(['~', '~', '~', '[~ ~ c4 ~ eb4 db4 c4@2]'], .45),
+    raw4: voice(6, 4),
+  }),
+
+  // 0:44 the strings come in pianissimo, swelling into every bar; a soft timpani roll lifts the last bar into the chorus
+  section('gather', 8, { role: 'develop', progression: 'i VI I i VI iv I i',
+    raw:  bass(['Fm', 'Db', 'F', 'Fm', 'Db', 'Bbm', 'F', 'Fm'], .45, .5),
+    raw2: cello(['Fm', 'Db', 'F', 'Fm', 'Db', 'Bbm', 'F', 'Fm'], FIFTH, .4),
+    raw3: swell(['Fm', 'Db', 'F', 'Fm', 'Db', 'Bbm', 'F', 'Fm'], .3),
+    raw5: reed(['~', '~', '~', '[~ ~ ab3 ~ g3 ab3 c4@2]', '~', '~', '~', '[~ ~ ~ ~ ~ eb4 f4 g4]'], .7),
+    raw6: timp(['~', '~', '~', '~', '~', '~', '~', '[~ ~ ~ ~ c2*8]'], .35),
+    raw4: voice(10, 8),
+  }),
+
+  // 1:19 the first chorus, sung without a breath: the strings open out, violins on top, the timpani and the drum on the downbeats
+  section('sky', 8, { role: 'develop', progression: 'III i IV VI bII III i IV',
+    raw:  bass(['Ab', 'Fm', 'Bb', 'Db', 'Gb', 'Ab', 'Fm', 'Bb'], .55, .5),
+    raw2: cello(['Ab', 'Fm', 'Bb', 'Db', 'Gb', 'Ab', 'Fm', 'Bb'], LOW, .55, -.3),
+    raw3: swell(['Ab', 'Fm', 'Bb', 'Db', 'Gb', 'Ab', 'Fm', 'Bb'], .3, 1.2),
+    raw5: violins(['Ab', 'Fm', 'Bb', 'Db', 'Gb', 'Ab', 'Fm', 'Bb'], .3),
+    raw6: timp(['ab1', 'f2', 'bb1', 'db2', 'gb1', 'ab1', 'f2', '[bb1 ~ ~ ~ ~ ~ bb1 bb1]'], .6),
+    raw7: drum(['bassdrum2:4', '~', '~', '~', 'bassdrum2:4', '~', '~', '~'], .9),
+    raw4: voice(18, 8, 1.5),
+  }),
+
+  // 1:53 everything falls away but the cello and the bass clarinet; the cello sings the answer, high
+  section('alone', 4, { role: 'release', progression: 'v iv I i',
+    raw:  cello(['Cm', 'Bbm', 'F', 'Fm'], LOW, .28, 0),
+    raw2: reed(['[c3@4]', '[db3@4]', '[c3@4]', '~'], .3),
+    raw3: sing(['~', '~', '~', '[~ ~ f4 ~ eb4 db4 c4@2]'], .35),
+    raw4: voice(26, 4),
+  }),
+
+  // 2:11 the second verse: tremolo strings under it, the double bass plucked on one and three, the clarinet in the gaps
+  section('second', 8, { role: 'develop', progression: 'III iv I i III iv I i',
+    raw:  { level: 1, space: .3, width: .3, pattern: note(per(['Ab', 'Bbm', 'F', 'Fm', 'Ab', 'Bbm', 'F', 'Fm'], LOW)
+      .replace(/([a-g]b?\d)/g, '[$1 ~ $1 ~]')).s('gm_pizzicato_strings').gain(.42) },
+    raw2: cello(['Ab', 'Bbm', 'F', 'Fm', 'Ab', 'Bbm', 'F', 'Fm'], LOW, .3),
+    raw3: tremolo(['Ab', 'Bbm', 'F', 'Fm', 'Ab', 'Bbm', 'F', 'Fm'], .22),
+    raw5: reed(['~', '~', '~', '[~ ~ ab3 ~ c4 db4 c4@2]', '~', '~', '~', '[~ ~ c4 ~ db4 eb4 f4@2]'], .55),
+    raw4: voice(30, 8),
+  }),
+
+  // 2:46 the rise: the cellos drive in 3+3+2, the strings tremble louder every bar, the drum rolls up through all four
+  section('rise', 4, { role: 'develop', progression: 'i iv I i',
+    raw:  bass(['Fm', 'Bbm', 'F', 'Fm'], .55),
+    raw2: drive(['Fm', 'Bbm', 'F', 'Fm'], .5),
+    raw3: { ...tremolo(['Fm', 'Bbm', 'F', 'Fm']), pattern: tremolo(['Fm', 'Bbm', 'F', 'Fm']).pattern.gain(saw.range(.2, .55).slow(4)) },
+    raw5: drum(['bassdrum2:1', '~', '~', '~'], .55),
+    raw6: timp(['~', '~', '~', '[f2*8 f2*8]'], .45),
+    raw4: voice(38, 4),
+  }),
+
+  // 3:03 the last chorus: everything, the drive under the swell, the drum in a slow 3+3+2 of its own
+  section('sky2', 8, { role: 'climax', progression: 'III i IV VI iv III i VI',
+    raw:  bass(['Ab', 'Fm', 'Bb', 'Db', 'Bbm', 'Ab', 'Fm', 'Db'], .6, .5),
+    raw2: drive(['Ab', 'Fm', 'Bb', 'Db', 'Bbm', 'Ab', 'Fm', 'Db'], .75),
+    raw3: swell(['Ab', 'Fm', 'Bb', 'Db', 'Bbm', 'Ab', 'Fm', 'Db'], .42, .8),
+    raw5: violins(['Ab', 'Fm', 'Bb', 'Db', 'Bbm', 'Ab', 'Fm', 'Db'], .65),
+    raw6: timp(['[ab1 ~ ~ ab1 ~ ~ ab1 ~]', '[f2 ~ ~ f2 ~ ~ f2 ~]', '[bb1 ~ ~ bb1 ~ ~ bb1 ~]', '[db2 ~ ~ db2 ~ ~ db2 ~]',
+      '[bb1 ~ ~ bb1 ~ ~ bb1 ~]', '[ab1 ~ ~ ab1 ~ ~ ab1 ~]', '[f2 ~ ~ f2 ~ ~ f2 ~]', '[db2 ~ ~ db2 ~ ~ db2*4 ~]'], .8),
+    raw7: drum(['bassdrum2:3', '[~ ~ ~ bassdrum2:4]', 'bassdrum2:3', '[~ ~ ~ bassdrum2:4]',
+      'bassdrum2:3', '[~ ~ ~ bassdrum2:4]', 'bassdrum2:3', 'bassdrum2:18'], .8),
+    raw4: voice(42, 8, 1.6),
+  }),
+
+  // 3:38 the F major the verses kept reaching for, held by the strings and let go; the cello has the last word
+  section('after', 4, { role: 'release', progression: 'I@4',
+    raw:  bass(['F', 'F', '~', '~'], .4),
+    raw2: swell(['F', 'F', 'F', '~'], .45, 1.5),
+    raw3: sing(['~', '[~ ~ c4 ~ a3 ~ g3 ~]', '[f3@4]', '~'], .55),
+    raw5: drum(['bassdrum2:8', '~', '~', '~'], .8),
+  }),
+])

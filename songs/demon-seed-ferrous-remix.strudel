@@ -1,0 +1,186 @@
+// Demon Seed (Ferrous remix): an industrial techno arrangement first copied, as it
+// stood on 2026-12-18, from a Lights in the Sky setting since deleted, and free to diverge, with its voice swapped for the lead vocal of Nine Inch Nails' "Demon Seed"
+// (The Slip multitracks, CC BY-NC-SA 3.0): eight passages of the release's vocal stem, cut where the singing stops
+// (samples/user/demon-seed-ferrous-remix-voice, regions.json), each whole, unclipped, unstretched,
+// unpitched, once, and ending before the next begins (one tapered at the end). Not the whole song, and not in the
+// record's order: placed by how loud each passage is sung, with the record's count of six left out. The closing
+// chant's whispered half gives the dust one pair of lines, low; the long chant's quiet opening rides the
+// pulse, two of its words come back once at its end, and its yelling end is the lights, low-passed as if through a wall; the couplet's variant sits far back in the hollow;
+// the opening couplet is sung once near the end of the return; the shout comes twice in the machine, each damaged differently;
+// the two passages that climb are in the flood, behind the same wall. verse and last carry no voice (verse has no voice part at all).
+//
+// TIME. Demon Seed runs at 132 in sixes; nothing here is at its tempo, so each passage is placed in this song's
+// seconds where the form wants it, with the record's own gaps kept inside the run of three (0.77 s, 1.42 s).
+//
+// PITCH. The chords are C minor, Ab, F minor and G minor (minor v, never the leading tone), two bars each, 55 bpm
+// harmony under a 110 pulse; a phrygian Db (bII) grinding against a held C organ pedal is the dissonance, saved for
+// the turn and the last chorus. They were written for the Lights in the Sky vocal; this voice was not pitched to
+// them and is not repitched to them either, so where it rubs, it rubs.
+
+const BAR = 240 / 110;
+// [clip, where it starts in this song in seconds, makeup gain toward -30 dB rms, capped at 3.5, optional treatment]
+const V = [
+  ['ds_08x', 9.00, 0.30],    // 5.23 s, stem 277.48 s    the closing chant's whispered half, its first pair of lines only, once, far back
+  ['ds_06a', 44.50, 0.40],   // 10.49 s, stem 157.94 s   the long chant's first two lines and its answer, quieter still, over the pulse
+  ['ds_06d', 74.18, 0.40],   // 2.70 s, stem 173.39 s    only the last two words of that line, once, at the end of the pulse
+  ['ds_06c', 80.00, 0.50, (p) => p.lpf(650).lpq(2)],   // 14.74 s, stem 176.09 s   the chant's yelling end, heard through a wall: the lights
+  ['ds_06e', 109.09, 0.50, (p) => p.lpf(650).lpq(2)],   // 1.58 s, stem 184.54 s    the same two words, yelled, behind the same wall, once, at the end of the lights
+  ['ds_02c', 115.00, 0.18],  // 7.85 s, stem 92.37 s     the couplet's variant, further back in the hollow, ended before its last consonants, tapered over 1.2 s
+  ['ds_11', 153.00, 0.35],   // 10.26 s, stem 48.80 s    the opening couplet, sung once, late in the return, low
+  // two heys through the machine: one on its downbeat, behind the wall, and one as the pickup into the flood, driven hard and dark
+  ['ds_05', 165.61, 2.20, (p) => p.lpf(650).lpq(2)],   // behind the wall, 7 dB up: on the downbeat the band buries it (started early so its attack, 0.205 s into the clip, lands on the machine's downbeat, 165.82 s; it rides in the return's voice part, which ends there)
+  ['ds_05', 182.92, 0.90, (p) => p.distort(3).distortvol(.35).lpf(500).lpq(6)],   // driven hard under a dark, ringing low-pass: sounds from the and of four (183.00 s) through the flood's downbeat (183.27 s), gone before its first passage (184.16 s)
+  ['ds_03', 184.00, 0.47, (p) => p.lpf(650).lpq(2)],   // 10.39 s, stem 123.64 s   the first climbing passage, into the flood, quieter, behind the wall
+  ['ds_04', 195.16, 0.51, (p) => p.lpf(650).lpq(2)],   // 10.41 s, stem 134.80 s   the second, 0.77 s after, as on the record
+];
+// the clips that start inside bars [s0, s0 + bars), each fired once at its own instant, left to ring out, sat 70/30 to the right
+// (pan .7), with a copy 15 ms later and 4.4 dB down on the left (pan .3), so both speakers carry it
+// dry: no send to the hall, so the voice keeps only the room its stem was recorded with and sits with the band
+const voice = (s0, bars, level = 1.2) => ({ level, space: 0, width: .3,
+  pattern: stack(silence, ...V.filter(([, t]) => t >= s0 * BAR && t < (s0 + bars) * BAR)
+    .flatMap(([n, t, g, fx = (p) => p]) => [fx(s(n).gain(g).pan(.7)).slow(bars).late(t / BAR - s0),
+      fx(s(n).gain(g * .6).pan(.3)).slow(bars).late((t + .015) / BAR - s0)])) });
+
+// ---- harmony: one chord name per bar, written to match each section's progression ----
+const prog = (text, bars) => {
+  const xs = text.split(' ').flatMap((tok) => { const [c, n] = tok.split('*'); return Array(+n).fill(c); });
+  return Array.from({ length: bars }, (_, i) => xs[i % xs.length]);
+};
+const per = (chords, f) => '<' + chords.map(f).join(' ') + '>';
+const VERSE = 'Cm*2 Ab*2 Fm*2 Gm*2';
+
+// ---- the bass: a held square low-passed under the voice, then a rolling sixteenth that leaves the kick its beat ----
+const ROOT = { Cm: 'c2', Ab: 'ab1', Fm: 'f2', Gm: 'g1', Db: 'db2' };
+const UP = { Cm: 'c3', Ab: 'ab2', Fm: 'f3', Gm: 'g2', Db: 'db3' };
+const held = (ch, cut = 260, level = .9) => ({ level, space: .3,
+  pattern: note(per(ch, (c) => ROOT[c])).s('square').lpf(cut).lpq(4).attack(.02).release(.4).clip(1).gain(.55) });
+const roll = (ch, cut = 420, level = .9) => ({ level, space: .25,
+  pattern: note(per(ch, (c) => { const r = ROOT[c]; return '[~ ' + r + ' ' + r + ' ' + r + ' ~ ' + r + ' ' + r + ' ' + r +
+    ' ~ ' + r + ' ' + r + ' ' + r + ' ~ ' + r + ' ' + r + ' ' + UP[c] + ']'; }))
+    .s('square').lpf(cut).lpq(6).decay(.12).sustain(.3).release(.05).gain(.5) });
+
+// ---- the sequence: eight notes a chord, a dissonance in every row (the 9th, the b6, the tritone over Db) ----
+const ARP = {
+  Cm: 'c3 g3 eb4 g3 d4 g3 c4 bb3',
+  Ab: 'ab2 eb3 c4 eb3 g3 eb3 c4 bb3',
+  Fm: 'f2 c3 ab3 c3 g3 c3 eb4 c3',
+  Gm: 'g2 d3 bb3 d3 f3 d3 eb4 d3',
+  Db: 'db3 ab3 f4 ab3 c4 ab3 g3 ab3',
+};
+const seq = (ch, x2 = false, level = .5, cut = sine.range(500, 1800).slow(32)) => ({ level, space: .55, width: .6, position: -.15,
+  pattern: note(per(ch, (c) => '[' + ARP[c] + ']' + (x2 ? '*2' : ''))).s('sawtooth').hpf(250)
+    .lpf(cut).lpq(8).decay(.14).sustain(0).release(.08).gain(.45).pan(sine.range(.35, .65).slow(8)) });
+
+// ---- the motif: bowed vibraphone falling G F Eb D C, in the gaps between lines and after the last one ----
+const motif = (level = .9) => ({ level, space: .7, width: .5, position: .25,
+  pattern: note('<[g4@3 f4] [eb4@4] [c4@4] [d4@2 c4@2] [g4@3 ab4] [g4@4] [f4@2 eb4@2] [d4@4]>').s('vibraphone_bowed').gain(1.1) });
+
+// ---- the metal and the air: no cymbals; scraped brake drums for the swells, a low bell toll for the arrivals ----
+const toll = (bars, gain = .7) => ({ level: 1, space: .7, width: .6,
+  pattern: s('<tubularbells2:2 ' + Array(bars - 1).fill('~').join(' ') + '>').speed(.5).gain(gain) });   // C4 an octave down: C3
+const organ = (level = 1) => ({ level, space: .6, width: .5, position: -.3,
+  pattern: s('<[pipeorgan_quiet_pedal:3, pipeorgan_quiet_pedal:2] ~ ~ ~>').gain(.7) });
+const once = (take, bar, bars, gain = .8, position = -.3) => ({ level: 1, space: .65, width: .7, position,
+  pattern: s('<' + Array.from({ length: bars }, (_, i) => (i === bar ? take : '~')).join(' ') + '>').gain(gain) });
+const ticks = (rhythm, level = .5) => ({ sound: ['metal:2', 'metal:5', 'metal:9'], rhythm, level, position: .2,
+  brightness: .55, articulation: .7 });
+const anvil = { level: 1.4, space: .5, position: -.35, pattern: s('<~ ~ ~ [~ ~ ~ anvil:8]>').gain(.6) };
+const brake = { level: .9, space: .45, position: .35, pattern: s('[~ brakedrum:3 ~ ~]*2, [~ ~ ~ ~ ~ ~ ~ brakedrum:8]').gain(.5) };
+
+// ---- the kit: a 909 kick on every beat, a clap on four only ----
+const kick = { level: 1, articulation: .65, weight: .6, brightness: .4, space: .3, template: { bd: 'x...x...x...x...' } };
+const kickClap = { ...kick, template: { bd: 'x...x...x...x...', cp: '............x...', oh: '..x...x...x...x.' } };
+
+song({ cps: 110 / 240, key: 'C:minor', seed: 113, saturate: .4, kit: 'RolandTR909', visual: { world: 'accretion', composition: 'single' },
+       packs: ['demon-seed-ferrous-remix-voice', 'rooms'],
+       room: { ir: 'hall', size: 3.2, damping: 4500 } }, [
+
+  // 0:00 a pedal C under two bowed brake drums
+  section('dust', 12, { role: 'establish', progression: 'i@8 VI@2 v@2',
+    raw:  organ(.8),
+    raw2: once('brakedrum:9', 0, 12, 2.5, 0),
+    raw3: once('brakedrum:0', 1, 12, 2.2),
+    raw4: voice(0, 12),
+  }),
+
+  // 0:26 the held bass arrives, the sequence creeps in; still no kick
+  section('verse', 8, { role: 'develop', progression: 'i@2 VI@2 iv@2 v@2',
+    raw:  organ(.6),
+    raw2: held(prog(VERSE, 8), 260, .7),
+    raw3: { ...seq(prog(VERSE, 8), false, .3, sine.range(400, 800).slow(8)), enter: 2 },
+  }),
+
+  // 0:44 the kick; the metal ticks come in halfway
+  section('pulse', 16, { role: 'develop', progression: 'i@2 VI@2 iv@2 v@2',
+    drums: { ...kick, level: .85 },
+    perc: { ...ticks('..x...x...x...x.', .4), enter: 8 },
+    raw:  held(prog(VERSE, 16)),
+    raw2: seq(prog(VERSE, 16), false, .4, sine.range(500, 1200).slow(16)),
+    raw3: organ(.5),
+    raw5: anvil,
+    raw4: voice(20, 16),
+  }),
+
+  // 1:19 the first chorus: rolling bass, the sequence in sixteenths, the clap
+  section('lights', 16, { role: 'develop', progression: 'VIM7@2 iv7@2 i@2 v@2',
+    drums: kickClap,
+    perc: ticks('..x...x...x...x.'),
+    raw:  roll(prog('Ab*2 Fm*2 Cm*2 Gm*2', 16)),
+    raw2: seq(prog('Ab*2 Fm*2 Cm*2 Gm*2', 16), true),
+    raw5: anvil,
+    raw4: voice(36, 16, 1.3),
+  }),
+
+  // 1:53 the floor goes: no kick, a held bass and the organ and the room
+  section('hollow', 8, { role: 'release', progression: 'iv@4 i@4',
+    raw:  organ(.7),
+    raw2: held(prog('Fm*4 Cm*4', 8), 200, .55),
+    raw3: once('brakedrum:0', 4, 8, 2),
+    raw4: voice(52, 8),
+  }),
+
+  // 2:11 the second verse: the kick back under it, the motif answering in the gaps
+  section('return', 16, { role: 'develop', progression: 'i@2 VI@2 iv@2 v@2',
+    drums: kick,
+    perc: { ...ticks('..x...x...x...x.', .45), enter: 4 },
+    raw:  roll(prog(VERSE, 16), 340),
+    raw2: seq(prog(VERSE, 16), false, .45, sine.range(500, 1500).slow(16)),
+    raw3: organ(.5),
+    raw5: motif(.8),
+    raw4: voice(60, 16),
+  }),
+
+  // 2:46 the turn: Db against the C pedal for the first time, the kit and the sequence pushing harder
+  section('machine', 8, { role: 'develop', progression: 'i@2 bII@2 i@2 bII@2',
+    drums: { ...kickClap, variation: .3 },
+    perc: ticks('x.x.x.x.x.x.x.x.', .55),
+    raw:  roll(prog('Cm*2 Db*2', 8), saw.range(300, 900).slow(8)),
+    raw2: seq(prog('Cm*2 Db*2', 8), true, .55, sine.range(600, 2600).slow(8)),
+    raw3: brake,
+    raw6: organ(.5),
+    raw4: voice(76, 8),
+  }),
+
+  // 3:03 the flood: everything, the bell on the downbeat, the last chorus
+  section('flood', 16, { role: 'climax', progression: 'i@2 VI@2 iv@2 bII@2',
+    drums: { ...kickClap, variation: .4, level: 1.15 },
+    perc: ticks('x.x.x.x.x.x.x.x.', .8),
+    raw:  roll(prog('Cm*2 Ab*2 Fm*2 Db*2', 16), 600, 1.2),
+    raw2: seq(prog('Cm*2 Ab*2 Fm*2 Db*2', 16), true, .85, sine.range(900, 3200).slow(8)),
+    raw5: brake,
+    raw6: toll(16, .9),
+    raw7: organ(.8),
+    raw4: voice(84, 16, 1.2),
+  }),
+
+  // 3:38 the wall goes on for four bars without the voice, the motif over it, then
+  // stops and leaves the organ holding the C
+  section('last', 8, { role: 'release', progression: 'i@4 bII@2 i@2',
+    drums: { ...kickClap, exit: 4 },
+    raw:  { ...roll(prog('Cm*4 Db*2 Cm*2', 8), 500), exit: 4 },
+    raw2: { ...seq(prog('Cm*4 Db*2 Cm*2', 8), true, .5, sine.range(1200, 300).slow(8)), exit: 3 },
+    raw3: toll(8, .8),
+    raw5: organ(1),
+    raw6: motif(1),
+  }),
+])
