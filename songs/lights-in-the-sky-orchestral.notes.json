@@ -1,0 +1,74 @@
+{
+  "prompt": "A new arrangement under the Lights in the Sky vocal of lights-in-the-sky-ferrous: cinematic orchestral (cello, double bass, bass clarinet, swelling strings, low percussion), no instrument kept from the techno version, the voice kept as placed",
+  "requests": [
+    {
+      "date": "2026-12-19",
+      "ask": "remove the instruments, keep the vocals, rewrite as cinematic orchestral",
+      "changes": [
+        {
+          "section": "song",
+          "why": "key F:minor cps 55/240: the record's own tempo map says 55 throughout from 0 s, and the stem's verse lines end on A natural over F, the chorus holds F"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "ask": "mix and master",
+      "changes": [
+        {
+          "section": "sky",
+          "layer": "raw",
+          "from": 1,
+          "to": 0.5,
+          "why": "the double bass bows half-bar notes where the cello holds the same root: masking low .87 to clean"
+        },
+        {
+          "section": "song",
+          "why": "strings and tremolo lpf 2600, space .75; violins lpf 3500: the strings pushed back so cello, clarinet and voice read in front (depth lint)"
+        },
+        {
+          "section": "gather",
+          "layer": "raw6",
+          "why": "position -.2>-.35 timpani off centre (flat stage)"
+        },
+        {
+          "section": "sky2",
+          "why": "violins .55>.65, timpani and drum .8: the last chorus 1.4 dB over the first, peak .783 under the .8 wall"
+        }
+      ]
+    }
+  ],
+  "made": "2026-12-19",
+  "youtube": {
+    "url": "",
+    "title": "Nine Inch Nails - Lights In The Sky (Orchestral) — cello, double bass and strings under the vocal",
+    "description": "Nine Inch Nails' \"Lights in the Sky\" rescored as cinematic orchestral music: 3 minutes 56 in F minor at the record's own 55 BPM, for solo cello, double bass, a low clarinet, swelling strings, timpani and a concert bass drum, under the original vocal.\n\nEvery sung passage of the record's vocal stem plays here, all 21, in order, each whole, at its own pitch and at the exact second it is sung on the record: the record's tempo map says 55 from its first sample, so its bars are this song's bars and every line lands where it always did. Everything under the voice is new. The chords were read from the stem itself, bar by bar: each verse line ends on an A natural, so each one closes on an F major chord and falls back to F minor in the empty bar after it, where the clarinet or the cello answers. The choruses swell on Ab, F minor, Bb, Db and Gb, the second one driven by a 3+3+2 cello ostinato and the timpani, and the piece ends on the F major the verses kept reaching for.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nChapters\n0:00 Night — the cello alone on F, the first lines\n0:27 Reeds — the double bass, the clarinet answering\n0:45 Gather — the strings come in, a timpani roll into the chorus\n1:20 Sky — the first chorus, strings open, violins on top\n1:54 Alone — just the cello and the clarinet\n2:12 Second — the second verse over tremolo strings and pizzicato\n2:47 Rise — the cellos drive, the bass drum rolls up\n3:04 Sky — the last chorus, everything\n3:39 After — F major, held and let go\n\nThe vocal comes from the official multitrack of \"Lights in the Sky\" (The Slip, 2008), released by Nine Inch Nails under CC BY-NC-SA 3.0, and this track is shared under the same license: attribution to Nine Inch Nails, non-commercial, share-alike.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nhttps://www.nin.com/\n\nEvery song here is a text file. This one is songs/lights-in-the-sky-orchestral.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and the world it plays in is chosen from the song's own musical features.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe cello, double bass, clarinet, strings and timpani are General MIDI soundfonts; the concert bass drum is from the VCSL pack; the hall is a generated impulse response. https://strudel.cc/learn/samples/",
+    "tags": [
+      "nine inch nails",
+      "nin",
+      "lights in the sky",
+      "the slip",
+      "orchestral cover",
+      "cinematic",
+      "film score",
+      "orchestral",
+      "neoclassical",
+      "cello",
+      "double bass",
+      "strings",
+      "timpani",
+      "F minor",
+      "generative music",
+      "live coding",
+      "strudel",
+      "tidalcycles",
+      "creative coding",
+      "music video"
+    ],
+    "hashtags": [
+      "#nineinchnails",
+      "#orchestral",
+      "#livecoding"
+    ]
+  }
+}

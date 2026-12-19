@@ -1,0 +1,196 @@
+{
+ "source": "Lights in the Sky Multi-Tracks/Audio Files/LITS Voc.flac (archive.org NineInchNails-TheSlipMulti-trackStems)",
+ "sampleRate": 44100,
+ "gate": "onset -55 dBFS, edges to -70 dBFS",
+ "regions": [
+  {
+   "name": "voice_01",
+   "start": 10.71,
+   "seconds": 3.245,
+   "rmsDb": -37.7,
+   "peakDb": -20.8,
+   "firstDb": -65.7,
+   "lastDb": -73.1
+  },
+  {
+   "name": "voice_02",
+   "start": 17.06,
+   "seconds": 2.325,
+   "rmsDb": -37.0,
+   "peakDb": -21.2,
+   "firstDb": -68.4,
+   "lastDb": -77.2
+  },
+  {
+   "name": "voice_03",
+   "start": 28.38,
+   "seconds": 3.575,
+   "rmsDb": -37.9,
+   "peakDb": -24.6,
+   "firstDb": -68.5,
+   "lastDb": -72.9
+  },
+  {
+   "name": "voice_04",
+   "start": 34.58,
+   "seconds": 3.035,
+   "rmsDb": -39.0,
+   "peakDb": -22.4,
+   "firstDb": -68.4,
+   "lastDb": -71.5
+  },
+  {
+   "name": "voice_05",
+   "start": 45.85,
+   "seconds": 5.135,
+   "rmsDb": -34.7,
+   "peakDb": -20.4,
+   "firstDb": -48.2,
+   "lastDb": -72.9
+  },
+  {
+   "name": "voice_06",
+   "start": 52.12,
+   "seconds": 2.475,
+   "rmsDb": -42.0,
+   "peakDb": -16.2,
+   "firstDb": -65.2,
+   "lastDb": -68.8
+  },
+  {
+   "name": "voice_07",
+   "start": 63.25,
+   "seconds": 5.205,
+   "rmsDb": -37.4,
+   "peakDb": -19.6,
+   "firstDb": -41.1,
+   "lastDb": -75.3
+  },
+  {
+   "name": "voice_08",
+   "start": 69.14,
+   "seconds": 2.465,
+   "rmsDb": -40.2,
+   "peakDb": -25.4,
+   "firstDb": -58.8,
+   "lastDb": -72.2
+  },
+  {
+   "name": "voice_09",
+   "start": 73.69,
+   "seconds": 3.225,
+   "rmsDb": -34.8,
+   "peakDb": -21.0,
+   "firstDb": -62.2,
+   "lastDb": -71.9
+  },
+  {
+   "name": "voice_10",
+   "start": 80.09,
+   "seconds": 33.275,
+   "rmsDb": -32.5,
+   "peakDb": -14.7,
+   "firstDb": -58.7,
+   "lastDb": -79.4
+  },
+  {
+   "name": "voice_11",
+   "start": 114.93,
+   "seconds": 4.595,
+   "rmsDb": -36.3,
+   "peakDb": -21.7,
+   "firstDb": -58.8,
+   "lastDb": -73.8
+  },
+  {
+   "name": "voice_12",
+   "start": 121.56,
+   "seconds": 2.285,
+   "rmsDb": -41.2,
+   "peakDb": -23.4,
+   "firstDb": -58.8,
+   "lastDb": -71.3
+  },
+  {
+   "name": "voice_13",
+   "start": 132.78,
+   "seconds": 3.945,
+   "rmsDb": -34.7,
+   "peakDb": -18.2,
+   "firstDb": -63.0,
+   "lastDb": -69.9
+  },
+  {
+   "name": "voice_14",
+   "start": 138.28,
+   "seconds": 3.985,
+   "rmsDb": -41.1,
+   "peakDb": -25.9,
+   "firstDb": -58.3,
+   "lastDb": -75.9
+  },
+  {
+   "name": "voice_15",
+   "start": 148.34,
+   "seconds": 7.205,
+   "rmsDb": -37.6,
+   "peakDb": -21.1,
+   "firstDb": -37.4,
+   "lastDb": -75.6
+  },
+  {
+   "name": "voice_16",
+   "start": 156.27,
+   "seconds": 2.825,
+   "rmsDb": -42.4,
+   "peakDb": -26.2,
+   "firstDb": -58.3,
+   "lastDb": -71.5
+  },
+  {
+   "name": "voice_17",
+   "start": 167.68,
+   "seconds": 9.345,
+   "rmsDb": -39.2,
+   "peakDb": -22.2,
+   "firstDb": -66.7,
+   "lastDb": -72.4
+  },
+  {
+   "name": "voice_18",
+   "start": 177.64,
+   "seconds": 3.795,
+   "rmsDb": -34.9,
+   "peakDb": -20.0,
+   "firstDb": -69.4,
+   "lastDb": -71.8
+  },
+  {
+   "name": "voice_19",
+   "start": 185.4,
+   "seconds": 11.685,
+   "rmsDb": -32.6,
+   "peakDb": -17.1,
+   "firstDb": -67.0,
+   "lastDb": -69.7
+  },
+  {
+   "name": "voice_20",
+   "start": 197.48,
+   "seconds": 3.325,
+   "rmsDb": -36.2,
+   "peakDb": -18.3,
+   "firstDb": -58.7,
+   "lastDb": -87.6
+  },
+  {
+   "name": "voice_21",
+   "start": 201.7,
+   "seconds": 16.465,
+   "rmsDb": -33.1,
+   "peakDb": -16.3,
+   "firstDb": -64.5,
+   "lastDb": -78.7
+  }
+ ]
+}

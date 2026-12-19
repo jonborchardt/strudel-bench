@@ -120,6 +120,10 @@ detune drift); do not re-add those per song.
 
 ## Borrowing a voice or a riff (the sound store, sparingly)
 
+A remix is the one exception to "sparingly": when the request is a song built under a record's own vocal stem (a remix,
+a rescore, new instruments under the vocal), use the `remix` skill (`.claude/skills/remix/`). It covers the stems, the
+record's tempo map, cutting, placing clips on the grid, harmony read from the voice, and sitting the voice in the band.
+
 `E:\github2\strudle-pack` sells real recordings: NIN multitracks cut into loops, hits and sung phrases with
 transcripts. They are licensed for use and check-in here. Reach for it last, for a gap the built-in sounds cannot fill.
 Atmosphere first (Ghosts drones, held strings, echo and delay textures under written parts: `songs/black-ice.strudel`).

@@ -13,6 +13,8 @@ samples/user/voice/
 .claude/skills/*
 !.claude/skills/strudel/
 !.claude/skills/limner-harden/
+!.claude/skills/remix/
+!.claude/skills/world/
 /docs
 dist/
 renders/
