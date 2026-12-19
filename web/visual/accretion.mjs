@@ -370,7 +370,11 @@ export default {
       b.a = b.aTo = contact + Math.max(0, L.a0 - contact) * (1 - Math.min(1, u / 0.93)) ** 1.7;
       b.ph += b.dir * TAU * (go / L.per) * Math.min(3.2, (L.a0 / b.a) ** 0.6) - b.dir * TAU * go / b.per;
       b.tr = 1; L.u = u; L.close = clamp(1 - (b.a - contact) / (3 * contact));
-      if (u > 0.55 && s.tick % 3 === 0 && s.ts > 0.3) { const d = dist(a, b) || 1, ux = (b.x - a.x) / d, uy = (b.y - a.y) / d, v = vCirc(a, d) * 0.5; part(s, L.A, ux * (d - b.r), uy * (d - b.r), b.z - a.z, -ux * v - uy * v * 0.5, -uy * v + ux * v * 0.5, 0, 1, 1.6, 0.4); }
+      if (u > 0.55 && s.tick % 2 === 0 && s.ts > 0.3) { // the stream: matter peeled off the faller's near side keeps the faller's own motion round the other and is drawn down, a curved wisp trailing in, never a volley
+        const d = dist(a, b) || 1, ux = (b.x - a.x) / d, uy = (b.y - a.y) / d, v = vCirc(a, d) * 0.8, off = d - b.r * (0.85 + 0.3 * rand(s)), side = (rand(s) - 0.5) * b.r * 0.7;
+        part(s, L.A, ux * off - uy * side, uy * off + ux * side, b.z - a.z + (rand(s) - 0.5) * b.r * 0.3, -uy * v * b.dir - ux * v * 0.12, ux * v * b.dir - uy * v * 0.12, 0, 2, 2.2, 0.35);
+        s.parts[s.parts.length - 1].h = b.hue;
+      }
     }
     for (const L of s.leads.filter((l) => l.k < 0 && cyc >= l.at)) merge(s, L.A, L.B, true, false);
     // a held voice draws the hero's moons into even formation
@@ -389,7 +393,7 @@ export default {
       const d = Math.hypot(p.x, p.y, p.z), soft = Math.max(d, T.r * 0.9), g = (gm(T) / (soft * soft * soft)) * k, f = 1 - p.drag * k;
       p.vx = (p.vx - p.x * g) * f; p.vy = (p.vy - p.y * g) * f; p.vz = (p.vz - p.z * g) * f;
       p.x += p.vx * k; p.y += p.vy * k; p.z += p.vz * k; p.age += dt; p.life -= dt * Math.max(live, 0.1);
-      if (d < T.r * 0.92 && p.age > 0.25) { p.life = 0; T.hot = Math.min(1.5, T.hot + 0.1); if (p.k === 0) T.m += 0.04; }
+      if (d < T.r * 0.92 && p.age > 0.25) { p.life = 0; T.hot = Math.min(1.5, T.hot + (p.k === 2 ? 0.02 : 0.1)); if (p.k === 0) T.m += 0.04; }
     }
     s.parts = s.parts.filter((p) => p.life > 0);
     for (const p of s.ring) { p.ph += TAU * go / p.per; p.b = decay(p.b, 3, dt); p.hot = decay(p.hot, 3, dt); }
@@ -499,6 +503,7 @@ export default {
         const r = px * (0.5 + 0.6 * hash(extra * 3) + 1.1 * o.hot + 0.7 * o.b), hot = Math.max(o.hot, o.b);
         ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = hsla(hot > 0.5 ? warm : B[o.par].hue, 45 * Math.abs(1 - 1.6 * Math.min(1, hot)), 66 + 22 * hot, (0.45 + 0.5 * hot) * dim); ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
       } else if (type === 1) {
+        if (o.k === 2) { const r = px * 0.75; ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = hsla(o.h, 45, 76, 0.42 * clamp(o.age / 0.15) * clamp(o.life / 0.8) * dim); ctx.fillRect(x - r, y - r, 2 * r, 2 * r); continue; } // the stream: the faller's own colour, fine and dim, fading in
         const young = clamp(1 - o.age / 0.25), fade = clamp(o.life / 0.8), r = px * (o.k ? 1.3 : 0.9) * (1 + 1.6 * young);
         ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = hsla(o.k ? warm : extra.hue, o.k ? 80 : 40, o.k ? 70 : 78, (0.5 + 0.5 * young) * fade * dim);
         if (r > 1.4 * px) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); } else ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
