@@ -114,6 +114,21 @@ test('composeVisual is deterministic plain data, with or without onsets handed i
   assert.deepEqual(Object.keys(a), ['seed', 'mood', 'world', 'odds', 'features', 'palette', 'cps', 'total', 'meter', 'key', 'cast', 'sections', 'peak', 'climax', 'composition'], "the score's shape (composition: the policy's default preset when the song writes none)");
 });
 
+test('lookahead: each part carries its onsets in the section\'s first two bars as `ahead`, the same from a two-bar query as from the whole, absent when a host hands in bare counts', async () => {
+  const g = await ready, ir = arcSong(g);
+  const whole = composeVisual(ir), two = composeVisual(ir, { onsets: onsetsOf(ir, 2) });
+  const aheads = (s) => s.sections.map((x) => Object.fromEntries(Object.entries(x.parts).map(([k, p]) => [k, p.ahead])));
+  assert.deepEqual(aheads(two), aheads(whole), 'live (two bars per section) and listen/export (the whole section) give a world the same field');
+  const drums = whole.sections[2].parts.drums.ahead, kicks = drums.filter((a) => a.voice === 'bd');
+  assert.ok(kicks.length >= 2 && kicks.every((a) => a.role === 'pulse' && a.at >= 0 && a.at < 2), 'a drums entry names its voice and role, at in bars from the section start');
+  assert.deepEqual(drums.map((a) => a.at), drums.map((a) => a.at).sort((a, b) => a - b), 'in order');
+  assert.equal(drums.length, Math.round(two.sections[2].parts.drums.onsets * 2), 'every onset of those bars, the ones the count counts');
+  const note = whole.sections[1].parts.bass.ahead[0];
+  assert.ok(typeof note.note === 'number' && note.voice === undefined, 'a pitched entry carries its midi note');
+  const counts = Object.fromEntries(ir.sections.map((s) => [s.name, Object.fromEntries(Object.keys(s.layers).map((k) => [k, 1]))]));
+  assert.ok(composeVisual(ir, { onsets: counts }).sections.every((x) => Object.values(x.parts).every((p) => !('ahead' in p))), 'bare counts (the check): no positions, so no key');
+});
+
 test('the score reads the song: meta, sections in song cycles, chords per bar, transitions, parts', async () => {
   const g = await ready;
   const s = composeVisual(arcSong(g));

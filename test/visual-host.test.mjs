@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ready } from './_scope.mjs';
-import { eventOf, clockOf, createPerformance, fallbackScore, STEP, MAX_CATCHUP } from '../web/visual/host.mjs';
+import { eventOf, clockOf, comingOf, createPerformance, fallbackScore, STEP, MAX_CATCHUP } from '../web/visual/host.mjs';
 import { composeVisual } from '../lib/visual.mjs';
 
 const hapsOf = (pat, cycles = 1) => pat.queryArc(0, cycles).filter((h) => h.hasOnset()).sort((a, b) => a.whole.begin.valueOf() - b.whole.begin.valueOf());
@@ -45,6 +45,19 @@ test('clockOf: section, bar, beat and phases in song cycles, the riser and dropo
   assert.deepEqual([wrapped.cycle, wrapped.section, wrapped.boundary], [.5, 'a', true], 'the song loops at total');
   assert.equal(clockOf(fallbackScore(), 3.25).section, null);
   assert.deepEqual([clockOf(fallbackScore(), 3.25).bar, clockOf(fallbackScore(), 3.25).energy], [3, .5]);
+});
+
+test('comingOf: the onsets the score predicts in (from, to], a section\'s first two bars repeated over its length, silent in a dropout tail', () => {
+  const score = { sections: [
+    { name: 'a', at: 0, until: 4, bars: 4, dropout: 0, parts: { drums: { ahead: [{ at: 0, voice: 'bd', role: 'pulse' }, { at: .5, voice: 'sd', role: 'impact' }] } } },
+    { name: 'b', at: 4, until: 12, bars: 4, dropout: 1, parts: { bass: { ahead: [{ at: 1, note: 36 }] }, fx: {} } }, // half tempo: a bar is two song cycles
+  ] };
+  const cycles = (from, to) => comingOf(score, from, to).map((c) => c.cycle).sort((a, b) => a - b);
+  assert.deepEqual(cycles(-1, 4), [0, .5, 2, 2.5], 'bars 0-1 again as bars 2-3');
+  assert.deepEqual(cycles(0, 2), [.5, 2], 'open at from, closed at to');
+  assert.deepEqual(comingOf(score, 4, 12), [{ at: 1, note: 36, cycle: 6, part: 'bass', section: 'b' }], 'in song cycles at the section\'s own tempo; its repeat at bar 3 is in the dropout');
+  assert.deepEqual(cycles(3.9, 6), [6], 'across a boundary');
+  assert.deepEqual(comingOf(fallbackScore(), 0, 100), [], 'no sections, nothing predicted');
 });
 
 // a world that records what it is handed

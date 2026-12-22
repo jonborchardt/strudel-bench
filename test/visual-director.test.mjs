@@ -121,3 +121,18 @@ test('through the exporter: a composed song renders every frame on a stub contex
   assert.ok(a.ctx.calls.drawImage >= a.r.frames, 'every frame composites at least the base');
   assert.ok(a.r.perf.state.children.over.marks.length > 20, 'ink painted the whole song');
 });
+
+// The live stage draws a fresh state before its first step, which no headless render does: kitchen shipped throwing
+// there and the picture froze. Every world, on a context that rejects what a real canvas rejects or draws nothing for.
+test('every world draws a fresh state before its first step', async () => {
+  const g = await ready;
+  const score = composeVisual(g.song({ cps: .5, key: 'C:minor', seed: 3 }, [g.section('a', 2, { role: 'climax', drums: {}, bass: {}, melody: { notes: '0 2 4 7' }, pad: {} })]).strudel);
+  const grad = { addColorStop() {} };
+  const strict = (name) => new Proxy({}, { set: () => true, get: (o, k) => (...a) => {
+    assert.ok(!a.some((x) => typeof x === 'number' && Number.isNaN(x)), name + ': ' + String(k) + '(NaN)');
+    if (k === 'arc') assert.ok(a[2] >= 0, name + ': arc radius ' + a[2]);
+    if (k === 'ellipse') assert.ok(a[2] >= 0 && a[3] >= 0, name + ': ellipse radii');
+    return String(k).startsWith('create') ? grad : k === 'measureText' ? { width: 1 } : k === 'getImageData' ? { data: new Uint8ClampedArray(4) } : undefined;
+  } });
+  for (const [name, world] of Object.entries(WORLDS)) createPerformance(world, { ...score, world: name }).draw(strict(name), 320, 180);
+});
