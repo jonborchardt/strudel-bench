@@ -28,7 +28,7 @@ const kit = { position: -.15, level: .26, brightness: .3, density: .5, template:
 const soft = { position: -.15, level: .22, brightness: .3, density: .5, template: { bd: 'x...............', hh: '....o.......o...' } };
 const faint = { position: -.15, level: .18, brightness: .3, density: .5, template: { bd: 'x...............' } };
 
-song({ bpm: 60, key: 'D:minor', seed: 15, kit: 'jazz', visual: 'orrery', packs: ['jazz', 'levels-of-hell-speech'] }, [
+song({ bpm: 60, key: 'D:minor', seed: 15, kit: 'jazz', visual: { composition: 'overlay', worlds: ['orrery', 'sediment'] }, packs: ['jazz', 'levels-of-hell-speech'] }, [
   section('intro', 2, { role: 'establish', progression: 'i',
     raw:  { level: 1.05, position: .2, humanize: H, pattern: piano('<[a4 ~ ~ f4 ~ e4 ~ ~] [d4 ~ ~ ~ ~ a3 ~ ~]>') },
     raw2: { level: .4, humanize: HB, pattern: bass('<~ [d2 ~ ~ a2]>') },
