@@ -1,3 +1,4 @@
+// @blog
 // tongues: six synthetic voices chanting. An experiment: Azure TTS makes the syllables, the patterns do the singing.
 // Hypnotic, C minor pentatonic, 100 bpm. Nothing here is a spoken line: every voice clip is a list of syllables
 // (ah oh ha hey ka dum ya na hoo), one wav per voice in the pack tongues-speech (npm run say), and every hit below is one
