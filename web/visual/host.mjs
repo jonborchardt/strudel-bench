@@ -7,7 +7,7 @@
 // last frame (tunnel fades it a little for trails; ink and sediment repaint their whole sheet from state); a fresh
 // state's first draw, and a draw at a new size, must paint the whole frame itself. State is plain data and randomness comes
 // only from the injected rng (or a generator kept in the state), so the same score and stream give the same state.
-import { classifyHap } from '../../lib/visual.mjs';
+import { classifyHap, AHEAD } from '../../lib/visual.mjs';
 import { prng } from '../../lib/random.mjs';
 
 export const STEP = 1 / 60; // the simulation's fixed step, live and offline alike
@@ -59,6 +59,30 @@ export function clockOf(score, cycle, prev = null) {
     dropout: !!(s?.dropout && left <= s.dropout),
     boundary: prev !== null && prev.section !== (s?.name ?? null),
   };
+}
+
+/**
+ * Lookahead: the onsets the score predicts in the song cycles (from, to], as { cycle, part, section, ...entry } (the entry is
+ * the part's `ahead` row: at, and voice + role or note). Each section's first AHEAD bars are repeated over its
+ * length, so it is right where a part loops every two bars and wrong on a fill: show the cause from this, fire the
+ * effect from the real event. A dropout tail predicts nothing (the parts are masked there). A function of the score
+ * alone, so a seek and a play agree; a score without `ahead` (the check's, the fallback) predicts nothing.
+ * ponytail: does not look across the song's loop point; the first bars after a wrap are only reacted to.
+ */
+export function comingOf(score, from, to) {
+  const out = [];
+  for (const s of score.sections) {
+    if (s.until <= from || s.at > to) continue;
+    const scale = (s.until - s.at) / s.bars, span = Math.min(s.bars, AHEAD), end = s.bars - (s.dropout || 0);
+    for (const [part, p] of Object.entries(s.parts)) for (const a of p.ahead ?? []) {
+      for (let n = Math.max(0, Math.floor(((from - s.at) / scale - a.at) / span)); ; n++) {
+        const local = a.at + n * span, cycle = s.at + local * scale;
+        if (local >= end || cycle > to) break;
+        if (cycle > from) out.push({ ...a, cycle, part, section: s.name });
+      }
+    }
+  }
+  return out;
 }
 
 /**

@@ -31,7 +31,12 @@
       "kookoo":    { "base": -0.2, "tempo": -0.4, "organicness": 0.4, "melody": 0.3, "space": 0.3, "aggression": -0.4, "density": -0.2 },
       "coder2":    { "base": -0.5, "complexity": 0.4, "density": 0.4, "tempo": 0.3, "sections": 0.3, "organicness": -0.4, "space": -0.2 },
       "accretion": { "base": 0.0, "space": 0.4, "weight": 0.4, "sections": 0.4, "melody": 0.2, "brightness": -0.3, "organicness": -0.1 },
-      "permafrost": { "base": 0.0, "space": 0.5, "tempo": -0.3, "pad": 0.3, "sections": 0.3, "brightness": -0.2, "organicness": 0.2, "density": -0.2 }
+      "permafrost": { "base": 0.0, "space": 0.5, "tempo": -0.3, "pad": 0.3, "sections": 0.3, "brightness": -0.2, "organicness": 0.2, "density": -0.2 },
+      "boxing":    { "base": -0.2, "aggression": 0.5, "drive": 0.4, "weight": 0.3, "sections": 0.3, "density": 0.2, "space": -0.3, "organicness": -0.1 },
+      "fireworks": { "base": 0.0, "drive": 0.4, "brightness": 0.3, "melody": 0.3, "sections": 0.3, "density": 0.2, "organicness": -0.2, "space": 0.1 },
+      "marbles":   { "base": 0.0, "drive": 0.4, "complexity": 0.4, "density": 0.3, "melody": 0.2, "sections": 0.2, "organicness": 0.2, "aggression": -0.3, "space": -0.2 },
+      "kitchen":   { "base": 0.0, "organicness": 0.4, "melody": 0.3, "drive": 0.3, "sections": 0.3, "density": 0.2, "aggression": -0.3, "space": -0.2 },
+      "kaiju":     { "base": -0.1, "aggression": 0.5, "weight": 0.5, "drive": 0.3, "sections": 0.3, "density": 0.3, "brightness": -0.2, "organicness": -0.2, "space": -0.2 }
     }
   },
   "temperature": { "major": "warm", "minor": "cool", "dorian": "cool", "phrygian": "dim", "lydian": "pale", "mixolydian": "warm", "default": "cool" },
@@ -164,6 +169,26 @@
     "permafrost": {
       "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 2, "transition": 1 },
       "about": "A frozen wilderness where the music is the weather: a walk out of a snowbound forest onto an enormous lake, the ice cracking on the kicks, a storm rising with the song and clearing after it."
+    },
+    "boxing": {
+      "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
+      "about": "A boxing match in side view: the kick is red's body shot, the snare blue's head shot, a round per section, the stools in the quiet ones and a knockout on the last bar."
+    },
+    "fireworks": {
+      "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
+      "about": "A fireworks barge seen across dark water: each shell climbs ahead of the kick it bursts on, the snare crackles, the lead throws comets, and every section ends on a volley."
+    },
+    "marbles": {
+      "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
+      "about": "One long marble machine of wood and brass, the camera tracking along it: every drum hit is a marble you watched roll and fall onto its drum, bell or lever on the beat, the lead drops them on chime stairs, the bass turns the lift wheels."
+    },
+    "kitchen": {
+      "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
+      "about": "A line cook's station from above, the cook's two hands at work: the knife cuts on every kick, the pan is tossed on the snare, the lead fetches the next ingredient, and each section is a dish that leaves on its plate."
+    },
+    "kaiju": {
+      "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
+      "about": "A giant wading down a city street at night with an army in its way: its club arm goes up ahead of every kick and takes a bay of wall on it, a tank shell is in the air ahead of every snare and bursts on it, helicopters rake it on the hats, it walks on the bass, the jets fly the lead, and each section is a block that is down by its last bar."
     }
   },
   "themes": {
