@@ -19,6 +19,7 @@ soundfile: `E:\github2\strudel-pack\.venv\Scripts\python.exe -I <script> ...` (t
 ## Rules that hold for every remix
 
 - **Lyrics are never written down.** Not in a song comment, a pack file, a notes file, a YouTube block or a reply.
+  The one exception is the blog: a post may quote a short line that it also plays.
   Refer to a line by clip name, by number, or by what it does ("the opening couplet", "the shout"). Transcription
   (faster_whisper, in the same venv) is for finding and checking lines: print timings and match flags, never text.
 - **The voice is not repitched or stretched.** A clip plays whole, at the speed it was recorded: no `clip`, no
