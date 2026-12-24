@@ -32,7 +32,7 @@ test('pages build assembles a static site that works under /<repo>/ and applies 
   const clean = fixtures();
   try {
     build(out);
-    for (const f of ['index.html', 'examples.html', 'about.html', 'legal.html', '404.html', 'sitemap.xml', 'robots.txt', 'web/icon.svg', 'web/og.png', 'web/strudel.css', 'web/boot.mjs', 'web/mp3.mjs', '.nojekyll', 'lib/index.mjs', 'lib/packs.json', 'lib/packs.mjs', 'songs/demo.strudel', 'songs/demo.notes.json', 'node_modules/@strudel/web/dist/index.js', 'node_modules/@breezystack/lamejs/dist/lamejs.js', 'node_modules/acorn/dist/acorn.mjs', 'node_modules/@codemirror/view/dist/index.js', 'node_modules/@codemirror/lang-javascript/dist/index.js', 'node_modules/@lezer/javascript/dist/index.js', 'node_modules/style-mod/src/style-mod.js', 'node_modules/@marijn/find-cluster-break/src/index.js', 'web/cm-editor.mjs', 'web/cm-controls.mjs', 'web/hll-schema.mjs', 'lib/resolve.mjs', 'lib/analyze.mjs', 'assets', 'listen.html', 'web/listen/page.mjs', 'web/listen/show.mjs', 'web/listen/pool.mjs', 'web/listen/worker.mjs', 'listen/demo.strudel.json', 'listen/audio.json', 'portrait.html', 'limner.html', 'limner/schema.mjs'])
+    for (const f of ['index.html', 'examples.html', 'about.html', 'legal.html', '404.html', 'sitemap.xml', 'robots.txt', 'web/brand/strudel-bench-horizontal.svg', 'web/brand/strudel-bench-horizontal-light.svg', 'web/brand/strudel-bench-horizontal-dark.svg', 'web/brand/strudel-bench-favicon.svg', 'web/brand/strudel-bench-favicon-light.svg', 'web/brand/strudel-bench-favicon-dark.svg', 'web/og.png', 'web/strudel.css', 'web/boot.mjs', 'web/mp3.mjs', '.nojekyll', 'lib/index.mjs', 'lib/packs.json', 'lib/packs.mjs', 'songs/demo.strudel', 'songs/demo.notes.json', 'node_modules/@strudel/web/dist/index.js', 'node_modules/@breezystack/lamejs/dist/lamejs.js', 'node_modules/acorn/dist/acorn.mjs', 'node_modules/@codemirror/view/dist/index.js', 'node_modules/@codemirror/lang-javascript/dist/index.js', 'node_modules/@lezer/javascript/dist/index.js', 'node_modules/style-mod/src/style-mod.js', 'node_modules/@marijn/find-cluster-break/src/index.js', 'web/cm-editor.mjs', 'web/cm-controls.mjs', 'web/hll-schema.mjs', 'lib/resolve.mjs', 'lib/analyze.mjs', 'assets', 'listen.html', 'web/listen/page.mjs', 'web/listen/show.mjs', 'web/listen/pool.mjs', 'web/listen/worker.mjs', 'listen/demo.strudel.json', 'listen/audio.json', 'portrait.html', 'limner.html', 'limner/schema.mjs'])
       assert.ok(fs.existsSync(path.join(out, f)), f);
     assert.ok(!fs.existsSync(path.join(out, 'samples.html')), 'the workshop is not deployed');
     // limner ships because portrait.html and limner.html import it, but only the library: not its suite (the ops golden
@@ -92,6 +92,12 @@ test('pages build assembles a static site that works under /<repo>/ and applies 
     assert.ok(fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8').includes('listen.html'));
     for (const f of ['index.html', 'examples.html', 'about.html', 'legal.html', 'listen.html', 'portrait.html', 'limner/schema.mjs', 'web/boot.mjs', 'web/mp3.mjs', 'web/compose.mjs', 'web/examples.mjs', 'web/waveform.mjs', 'web/workshop.mjs', 'web/preview.mjs', 'web/listen/page.mjs', 'web/listen/show.mjs', 'web/listen/pool.mjs', 'web/listen/worker.mjs', 'lib/packs.mjs'])
       assert.ok(!/['`"]\/[\w.]/.test(fs.readFileSync(path.join(out, f), 'utf8')), `root-absolute url in ${f}`); // a quote, a slash, then a path character; a bare '/' is a separator
+    // the tab icon is the brand mark in both colours (BRAND.md), on every deployed page
+    for (const f of ['index.html', 'examples.html', 'about.html', 'legal.html', 'listen.html', '404.html']) {
+      const html = fs.readFileSync(path.join(out, f), 'utf8');
+      assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="web/brand/strudel-bench-favicon-light.svg">'), `${f}: light favicon`);
+      assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="web/brand/strudel-bench-favicon-dark.svg" media="(prefers-color-scheme: dark)">'), `${f}: dark favicon`);
+    }
     // the page does not need the server for export: no fetch of a render/dump route without a server guard
     assert.ok(!/fetch\(`dump\//.test(fs.readFileSync(path.join(out, 'index.html'), 'utf8')), 'no server dump route');
 

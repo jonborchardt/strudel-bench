@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="web/brand/strudel-bench-horizontal-dark.svg">
+  <img alt="strudel-bench" src="web/brand/strudel-bench-horizontal-light.svg" width="288">
+</picture>
+
 # strudel-bench
 
 Local [Strudel](https://strudel.cc) harness: edit `songs/*.strudel`, press play in a browser, hear it. All code and samples are served from this folder.
@@ -70,7 +75,7 @@ On Compose:
                          preview.mjs (decoded samples and the preview button), stepgrid.mjs (the step grid editor: voices x steps, click to cycle rest/hit/accent/ghost),
                          roll.mjs (the notes roll), lane.mjs (a signal axis's automation lane, drawn across its section),
                          cm-editor.mjs, cm-controls.mjs, cm-widgets.mjs (the CodeMirror editors and their inline controls), hll-schema.mjs (which literals have controls),
-                         soundfonts.mjs (GM soundfont names), kits/ (one icon per kit), strudel.css, icon.svg, og.png
+                         soundfonts.mjs (GM soundfont names), kits/ (one icon per kit), strudel.css, brand/ (the logo and favicon SVGs, rules in BRAND.md), og.png
     web/visual/          the stage: one file per world, host.mjs (events and clock), stage.mjs (the DOM side), director.mjs (two worlds composed), export.mjs (the video)
     web/listen/          the listen page: show.mjs (DOM-free core), worker.mjs, pool.mjs, page.mjs, published.json (where the released mp3s are)
     limner/              the figure-drawing package (own README, CLAUDE.md, tests), a file: dependency

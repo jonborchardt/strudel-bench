@@ -16,8 +16,8 @@ pre { margin: 0; font: var(--mono); white-space: pre-wrap; word-break: break-wor
 code { font: var(--mono); }
 
 /* top-level navigation: two pages, no dropdown */
-.top { display: flex; align-items: center; gap: 1rem; padding: .5rem 1.25rem; background: #1c1c1c; color: #eee; position: sticky; top: 0; z-index: 2; }
-.top .brand { font-weight: 700; letter-spacing: .04em; margin-right: .5rem; color: #fff; text-decoration: none; white-space: nowrap; }
+.top { display: flex; align-items: center; gap: 1rem; padding: .25rem 1.25rem; background: #1c1c1c; color: #eee; position: sticky; top: 0; z-index: 2; }
+.top .brand img { display: block; width: 192px; aspect-ratio: 4; margin: -.25rem .5rem -.25rem 0; } /* the white lockup at its minimum width (BRAND.md), sized here and nowhere else; the margins undo the link padding above and below, the viewBox and the header padding being its clear space */
 .top a { color: #bbb; text-decoration: none; padding: .25rem .5rem; border-radius: 4px; }
 .top a.on { color: #fff; background: #333; }
 .top a.minor { font-size: .85rem; color: #999; padding: .2rem .4rem; } /* the tools and the small print: there, not loud */
@@ -365,7 +365,7 @@ textarea.note { width: 100%; min-height: 4rem; font: inherit; padding: .5rem; bo
 
 /* examples page */
 /* one row per arc: the arc name, then its group pills */
-.subnav { display: grid; gap: .3rem; position: sticky; top: 2.6rem; z-index: 1; background: var(--bg); padding: .5rem 0; }
+.subnav { display: grid; gap: .3rem; position: sticky; top: 3.5rem; z-index: 1; background: var(--bg); padding: .5rem 0; }
 .subnav div { display: flex; gap: .25rem; flex-wrap: wrap; align-items: center; }
 .subnav a { text-decoration: none; padding: .2rem .6rem; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: .9rem; }
 .subnav b { flex: 0 0 7.5rem; color: var(--muted); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
