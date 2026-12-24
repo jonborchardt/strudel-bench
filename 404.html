@@ -9,7 +9,8 @@
   const root = location.hostname.endsWith('github.io') ? location.pathname.replace(/^(\/[^/]+\/).*$/, '$1') : location.origin + '/';
   document.head.appendChild(Object.assign(document.createElement('base'), { href: new URL(root, location.origin).href }));
 </script>
-<link rel="icon" href="web/icon.svg" type="image/svg+xml">
+<link rel="icon" type="image/svg+xml" href="web/brand/strudel-bench-favicon-light.svg">
+<link rel="icon" type="image/svg+xml" href="web/brand/strudel-bench-favicon-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="web/strudel.css">
 <style>
   /* the 404: a bar of rests on the transport, the wave flatlining under it, then the way back */
