@@ -29,6 +29,7 @@ precedent, and the four duplicated lines are cheaper than the dependency.
 | `rng.mjs` | the seeded generators, copied verbatim from the host. Do not touch. |
 | `index.mjs` | the published barrel, plus the `person`/`archetype` sugar. |
 | `primitives.mjs` | the second entry: drawing primitives a host may reuse for its own scenery. |
+| `brand/` | the brand kit: `BRAND.md` (the rules) and the masters; the `-black`/`-white` copies are generated and checked by `test/brand.test.mjs` (`UPDATE_BRAND=1`), never edited. |
 
 ## Determinism is the contract
 

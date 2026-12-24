@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/limner-logo-white.svg">
+  <img src="brand/limner-logo-black.svg" alt="limner" width="240">
+</picture>
+
 # limner
 
 **Draws one person.** Parameters in, a posed portrait out, as SVG or on a canvas.
@@ -306,6 +311,9 @@ The goldens are the contract. Regenerate them only on purpose (`UPDATE_GOLDEN=1 
 limner was pulled out of [strudel-bench](https://github.com/jonborchardt/strudel-bench), a local Strudel live-coding
 harness, where it draws the people in the music videos the harness renders. It grew to be the largest thing in a repo
 about songs, which is why it now lives on its own. `CLAUDE.md` in this directory is the working guide for the internals.
+
+The mark is in `limner/brand/`: the two masters (`limner-logo.svg`, `limner-favicon.svg`), their generated black and
+white copies, and `BRAND.md`, which says how to use them.
 
 ## License
 
