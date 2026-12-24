@@ -15,9 +15,13 @@
   h1 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
   /* the lockup, masked from the master (limner/brand/BRAND.md: one copy, never pasted) and filled with the theme's --brand.
      180 px is the minimum width; at that size a unit is .5 px, so the 10 px around the 180x60 mask in its 200x80 box is
-     20 units of clear space before the file's own margins count. */
-  .brand { display: inline-block; vertical-align: middle; width: 200px; height: 80px; margin-right: 6px; background: var(--brand);
+     20 units of clear space before the file's own margins count; the -16 px pulls that transparent margin into the header's
+     padding so the oval lines up with the lede. -webkit-mask is for the browsers that still want the prefix (Safari before 15.4,
+     older Chromium). Forced colours (Windows High Contrast) would repaint the background as Canvas and the mark would vanish,
+     so there it opts out and takes CanvasText, the system's text colour. */
+  .brand { display: inline-block; vertical-align: middle; width: 200px; height: 80px; margin: 0 6px 0 -16px; background: var(--brand);
     -webkit-mask: url(limner/brand/limner-logo.svg) center / 180px 60px no-repeat; mask: url(limner/brand/limner-logo.svg) center / 180px 60px no-repeat; }
+  @media (forced-colors: active) { .brand { forced-color-adjust: none; background: CanvasText; } }
   h1 small { font-weight: 400; color: var(--dim); }
   p.lede { margin: 0 0 10px; max-width: 76em; color: var(--dim); }
   nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 16px 10px; border-bottom: 1px solid var(--line); }
@@ -96,7 +100,7 @@
   <p class="lede">
     limner draws one person: parameters in, an op list out, SVG or canvas from the ops. Nothing on this page knows about
     music, songs or worlds &mdash; it imports <code>./limner/index.mjs</code> and <code>./limner/schema.mjs</code> and
-    nothing else from this repo, which is the point; the mark above is limner's own, from <code>limner/brand/</code>.
+    nothing else from this repo, which is the point; the mark above is limner's own.
     Every tab ends with the code that draws what it shows.
   </p>
 </header>

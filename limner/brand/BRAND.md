@@ -50,7 +50,7 @@ The derived copies are `limner-logo-black.svg`, `limner-logo-white.svg`,
 `limner-favicon-black.svg` and `limner-favicon-white.svg`, each its master
 with `currentColor` replaced by `#000000` or `#FFFFFF`. They are generated
 and checked by `limner/test/brand.test.mjs`
-(`UPDATE_BRAND=1 node --test test/brand.test.mjs` writes them); never edit
+(`cd limner && UPDATE_BRAND=1 node --test test/brand.test.mjs` writes them); never edit
 them by hand.
 
 | Asset | Use | Minimum width |
