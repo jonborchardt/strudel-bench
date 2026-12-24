@@ -15,7 +15,7 @@
     "./primitives": "./primitives.mjs",
     "./package.json": "./package.json"
   },
-  "files": ["index.mjs", "primitives.mjs", "portrait.mjs", "people.mjs", "registry.mjs", "stances.mjs", "rng.mjs", "schema.mjs", "casts", "parts", "README.md", "LICENSE"],
+  "files": ["index.mjs", "primitives.mjs", "portrait.mjs", "people.mjs", "registry.mjs", "stances.mjs", "rng.mjs", "schema.mjs", "casts", "parts", "brand", "README.md", "LICENSE"],
   "scripts": {
     "test": "node --test \"test/*.test.mjs\""
   }

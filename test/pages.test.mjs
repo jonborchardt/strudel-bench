@@ -38,7 +38,7 @@ test('pages build assembles a static site that works under /<repo>/ and applies 
     // limner ships because portrait.html and limner.html import it, but only the library: not its suite (the ops golden
     // alone is 163 KB of fixture), not its CLIs, and not its sheets, which were never deployed before it had a folder.
     // Asserted against the build above rather than a second one: a full build is ~340s, and this needs no new one.
-    for (const f of ['limner/index.mjs', 'limner/portrait.mjs', 'limner/people.mjs', 'limner/stances.mjs', 'limner/registry.mjs', 'limner/rng.mjs', 'limner/primitives.mjs', 'limner/package.json', 'limner/casts/undead.mjs', 'limner/parts/undead.mjs'])
+    for (const f of ['limner/index.mjs', 'limner/portrait.mjs', 'limner/people.mjs', 'limner/stances.mjs', 'limner/registry.mjs', 'limner/rng.mjs', 'limner/primitives.mjs', 'limner/package.json', 'limner/casts/undead.mjs', 'limner/parts/undead.mjs', 'limner/brand/limner-logo.svg', 'limner/brand/limner-favicon-black.svg', 'limner/brand/limner-favicon-white.svg'])
       assert.ok(fs.existsSync(path.join(out, f)), `${f} ships`);
     for (const f of ['limner/test', 'limner/scripts', 'limner/faces.html', 'limner/parts.html', 'limner/casts.html'])
       assert.ok(!fs.existsSync(path.join(out, f)), `${f} must not ship`);
