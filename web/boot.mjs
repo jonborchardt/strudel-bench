@@ -130,7 +130,7 @@ export async function expandCode(ready, code) {
 export function nav(page, { local = false } = {}) {
   const link = (href, name, { minor = false, localOnly = false } = {}) => `<a href="${href}" class="${[page === name ? 'on' : '', minor ? 'minor' : ''].filter(Boolean).join(' ')}"${localOnly ? ` data-local${local ? '' : ' hidden'}` : ''}>${name}</a>`;
   const sep = '<span class="sep" aria-hidden="true"></span>';
-  return `<a class="brand" href="./">strudel-bench</a>${link('./', 'Compose')}${link('examples.html', 'Examples')}${link('listen.html', 'Listen')}${sep}${link('limner.html', 'Limner', { minor: true })}${link('samples.html', 'Samples', { minor: true, localOnly: true })}${link('catalog.html', 'Catalogue', { minor: true, localOnly: true })}${sep}${link('about.html', 'About', { minor: true })}${link('legal.html', 'Legal', { minor: true })}<span class="status" id="status"></span><span class="narrow" role="alert">Made for a desktop browser: this window is too narrow for the mix card and panes.</span>`;
+  return `<a class="brand" href="./"><img src="web/brand/strudel-bench-horizontal-dark.svg" alt="strudel-bench"></a>${link('./', 'Compose')}${link('examples.html', 'Examples')}${link('listen.html', 'Listen')}${sep}${link('limner.html', 'Limner', { minor: true })}${link('samples.html', 'Samples', { minor: true, localOnly: true })}${link('catalog.html', 'Catalogue', { minor: true, localOnly: true })}${sep}${link('about.html', 'About', { minor: true })}${link('legal.html', 'Legal', { minor: true })}<span class="status" id="status"></span><span class="narrow" role="alert">Made for a desktop browser: this window is too narrow for the mix card and panes.</span>`;
 }
 
 /** Site footer shared by every page: author line, links, copyright. */
