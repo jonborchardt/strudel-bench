@@ -12,13 +12,12 @@
   :root { --paper: #e7e4df; --card: #f3f1ec; --line: #cfcac1; --ink: #2e2c29; --dim: #7d7871; --mark: #b3202a; --brand: #000000; }
   html, body { margin: 0; background: var(--paper); color: var(--ink); font: 13px/1.5 system-ui, sans-serif; }
   header { padding: 12px 16px 0; }
-  h1 { font-size: 15px; font-weight: 600; margin: 0 0 2px; display: flex; align-items: center; gap: 6px; }
-  /* the lockup, masked from the master (limner/brand/BRAND.md: one copy, never pasted) and filled with currentColor,
-     which the theme's --brand sets. 180 px is the minimum width; at that size a unit is .5 px, so the 10 px padding is
+  h1 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  /* the lockup, masked from the master (limner/brand/BRAND.md: one copy, never pasted) and filled with the theme's --brand.
+     180 px is the minimum width; at that size a unit is .5 px, so the 10 px around the 180x60 mask in its 200x80 box is
      20 units of clear space before the file's own margins count. */
-  .brand { color: var(--brand); padding: 10px; flex: none; }
-  .brand span { display: block; width: 180px; height: 60px; background: currentColor;
-    -webkit-mask: url(limner/brand/limner-logo.svg) center / contain no-repeat; mask: url(limner/brand/limner-logo.svg) center / contain no-repeat; }
+  .brand { display: inline-block; vertical-align: middle; width: 200px; height: 80px; margin-right: 6px; background: var(--brand);
+    -webkit-mask: url(limner/brand/limner-logo.svg) center / 180px 60px no-repeat; mask: url(limner/brand/limner-logo.svg) center / 180px 60px no-repeat; }
   h1 small { font-weight: 400; color: var(--dim); }
   p.lede { margin: 0 0 10px; max-width: 76em; color: var(--dim); }
   nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 16px 10px; border-bottom: 1px solid var(--line); }
@@ -93,7 +92,7 @@
 </head>
 <body>
 <header>
-  <h1><span class="brand" role="img" aria-label="limner"><span></span></span> <small>— what it draws, on its own</small></h1>
+  <h1><span class="brand" role="img" aria-label="limner"></span><small>— what it draws, on its own</small></h1>
   <p class="lede">
     limner draws one person: parameters in, an op list out, SVG or canvas from the ops. Nothing on this page knows about
     music, songs or worlds &mdash; it imports <code>./limner/index.mjs</code> and <code>./limner/schema.mjs</code> and
