@@ -51,6 +51,14 @@ phase from the voice: onset analysis of a sung stem was tried and reads as noise
 
 Keep the stems somewhere durable if the user will want more cuts; the scratchpad is wiped.
 
+For a record other than The Slip, ask the store first (from `E:\github2\strudel-pack`, with its venv):
+`python -m packer sources artist=<name>` says whether its stems can be fetched and on what terms, `python -m packer
+fetch <id> --only <song>` downloads them, and `python -m packer tempo source=<id>` gives the tempo and meter. Most of
+those releases ship no MIDI file; the store's own map (`packer/tempo/<id>/<song>.mid`) stands in for it, made from the
+tempo the release states in its readme, with no section markers. A song the store lists with no map has more than one
+tempo or meter and needs its grid worked out from the drum stem before a clip is placed. A `personal` row is not for a
+song that will be committed or published.
+
 ## 2. Choose the tempo so the voice stays on its grid
 
 The song's tempo is the record's, or a simple ratio of it (55 or 110 for a 55 record, 61 or 122 for 122), so that
