@@ -658,3 +658,6 @@ const flakeV = (s, f) => {
   const vx = s.wind * (0.5 + 1.6 * f.d) * (1 + 1.3 * s.storm) + Math.sin(s.t * 0.7 + f.ph) * 0.015, sw = Math.abs(vx) * s.storm;
   return [vx, (0.05 + 0.3 * s.storm) * (0.4 + f.d) + Math.sin(f.x * 5 + f.y * 3 + s.t * 0.9) * 0.32 * sw + Math.sin(f.y * 11 - s.t * 1.7 + f.ph * 0.3) * 0.16 * sw];
 };
+
+// the land itself, for permafrost-spatial.mjs: the same place and the same script, drawn as real geometry
+export { F, CELL, SHORE, FAR, MOON, pathX, shoreAt, isLake, treeAt, noise2 };
