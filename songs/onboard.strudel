@@ -1,0 +1,197 @@
+// onboard: four minutes of an intercepted transmission, scored. 120 bars at 120, 4:00, around B.
+//
+// The tape is the song. It is one continuous recording of the Apollo 11 crew talking among themselves in flight
+// (NASA's onboard audio highlights, public domain; samples/user/onboard-cuts, cut by strudel-pack into 8 s windows).
+// At 120 bpm a window is exactly four bars, so the windows are laid end to end and the tape runs in real time from
+// the first bar to the last: every sentence is whole, every pause is the crew's own, nothing is repeated or moved.
+// The recording itself has the form: 96 seconds of talk, then the voices stop and there is only an open carrier for
+// more than two minutes, then they come back. The music is written into that shape:
+//   bars   1-48   the crew talk; the machine assembles in the gaps between their sentences and gets out of the way
+//   bars  49-112  loss of signal: the carrier, and the tape heard so far breaking through it in pieces: single words
+//                  at first, more and faster as the calling gets desperate, half-bar fragments on the far side, whole
+//                  sentences in the burn, and one word on every bar when the cycles lock
+//   bars 113-120  the music stops dead and the crew are there again, over the only major chord in the song
+// (the two minutes of carrier are one steady window looped, 16 MB lighter than fifteen identical ones)
+//
+// Two ideas, and what happens to them:
+//   the hum        the tape's static carries 60-cycle mains hum. A sine at exactly 60 Hz sits against the engine's
+//                  B at 61.7 Hz, and the two beat 1.7 times a second: the low pulse of the song is that interference.
+//                  Partials of the hum (120, 180, 300, 420 Hz) are added as the signal is lost, until it is a buzz.
+//   the cell       five sixteenths long, so it never lines up with the bar: one ping, then two notes, three, four,
+//                  five (B, the octave, the tritone F, the flat second C, G). Low and sonar-like under the voices,
+//                  it climbs an octave in the silence and comes back in the burn as a distorted alarm.
+// Around them, each on its own length: the engine pulses every three sixteenths (a three-bar cycle), metal on a
+// seven-sixteenth cycle, a relay knocking on eleven, a sub boom every four bars, and the two Quindar tones of the
+// radio (2525 Hz as a transmission opens, 2475 as it closes) keyed from the tape. In the last eight bars before the
+// crew come back every cycle is rewritten onto the bar: the machines lock, with a kick on every beat. There is no chord
+// progression: a diminished cluster on B that heaves up to the flat second and the tritone only once the voices are gone.
+//
+// Speech: dry, centred, only high-passed, each half-window gained to the same speech level. TALK is the measured
+// map of when someone is speaking (eight steps a bar); it keys a faint high static (the squelch), and every part
+// that reaches into the speech band ducks under that squelch. Copies of the tape used as instruments (the gated
+// static, the slowed ghost of an earlier line) only play in the silence, never under a conversation.
+const W = (n) => '11_highlight_4_11_highlight_4_l4_' + String(n).padStart(3, '0');
+const TALK = [
+  '............xxx....xxxxxxxxxxxxx', 'xxxxxxxx....................xxx.', 'xxxxxxxxxx......................',   // 001-003   0:00
+  '..................xxxxxxxxxxxxxx', 'xxxxxxx.....................xxxx', 'xxx......................xxxx.xx',   // 004-006   0:24
+  'xxxx.........x..................', '.......x.x.xxxxx...............x', 'xxxxxxxx...............xxxxxxxxx',   // 007-009   0:48
+  'xxxxx.........x.................', '.xxxxxxxx.......................', '...xxxxxxxxxxx..................',   // 010-012   1:12
+];
+TALK[28] = '.........xxxxxxxxxxxxxxxxxxxx...'; TALK[29] = '....xxxx........................'; TALK[30] = '....xxxxxxxxxxxxxx..............';   // 029-031   3:44
+// the gain of each half of a window: the loudest 30% of its 50 ms frames (above 250 Hz) brought to one level, peaks held under .7;
+// a half with nobody speaking stays at 1
+const GAIN = { 1: [2.5, 1.5], 2: [.9, 1.9], 3: [.8, 1], 4: [1, 1.3], 5: [.85, 1.6], 6: [.9, .55], 7: [.55, 1], 8: [.9, 1],
+  9: [.85, .5], 10: [.75, 1], 11: [1, 1], 12: [.75, 1], 29: [1.05, .75], 31: [.5, 1.1] };
+const half = (w, h) => s(W(w)).begin(h / 2).end(h / 2 + .5).gain((GAIN[w] || [1, 1])[h]);
+const tape = (ws) => cat(...ws.flatMap((w) => [half(w, 0), half(w, 1)])).slow(2).hpf(250);
+// the squelch: a tick of high static on every step someone speaks
+const squelch = (ws) => s('<' + ws.map((w) => TALK[w - 1] || '.'.repeat(32)).join('').match(/.{8}/g)
+  .map((b) => '[' + b.split('').map((c) => (c === 'x' ? 'pink' : '~')).join(' ') + ']').join(' ') + '>').hpf(6000).decay(.1).sustain(0).gain(3);
+const KEYED = { duck: 'raw2', duckDepth: .7, duckAttack: .4 };          // what a part in the speech band does under the voices
+
+// the hum: sines at multiples of 60 Hz and the B they beat against
+const HZ = (f) => 69 + 12 * Math.log2(f / 440);
+const hum = (...parts) => stack(...parts.map(([f, g]) => note(HZ(f)).s('sine').gain(g))).attack(1.5).release(3).clip(1).slow(4);
+const BEAT = [[60, .55], [61.74, .55]];
+// the cell: five sixteenths, sixteen times in five bars
+const cell = (c) => Array(16).fill(c).join(' ');
+const ping = { sound: 'sine', patch: { fmi: 1.4, fmh: 7.03, lpq: 0 }, phrase: 5, register: .5, articulation: .85, level: .8,
+  space: .65, position: .4, width: .2, brightness: .55,
+  velocity: '1 .7 .85' };          // three accents against five notes against sixteen steps
+// the engine: every third sixteenth, so its downbeat comes round every three bars; step 40 leans on the flat second
+const engineLine = (...flat) => Array.from({ length: 48 }, (_, i) => (flat.includes(i) ? '1' : '0')).join(' ');
+const engine = { sound: 'pulse', patch: { lpq: .2, lpenv: 1.2, lpdecay: .09 }, register: .3, brightness: .25, articulation: .7, level: .9,
+  position: -.04, rhythm: 'x..x..x..x..x..x|..x..x..x..x..x.|.x..x..x..x..x..', notes: engineLine(39, 42, 45) };
+const hull = { sound: 'sawtooth', patch: { noise: .2, lpattack: 1.5, unison: 3, detune: .35 }, density: .3, brightness: .15, space: .75,
+  width: .7, level: .45, position: -.3 };
+const impacts = { level: .5, articulation: .65, organicness: .1, position: .03, space: .45, fill: false,
+  template: { bd: 'x.........x.....|......x.....x...', hit: '....x..x......x.|..x......x......' } };
+// the boom: a sine dropped two octaves onto B1 in a seventh of a second, three seconds long
+const boom = (when) => note(35).s('sine').penv(26).pdecay(.14).decay(3).sustain(0).struct(when);
+// the clang: one long inharmonic FM strike
+const clang = note('f5').s('sine').fmh(5.63).fmi(11).decay(3.5).sustain(0).hpf(2200).struct('<x ~ ~ ~>');
+// metal: an inharmonic FM clank, seven sixteenths long, above the voices
+const metal = (line, len = 7 / 16) => note(line).slow(len).s('sine').fmh(3.47).fmi(5).decay(.08).sustain(0).hpf(3200);
+// the ghost: the start of window 007 ('okay, Mike') an octave down, far away; only where the crew are silent
+const ghost = (when, speed) => s(W(7)).begin(0).end(.22).speed(speed).attack(.4).lpf(1400).mask(when);
+
+// Quindar tones: 2525 Hz on the step a transmission starts, 2475 on the step it ends
+const quindar = (ws) => { const t = ws.map((w) => TALK[w - 1] || '.'.repeat(32)).join('');
+  return note('<' + t.split('').map((c, i) => (c === 'x' && t[i - 1] !== 'x' ? '99.25' : c !== 'x' && t[i - 1] === 'x' ? '98.9' : '~'))
+    .join(' ').match(/(\S+ ?){8}/g).map((b) => '[' + b.trim() + ']').join(' ') + '>').s('sine').decay(.22).sustain(0); };
+// the call: the opening tone alone, with nobody answering
+const call = (when) => note(99.25).s('sine').decay(.22).sustain(0).struct(when);
+// a shard: a piece of a sentence already heard, at its own pitch, thin like a radio
+const shard = (w, b, len = .03) => s(W(w)).begin(b).end(b + len).gain((GAIN[w] || [1, 1])[b < .5 ? 0 : 1]).hpf(500);
+const _ = silence;
+const A = shard(1, .65), B = shard(2, .05), C = shard(3, .1), D = shard(4, .7), E = shard(9, .8), F = shard(12, .2);
+// the relay: a pitched knock, eleven sixteenths long, in the pauses
+const relay = (line) => note(line).slow(11 / 16).s('triangle').fmh(2.01).fmi(3).decay(.12).sustain(0).lpf(900);
+song({ cps: 120 / 240, key: 'B:locrian', seed: 11, saturate: .4, kit: 'syntax', packs: ['onboard-cuts', 'syntax'], visual: { world: 'monolith', composition: 'single' },
+       room: { size: 3, fade: .3, damping: 2400 } }, [
+  // 0:00 the channel opens. The tape, the squelch, the hum beating, one ping that never lands on the bar.
+  section('acquisition', 16, { role: 'establish', progression: 'i@16',
+    raw:    { level: .75, pattern: tape([1, 2, 3, 4]) },
+    raw2:   { level: .6, position: -.4, pattern: squelch([1, 2, 3, 4]) },
+    raw3:   { level: .5, pattern: hum(...BEAT) },
+    melody: { ...ping, notes: cell('0 ~ ~ ~ ~'), level: 1.1, ...KEYED },
+  }),
+  // 0:32 the engine starts under them, three against the bar; the cell gets its tritone; a relay knocks in their pauses
+  section('flight-plan', 16, { role: 'develop', progression: 'i@16',
+    raw:    { level: .85, pattern: tape([5, 6, 7, 8]) },
+    raw2:   { level: .6, position: -.4, pattern: squelch([5, 6, 7, 8]) },
+    raw3:   { level: .5, pattern: hum(...BEAT) },
+    raw6:   { level: .7, position: .3, pattern: quindar([5, 6, 7, 8]) },
+    bass:   { ...engine, notes: engineLine(), level: 1.1, brightness: ramp(.15, .25) },
+    melody: { ...ping, notes: cell('0 ~ 4 ~ ~'), level: 1, ...KEYED },
+    raw9:   { level: 1.2, space: .45, position: -.3, enter: 4, pattern: relay('b2 ~ ~ f3 ~ b2 ~ ~ ~ ~ ~'), ...KEYED },
+    pad:    { ...hull, level: .4, enter: 8, ...KEYED },
+  }),
+  // 1:04 metal arrives on its own seven; the cell has three notes; the harmony lifts a semitone as the last line ends
+  section('wire', 16, { role: 'develop', progression: 'i@12 II@4',
+    raw:    { level: .85, pattern: tape([9, 10, 11, 12]) },
+    raw2:   { level: .6, position: -.4, pattern: squelch([9, 10, 11, 12]) },
+    raw3:   { level: .5, pattern: hum(...BEAT, [120, .2]) },
+    raw6:   { level: .7, position: .3, pattern: quindar([9, 10, 11, 12]) },
+    raw4:   { level: .85, space: .6, position: .45, pattern: metal('b6 ~ ~ f7 ~ ~ ~'), ...KEYED },
+    bass:   { ...engine, level: 1.1, brightness: ramp(.25, .32) },
+    melody: { ...ping, notes: cell('0 ~ 4 1 ~'), level: 1, ...KEYED },
+    raw9:   { level: 1.1, space: .45, position: -.3, pattern: relay('b2 ~ ~ f3 ~ b2 c3 ~ ~ f2 ~'), ...KEYED },
+    raw7:   { level: .7, space: .55, pattern: boom('<x ~ ~ [~ ~ x ~]>') },
+    pad:    { ...hull, level: .45, ...KEYED },
+  }),
+  // 1:36 loss of signal. Everything stops. The carrier, the hum, the ping an octave up. Then the ground starts calling:
+  // the opening tone with no voice behind it, every four bars, every two, every bar, every beat. Words already heard
+  // break through and are gone; the cell grows a note at a time; the hum thickens; the last bar is the carrier alone.
+  section('loss-of-signal', 16, { role: 'release', progression: 'i@16',
+    raw:    { level: .8, pattern: tape([13, 16, 16, 16]) },
+    raw3:   { level: .55, pattern: hum(...BEAT, [120, .25], [180, .12]) },
+    raw4:   { level: .6, position: .3, pattern: hum([300, .3], [420, .2]), enter: 8 },
+    raw6:   { level: .9, space: .7, position: .3, pattern: call('<~ ~ x ~ ~ ~ x ~ x ~ x ~ x x [x x] [x x x x]>') },
+    raw5:   { level: 1.7, position: .25, pattern: cat(_, _, _, _, seq(_, A, _, _), _, seq(_, _, B, _), _, seq(C, _, _, _), seq(_, _, _, D), seq(_, E, _, _),
+              seq(A, _, F, _), seq(_, B, _, C), seq(D, _, E, F), seq(A, C, _, B, E, _, D, F), _) },
+    melody: { ...ping, notes: [cell('0 ~ ~ ~ ~'), cell('0 ~ 4 ~ ~'), cell('0 7 4 1 ~')].join(' '), phrase: 15, register: .9, level: 1,
+              space: .8, brightness: ramp(.5, .8) },
+    raw7:   { level: .65, space: .6, pattern: boom('<x ~ ~ ~ x ~ ~ ~ x ~ x ~ x x x x>') },
+    pad:    { ...hull, patch: { noise: .2, lpattack: 1.5 }, level: .5, enter: 8, brightness: ramp(.1, .25) },
+  }),
+  // 2:08 the far side: the machine reassembles with nobody to make room for. Three, five, seven and eleven run against
+  // each other; the carrier is gated into a rhythm; half a bar of somebody's sentence every other bar. One bar of nothing.
+  section('far-side', 16, { role: 'develop', progression: 'i@8 II@4 v@4', dropout: 1,
+    raw:    { level: .4, pattern: tape([16, 16, 16, 16]) },
+    raw3:   { level: .55, pattern: hum(...BEAT, [120, .25], [180, .15], [300, .08]) },
+    raw4:   { level: .85, space: .6, position: .45, pattern: metal('b6 ~ ~ f7 ~ c7 ~') },
+    raw5:   { level: 1.7, position: -.25, pattern: cat(_, shard(1, .62, .06), _, shard(4, .6, .06), _, shard(9, .75, .06), _, shard(12, .12, .06),
+              shard(2, .02, .06), shard(3, .05, .06), shard(1, .8, .06), shard(4, .8, .06), _, shard(5, .02, .06), shard(11, .05, .06), _) },
+    raw9:   { level: 1.2, space: .45, position: -.3, pattern: relay('b2 ~ ~ f3 ~ b2 c3 ~ ~ f2 ~') },
+    bass:   { ...engine, brightness: ramp(.25, .45), level: 1.3 },
+    melody: { ...ping, notes: cell('0 7 4 1 ~'), register: .75, level: 1.1 },
+    raw7:   { level: .65, space: .55, pattern: boom('<x ~ ~ [~ ~ x ~]>') },
+    sample: { sound: W(16), begin: 0, end: .25, bars: 1, slices: 16, pattern: '0 ~ 3 ~ ~ 5 ~ 7 8 ~ ~ 11 ~ 13 ~ ~', level: .6,
+              brightness: .75, position: .5, width: .6, enter: 4 },
+    pad:    { ...hull, patch: { noise: .2, lpattack: 1.5 }, level: .6, brightness: ramp(.15, .3) },
+    fx:     { riser: 4 },
+  }),
+  // 2:40 the burn. All five notes of the cell, low and distorted: an alarm. The hum is a buzz. And the crew, whole
+  // sentences from the first minute, two bars at a time, with a stuck syllable on the engine's three between them.
+  section('burn', 24, { role: 'develop', progression: 'i@4 II@4 i@2 II@2 v@4 II@2 i@6',
+    raw3:   { level: .6, pattern: hum(...BEAT, [120, .3], [180, .2], [300, .14], [420, .1]) },
+    raw4:   { level: 1, space: .6, position: .45, pattern: metal('b6 f7 ~ c7 b6 ~ f7') },
+    raw5:   { level: 1.6, pattern: cat(half(1, 1), _, half(4, 1), _, half(12, 0), _, half(9, 1), _, half(3, 0), _, half(2, 0), _).slow(2).hpf(400) },
+    raw6:   { level: .65, position: -.25, pattern: cat(_, shard(7, .01, .03).struct('x ~ ~ x ~ ~ x ~ ~ x ~ ~ x ~ x x')).slow(2) },
+    bass:   { ...engine, brightness: ramp(.45, .7), level: 1.6, duck: 'drums', duckDepth: .25, duckAttack: .1 },
+    melody: { ...ping, sound: 'square', patch: { lpq: .35, lpenv: 3, lpdecay: .05, fmi: 2.5, fmh: 1.5 }, notes: cell('0 7 4 1 5'), register: .5,
+              brightness: .7, level: 1.3, position: .25, width: .5 },
+    drums:  { ...impacts, density: .85, variation: .4, level: .36,
+              template: { bd: 'x..x..x...x..x..|x.....x..x.x....', hit: '....x..x......x.|..x......x...x.x', sd: '..........x.....|.............x..' } },
+    raw7:   { level: .65, space: .55, pattern: boom('<x [~ ~ x ~]>') },
+    sample: { sound: W(16), begin: 0, end: .25, bars: 1, slices: 16, pattern: '0 ~ 3 3 ~ 5 ~ 7 8 ~ 8 11 ~ 13 ~ 15', level: .55,
+              brightness: .75, position: .5, width: .6 },
+  }),
+  // 3:28 lock. Every cycle is rewritten onto the bar: the cell in sixteenths that land on one, the engine in straight
+  // eighths, metal on the beat, a kick on every beat for the first time, and one word on every downbeat.
+  section('lock', 8, { role: 'climax', progression: 'i@2 II@2 i@2 v@2',
+    raw3:   { level: .5, pattern: hum(...BEAT, [120, .3], [180, .2], [300, .14], [420, .1]) },
+    raw4:   { level: 1.5, space: .6, position: .45, pattern: metal('b6 ~ f7 ~ b6 ~ c7 f7', 1) },
+    raw5:   { level: 1.15, pattern: shard(7, .01, .1) },
+    raw6:   { level: .84, position: -.25, pattern: shard(1, .65, .03).struct('~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x x') },
+    bass:   { ...engine, rhythm: 'x.x.x.x.x.x.x.x.', notes: '0 0 0 0 0 0 0 0 0 0 0 0 1 0 7 0', brightness: ramp(.6, .8), level: 1.55,
+              duck: 'drums', duckDepth: .3, duckAttack: .1 },
+    melody: { ...ping, sound: 'square', patch: { lpq: .35, lpenv: 3, lpdecay: .05, fmi: 2.5, fmh: 1.5 }, phrase: 1,
+              notes: '0 7 4 1 5 ~ 0 7 4 1 5 ~ 0 7 4 ~', register: .5, brightness: .8, level: 1.4, position: .25, width: .5 },
+    drums:  { ...impacts, density: .95, level: .33,
+              template: { bd: 'x...x...x...x...', hit: '..x...x...x...x.', sd: '....x.......x..x' } },
+    raw7:   { level: .5, space: .55, pattern: boom('<x ~>') },
+    raw8:   { level: .9, space: .7, position: -.5, pattern: clang.fast(2) },
+    sample: { sound: W(16), begin: 0, end: .25, bars: 1, slices: 16, pattern: '0 1 ~ 3 4 5 ~ 7 8 9 ~ 11 12 13 ~ 15', level: .55,
+              brightness: .75, position: .5, width: .6 },
+  }),
+  // 3:44 it stops. The carrier, the hum, and a voice; under them the hum's B turns out to be the third of G major.
+  section('reacquisition', 8, { role: 'release', progression: 'i@4 VI@4', sweep: 2,
+    raw:    { level: .75, pattern: tape([29, 31]) },
+    raw2:   { level: .6, position: -.4, pattern: squelch([29, 31]) },
+    raw3:   { level: .5, pattern: hum(...BEAT) },
+    raw6:   { level: .7, position: .3, pattern: quindar([29, 31]) },
+    melody: { ...ping, notes: cell('0 ~ ~ ~ ~'), level: 1.1, ...KEYED },
+  }),
+])

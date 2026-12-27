@@ -1,0 +1,55 @@
+{
+ "deploy": false,
+ "license": "PUBLIC-DOMAIN",
+ "source": "NASA - Apollo 11 onboard audio highlights multitracks (11_highlight_4), https://archive.org/details/NasaApollo11OnboardRecordings; cut by strudel-pack",
+ "samples": {
+  "11_highlight_4_11_highlight_4_l4_001": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_002": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_003": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_004": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_005": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_006": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_007": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_008": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_009": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_010": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_011": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_012": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_013": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_016": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_029": {
+   "bars": 4
+  },
+  "11_highlight_4_11_highlight_4_l4_031": {
+   "bars": 4
+  }
+ }
+}
