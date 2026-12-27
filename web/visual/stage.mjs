@@ -32,6 +32,7 @@ import crawl from './crawl.mjs';
 import kookoo from './kookoo.mjs';
 import accretion from './accretion.mjs';
 import permafrost from './permafrost.mjs';
+import permafrostSpatial from './permafrost-spatial.mjs';
 import boxing from './boxing.mjs';
 import fireworks from './fireworks.mjs';
 import marbles from './marbles.mjs';
@@ -39,7 +40,7 @@ import kitchen from './kitchen.mjs';
 import kaiju from './kaiju.mjs';
 import monolith from './monolith.mjs';
 
-export const WORLDS = { tunnel, ink, sediment, signal, swarm, orrery, loom, growth, rave, combo, train, parlor, outrun, cabaret, dish, faces, tableau, undead, coder, coder2, family, familywheel, wallpaper, caseboard, crawl, kookoo, accretion, permafrost, boxing, fireworks, marbles, kitchen, kaiju, monolith };
+export const WORLDS = { tunnel, ink, sediment, signal, swarm, orrery, loom, growth, rave, combo, train, parlor, outrun, cabaret, dish, faces, tableau, undead, coder, coder2, family, familywheel, wallpaper, caseboard, crawl, kookoo, accretion, permafrost, boxing, fireworks, marbles, kitchen, kaiju, monolith, 'permafrost-spatial': permafrostSpatial };
 export { PRESETS };
 /** What the score plays: its world, bare (tunnel when it names one that is not built), or the director when it composes two or more worlds. The bare path is exactly the stage before the director existed. */
 export const worldOf = (score, opts = {}) => {

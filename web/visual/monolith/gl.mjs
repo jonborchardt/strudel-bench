@@ -28,11 +28,11 @@ void main(){
   float g = .5*pn(uv*256., 256.)+.5*h12(floor(gl_FragCoord.xy));
   o = vec4(f, r, clamp(c, 0., 1.), g);
 }`;
-const DOWN = HEAD + `uniform sampler2D uSrc; uniform float uThresh;
+export const DOWN = HEAD + `uniform sampler2D uSrc; uniform float uThresh;
 void main(){ vec2 px = 1./vec2(textureSize(uSrc, 0)), uv = gl_FragCoord.xy/uRes; vec3 c = vec3(0);
   for(int i = 0; i < 4; i++){ vec2 d = vec2(i == 0 || i == 2 ? -1. : 1., i < 2 ? -1. : 1.); vec3 s = min(texture(uSrc, uv+d*px).rgb, vec3(60.)); c += s; }
   c *= .25; float l = max(c.r, max(c.g, c.b)); o = vec4(c*max(l-uThresh, 0.)/max(l, 1e-4), 1.); }`;
-const BLUR = HEAD + `uniform sampler2D uSrc; uniform vec2 uDir;
+export const BLUR = HEAD + `uniform sampler2D uSrc; uniform vec2 uDir;
 void main(){ vec2 uv = gl_FragCoord.xy/uRes; vec3 c = texture(uSrc, uv).rgb*.227;
   c += (texture(uSrc, uv+uDir*1.385).rgb+texture(uSrc, uv-uDir*1.385).rgb)*.316;
   c += (texture(uSrc, uv+uDir*3.231).rgb+texture(uSrc, uv-uDir*3.231).rgb)*.07;

@@ -37,7 +37,8 @@
       "marbles":   { "base": 0.0, "drive": 0.4, "complexity": 0.4, "density": 0.3, "melody": 0.2, "sections": 0.2, "organicness": 0.2, "aggression": -0.3, "space": -0.2 },
       "kitchen":   { "base": 0.0, "organicness": 0.4, "melody": 0.3, "drive": 0.3, "sections": 0.3, "density": 0.2, "aggression": -0.3, "space": -0.2 },
       "kaiju":     { "base": -0.1, "aggression": 0.5, "weight": 0.5, "drive": 0.3, "sections": 0.3, "density": 0.3, "brightness": -0.2, "organicness": -0.2, "space": -0.2 },
-      "monolith":  { "base": -0.2, "space": 0.5, "sections": 0.4, "pad": 0.3, "weight": 0.2, "tempo": -0.2, "density": -0.2 }
+      "monolith":  { "base": -0.2, "space": 0.5, "sections": 0.4, "pad": 0.3, "weight": 0.2, "tempo": -0.2, "density": -0.2 },
+      "permafrost-spatial": { "base": -0.2, "space": 0.5, "tempo": -0.3, "pad": 0.3, "sections": 0.3, "brightness": -0.2, "organicness": 0.2, "density": -0.2 }
     }
   },
   "temperature": { "major": "warm", "minor": "cool", "dorian": "cool", "phrygian": "dim", "lydian": "pale", "mixolydian": "warm", "default": "cool" },
@@ -194,6 +195,10 @@
     "monolith": {
       "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
       "about": "The Monolith: a science fiction film the song directs. One black slab that never moves, photographed in a desert, on moons, over oceans and in deep space, from the first creatures to find it to the passage beyond it; the kick cuts between worlds with the slab held still in the frame."
+    },
+    "permafrost-spatial": {
+      "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 2, "transition": 1 },
+      "about": "Permafrost in true 3D: the same walk out of a moonlit forest onto a frozen lake, the ice with real depth, every kick splitting it in sheets of light, the melody standing in the air as shafts that leave frost."
     }
   },
   "themes": {
