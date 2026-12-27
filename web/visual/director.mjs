@@ -36,6 +36,8 @@ export function createDirector(WORLDS, { createCanvas = defaultCanvas } = {}) {
   const worldOf = (name) => WORLDS[name] ?? WORLDS.tunnel;
   return {
     name: 'director',
+    prepare: () => Promise.all(Object.values(WORLDS).map((w) => w.prepare?.())),
+    release: () => { for (const w of Object.values(WORLDS)) w.release?.(); },
     init(score, rng, size) {
       const [base, over] = score.composition?.worlds ?? [score.world];
       for (const k of Object.keys(targets)) delete targets[k];

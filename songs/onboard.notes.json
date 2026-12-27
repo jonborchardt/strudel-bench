@@ -1,0 +1,210 @@
+{
+  "prompt": "four minutes of an intercepted Apollo 11 transmission, scored: the tape runs in real time and the music is written into its talk, its silence and its return",
+  "made": "2026-12-25",
+  "requests": [
+    {
+      "date": "2026-12-25",
+      "ask": "Write a new song; every part from this repo's layers first; NASA sounds from the sound store; tempo from the store's tempo map",
+      "changes": [
+        {
+          "section": "song",
+          "why": "120 bpm: the store has no tempo map for the NASA speech; 120 is the grid its build assumed when cutting, so a 4 s window is two bars"
+        },
+        {
+          "section": "cabin",
+          "why": "three windows of Apollo 11 onboard audio (11_highlight_4, NASA, public domain, samples/user/onboard-cuts) as raw one-shots, band-passed and dry, once every eight bars under the written parts"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "ask": "steals too much from my other songs; not enough nasa; too happy; vocals too hard to hear",
+      "changes": [
+        {
+          "section": "song",
+          "why": "rewritten: F# phrygian, saxello reed, mridangam thud, inline-patched saw bass, sine bell and triangle pad, tunnel room, half-time KR55 grids; no line, grid, progression, instrument or named patch another song has"
+        },
+        {
+          "section": "song",
+          "why": "ten windows of Apollo 11 onboard audio instead of three, in 44 of 64 bars, neighbours back to back; the loudest window chopped as a sample part in burn"
+        },
+        {
+          "section": "song",
+          "why": "crew level .16>.5 (.6 in burn), high-pass only, near centre, dry: measured the loudest part in burn (-5.2 dB under the mix over eight bars) and level with the kit in wire"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "ask": "substantial creative rewrite: inside a spacecraft in a dark empty universe; the NASA recordings central, whole exchanges, room to be understood, gaps used for musical developments; industrial, dark ambient, experimental techno, minimalism; speech intelligible at low volume",
+      "changes": [
+        {
+          "section": "song",
+          "why": "the tape is one continuous recording laid end to end (8 s windows = 4 bars at 120), never repeated or moved; 96 s of talk, 128 s of open carrier (one window looped), 24 s of return; 124 bars"
+        },
+        {
+          "section": "song",
+          "why": "key B against the tape's own 60 Hz mains hum: a 60 Hz sine beats 1.7 times a second against the engine's B1; hum partials added through the silence"
+        },
+        {
+          "section": "song",
+          "why": "one cell of five sixteenths (B, octave, tritone, flat second, G) growing a note per section, an alarm in the burn; engine on three, metal on seven, impacts on two bars"
+        },
+        {
+          "section": "song",
+          "why": "speech: each half-window gained to one speech level from a measured map; mid-band parts duck .7 under a squelch keyed to that map; pad under 350 Hz, engine under 200 Hz, metal above 3.2 kHz"
+        },
+        {
+          "section": "burn",
+          "why": "distortion on the engine and alarm removed and the room shortened 7>3 s after a trace of 80% busy with dropouts; now 52-54%, the same as black-ice's peak on this machine"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "ask": "likes it overall; loss-of-signal should get more desperate and change over its length; too long with no NASA voice and it is not clear that is the point, more voice especially in burn; no drums on flight-plan and wire, try another instrument; concerns: groove, emotional range, a climax with rhythmic and musical payoff, chronology should serve the music",
+      "changes": [
+        {
+          "section": "flight-plan",
+          "why": "drums removed: a pitched relay knock on an eleven-sixteenth cycle and Quindar tones keyed from the tape take their place"
+        },
+        {
+          "section": "wire",
+          "why": "drums removed, same relay and Quindar tones"
+        },
+        {
+          "section": "loss-of-signal",
+          "why": "an unanswered call tone every four bars down to every beat, words already heard breaking through faster and faster, the cell growing a note at a time, upper hum partials and the hull entering at bar 8, the last bar one stuck syllable"
+        },
+        {
+          "section": "far-side",
+          "from": 24,
+          "to": 16,
+          "why": "bars, half-bar fragments of earlier sentences every other bar"
+        },
+        {
+          "section": "burn",
+          "from": 24,
+          "to": 16,
+          "why": "bars, whole two-bar sentences from the first minute as the loudest part, a stuck syllable on the engine's three between them; pad and carrier cut for load"
+        },
+        {
+          "section": "lock",
+          "why": "new 8-bar climax: every cycle rewritten onto the bar, kick on every beat, one word on every downbeat"
+        },
+        {
+          "section": "reacquisition",
+          "why": "progression i@12>i@4 VI@8, the only major chord, for relief when the crew return"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "ask": "remove the repeated stuck-syllable vocal at the end of loss-of-signal; no drums on far-side either; remove the pad from reacquisition; then a remaster",
+      "changes": [
+        {
+          "section": "loss-of-signal",
+          "why": "last bar: the stuttered syllable removed, the carrier alone; boom .9>.75, shards and upper hum given positions"
+        },
+        {
+          "section": "far-side",
+          "why": "drums removed; the gated static enters at bar 4, relay .8>1, engine .9>1.1, cell .7>.9"
+        },
+        {
+          "section": "reacquisition",
+          "why": "pad removed"
+        },
+        {
+          "section": "song",
+          "why": "remaster from a measure of every section: tape .8>1 in the four talk sections so the crew sit nearer the level they have in the burn, ping .6>.9 and Quindar .3>.5 where they measured over 22 dB under, metal up in burn and lock, the stuck syllable and the kit down in burn and lock for the peaks"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "ask": "pinned listening notes: vocal too loud in acquisition and at the end; crackle and distortion at the start of far-side; instruments a bit louder for the whole song; the end is a bit long; try burn at 24 bars",
+      "changes": [
+        {
+          "section": "song",
+          "why": "saturate .55>.4: the bus saturator was flattening the voice at a 0.45 peak in every section, the likeliest source of the distortion heard"
+        },
+        {
+          "section": "acquisition",
+          "why": "tape 1>.55, hum and ping up"
+        },
+        {
+          "section": "reacquisition",
+          "from": 12,
+          "to": 8,
+          "why": "bars (window 30, nearly silent, cut), tape 1>.55, the last half-window's gain 1.8>1.3"
+        },
+        {
+          "section": "flight-plan,",
+          "why": "wire, loss-of-signal, far-side: engine, relay, cell, metal, pad and gated static up about 2 dB; voice fragments 1>.85"
+        },
+        {
+          "section": "burn",
+          "from": 16,
+          "to": 24,
+          "why": "bars with two more sentences; voice 1.1>.85 in burn and lock"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "ask": "master the song",
+      "changes": [
+        {
+          "section": "song",
+          "why": "mastered from a measure of all eight sections: booms pulled under the voice fragments in loss-of-signal and far-side (.75>.65, .8>.65), Quindar tones .5>.7 where they measured 20-24 dB under, relay 1>1.2 in flight-plan, reacquisition tape .55>.5 to match the opening, and burn and lock taken down about 1 dB (voice, stuck syllable, kit, engine, alarm, hum, boom) for the ceiling"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "ask": "the vocal still gets too loud at the end of acquisition, the start and middle of flight-plan; some clipping in wire",
+      "changes": [
+        {
+          "section": "song",
+          "why": "GAIN table rebuilt from the recordings: every half-window's speech brought to one level (the loudest 30% of its 50 ms frames), peaks held under .7; the old table left phrases 10 dB apart and boosted several past full scale (the wire clipping)"
+        },
+        {
+          "section": "tape",
+          "why": "level one value per kind of section: .75 at both ends, .85 in flight-plan and wire; fragment and sentence levels in loss-of-signal, far-side, burn and lock raised to keep them where they measured"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "url": "",
+    "title": "onboard — dark ambient industrial built around real Apollo 11 cockpit tape",
+    "description": "Dark ambient industrial scored around a real NASA recording: the Apollo 11 crew talking among themselves in flight. 4 minutes in B locrian at 120 BPM, for tape, mains hum, a pulsing synth bass, a sonar ping, FM metal and a glitching drum kit.\n\nThe crew talk, the signal drops out for two minutes, and then they are there again.\n\nFor the first minute and a half the tape runs in real time, every sentence whole and every pause the crew's own, while a machine assembles itself in the gaps. Then the voices stop, as they do on the recording, and there is only an open carrier. The ground keeps calling with nobody answering, and pieces of sentences already heard break through: single words, then half bars, then whole lines over the burn. The low pulse is the tape's own fault: a 60 Hz sine, the pitch of mains hum, beating against a B at 61.7 Hz. The parts run on cycles of three, five, seven and eleven sixteenths that never line up with the bar, until eight bars near the end, when they all lock. Then the music stops and the crew come back, over the only major chord in the song.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nChapters\n0:00 Acquisition — the channel opens: voices, hum, one ping\n0:33 Flight plan — the engine starts under them\n1:05 Wire — metal on its own seven, the harmony lifts\n1:37 Loss of signal — the voices stop, the calling starts\n2:09 Far side — the machine alone, half a sentence at a time\n2:41 Burn — the drums arrive, the ping turns into an alarm\n3:29 Lock — every cycle lands on the bar\n3:45 Reacquisition — it all stops, and they are there again\n\nThe voices are from NASA's Apollo 11 onboard audio highlights, a public domain work of the United States government. Credit: NASA. This track is not affiliated with or endorsed by NASA or any crew member.\nhttps://archive.org/details/NasaApollo11OnboardRecordings\nThe drums are tripjazz's Syntax Error kit from Freesound (CC0): https://freesound.org/people/tripjazz/\n\nEvery song here is a text file. This one is songs/onboard.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: a film about one black slab, ray-traced in the browser, its shots and cuts laid out from the song's own sections and rhythms.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc",
+    "tags": [
+      "dark ambient",
+      "industrial",
+      "space ambient",
+      "apollo 11",
+      "nasa",
+      "nasa audio",
+      "moon landing",
+      "space music",
+      "sci-fi soundtrack",
+      "drone",
+      "polyrhythm",
+      "glitch",
+      "found sound",
+      "B locrian",
+      "generative music",
+      "live coding",
+      "strudel",
+      "tidalcycles",
+      "creative coding",
+      "music video"
+    ],
+    "hashtags": [
+      "#darkambient",
+      "#apollo11",
+      "#livecoding"
+    ]
+  }
+}
