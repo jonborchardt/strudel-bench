@@ -37,6 +37,7 @@
       "marbles":   { "base": 0.0, "drive": 0.4, "complexity": 0.4, "density": 0.3, "melody": 0.2, "sections": 0.2, "organicness": 0.2, "aggression": -0.3, "space": -0.2 },
       "kitchen":   { "base": 0.0, "organicness": 0.4, "melody": 0.3, "drive": 0.3, "sections": 0.3, "density": 0.2, "aggression": -0.3, "space": -0.2 },
       "kaiju":     { "base": -0.1, "aggression": 0.5, "weight": 0.5, "drive": 0.3, "sections": 0.3, "density": 0.3, "brightness": -0.2, "organicness": -0.2, "space": -0.2 },
+      "ducks":     { "base": 0.0, "drive": 0.4, "melody": 0.4, "brightness": 0.3, "sections": 0.3, "tempo": 0.2, "organicness": -0.3, "space": -0.2, "aggression": -0.1 },
       "monolith":  { "base": -0.2, "space": 0.5, "sections": 0.4, "pad": 0.3, "weight": 0.2, "tempo": -0.2, "density": -0.2 },
       "permafrost-spatial": { "base": -0.2, "space": 0.5, "tempo": -0.3, "pad": 0.3, "sections": 0.3, "brightness": -0.2, "organicness": 0.2, "density": -0.2 }
     }
@@ -191,6 +192,10 @@
     "kaiju": {
       "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
       "about": "A giant wading down a city street at night with an army in its way: its club arm goes up ahead of every kick and takes a bay of wall on it, a tank shell is in the air ahead of every snare and bursts on it, helicopters rake it on the hats, it walks on the bass, the jets fly the lead, and each section is a block that is down by its last bar."
+    },
+    "ducks": {
+      "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
+      "about": "An 8-bit duck hunt at a marsh that the song is playing: the lead flushes the ducks, every kick is a shot that hits or misses, the snare is the dog barking them round, three shells a flush, the dog swims out for what falls, a round per section and a final score."
     },
     "monolith": {
       "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
