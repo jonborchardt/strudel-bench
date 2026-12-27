@@ -60,17 +60,20 @@ export function drawTitle(ctx, w, h, title, t, lead = LEAD) {
  */
 export async function renderFrames({ world, score, stream, seconds, title, ctx, w, h, fps = FPS, lead = LEAD, tail = TAIL, emit = async () => {}, progress = () => {}, yieldEvery = 10 }) {
   const perf = createPerformance(world, score, { w: 16, h: 9 });
+  await world.prepare?.(); // a world that builds something off-thread (monolith's shaders) finishes before frame 0
   for (const e of stream) perf.push({ ...e, t: e.t + lead });
   const n = frameCount(seconds, { fps, lead, tail }), cps = score.cps, last = Math.max(0, seconds - 1e-6);
   perf.advance(0, 0);
-  for (let k = 0; k < n; k++) {
-    const t = k / fps, song = Math.min(Math.max(0, t - lead), last);
-    perf.advance(t, song * cps);
-    perf.draw(ctx, w, h);
-    drawTitle(ctx, w, h, title, t, lead);
-    await emit(k, t);
-    if (k % yieldEvery === 0) { progress(k, n); await new Promise((r) => setTimeout(r)); }
-  }
+  try {
+    for (let k = 0; k < n; k++) {
+      const t = k / fps, song = Math.min(Math.max(0, t - lead), last);
+      perf.advance(t, song * cps);
+      perf.draw(ctx, w, h);
+      drawTitle(ctx, w, h, title, t, lead);
+      await emit(k, t);
+      if (k % yieldEvery === 0) { progress(k, n); await new Promise((r) => setTimeout(r)); }
+    }
+  } finally { world.release?.(); } // back to the page's own quality, also when the export fails
   progress(n, n);
   return { frames: n, perf };
 }

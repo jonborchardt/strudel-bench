@@ -6,7 +6,8 @@
 //            is red too, so read it for whole objects lighting up, not edges)
 //   profile  ms per draw at those seconds over 300 draws, with the hottest functions (Chromium's own CPU profiler)
 // Usage: npm run world -- songs/x.strudel <world> frames|flicker|profile <t1,t2,...|n evenly spaced> [--size 960x540] [--out renders/world]
-// Starts its own server on a free port. CHROME=<chrome binary> when playwright-core's default build is not installed.
+// Starts its own server on a free port. CHROME=<chrome binary> when playwright-core's default build is not installed;
+// CHROME_ARGS="--use-angle=d3d11 --ignore-gpu-blocklist" puts a WebGL world (monolith) on the real GPU.
 // Do not time anything while a page is playing on this machine: the numbers are noise.
 import { createServer } from '../server.mjs';
 import fs from 'node:fs';
@@ -20,7 +21,7 @@ const song = path.basename(songArg), [W, H] = size.split('x').map(Number);
 
 const { default: pw } = await import('playwright-core');
 const server = createServer(); await new Promise((r) => server.listen(0, r));
-const browser = await pw.chromium.launch({ executablePath: process.env.CHROME || undefined });
+const browser = await pw.chromium.launch({ executablePath: process.env.CHROME || undefined, args: (process.env.CHROME_ARGS || '').split(' ').filter(Boolean) });
 const page = await browser.newPage();
 page.on('pageerror', (e) => console.error('page error:', e.message));
 await page.goto(`http://localhost:${server.address().port}/#${song}`);
@@ -36,6 +37,7 @@ const setup = await page.evaluate(async ({ world, times, W, H }) => {
   const pat = await globalThis.strudelBench.evalCode(globalThis.strudelBench.source());
   const ir = pat.strudel, score = { ...composeVisual(ir, onsetsOf(ir, 2)), world }; delete score.composition;
   const seconds = ir.total / ir.meta.cps, perf = createPerformance(WORLDS[world], score, { w: 16, h: 9 });
+  await WORLDS[world].prepare?.();
   for (const e of streamOf(pat)) perf.push(e);
   const cv = new OffscreenCanvas(W, H), ctx = cv.getContext('2d', { willReadFrequently: true });
   let t = 0; perf.advance(0, 0);

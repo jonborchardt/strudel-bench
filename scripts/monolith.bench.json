@@ -1,0 +1,44 @@
+[
+  {
+    "name": "1 moon",
+    "scene": "moon",
+    "cam": "mHero"
+  },
+  {
+    "name": "2 desert",
+    "scene": "desert",
+    "cam": "dHero"
+  },
+  {
+    "name": "3 ice",
+    "scene": "ice",
+    "cam": "iHero"
+  },
+  {
+    "name": "4 creatures",
+    "scene": "dawn",
+    "cam": "aSil",
+    "local": 11,
+    "bars": 16,
+    "act": "discovery",
+    "shot": {
+      "sunW": [
+        3.541592653589793,
+        0.1
+      ]
+    }
+  },
+  {
+    "name": "5 deep space",
+    "scene": "gate",
+    "cam": "gHero"
+  },
+  {
+    "name": "6 passage",
+    "scene": "lines",
+    "cam": "p",
+    "act": "passage",
+    "t": 60,
+    "mono": false
+  }
+]
