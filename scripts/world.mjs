@@ -24,6 +24,7 @@ const server = createServer(); await new Promise((r) => server.listen(0, r));
 const browser = await pw.chromium.launch({ executablePath: process.env.CHROME || undefined, args: (process.env.CHROME_ARGS || '').split(' ').filter(Boolean) });
 const page = await browser.newPage();
 page.on('pageerror', (e) => console.error('page error:', e.message));
+page.on('console', (m) => { if (m.type() === 'error' && /^\[[\w-]+\] \w+:/.test(m.text())) console.error(m.text()); }); // a shader that does not build: the world paints flat without it
 await page.goto(`http://localhost:${server.address().port}/#${song}`);
 await page.waitForFunction(() => document.querySelector('#status')?.textContent.startsWith('packs'), null, { timeout: 60000 });
 
@@ -60,7 +61,7 @@ if (setup.error) { console.error(setup.error); await browser.close(); server.clo
 console.log(`${song} through ${world}: ${setup.seconds.toFixed(0)} s · ${setup.sections.join(' · ')}`);
 
 fs.mkdirSync(out, { recursive: true });
-const name = (t) => path.join(out, `${song.replace(/\.strudel$/, '')}.${world}.${mode === 'flicker' ? 'flicker.' : ''}${String(Math.round(t)).padStart(4, '0')}.png`);
+const name = (t) => path.join(out, `${song.replace(/\.strudel$/, '')}.${world}.${mode === 'flicker' ? 'flicker.' : ''}${times.includes('.') ? t.toFixed(2).padStart(7, '0') : String(Math.round(t)).padStart(4, '0')}.png`);
 if (mode === 'profile') {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 });

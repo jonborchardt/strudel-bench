@@ -466,9 +466,9 @@
     qualityUi();
   };
   $('worldsave').onclick = () => { const w = $('world').value, t = $('theme').value || undefined; did(() => setVisual(code.text, { world: w, theme: t }), `visual ${w}${t ? ` / ${t}` : ''}`); };
-  // a world that can be traced at more than one quality (monolith) gets a pick for it, whenever it is the one playing
+  // a world that can be traced at more than one quality (monolith, kaiju-spatial) gets a pick for it, whenever it is the one playing
   const qualityOf = () => WORLDS[stage.world]?.quality ?? null;
-  const qualityUi = () => { const q = qualityOf(); $('quality').hidden = $('adaptivebox').hidden = !q; if (!q) return; if (!$('quality').options.length) $('quality').replaceChildren(...q.levels.map((l) => Object.assign(document.createElement('option'), { value: l, textContent: l }))); $('quality').value = q.level; $('adaptive').checked = q.adaptive; };
+  const qualityUi = () => { const q = qualityOf(); $('quality').hidden = $('adaptivebox').hidden = !q; if (!q) return; if ([...$('quality').options].map((o) => o.value).join() !== q.levels.join()) $('quality').replaceChildren(...q.levels.map((l) => Object.assign(document.createElement('option'), { value: l, textContent: l }))); $('quality').value = q.level; $('adaptive').checked = q.adaptive; };
   $('quality').onchange = () => { const q = qualityOf(); if (q) q.level = $('quality').value; $('quality').blur(); };
   $('adaptive').onchange = () => { const q = qualityOf(); if (q) q.adaptive = $('adaptive').checked; };
   const worldLabel = () => { const c = stage.score?.composition; $('world').options[0].textContent = stage.score ? `auto · ${c && c.worlds.length > 1 ? `${c.preset}: ${c.worlds.join(' + ')}` : stage.score.world}` : 'auto'; qualityUi(); };

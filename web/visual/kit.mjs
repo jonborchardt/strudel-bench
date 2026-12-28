@@ -11,6 +11,9 @@ export const ease = (x, to, rate, dt) => to + (x - to) * Math.exp(-rate * dt);
 export const DEFAULT_SLOT = { drums: 'impulse', pitched: 'line', hit: 'grain', bass: 'ground', melody: 'line', pad: 'field', perc: 'grain', sample: 'impulse', fx: 'transition' };
 export const hsla = (h, s, l, a = 1) => `hsla(${((h % 360) + 360) % 360} ${clamp(s, 0, 100)}% ${clamp(l, 0, 100)}% / ${clamp(a)})`;
 
+/** A hue as linear light, for the worlds drawn in WebGL (s and l in 0..1). */
+export function rgb(h, s, l) { h = (((h % 360) + 360) % 360) / 30; const a = s * Math.min(l, 1 - l); return [0, 8, 4].map((n) => { const k = (n + h) % 12; return Math.max(0, l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) ** 2.2; }); }
+
 /** A generator in a state object: `seed(s, rng)` puts the first value from the injected rng, `rand(s)` steps it (mulberry32) and returns [0, 1). */
 export const seed = (s, rng) => { s.rnd = Math.floor(rng() * 2 ** 31); };
 export const rand = (s) => { s.rnd = (s.rnd + 0x6d2b79f5) | 0; let t = Math.imul(s.rnd ^ (s.rnd >>> 15), 1 | s.rnd); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
