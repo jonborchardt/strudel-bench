@@ -102,6 +102,7 @@ test('every job: a kick sends a shock from the core, a snare cracks it and erupt
   const lit = (st) => st.bodies.findIndex((b) => b.alive && b.hot > 1);
   assert.ok(lit(lowSt) >= 0 && lit(hiSt) >= 0 && lit(lowSt) !== lit(hiSt), 'another pitch, another body');
   assert.ok(lowSt.bodies[lit(lowSt)].aTo < hiSt.bodies[lit(hiSt)].aTo, 'low notes light the inner bodies');
+  assert.ok(lowSt.ring.length, 'a ring for a pitch class to light'); one([{ ...base, layer: 'melody', kind: 'melody', note: 62.12 }], lowSt); // a detuned note is still a pitch
   const raw = one([{ ...base, layer: 'raw', kind: 'raw', note: 36 }]); assert.ok(raw.gravTo > 0.5, 'a raw part\'s low note is bass by what it is');
   const voice = one([{ ...base, layer: 'raw', kind: 'raw', role: 'hit', dur: 4 }]);
   assert.ok(voice.susEnd > voice.t + 5 && voice.resEnd > voice.t + 5);

@@ -435,7 +435,7 @@ export default {
         const lit = all.length ? B[all[Math.min(all.length - 1, Math.floor(clamp((e.note - 40) / 44) * all.length))]] : T;
         lit.hot = Math.max(lit.hot, kind === 'pad' ? 0.7 : 1.1 * g); lit.sv += 2.5;
         if (lit !== T && lit.par >= 0 && !s.leads.some((l) => B[l.B] === lit)) lit.bv += 0.9 * ((e.note % 12) / 6 - 1);
-        for (let i = e.note % 12; i < s.ring.length; i += 12) s.ring[i].hot = 1;
+        for (let i = Math.round(e.note) % 12; i < s.ring.length; i += 12) s.ring[i].hot = 1;
         if (kind === 'pad') s.susEnd = Math.max(s.susEnd, s.t + e.dur / s.cps);
       } else if (kind === 'held') s.susEnd = Math.max(s.susEnd, s.t + e.dur / s.cps);
       else if (kind === 'voice') { const end = s.t + Math.min(e.dur / s.cps, 20); s.susEnd = Math.max(s.susEnd, end); s.resEnd = Math.max(s.resEnd, end); T.hot = Math.max(T.hot, 0.6); }

@@ -51,15 +51,17 @@ import { comingOf } from './host.mjs';
 
 const TAU = Math.PI * 2;
 const V = 0.24; // the camera, heights per second
-const G = 0.86, GM = 0.905, TY = 0.95, GRAV = 1.6; // the ground line under the houses, under the monster, under the army, of the height; gravity
+export const G = 0.86, GM = 0.905;
+const TY = 0.95, GRAV = 1.6; // the ground line under the houses, under the monster, under the army, of the height; gravity
 const OFF = 0.36, ALLEY = 0.06, WP = 0.066; // where a block starts, heights right of the camera, at its section's start; the gap between blocks; a window's pitch
-const BACK = 0.33, LEFT = 0.32, RIGHT = 0.05, TANK = 0.3, STR = 0.15, MINS = 0.06; // the monster behind the point it is working; how far left and right of the frame's centre it may stand; the head of the tank column, right of centre; the travel between two footfalls at most, and at least
-const LEGS = [0.34, 0.2, -0.1, -0.26]; // where each foot lands, from the body: the even ones land together, then the odd
+const BACK = 0.33, LEFT = 0.32, RIGHT = 0.05, TANK = 0.3, MINS = 0.06; // the monster behind the point it is working; how far left and right of the frame's centre it may stand; the head of the tank column, right of centre; the least travel between two footfalls
+export const STR = 0.15; // and the most
+export const LEGS = [0.34, 0.2, -0.1, -0.26]; // where each foot lands, from the body: the even ones land together, then the odd
 const TMAX = 0.9, MISS = 0.4, TOL = 0.07, REST = 0.06; // seconds: the longest swing, the longest swing-through of a miss, how far off its beat a hit may land and still be the one seen coming; how far off its mark the club waits (swingOf's unit)
-const FLY = 0.45, OVER = 0.3; // seconds: a shell's flight, how long a miss flies on
+export const FLY = 0.45, OVER = 0.3; // seconds: a shell's flight, how long a miss flies on
 
-const hash = (a, b = 0) => { let t = Math.imul(a | 0, 0x9e3779b1) ^ Math.imul(b | 0, 0x85ebca6b); t = Math.imul(t ^ (t >>> 15), 0x2c1b3c6d); t = Math.imul(t ^ (t >>> 12), 0x297a2d39); return ((t ^ (t >>> 15)) >>> 0) / 4294967296; };
-const camOf = (s, cyc) => (V * cyc) / s.cps;
+export const hash = (a, b = 0) => { let t = Math.imul(a | 0, 0x9e3779b1) ^ Math.imul(b | 0, 0x85ebca6b); t = Math.imul(t ^ (t >>> 15), 0x2c1b3c6d); t = Math.imul(t ^ (t >>> 12), 0x297a2d39); return ((t ^ (t >>> 15)) >>> 0) / 4294967296; };
+export const camOf = (s, cyc) => (V * cyc) / s.cps;
 const keyOf = (c) => Math.round(c * 4096);
 /** The houses of a stretch of street: low ones, small ones and towers (never two towers together), each with its place in the block's work (from `s0`, `tau` long). */
 function street(s, i, x0, x1, e) {
@@ -109,7 +111,7 @@ const markOf = (s, b, w) => {
   return [clamp(x, l.x0, l.x0 + l.w), G - standing(l, w)];
 };
 /** Where tank `i` of the column is: backing off at the camera's pace, further off frame the less of it has rolled in. */
-const tankX = (s, i) => camOf(s, s.cyc) + TANK + 0.15 * i + 1.3 * (1 - s.unit.tanks[i]);
+export const tankX = (s, i) => camOf(s, s.cyc) + TANK + 0.15 * i + 1.3 * (1 - s.unit.tanks[i]);
 
 /**
  * The blow in the air at song cycle `cyc`: the next predicted kick the tail has not answered, as { key, b (its block),
@@ -140,13 +142,13 @@ const shellsAt = (s, cyc) => s.snares.map((k) => ({ key: keyOf(k.c) * 2 + 1, tan
  * has landed, then swings on to the next footfall as the body covers the distance to it. Past the last footfall (and
  * for a pattern with no song) they come every STR of travel. A function of the score and the cycle alone.
  */
-function feetAt(s, cyc) { // returns [the index of the footfall coming, the feet]
+export function feetAt(s, cyc) { // returns [the index of the footfall coming, the feet, and each foot's move: the footfall it left, the one it goes to, how far]
   const F = s.falls, n = F.length, mx = mxOf(s, cyc), end = F[n - 1];
   const at = (j) => (j < 0 ? F[0].x + j * STR : j < n ? F[j].x : end.x + (j - n + 1) * STR);
   let j = F.findIndex((f) => f.c > cyc); if (j < 0) j = n + Math.max(0, Math.floor((mx - end.x) / STR)); // the footfall coming
   const sw = clamp(((mx - at(j - 1)) / (at(j) - at(j - 1)) - 0.3) / 0.7);
   const p = (k, i) => at(k) + LEGS[i] + (i === (k & 1) ? F[k]?.on?.dx ?? 0 : 0); // a footfall that treads on something puts its front foot on it
-  return [j, LEGS.map((_, i) => (((j - i) & 1) ? { x: p(j - 1, i), up: 0 } : { x: lerp(p(j - 2, i), p(j, i), sw), up: Math.sin(Math.PI * sw) * (i === (j & 1) && F[j]?.on ? 4 : 1) }))]; // and lifts it high over the thing first
+  return [j, LEGS.map((_, i) => (((j - i) & 1) ? { x: p(j - 1, i), up: 0 } : { x: lerp(p(j - 2, i), p(j, i), sw), up: Math.sin(Math.PI * sw) * (i === (j & 1) && F[j]?.on ? 4 : 1) })), LEGS.map((_, i) => (((j - i) & 1) ? [j - 1, j - 1, 1] : [j - 2, j, sw]))]; // and lifts it high over the thing first
 }
 
 const cap = (list, n) => { if (list.length > n) list.splice(0, list.length - n); };
