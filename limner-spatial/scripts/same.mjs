@@ -7,7 +7,7 @@ import { DESCRIBED, stateOf } from '../described.mjs'; import { params } from '.
 const all = [...DESCRIBED.map((d, i) => [`described ${i + 1}`, () => params(stateOf(d))]), ...Object.keys(PEOPLE).map((n) => [n, () => ({ person: personOf(PEOPLE[n]) })]), ...Object.keys(KINDS).flatMap((k) => BODIES.flatMap((b) => [1, 2, 3].map((s) => [`${k} ${b} ${s}`, () => ({ person: personOf(folk(s, k, b)) })])))];
 const hash = (...v) => v.reduce((h, x) => h.update(x), createHash('sha256')).digest('hex').slice(0, 16), nums = (o) => JSON.stringify(o, (k, v) => (typeof v === 'number' ? Math.round(v * 1e5) + 0 : v));
 if (!isMainThread) parentPort.on('message', (i) => { const { person, pose } = all[i][1](), { rig, parts } = partsOf(person), out = {}, worn = wornBy(person), q = pose ?? restOf(person);
-  for (const p of parts) { const m = packMesh(meshPart(p, parts, 4)); out[p.name] = hash(m.P, new Uint8Array(m.I.buffer), nums([m.at, m.mat, m.cut && worn(m.name)])); } // by name: two with one name would hide each other, and there are none
+  for (const p of parts) { const m = packMesh(meshPart(p, parts, 5.5)); out[p.name] = hash(m.P, new Uint8Array(m.I.buffer), nums([m.at, m.mat, m.cut && worn(m.name)])); } // by name: two with one name would hide each other, and there are none
   out.joints = hash(nums({ ...rig, at: [-1, 1].map((s) => [rig.shoulder(s), rig.elbow(s), rig.wrist(s), rig.hip(s), rig.knee(s), rig.ankle(s), rig.eye(s)]) })); out.pose = hash(nums([poseOf(rig, q), poseOf(rig, walk(rig, q, 1.3))])); parentPort.postMessage(out); });
 else {
   const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'out', 'same.json'), now = {}, t = Date.now(); let next = 0;
