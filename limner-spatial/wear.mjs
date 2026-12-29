@@ -6,9 +6,9 @@ const { sin, abs, max, min, atan2 } = Math;
 export const CUTS = ['suit', 'jacket', 'puffer', 'hoodie', 'sweater', 'tee', 'robe', 'bare'];
 
 /** The colours of a cut as its own person wears it: name -> [r, g, b, metal?], or null for what is left off. */
-export function wornBy({ skin, outfit: o }) {
+export function wornBy({ skin, outfit: o, worn }) {
   const main = [...hex(o.color), o.metal ? 1 : 0], under = hex(o.under), trim = hex(o.trim), own = o.neck === 'own', at = hex(o.neckColor), c = { main, mainroll: main, hooddown: main, under, collar: (own && o.roll) || o.neck === 'open' ? null : under, strings: under, roll: own && o.roll ? under : null, tie: own && o.tie && !o.roll ? trim : null, bowtie: at, cravat: at, scarf: at, kerchief: at, vest: o.vest && hex(o.vest), apron: o.apron && hex(o.apron), chain: o.chain ? [0.85, 0.62, 0.2, 1] : null, buttons: trim, tank: under, ribbing: main.map((v, i) => (i < 3 ? v * 0.85 : v)), band: trim, belt: [0.11, 0.08, 0.07] };
-  return (n) => (/^skin/.test(n) ? hex(skin) : c[n] === undefined ? [1, 1, 1] : c[n]);
+  return (n) => (/^skin/.test(n) ? hex(skin) : /^(watch|necklace|ring[LR])$/.test(n) ? hex(worn.color) : c[n] === undefined ? [1, 1, 1] : c[n]);
 }
 const ring = (R, y0, h, r) => (x, y, z) => { const q = hypot(x, z + 0.8); return hypot(max(0, abs(q - R) - 0.2), max(0, abs(y - y0 - (z > 0 ? -z * 0.12 : 0)) - h)) - r; }, CUT = { cut: true };
 /** A waistcoat inside a coat, `g` from the coat's own trunk, its opening from the height `v0` up. */

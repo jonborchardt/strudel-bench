@@ -3,7 +3,7 @@ export { rigOf, BONES } from './rig.mjs';
 export { partsOf, meshPart, packMesh, repaint, sculpt } from './sculpt.mjs';
 export { HAIRS, HATS } from './hair.mjs';
 export { CUTS, wornBy } from './wear.mjs';
-export { PROPS } from './props.mjs';
+export { PROPS, holding, keepHold } from './props.mjs';
 export { REST, FACES, faceOf, poseOf, walk, restOf } from './pose.mjs';
 export { createRenderer, SETS, PAINTS } from './gl.mjs';
 export { createBench, sharesOf } from './bench.mjs';

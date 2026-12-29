@@ -17,7 +17,8 @@ export const DEFAULTS = {
   beard: { style: 'full', length: 1, color: null, moustache: true, stubble: 0, cheeks: 1, wide: 1, point: 0, curl: 0, thick: 1, span: 1 }, // full | curtain | goatee | sideburns | moustache | none; the last three are the moustache's
   hat: { style: 'none', color: '#3b3f7a', trim: '#2a2a2d', crown: undefined, brim: undefined }, // hair.mjs HATS
   glasses: { style: 'none', color: '#1a1a1c' },
-  prop: { style: 'none', color: '#d3222b' }, // none flower orb: held, with a pose whose hands go to it
+  prop: { style: 'none', color: '#d3222b', hand: 'right', length: undefined, rough: 0 }, // props.mjs PROPS: held, with a pose whose hands go to it
+  worn: { watch: false, necklace: 0, rings: 0, eyepatch: 'none', color: '#d9a93a', patchColor: '#1c1a1c' }, // rows of beads, and rings on so many fingers
   outfit: { style: 'overcoat', color: '#1f5a5c', under: '#e0a02c', trim: '#e8d9b8', legs: '#4b2a44', boots: '#2b2224', soles: '#c98a3c', tie: true, roll: false, chain: false, metal: false, vest: null, apron: null, neck: 'own', neckColor: '#8a2430', length: 0, loose: 0, puff: 0, pockets: undefined, pattern: 'none', patternColor: '#f0e6d0', patternSize: 1, heel: 0, shoe: 'boot' }, // overcoat | gown | hides | tunic, or one of wear.mjs CUTS; the last four are for the CUTS that have them
   stance: {}, // laid over REST: how this one stands when nothing is asked
 };

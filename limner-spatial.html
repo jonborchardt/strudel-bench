@@ -180,7 +180,7 @@
 <script type="module">
 import { PEOPLE, personOf, rigOf, partsOf, repaint, createBench, sharesOf, KINDS, BODIES, folk, asBody, BONES, STANCES, stanceOf, idle, HAIRS, HATS, PROPS, FACES, REST, faceOf, poseOf, restOf, walk, createRenderer, SETS, PAINTS } from './limner-spatial/index.mjs';
 import { DESCRIBED, NAMES, PLAIN, stateOf, linkOf, wordsOf, says } from './limner-spatial/described.mjs';
-import { GROUPS, ITEMS, WHO, OUTFITS, GLASSES, blank, params, valueOf, holding, encode, decode } from './limner-spatial/schema.mjs';
+import { GROUPS, ITEMS, WHO, OUTFITS, GLASSES, blank, params, valueOf, holding, keepHold, encode, decode } from './limner-spatial/schema.mjs';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, html = '') => { const n = document.createElement(tag); Object.assign(n, props); if (html) n.innerHTML = html; return n; };
@@ -247,7 +247,7 @@ const spin = () => ({ yaw: 0.24, tilt: 0.03, all: [] });
 function row(host, items, { w = 160, ratio = 1.25, turn = spin(), moves = true } = {}) {
   const r = el('div', { className: 'row' }); r.style.setProperty('--w', w + 'px'); host.append(r); const px = Math.round(w * Math.min(2, Math.max(1.5, devicePixelRatio)));
   items.forEach((it, i) => { const f = el('figure'), cv = el('canvas', { width: px, height: Math.round(px * ratio) }); cv.setAttribute('aria-label', it.label); f.append(cv, el('figcaption', {}, `<b>${esc(it.label)}</b>${it.sub ? `<span>${esc(it.sub)}</span>` : ''}`)); r.append(f);
-    cell(cv, { turn, moves: () => moves, scene: (t) => { const g = it.who.rig, base = { ...restOf(it.who.person), ...holding(it.who.person, g) }, q0 = it.pose ? it.pose(base, t, g) : base, q = { ...(moves ? idle(q0, t, i + 1) : q0), yaw: (q0.yaw ?? 0) + turn.yaw }, e = it.who.entry(q, it.more?.()); return e && { set: it.set ?? 'studio', people: [e], cam: typeof it.cam === 'function' ? it.cam(g, q0, turn) : typeof it.cam === 'number' ? bodyCam(it.cam, turn) : bustCam(g, turn, it.who.person.hat?.style === 'cone' ? 13 : 0) }; } }); });
+    cell(cv, { turn, moves: () => moves, scene: (t) => { const g = it.who.rig, base = { ...restOf(it.who.person), ...holding(it.who.person, g) }, q0 = it.pose ? keepHold(it.pose(base, t, g), it.who.person, g) : base, q = { ...(moves ? idle(q0, t, i + 1) : q0), yaw: (q0.yaw ?? 0) + turn.yaw }, e = it.who.entry(q, it.more?.()); return e && { set: it.set ?? 'studio', people: [e], cam: typeof it.cam === 'function' ? it.cam(g, q0, turn) : typeof it.cam === 'number' ? bodyCam(it.cam, turn) : bustCam(g, turn, it.who.person.hat?.style === 'cone' ? 13 : 0) }; } }); });
   return r;
 }
 /** Empties a host and forgets the pictures in it. */
@@ -445,7 +445,7 @@ R.draw({ set: '${set.value}', width: 1920, height: 900, cam, people: crowd.map((
   return { body, bones: new Float32Array(poseOf(body.rig, pose)), face: faceOf(pose) };
 }) });`); };
   picks.append(kind, set, el('button', { onclick: () => { sd++; go(); } }, 'next seed')); kind.onchange = go; set.onchange = () => { go(); dirty(); }; s.append(picks, stage);
-  const turn = spin(); turn.yaw = 0; cell(cv, { turn, moves: () => true, scene: (t) => { const people = gang.map((w, i) => { const q = { ...restOf(w.person), ...holding(w.person, w.rig), ...stanceOf(stances[(i + sd) % 8], w.rig, w.person.build), ...FACES[faces[(i * 5 + sd) % faces.length]] }; return w.entry(idle({ ...q, x: (i - 3.5) * 58, z: i % 2 ? -62 : 0, yaw: -(i - 3.5) * 0.06 + turn.yaw }, t, i + 1)); }).filter(Boolean); return { set: set.value, people, cam: { eye: [0, 112 + 860 * Math.sin(turn.tilt), 860], at: [0, 98, -20], fov: 0.34 } }; } });
+  const turn = spin(); turn.yaw = 0; cell(cv, { turn, moves: () => true, scene: (t) => { const people = gang.map((w, i) => { const q = keepHold({ ...restOf(w.person), ...holding(w.person, w.rig), ...stanceOf(stances[(i + sd) % 8], w.rig, w.person.build), ...FACES[faces[(i * 5 + sd) % faces.length]] }, w.person, w.rig); return w.entry(idle({ ...q, x: (i - 3.5) * 58, z: i % 2 ? -62 : 0, yaw: -(i - 3.5) * 0.06 + turn.yaw }, t, i + 1)); }).filter(Boolean); return { set: set.value, people, cam: { eye: [0, 112 + 860 * Math.sin(turn.tilt), 860], at: [0, 98, -20], fov: 0.34 } }; } });
   go();
 }
 
