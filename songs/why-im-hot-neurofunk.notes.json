@@ -53,6 +53,27 @@
           "why": "verse one comes back here, moved by whole bars of the record, so the climax still has the voice"
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "ask": "too many words cut out, or space added mid-sentence? recheck; tableau-spatial by default",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "voice",
+          "why": "the cut round the title line in the first verse line also took the start of the next word; recut at the silence before it"
+        },
+        {
+          "section": "song",
+          "layer": "voice",
+          "why": "the two holes of about 2 seconds where the title line was are closed: the halves are moved together by two beats of the record, so about .4 s is left and every word keeps its beat"
+        },
+        {
+          "section": "song",
+          "layer": "visual",
+          "why": "the world is tableau-spatial"
+        }
+      ]
     }
   ],
   "youtube": {

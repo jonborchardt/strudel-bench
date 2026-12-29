@@ -5,7 +5,8 @@
 // record is two bars here and every syllable lands where it was performed: no clip is stretched, chopped or repitched. The snare
 // falls once a bar, which is the rapper's own backbeat, while the kick and the bass run at double his speed.
 // WORDS. The record's hook and the title line are from another song (MIMS, "This Is Why I'm Hot"), so neither is here: the hook
-// clips are not played, and a1 and a5 are cut in two round the line.
+// clips are not played, and a1 and a5 are cut in two round the line. The halves are moved together by two beats of the record
+// (the .5 in the table), so there is no hole where the line was and every word keeps its beat.
 //
 // PITCH. The rap circles Bb and B, the second voice sits on Ab, G and Gb: over F that is the fourth, the tritone, the minor third
 // and the flat second. So the riff is made of exactly the ugly ones: F, Gb, B and C.
@@ -18,14 +19,15 @@ const horn = (p) => stack(p, p.hpf(700).lpf(2600).late(.0625).pan(.85).velocity(
 const echo = (p) => p.delay(.28).delaytime(DT).delayfeedback(.45), dry = (p) => p;
 // [clip, its start on the acapella in seconds, record bars moved, gain, treatment]: the two verses in the record's order, the band
 // let in between them, and the first verse's lines again at the end
-const V = [['hot_a1_1', 2.3712, 6, 1, echo], ['hot_a1_2', 6.891, 6], ['hot_a2', 8.7362, 6], ['hot_a3', 14.6836, 6], ['hot_a4', 20.5836, 6], ['hot_a5_1', 26.7129, 6, 1, echo], ['hot_a5_2', 30.7577, 6],
-  ['hot_b1', 32.7745, 14], ['hot_b2', 38.5961, 14], ['hot_b3', 41.9811, 14], ['hot_b4', 47.4941, 14],
-  ...[['hot_a2', 8.7362], ['hot_a3', 14.6836], ['hot_a4', 20.5836], ['hot_a5_1', 26.7129], ['hot_a5_2', 30.7577]].map(([n, t]) => [n, t, 37, 1.15, horn])]
+const V = [['hotvoc_a1_1', 2.3712, 6.5, 1, echo], ['hotvoc_a1_2', 6.75, 6], ['hotvoc_a2', 8.7362, 6], ['hotvoc_a3', 14.6836, 6], ['hotvoc_a4', 20.5836, 6], ['hotvoc_a5_1', 26.7129, 6, 1, echo], ['hotvoc_a5_2', 30.7577, 5.5],
+  ['hotvoc_b1', 32.7745, 14], ['hotvoc_b2', 38.5961, 14], ['hotvoc_b3', 41.9811, 14], ['hotvoc_b4', 47.4941, 14],
+  ...[['hotvoc_a2', 8.7362], ['hotvoc_a3', 14.6836], ['hotvoc_a4', 20.5836], ['hotvoc_a5_1', 26.7129], ['hotvoc_a5_2', 30.7577, 36.5]].map(([n, t, k = 37]) => [n, t, k, 1.15, horn])]
   .map(([n, t, k, g = 1, fx = dry]) => [n, t + k * RB, g, fx]);
 // a clip carries its own gain and treatment: most lines start a breath before the bar line, inside the section before theirs
+// compress writes a line's length in seconds for the stage, whose singers close their mouths by it; the clip still plays whole
 const voice = (s0, bars) => ({ level: .84 * M, space: .1, width: .3, position: .02,
   pattern: stack(silence, ...V.filter(([, t]) => t >= s0 * BAR && t < (s0 + bars) * BAR)
-    .map(([n, t, g, fx]) => fx(s(n).hpf(110).gain(g)).slow(bars).late(t / BAR - s0))) });
+    .map(([n, t, g, fx]) => fx(s(n).hpf(110).gain(g)).compress(0, (/a5_2/.test(n) ? 2 : 6) / (bars * BAR)).slow(bars).late(t / BAR - s0))) });
 
 const B = (xs) => '<' + xs.join(' ') + '>';
 const tile = (xs, bars) => Array.from({ length: bars }, (_, i) => xs[i % xs.length]);
@@ -80,7 +82,7 @@ const toms = { level: .9 * M, space: .35, width: .4, position: .1,
 
 const VA = prog('F F F Gb F F Ab Gb', 16), VB = prog('F F Gb Gb F F Eb Gb', 16), HK = prog('F F Bb Gb F F Ab Gb', 16);
 
-song({ cps: 160 / 240, key: 'F:phrygian', seed: 160, visual: { world: 'tableau', composition: 'single' }, saturate: .38, kit: 'RolandTR909',
+song({ cps: 160 / 240, key: 'F:phrygian', seed: 160, visual: { world: 'tableau-spatial', composition: 'single' }, saturate: .38, kit: 'RolandTR909',
        packs: ['why-im-hot-voice', 'rooms'], room: { ir: 'tunnel', size: 1.4, damping: 5000 } }, [
 
   // 0:00 the bass from the first beat, the riff by the third bar, the kick at the fifth; everything stops for the voice's way in

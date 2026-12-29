@@ -6,7 +6,8 @@
 // pitch is untouched. A bar of the record is then two bars here, every line keeps its own place, and where the drums drop to
 // half time the snare falls once a bar, on the rapper's own backbeat.
 // WORDS. The record's hook and the title line are from another song (MIMS, "This Is Why I'm Hot"), so neither is here: the hook
-// clips are not played, and a1 and a5 are cut in two round the line.
+// clips are not played, and a1 and a5 are cut in two round the line. The halves are moved together by two beats of the record
+// (the .5 in the table), so there is no hole where the line was and every word keeps its beat.
 //
 // PITCH. The rap circles Bb and B: over Eb that is the fifth and the flat sixth rubbing on it. The bass answers with the other
 // two sore spots, E and A, the flat second and the tritone. There is no chord progression and nothing resolves.
@@ -20,16 +21,17 @@ const dry = (p) => p, slap = (p) => p.delay(.2).delaytime(DT).delayfeedback(.35)
 const radio = (p) => stack(p, p.hpf(900).lpf(2800).late(.03).pan(.1).velocity(.3), p.hpf(900).lpf(2800).late(.055).pan(.9).velocity(.3));
 // [clip, its start on the 85 bpm vocal in seconds, record bars moved, gain, treatment]: the two verses in the record's
 // order, a drop let in between them, and the first verse's lines again at the end
-const V = [['hnf_a1_1', 2.2329, 6, 1, slap], ['hnf_a1_2', 6.4918, 6], ['hnf_a2', 8.2197, 6], ['hnf_a3', 13.841, 6], ['hnf_a4', 19.379, 6], ['hnf_a5_1', 25.1652, 6, 1, slap], ['hnf_a5_2', 28.9585, 6],
-  ['hnf_b1', 30.8565, 14], ['hnf_b2', 36.3369, 14], ['hnf_b3', 39.519, 14], ['hnf_b4', 44.7102, 14],
-  ...[['hnf_a2', 8.2197], ['hnf_a3', 13.841], ['hnf_a4', 19.379], ['hnf_a5_1', 25.1652], ['hnf_a5_2', 28.9585]].map(([n, t]) => [n, t, 37, 1.26, radio])]
+const V = [['hnfvoc_a1_1', 2.2329, 6.5, 1, slap], ['hnfvoc_a1_2', 6.36, 6], ['hnfvoc_a2', 8.2197, 6], ['hnfvoc_a3', 13.841, 6], ['hnfvoc_a4', 19.379, 6], ['hnfvoc_a5_1', 25.1652, 6, 1, slap], ['hnfvoc_a5_2', 28.9585, 5.5],
+  ['hnfvoc_b1', 30.8565, 14], ['hnfvoc_b2', 36.3369, 14], ['hnfvoc_b3', 39.519, 14], ['hnfvoc_b4', 44.7102, 14],
+  ...[['hnfvoc_a2', 8.2197], ['hnfvoc_a3', 13.841], ['hnfvoc_a4', 19.379], ['hnfvoc_a5_1', 25.1652], ['hnfvoc_a5_2', 28.9585, 36.5]].map(([n, t, k = 37]) => [n, t, k, 1.26, radio])]
   .map(([n, t, k, g = 1, fx = dry]) => [n, t + k * RB, g, fx]);
+// compress writes a line's length in seconds for the stage, whose singers close their mouths by it; the clip still plays whole
 const voice = (s0, bars) => ({ level: .9 * M, space: .12, width: .3, position: .02,
   pattern: stack(silence, ...V.filter(([, t]) => t >= s0 * BAR && t < (s0 + bars) * BAR)
-    .map(([n, t, g, fx]) => fx(s(n).hpf(110).gain(g)).slow(bars).late(t / BAR - s0))) });
+    .map(([n, t, g, fx]) => fx(s(n).hpf(110).gain(g)).compress(0, (/a5_2/.test(n) ? 2 : 6) / (bars * BAR)).slow(bars).late(t / BAR - s0))) });
 // one syllable of the rap used as a drum, into a drop
 const chop = (at, level = .7) => ({ level: level * M, space: .2, position: -.2,
-  pattern: s('hnf_a2').begin(.009).end(.031).struct(at).hpf(350).speed(saw.range(1, 1.5)).pan('.2 .8').gain(.9) });
+  pattern: s('hnfvoc_a2').begin(.009).end(.031).struct(at).hpf(350).speed(saw.range(1, 1.5)).pan('.2 .8').gain(.9) });
 
 const B = (xs) => '<' + xs.join(' ') + '>';
 
@@ -93,7 +95,7 @@ const slice = (at, level = .8) => ({ level: level * M, space: .15, width: .6, po
 const ride = (level = .5) => ({ level: level * M, space: .2, position: .4, pattern: s('AlesisHR16_oh').struct('[~ x]*4').clip(.5).hpf(4500).velocity('.8 1 .7 1').gain(.4) });
 const crash = (at = '<x ~ ~ ~ ~ ~ ~ ~>', level = .7) => ({ level: level * M, space: .4, position: -.35, pattern: s('EmuSP12_cr').struct(at).gain(.5) });
 
-song({ cps: 170 / 240, key: 'Eb:phrygian', seed: 170, visual: { world: 'tableau', composition: 'single' }, saturate: .45, kit: 'garden',
+song({ cps: 170 / 240, key: 'Eb:phrygian', seed: 170, visual: { world: 'tableau-spatial', composition: 'single' }, saturate: .45, kit: 'garden',
        packs: ['why-im-hot-neurofunk-voice', 'garden', 'rooms'], room: { ir: 'tunnel', size: 1.2, damping: 5200 } }, [
 
   // 0:00 the reese opens one eye on the first beat; half-time drums at the fifth bar; all of it stops for the voice's way in
