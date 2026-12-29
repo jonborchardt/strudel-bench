@@ -15,10 +15,10 @@ export const DEFAULTS = {
   uneven: { eye: 0, lid: 0, cheek: 0, ear: 0, mouth: 0, jaw: 0, shoulder: 0, arm: 0, spine: 0 }, // left against right: above 0 it is the side at +x that is higher, longer or wider open
   hair: { style: 'swept', color: '#7c3b22', volume: 1, length: undefined, part: 5, fringe: 0, wave: 0, line: 0, recede: 0, sides: 1, lock: 0, curl: 0, curlSize: 1, stray: 0, gray: 0, ribbon: false, ribbonColor: '#7d1d22' }, // hair.mjs HAIRS; from `line` on they go on any of them
   beard: { style: 'full', length: 1, color: null, moustache: true, stubble: 0, cheeks: 1, wide: 1, point: 0, curl: 0, thick: 1, span: 1 }, // full | curtain | goatee | sideburns | moustache | none; the last three are the moustache's
-  hat: { style: 'none', color: '#3b3f7a', trim: '#2a2a2d' }, // hair.mjs HATS
+  hat: { style: 'none', color: '#3b3f7a', trim: '#2a2a2d', crown: undefined, brim: undefined }, // hair.mjs HATS
   glasses: { style: 'none', color: '#1a1a1c' },
   prop: { style: 'none', color: '#d3222b' }, // none flower orb: held, with a pose whose hands go to it
-  outfit: { style: 'overcoat', color: '#1f5a5c', under: '#e0a02c', trim: '#e8d9b8', legs: '#4b2a44', boots: '#2b2224', soles: '#c98a3c', tie: true, roll: false, chain: false, metal: false }, // overcoat | gown | hides | tunic, or one of wear.mjs CUTS; the last four are for the CUTS that have them
+  outfit: { style: 'overcoat', color: '#1f5a5c', under: '#e0a02c', trim: '#e8d9b8', legs: '#4b2a44', boots: '#2b2224', soles: '#c98a3c', tie: true, roll: false, chain: false, metal: false, vest: null, apron: null, neck: 'own', neckColor: '#8a2430', length: 0, loose: 0, puff: 0, pockets: undefined, pattern: 'none', patternColor: '#f0e6d0', patternSize: 1, heel: 0, shoe: 'boot' }, // overcoat | gown | hides | tunic, or one of wear.mjs CUTS; the last four are for the CUTS that have them
   stance: {}, // laid over REST: how this one stands when nothing is asked
 };
 const merge = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b ?? {})) { if (!(k in a) && a !== DEFAULTS.stance) throw new Error(`no such setting: ${k}`); o[k] = v && a[k] && typeof v === 'object' && !Array.isArray(v) && k !== 'stance' ? merge(a[k], v) : v; } return o; };

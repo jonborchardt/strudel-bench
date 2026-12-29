@@ -4,8 +4,10 @@ export const side = (s) => (s < 0 ? 'L' : 'R'), along = (P, d, l) => [P[0] + d[0
 /** The arms are sculpted held out from the body at this angle, so a sleeve and a flank never touch in the mould. */
 export const ARM = (s) => [s * 0.643, -0.766, 0];
 const { min, max } = Math;
+/** What a heel comes to: nothing without a shoe. */
+export const heelOf = (o) => (o.shoe === 'bare' ? 0 : o.heel);
 export function rigOf(p) {
-  const b = p.build, u = p.uneven, hipY = 84 * b.legs + 9 * (b.feet - 1) * 0.5, shoulderY = hipY + 49 * b.trunk, K = b.head, ankle = 9 * Math.min(1, b.feet), HD = [0, shoulderY + b.neck + 19 * K * Math.max(0.9, p.head.jawLength), b.headForward + 7 * b.stoop], kneeY = ankle + (hipY - ankle) * 0.493;
+  const b = p.build, u = p.uneven, lift = 0.84 * heelOf(p.outfit), hipY = 84 * b.legs + 9 * (b.feet - 1) * 0.5 + lift, shoulderY = hipY + 49 * b.trunk, K = b.head, ankle = 9 * Math.min(1, b.feet) + lift, HD = [0, shoulderY + b.neck + 19 * K * Math.max(0.9, p.head.jawLength), b.headForward + 7 * b.stoop], kneeY = ankle + (hipY - ankle) * 0.493;
   const S = (s) => [s * b.shoulders, shoulderY - 2.6 * b.slope + s * u.shoulder / 2, -1], UA = 26 * b.arms, FA = 24 * b.arms, armK = (s) => 1 + s * u.arm, E = (s) => along(S(s), ARM(s), UA * armK(s)), EX = 6.4 * p.eyes.spacing, my0 = -12.9 * p.head.jawLength, my = Math.min(my0, Math.max(my0 - 2.2, -0.7 - 5.4 * p.nose.length - 3.4 * p.nose.tip * (1 - p.nose.point) - 1.6 * p.nose.point + 0.8 * min(0, p.nose.angle))); // a nose that hangs over the mouth moves it down a little
   return { scale: b.scale, stoop: b.stoop, K, HD, hipY, shoulderY, T: shoulderY - hipY, UA, FA, armK, shoulder: S, elbow: E, wrist: (s) => along(E(s), ARM(s), FA * armK(s)), hip: (s) => [s * b.stride, hipY, 0], knee: (s) => [s * (b.stride + 0.5), kneeY, 1], ankle: (s) => [s * (b.stride + 1), ankle, -1],
     lidded: (s) => p.eyes.lidded * (1 + 0.4 * s * u.lid), mouthTilt: 0.283 * u.mouth / p.mouth.width, lidTilt: p.eyes.tilt, eye: (s) => [s * EX, 0.9 * s * u.eye, 12.9 - 1.2 * p.eyes.depth], EX, ER: 2.75 * p.eyes.size, my, noseEnd: -5.4 * p.nose.length - 1 - 3.4 * p.nose.tip * (1 - p.nose.point) + 0.8 * min(0, p.nose.angle), // in the head's own coordinates: the eyes' line is 0
