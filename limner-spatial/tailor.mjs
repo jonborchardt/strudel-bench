@@ -1,7 +1,8 @@
-// What is done to a garment after it is cut, each by itself and on any of them: how long the sleeves are and how they end,
+// What is done to a garment after it is cut, each by itself: how long the sleeves are and how they end,
 // what stands round the neck, how the front is closed, a belt. A garment is a solid, so a sleeve is shortened by taking away
 // what lies past its end, and a coat is opened by taking away a wedge in front of what is worn under it.
-import { mix, cone, ell, un, both, sm, smin, smax, comb, hypot, frontOf } from './solids.mjs';
+// It needs a garment with cloth to cut: a bare chest and hides are left alone, but for the colour of a belt.
+import { hex, mix, cone, ell, un, both, sm, smin, smax, comb, hypot, frontOf } from './solids.mjs';
 import { along, side } from './rig.mjs';
 const { sin, abs, max, min, atan2 } = Math, W = '#ffffff', CUT = { cut: true };
 export const COLLARS = ['own', 'crew', 'shirt', 'stand', 'high', 'hood'], CUFFS = ['own', 'shirt', 'turned', 'ribbed', 'frill'], FRONTS = ['own', 'open', 'buttons', 'double', 'zip'], BOTTOMS = ['trousers', 'skirt'], MAIN = /^(main|coat|tunic|gown)$/;
@@ -11,7 +12,7 @@ export const shut = (o) => /^(buttons|double|zip)$/.test(o.front) && o.style !==
 export const hoodOf = ({ nk, SY }) => { const t = un(4, ell(0, SY + 6, -nk - 5, nk + 7, 7, 6), ...both((s) => cone([s * (nk + 3.5), SY + 8, -4], [s * 1.2, SY + 3, nk + 2.5], 4.2, 2.8))); return [(x, y, z) => { let d = t(x, y, z); if (abs(d) < 3) d += comb(atan2(x, z + 4), 6, 0.8); return smax(d, -(hypot(x, z + 0.5) - nk - 1.2), 0.8); }, [-nk - 11, SY - 5, -nk - 15, nk + 11, SY + 17, nk + 8]]; };
 
 export function tailor(k, out, seen) {
-  const { o, b, rig, D, Y, nk, ZF, add, armOf, fore, lost, slack } = k, { shoulderY: SY, hipY } = rig, main = out.find((q) => MAIN.test(q.name)), bare = /^(bare|hides)$/.test(o.style); if (!main || bare || !seen) return;
+  const { o, b, rig, D, Y, nk, ZF, add, armOf, fore, lost, slack } = k, { shoulderY: SY, hipY } = rig, main = out.find((q) => MAIN.test(q.name)), bare = /^(bare|hides)$/.test(o.style); if (o.belt) for (const q of out) if (!q.cut && /^(belt|bow)$/.test(q.name)) q.color = hex(o.belt); /* a dress, a tunic and hides come with one, in a colour of their own */ if (!main || bare || !seen) return;
   const whole = main.f, X = main.bounds[3], drop = (names) => { for (let i = out.length - 1; i >= 0; i--) if (names.test(out[i].name)) out.splice(i, 1); }, put = (name, f, bounds, cell, mat, weights = main.weights) => out.push({ name, f, bounds, cell, color: [1, 1, 1], mat, ...(typeof weights === 'string' ? { bone: weights } : { weights }), ...CUT }), body = seen.f(0.6);
   const arm = (s) => { const S = rig.shoulder(s), d = D[s], UA = rig.UA * rig.armK(s), len = UA + rig.FA * rig.armK(s); return { S, d, UA, len, end: o.sleeve == null ? (o.style === 'tee' ? UA * 0.78 : len) : max(2.5, o.sleeve * len), t: (x, y) => (x - S[0]) * d[0] + (y - S[1]) * d[1], far: (x, y, z) => hypot((x - S[0]) * d[1] - (y - S[1]) * d[0], z - S[2]) }; }, A = { '-1': arm(-1), 1: arm(1) }, R = b.armR + 12 + 5 * slack + 4 * o.puff;
   const sleeveBox = (s, a, t0, t1, r) => { const p = along(a.S, a.d, t0), q = along(a.S, a.d, t1); return [0, 1, 2].map((i) => min(p[i], q[i]) - r).concat([0, 1, 2].map((i) => max(p[i], q[i]) + r)); };

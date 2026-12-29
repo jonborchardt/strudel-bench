@@ -6,7 +6,7 @@ import { mul, nrm, cross, dot, less } from './pose.mjs';
 import { hex } from './solids.mjs';
 import { wornBy } from './wear.mjs';
 // what a part is made of, by its name: 1 cloth, 2 leather, 3 wood
-const STUFF = (n) => (/^(boot|belt|strap|bag|bracer|book|handle|pad|clasp)/.test(n) ? 2 : /^(stick|peg|cup)/.test(n) ? 3 : /^(main|mainroll|coat|gown|tunic|under|knit|vest|apron|trousers|skirt|socks|roll|collar|neck|cuff[LR]|scarf|kerchief|cravat|bowtie|tie|tank|hooddown|ribbing|band|hat|kilt)/.test(n) ? 1 : 0);
+const STUFF = (n) => (/^(boot|belt|strap|bag|bracer|book|handle|pad|clasp)/.test(n) ? 2 : /^(stick|peg|cup)/.test(n) ? 3 : /^(main|mainroll|coat|gown|tunic|under|knit|vest|apron|trousers|skirt|socks|roll|collar|neck(line|points|band)|cuff[LR]|scarf|kerchief|cravat|bowtie|tie|tank|hooddown|ribbing|band|hat|kilt)/.test(n) ? 1 : 0);
 const SM = 4096, NB = BONES.length, CALM = new Float32Array(8), PATTERNED = { main: /^(main|mainroll|hooddown|neckline|neckpoints|coat|gown|tunic)$/, under: /^(under|knit|roll|tank|vest)$/, legs: /^(trousers|skirt)$/ }, PATTERN = { stripe: 1, check: 2, dots: 3, sparkle: 4 }, FLEX = (n) => (/^(skin|beard|whiskers|mouth|wart)$/.test(n) ? 1 : /^(lipU|stache)/.test(n) ? 2 : /^(lip|tongue|tusk)/.test(n) ? 3 : 0);
 const VS = `#version 300 es
 layout(location=0) in vec3 p0; layout(location=1) in vec3 n; layout(location=2) in float ao; layout(location=3) in vec3 c; layout(location=4) in vec3 bi; layout(location=5) in vec3 bw;

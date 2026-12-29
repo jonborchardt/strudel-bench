@@ -6,7 +6,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), TYPE
 
 if (!isMainThread) { const known = {}; parentPort.on('message', ({ person, i, coarse }) => { const key = JSON.stringify(person), { parts } = (known[key] ??= partsOf(person)), m = packMesh(meshPart(parts[i], parts, coarse)); parentPort.postMessage(m, [m.P.buffer, m.I.buffer]); }); }
 
-const source = () => ['solids', 'locks', 'rig', 'head', 'hair', 'body', 'wear', 'tailor', 'sculpt', 'props', 'person'].map((n) => fs.readFileSync(path.join(root, n + '.mjs'), 'utf8')).join('');
+const source = () => ['solids', 'locks', 'rig', 'head', 'hair', 'body', 'wear', 'tailor', 'sculpt', 'pose', 'props', 'person'].map((n) => fs.readFileSync(path.join(root, n + '.mjs'), 'utf8')).join('');
 const pack = (meshes) => { const d = meshes.map(({ P, I, ...o }) => ({ ...o, v: P.length, i: I.length })); let h = JSON.stringify(d); h = h.padEnd(Math.ceil(h.length / 4) * 4); const n = Buffer.alloc(4); n.writeUInt32LE(h.length); return Buffer.concat([n, Buffer.from(h), ...meshes.flatMap(({ P, I }) => [Buffer.from(P.buffer), Buffer.from(I.buffer)])]); };
 /** name -> file of meshes, cut on `threads` workers; what has not changed since last time is read back. */
 export async function sculptAll(people, coarse, out, threads = Math.max(2, Math.min(10, os.cpus().length - 2))) {
