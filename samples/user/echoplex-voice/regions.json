@@ -1,0 +1,310 @@
+{
+ "source": "Echoplex Multi-Tracks/Audio Files/Echoplex Ld Voc.flac (archive.org NineInchNails-TheSlipMulti-trackStems)",
+ "sampleRate": 44100,
+ "gate": "onset -55 dBFS, edges to -70 dBFS, passages split at 0.7 s of silence",
+ "regions": [
+  {
+   "name": "ep_01",
+   "start": 15.66,
+   "seconds": 8.64,
+   "rmsDb": -28.2,
+   "peakDb": -9.6,
+   "firstDb": -68.8,
+   "lastDb": -56.4
+  },
+  {
+   "name": "ep_02",
+   "start": 24.3,
+   "seconds": 22.31,
+   "rmsDb": -26.0,
+   "peakDb": -7.2,
+   "firstDb": -52.9,
+   "lastDb": -69.7
+  },
+  {
+   "name": "ep_03",
+   "start": 52.69,
+   "seconds": 4.49,
+   "rmsDb": -26.3,
+   "peakDb": -15.3,
+   "firstDb": -68.5,
+   "lastDb": -69.0
+  },
+  {
+   "name": "ep_04",
+   "start": 60.42,
+   "seconds": 4.61,
+   "rmsDb": -27.1,
+   "peakDb": -15.4,
+   "firstDb": -62.8,
+   "lastDb": -69.9
+  },
+  {
+   "name": "ep_05",
+   "start": 74.77,
+   "seconds": 6.69,
+   "rmsDb": -25.2,
+   "peakDb": -10.6,
+   "firstDb": -55.6,
+   "lastDb": -68.5
+  },
+  {
+   "name": "ep_06",
+   "start": 82.52,
+   "seconds": 8.21,
+   "rmsDb": -26.1,
+   "peakDb": -9.4,
+   "firstDb": -60.9,
+   "lastDb": -62.6
+  },
+  {
+   "name": "ep_07",
+   "start": 90.73,
+   "seconds": 13.15,
+   "rmsDb": -24.0,
+   "peakDb": -7.5,
+   "firstDb": -49.4,
+   "lastDb": -68.7
+  },
+  {
+   "name": "ep_08",
+   "start": 106.86,
+   "seconds": 4.65,
+   "rmsDb": -24.4,
+   "peakDb": -12.7,
+   "firstDb": -68.4,
+   "lastDb": -69.6
+  },
+  {
+   "name": "ep_09",
+   "start": 114.68,
+   "seconds": 4.72,
+   "rmsDb": -24.8,
+   "peakDb": -13.2,
+   "firstDb": -58.8,
+   "lastDb": -69.5
+  },
+  {
+   "name": "ep_10",
+   "start": 122.33,
+   "seconds": 4.54,
+   "rmsDb": -24.6,
+   "peakDb": -12.2,
+   "firstDb": -60.2,
+   "lastDb": -69.3
+  },
+  {
+   "name": "ep_11",
+   "start": 129.94,
+   "seconds": 13.14,
+   "rmsDb": -46.6,
+   "peakDb": -29.4,
+   "firstDb": -63.6,
+   "lastDb": -54.6
+  },
+  {
+   "name": "ep_12",
+   "start": 172.71,
+   "seconds": 5.26,
+   "rmsDb": -25.9,
+   "peakDb": -13.0,
+   "firstDb": -69.0,
+   "lastDb": -69.5
+  },
+  {
+   "name": "ep_13",
+   "start": 188.39,
+   "seconds": 4.86,
+   "rmsDb": -24.5,
+   "peakDb": -12.3,
+   "firstDb": -68.5,
+   "lastDb": -69.2
+  },
+  {
+   "name": "ep_14",
+   "start": 195.96,
+   "seconds": 5.0,
+   "rmsDb": -24.4,
+   "peakDb": -10.5,
+   "firstDb": -65.8,
+   "lastDb": -67.9
+  },
+  {
+   "name": "ep_15",
+   "start": 201.86,
+   "seconds": 3.05,
+   "rmsDb": -27.3,
+   "peakDb": -13.0,
+   "firstDb": -69.7,
+   "lastDb": -69.6
+  },
+  {
+   "name": "ep_16",
+   "start": 209.95,
+   "seconds": 2.49,
+   "rmsDb": -26.8,
+   "peakDb": -11.0,
+   "firstDb": -68.1,
+   "lastDb": -68.5
+  },
+  {
+   "name": "ep_17",
+   "start": 217.63,
+   "seconds": 2.87,
+   "rmsDb": -27.7,
+   "peakDb": -11.9,
+   "firstDb": -62.1,
+   "lastDb": -64.9
+  },
+  {
+   "name": "ep_18",
+   "start": 225.07,
+   "seconds": 3.04,
+   "rmsDb": -27.7,
+   "peakDb": -10.6,
+   "firstDb": -69.9,
+   "lastDb": -69.1
+  },
+  {
+   "name": "ep_19",
+   "start": 232.71,
+   "seconds": 3.26,
+   "rmsDb": -27.8,
+   "peakDb": -10.4,
+   "firstDb": -65.7,
+   "lastDb": -68.7
+  },
+  {
+   "name": "ep_20",
+   "start": 240.8,
+   "seconds": 2.91,
+   "rmsDb": -28.2,
+   "peakDb": -11.9,
+   "firstDb": -65.9,
+   "lastDb": -68.7
+  },
+  {
+   "name": "ep_21",
+   "start": 248.62,
+   "seconds": 2.81,
+   "rmsDb": -27.7,
+   "peakDb": -12.1,
+   "firstDb": -66.1,
+   "lastDb": -66.3
+  },
+  {
+   "name": "ep_22",
+   "start": 254.04,
+   "seconds": 29.66,
+   "rmsDb": -28.8,
+   "peakDb": -14.0,
+   "firstDb": -68.7,
+   "lastDb": -55.9
+  }
+ ],
+ "channels": "ep_12 to ep_22 are panned left on the stem (right 9 to 11 dB down): the left channel is written to both",
+ "backing": {
+  "source": "Echoplex Multi-Tracks/Audio Files/Echoplex BV.flac, same gate",
+  "regions": [
+   {
+    "name": "bv_01",
+    "start": 52.7,
+    "seconds": 4.59,
+    "rmsDb": -34.0,
+    "peakDb": -22.3,
+    "firstDb": -68.5,
+    "lastDb": -69.8
+   },
+   {
+    "name": "bv_02",
+    "start": 60.43,
+    "seconds": 4.77,
+    "rmsDb": -33.5,
+    "peakDb": -21.3,
+    "firstDb": -67.3,
+    "lastDb": -68.8
+   },
+   {
+    "name": "bv_03",
+    "start": 79.51,
+    "seconds": 3.86,
+    "rmsDb": -24.7,
+    "peakDb": -10.6,
+    "firstDb": -64.1,
+    "lastDb": -68.8
+   },
+   {
+    "name": "bv_04",
+    "start": 87.25,
+    "seconds": 3.89,
+    "rmsDb": -24.7,
+    "peakDb": -12.4,
+    "firstDb": -65.0,
+    "lastDb": -67.7
+   },
+   {
+    "name": "bv_05",
+    "start": 99.15,
+    "seconds": 4.65,
+    "rmsDb": -32.3,
+    "peakDb": -20.5,
+    "firstDb": -67.6,
+    "lastDb": -67.6
+   },
+   {
+    "name": "bv_06",
+    "start": 106.87,
+    "seconds": 4.93,
+    "rmsDb": -31.9,
+    "peakDb": -19.5,
+    "firstDb": -68.8,
+    "lastDb": -69.2
+   },
+   {
+    "name": "bv_07",
+    "start": 114.65,
+    "seconds": 4.77,
+    "rmsDb": -30.8,
+    "peakDb": -18.6,
+    "firstDb": -65.6,
+    "lastDb": -68.4
+   },
+   {
+    "name": "bv_08",
+    "start": 122.37,
+    "seconds": 4.47,
+    "rmsDb": -31.5,
+    "peakDb": -18.8,
+    "firstDb": -62.4,
+    "lastDb": -69.5
+   },
+   {
+    "name": "bv_09",
+    "start": 226.7,
+    "seconds": 3.64,
+    "rmsDb": -22.6,
+    "peakDb": -10.6,
+    "firstDb": -34.0,
+    "lastDb": -52.9
+   },
+   {
+    "name": "bv_10",
+    "start": 242.18,
+    "seconds": 3.75,
+    "rmsDb": -21.6,
+    "peakDb": -9.5,
+    "firstDb": -37.0,
+    "lastDb": -61.6
+   },
+   {
+    "name": "bv_11",
+    "start": 249.92,
+    "seconds": 3.64,
+    "rmsDb": -21.1,
+    "peakDb": -9.0,
+    "firstDb": -45.6,
+    "lastDb": -38.1
+   }
+  ]
+ }
+}

@@ -1,0 +1,314 @@
+// Echoplex (dark techno): a dark melodic techno setting in D minor at 124 under the whole lead vocal of Nine Inch Nails' "Echoplex"
+// (The Slip multitracks, CC BY-NC-SA 3.0): the 22 passages of the lead vocal stem (samples/user/echoplex-voice), each played once,
+// whole, in the record's order, at the speed and pitch it was recorded, with the 11 backing passages under them. Nothing else
+// from the record is used. It joins three earlier settings: the sequence, bass, pad and riff of the melodic techno one, the
+// struck chord in a long echo of the dub one (now the choruses), and the distorted guitar and hammered piano of the post-rock
+// one (now the climax). Low horns, a dirty bass and the riff two octaves down are new.
+//
+// TIME. The record's tempo map says 124.0, constant. Eight bars of this song's own go in front, so a passage starts at its stem
+// time plus seven record bars. The record's 14 bars with no lead vocal are cut by eight (EXP below): everything after comes in
+// eight whole bars early and keeps its place inside the bar. EXP = 16 restores the record's own gap.
+//
+// PITCH. The verses hold an A and fall to F: D minor. The choruses step F, C, D up to Eb: one C minor chord with its ninth holds all four. The
+// returning lines go F, C, A: G minor, C minor, D minor. The sighs fall Bb to A, then F: G minor to D minor, C minor in the bar before.
+
+const M = 1.35, E2 = .875, GA = .9, IM = .815;   // the master, see below
+const RB = 240 / 124;            // one bar of the record, in seconds (Markers and Tempo.mid: 124.0, constant)
+const BAR = RB;
+const K = 8;                     // bars added before the record's first sounding bar
+const EXP = 8;                   // bars of the section with no singer; 16 is the record's own length
+const CUT = 16 - EXP;
+// [clip, start on the stem in seconds, gain]: one gain for every passage, so the performance keeps its own dynamics; the
+// whispered passage of the break (46 dB under full scale on the stem) is the one raised
+const V = [['ep_01', 15.66], ['ep_02', 24.3], ['ep_03', 52.69], ['ep_04', 60.42], ['ep_05', 74.77], ['ep_06', 82.52], ['ep_07', 90.73],
+  ['ep_08', 106.86], ['ep_09', 114.68], ['ep_10', 122.33], ['ep_11', 129.94, 2.6], ['ep_12', 172.71], ['ep_13', 188.39], ['ep_14', 195.96],
+  ['ep_15', 201.86], ['ep_16', 209.95], ['ep_17', 217.63], ['ep_18', 225.07], ['ep_19', 232.71], ['ep_20', 240.8], ['ep_21', 248.62],
+  // the last passage sinks 20 dB into nothing under the returning kick: one unbroken clip, played through once in six pieces
+  // that meet in its own silences, each lifted a little more: [.., gain, begin, end], the ends as fractions of its 29.66 s
+  ...[[0, .9], [.53591, 1.13], [.86362, 1.7], [.89666, 1.9], [.92498, 2.13], [.96005, 3.2]]
+    .map(([b, g], i, all) => ['ep_22', 254.04 + b * 29.66, g, b, all[i + 1]?.[0] ?? 1]),
+  // the release's backing vocal stem, at its own seconds: the chorus doubles as recorded, the five loud lines 7 dB down
+  ['bv_01', 52.7, 0.9], ['bv_02', 60.43, 0.9], ['bv_03', 79.51, 0.41], ['bv_04', 87.25, 0.41], ['bv_05', 99.15, 0.9], ['bv_06', 106.87, 0.9],
+  ['bv_07', 114.65, 0.9], ['bv_08', 122.37, 0.9], ['bv_09', 226.7, 0.41], ['bv_10', 242.18, 0.41], ['bv_11', 249.92, 0.41]]
+  .map(([n, t, g = .9, b = 0, e = 1]) => [n, t + (K - 1 - (t > 170 ? CUT : 0)) * RB, g, b, e]);
+// the clips that start inside bars [s0, s0 + bars), each fired once at its own instant and left to ring out; a small send to
+// the cave the synths play in, no echo of its own
+// back: the returning lines (ep_12 on) are sung higher and 3 to 5 dB louder than the verses; under a thinner band they go
+// darker, further into the cave and into the synths' echo
+const back = (x) => x.lpf(1500).delay(.22).delaytime(DT).delayfeedback(.4);
+// clear: the same lines in the thinnest band: the low mids thinned, the words left open, a small send and a short echo
+const clear = (x) => x.hpf(260).lpf(4200).delay(.12).delaytime(DT).delayfeedback(.3);
+const voice = (s0, bars, level = 1.1, space = .2, fx = (x) => x) => ({ level: level * M, space, width: .3, position: .02,
+  pattern: stack(silence, ...V.filter(([, t]) => t >= s0 * BAR && t < (s0 + bars) * BAR)
+    .map(([n, t, g, b, e]) => fx(e - b < 1 ? s(n).begin(b).end(e).gain(g) : s(n).gain(g)).slow(bars).late(t / BAR - s0))) });
+
+// ---- the master: every part up 2.6 dB; echo2, gather and immense give 1 to 2 dB of it back (E2, GA, IM on their own levels), so
+// the climax stays on top without its peaks reaching the output's ceiling ----
+// ---- harmony: a chord name per bar ----
+const prog = (text, bars) => { const xs = text.split(' '); return Array.from({ length: bars }, (_, i) => xs[i % xs.length]); };
+const B = (xs) => '<' + xs.join(' ') + '>';
+const DT = BAR * 3 / 16;         // the one echo every part shares: a dotted eighth
+const VERSE = 'Dm Dm Bb C', SIGH = 'Cm Gm Dm Dm', TURN = [...prog(VERSE, EXP - 2), 'Gm', 'Cm'],
+  RETURN = prog('Dm Dm Bb C Dm Dm Gm Cm Dm Dm Gm Cm Dm Gm Dm C', 16), CALM = 'Cm Eb Eb/G Bb', LOW = 'Cm Cm Eb/G Gm';
+
+// ---- the bass: a sawtooth under a low-pass that plucks open; the root, off the kick more often than on it ----
+const ROOT = { Dm: 'd2', Bb: 'bb1', C: 'c2', F: 'f2', Gm: 'g2', Cm: 'c2', Eb: 'eb2', 'Eb/G': 'g2', G: 'g2' };
+const up = (n) => n.replace(/\d/, (d) => +d + 1);
+const fig = (shape, r) => '[' + shape.split(' ').map((c) => c.replace('r', r).replace('R', up(r))).join(' ') + ']';
+const WALK = 'r ~ ~ r ~ ~ r ~ ~ ~ r ~ ~ R ~ ~';
+const ROLL = '~ ~ r r ~ ~ r r ~ ~ r r ~ r R r';
+const HELD = 'r@7 ~ ~@2 r@4 ~@2';
+const bass = (ch, shape, cut = 380, level = 1) => ({ level: level * M, space: 0, position: .02,
+  pattern: note(B(ch.map((c) => fig(shape, ROOT[c])))).s('sawtooth').lpf(cut).lpq(5).lpenv(2).lpdecay(.12)
+    .decay(.2).sustain(.5).release(.06).gain(.7) });
+
+// ---- the sequence: sixteen notes a bar out of six tones per chord (low, middle, high, top and two colours); the verse shape
+// turns in threes against the four of the kick, the chorus shape climbs and comes back ----
+const TONES = {
+  Dm: ['d4', 'f4', 'a4', 'd5', 'e5', 'c5'], Bb: ['d4', 'f4', 'bb4', 'd5', 'c5', 'a4'], C: ['e4', 'g4', 'c5', 'e5', 'd5', 'bb4'],
+  F: ['c4', 'f4', 'a4', 'c5', 'g4', 'e5'], Gm: ['d4', 'g4', 'bb4', 'd5', 'a4', 'f5'], Cm: ['eb4', 'g4', 'c5', 'eb5', 'd5', 'bb4'],
+  Eb: ['eb4', 'g4', 'bb4', 'eb5', 'f5', 'd5'], 'Eb/G': ['eb4', 'g4', 'bb4', 'eb5', 'f5', 'd5'], G: ['d4', 'g4', 'b4', 'd5', 'a4', 'e5'],
+};
+const THREES = '0 2 3 0 2 4 0 2 3 0 2 5 1 2 3 4';
+const SLOW = '0 ~ ~ 2 ~ ~ 3 ~ ~ ~ 4 ~ ~ 2 ~ ~';
+const seq = (ch, order, cut, level = .6) => ({ level: level * M, space: .45,
+  pattern: note(B(ch.map((c) => '[' + order.split(' ').map((i) => TONES[c][i] ?? '~').join(' ') + ']'))).s('sawtooth').hpf(300)
+    .lpf(cut).lpq(7).decay(.11).sustain(0).release(.07).velocity('1 .6 .8 1 .6 .8 1 .6 .8 1 .6 .8 1 .7 .9 .7').gain(.6)
+    .pan('[.2 .8]*8').delay(.35).delaytime(DT).delayfeedback(.45) });
+
+// ---- the pad: three notes above the voice's octave, dark, a plain saw a note (a supersaw here overloaded the audio thread) ----
+const PAD = { CmL: '[g3,c4,eb4]', GmL: '[g3,bb3,d4]', Dm: '[d4,f4,a4]', Bb: '[d4,f4,bb4]', C: '[e4,g4,c5]', F: '[c4,f4,a4]', Gm: '[d4,g4,bb4]', Cm: '[eb4,g4,c5]',
+  Eb: '[eb4,g4,bb4]', 'Eb/G': '[eb4,g4,bb4]', G: '[d4,g4,b4]', Csus: '[c4,g4,d5]', Dsus: '[d4,a4,e5]' };
+const pad = (ch, cut = 1100, level = .5, attack = .5, release = 1.2) => ({ level: level * M, space: .7,
+  pattern: note(B(ch.map((c) => PAD[c]))).s('sawtooth').attack(attack).release(release).lpf(cut).lpq(1).gain(.15)
+    .jux((x) => x.add(note(.12))) });   // the same chord a little sharp on the right: one pad, two sides
+
+// ---- the riff: two bars, the song's first tune, and the answer in the bars the verse leaves empty ----
+const R1 = '[d5 ~ ~ a5 ~ ~ f5 ~ ~ e5 ~ ~ d5 ~ c5 ~]', R2 = '[~ ~ d5 ~ ~ a4 ~ ~ c5@3 ~ ~ ~ ~ ~]';
+const R3 = '[d5 ~ ~ a5 ~ ~ c6 ~ ~ a5 ~ ~ g5 ~ e5 ~]', R4 = '[~ ~ f5 ~ ~ e5 ~ ~ d5@3 ~ ~ ~ ~ ~]';
+const riff = (line, level = .7) => ({ level: level * M, space: .5, width: .4, position: .42,
+  pattern: note(B(line)).s('triangle').fmi(1.4).fmh(2).fmdecay(.15).fmsustain(0).decay(.25).sustain(.15).release(.2).gain(.6)
+    .delay(.3).delaytime(DT).delayfeedback(.45) });
+
+// ---- the air: filtered noise that opens and closes over sixteen bars (held still in the intro, where the opening read as a fade in); a low sine under the break ----
+const air = (level = .5, cut = sine.range(700, 5000).slow(16)) => ({ level: level * M, space: .6,
+  pattern: s('pink').fast(4).clip(1).attack(.04).release(.1).hpf(400).lpf(cut).gain(.15).jux((x) => x) });
+const roll = { level: .5 * M, space: .3, position: .02,
+  pattern: s('<~ ~ ~ ~ ~ ~ [~ sd*8] sd*16>').bank('RolandJD990').gain(saw.range(.15, .6)) };
+
+// ---- the kit: a kick with a ghost before the bar line, written hats; no crash and no ride anywhere ----
+const KICK = 'x...x...x...x..o';
+const kick = { level: .5 * M, density: .2, articulation: .6, space: .3, position: .02, template: { bd: KICK } };
+// two bars with moving ghosts, for the places where the kick is out in front
+const GROOVE = 'x...x...x...x..o|x..ox...x.o.x.oo', PULSE = '~ ~ r r ~ ~ r r ~ ~ r r ~ r r r';
+const hats = { level: .5 * M, density: .5, articulation: .6, space: .35, position: .02, template: { bd: KICK, hh: 'o.x.o.xoo.x.o.xo' } };
+
+// ---- the struck chord: root and fifth low, the ninth and the minor third a semitone apart on top; a tenth of a second of
+// sawtooth and then only its echoes. (Without its root a C minor nine is an Eb major seven, and it sounded like one.) ----
+const STAB = { Cm: '[c3,g3,d4,eb4]', Gm: '[g2,d3,a3,bb3]', Dm: '[d3,a3,e4,f4]' };
+const ONCE = '~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ ~', TWICE = '~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~', THRICE = '~ ~ ~ x ~ ~ x ~ ~ ~ ~ ~ ~ x ~ ~';
+const stab = (ch, hits, cut, level = .8, send = .6) => ({ level: level * M, space: .6, position: -.12,
+  pattern: note(B(ch.map((c) => STAB[c]))).struct(hits).s('sawtooth').hpf(90).lpf(cut).lpq(3).attack(.004).decay(.16).sustain(0)
+    .release(.1).gain(.34).jux((x) => x.add(note(.12))).delay(send).delaytime(DT).delayfeedback(.62) });
+const rim = (level = .7) => ({ level: level * M, space: .5, width: .4, position: .35,
+  pattern: s('weekend_rim').struct('~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ x ~').gain(.4).hpf(500).delay(.55).delaytime(DT).delayfeedback(.62) });
+
+// ---- the horns: a trombone and a horn on open fifths, low, dark, swelling through the bar ----
+const HORN = { Dm: '[d3,a3]', F: '[f3,c4]', Bb: '[bb2,f3]', C: '[c3,g3]', Gm: '[g2,d3,bb3]', Cm: '[c3,g3]' };
+const horns = (ch, level = 1, cut = 900) => ({ level: level * M, space: .6, position: .28,
+  pattern: note(B(ch.map((c) => HORN[c] ?? '~'))).s('gm_trombone, gm_french_horn').attack(.9).release(.9).lpf(cut).gain(.7) });
+
+// ---- the weight: a square bass an octave over the sawtooth, the riff two octaves down on guitar and saw, a wall of fifths,
+// a piano hammered low ----
+const dirt = (ch, level = .6) => ({ level: level * M, space: .1, position: .02,
+  pattern: note(B(ch.map((c) => fig(ROLL, up(ROOT[c]))))).s('square').hpf(110).lpf(1100).lpq(6).decay(.18).sustain(.4).release(.05)
+    .gain(.42) });
+const down = (line) => line.replace(/([a-g]b?)(\d)/g, (_, n, o) => n + (+o - 2));
+const heavy = (line, level = 1) => ({ level: level * M, space: .4, position: .12,
+  pattern: note(B(line.map(down))).s('gm_distortion_guitar, sawtooth').clip(1.4).release(.12).lpf(1900).gain(.55) });
+const FIFTHS = { Cm: '[c3,g3]', Gm: '[g2,d3]', Dm: '[d3,a3]' };
+const wall = (ch, level = 1.45, cut = 2400) => ({ level: level * M, space: .45, width: .6, position: -.35,
+  pattern: note(B(ch.map((c) => FIFTHS[c]))).struct('x*8').s('gm_distortion_guitar').clip(1).release(.1).lpf(cut)
+    .velocity('1 .6 .75 .9 .6 .75 .9 .7').gain(.75) });
+const HAMMER = { Cm: '[c2,g2,eb3]', Gm: '[g1,d2,bb2]', Dm: '[d2,a2,f3]' };
+const pound = (ch, level = .38) => ({ level: level * M, space: .35, width: .4, position: .3,
+  pattern: note(B(ch.map((c) => HAMMER[c]))).struct('x ~ ~ x ~ ~ x ~ x ~ ~ x ~ x ~ ~').s('steinway').clip(1.5).release(.2)
+    .velocity('1 .75 .85 .7').gain(.6) });
+
+// the climax kit: the backbeat on the kit's own snare over closed hats
+const peak = { level: .5 * M * IM, density: .7, articulation: .6, space: .35, position: .02, fill: false,
+  template: { bd: KICK, hh: 'o.x.o.xoo.x.o.xo', sd: '....x.......x..o' } };
+
+song({ cps: 124 / 240, key: 'D:minor', seed: 83, visual: { world: 'tunnel-spatial', composition: 'single' }, saturate: .25, kit: 'RolandJD990', packs: ['echoplex-voice', 'weekend', 'rooms'],
+       room: { ir: 'cave', size: 3, damping: 5000 } }, [
+
+  // 0:00 the sequence and the pad at their full level from the first beat, the riff states itself, the kick arrives half way with the bass closed down between its beats
+  section('glass', 16, { role: 'establish', progression: 'i@16',
+    drums: { ...kick, enter: 8, template: { bd: GROOVE } },
+    raw6: { ...bass(prog('Dm', 16), PULSE, 170, .8), enter: 8 },
+    raw:  pad(prog('Dsus Dsus Dm Dm', 16), saw.range(1000, 1300).slow(16), .6, .25, .4),
+    raw2: seq(prog('Dm', 16), THREES, saw.range(850, 1400).slow(16), .6),
+    raw3: { ...riff([R1, R2, '~', '~']), enter: 4 },
+    raw5: air(.45, 2200),
+    raw4: voice(0, 16),
+  }),
+
+  // 0:31 the first verse: the kick, the bass off it, the sequence kept dark under the voice
+  section('inside', 8, { role: 'develop', progression: 'i i VI VII i i VI VII',
+    drums: kick,
+    raw:  bass(prog(VERSE, 8), WALK, 320),
+    raw2: seq(prog(VERSE, 8), THREES, sine.range(500, 1000).slow(8), .5),
+    raw3: pad(prog(VERSE, 8), 800, .35),
+    raw4: voice(16, 8),
+  }),
+
+  // 0:46 the long line: hats, F under the held A, the filter opening; the kick stops a bar before the chorus
+  section('walls', 10, { role: 'develop', progression: 'i i III III i i VI VII VI VII',
+    drums: { ...hats, exit: 1 },
+    raw:  bass(['Dm', 'Dm', 'F', 'F', 'Dm', 'Dm', 'Bb', 'C', 'Bb', 'C'], WALK, 420),
+    raw2: seq(['Dm', 'Dm', 'F', 'F', 'Dm', 'Dm', 'Bb', 'C', 'Bb', 'C'], THREES, saw.range(600, 2200).slow(10), .55),
+    raw6: horns(['~', '~', 'F', 'F', '~', 'Dm', 'Bb', 'C', 'Bb', 'C'], .8),
+    raw3: pad(['Dm', 'Dm', 'F', 'F', 'Dm', 'Dm', 'Bb', 'C', 'Bb', 'C'], 1000, .42),
+    raw5: riff(['~', '~', '~', '~', '~', '~', '~', '~', R3, R4], .6),
+    fx:   { riser: 2, level: .5 * M },
+  }),
+
+  // 1:05 the first chorus: the sequence stops; one C minor nine struck into its echo, over the bass and a low pad
+  section('echo', 8, { role: 'develop', progression: 'VIIm7@8',
+    drums: hats,
+    raw:  bass(prog('Cm Cm Cm Bb', 8), ROLL, 480),
+    raw2: stab(prog('Cm', 8), TWICE, sine.range(450, 850).slow(8)),
+    raw3: pad(prog('CmL', 8), 700, .5),
+    raw5: rim(),
+    raw4: voice(34, 8, 1.2),
+  }),
+
+  // 1:21 four bars of the riff alone with the kick
+  section('corridor', 4, { role: 'develop', progression: 'i i VI VII',
+    drums: hats,
+    raw:  bass(prog(VERSE, 4), WALK, 380),
+    raw2: seq(prog(VERSE, 4), THREES, 900, .45),
+    raw3: riff([R1, R2, R3, R4], .8),
+    raw4: voice(42, 4),
+  }),
+
+  // 1:28 the second verse: the riff answers in every fourth bar; the last line climbs A, Bb, B and G major lifts it
+  section('inside2', 12, { role: 'develop', progression: 'i i VI VII i i VI VII i i iv IVM',
+    drums: { ...hats, exit: 1 },
+    raw:  bass([...prog(VERSE, 8), 'Dm', 'Dm', 'Gm', 'G'], WALK, 440),
+    raw2: seq([...prog(VERSE, 8), 'Dm', 'Dm', 'Gm', 'G'], THREES, sine.range(700, 1700).slow(6), .55),
+    raw3: pad([...prog(VERSE, 8), 'Dm', 'Dm', 'Gm', 'G'], 1000, .42),
+    raw5: riff(['~', '~', '~', R2, '~', '~', '~', R4, '~', '~', '~', '~'], .65),
+    fx:   { riser: 2, level: .5 * M },
+    raw4: voice(46, 12),
+  }),
+
+  // 1:52 the second chorus: the chord opens over sixteen bars, the horns under it; from the ninth bar the square bass and G minor
+  section('echo2', 16, { role: 'develop', progression: 'VIIm7@11 iv7 VIIm7@3 iv7',
+    drums: { ...hats, level: .5 * M * E2 },
+    raw:  bass([...prog('Cm Cm Cm Bb', 8), ...prog('Cm Cm Cm Gm', 8)], ROLL, 540, E2),
+    raw2: stab([...prog('Cm', 8), ...prog('Cm Cm Cm Gm', 8)], THRICE, saw.range(500, 1300).slow(16), .8 * E2),
+    raw3: pad([...prog('CmL', 8), ...prog('CmL CmL CmL GmL', 8)], 800, .5 * E2),
+    raw5: rim(.7 * E2),
+    raw6: horns([...prog('~ ~ Cm Bb', 8), ...prog('Cm ~ Cm Gm', 8)], 1.1 * E2),
+    raw7: { ...dirt([...prog('Cm Cm Cm Bb', 8), ...prog('Cm Cm Cm Gm', 8)], .6 * E2), enter: 8 },
+    raw4: voice(58, 16, 1.2 * E2),
+  }),
+
+  // 2:23 the floor goes: an open fifth on C, the whispers, the sequence thinned to a few notes; a roll back in
+  section('suspended', 8, { role: 'release', progression: 'VIIm@8',
+    raw:  { level: .9 * M, space: 0, position: .02, pattern: note('<c2 ~ c2 ~ c2 ~ c2 c2>').s('sine').attack(.05).release(.8).gain(.55) },
+    raw2: seq(prog('Cm', 8), SLOW, saw.range(500, 1800).slow(8), .5),
+    raw3: pad(prog('Csus', 8), saw.range(600, 1600).slow(8), .5, 1.5),
+    raw5: air(.5),
+    raw6: roll,
+    fx:   { riser: 4, level: .55 * M },
+    raw4: voice(74, 8, 1.2),
+  }),
+
+  // 2:39 the bars with no singer: the riff two octaves down on guitar and saw, D minor, the square bass; it leaves the last two
+  // bars to the voice
+  section('expanse', EXP, { role: 'develop', progression: 'i i VI VII i i iv VIIm',
+    drums: { ...hats, template: { ...hats.template, bd: GROOVE } },
+    raw:  bass(TURN, ROLL, 520),
+    raw2: seq(TURN, THREES, 1100, .45),
+    raw3: pad(TURN, 900, .42),
+    raw5: { ...heavy([R1, R2, R3, R4], .85), exit: 2 },
+    raw6: { ...dirt(TURN, .45), exit: 2 },
+    raw4: voice(82, EXP, .8, .22, clear),
+  }),
+
+  // the lines come back: kick, bass, the dark sequence; the riff in the bars between
+  section('sigh', 16, { role: 'develop', progression: 'i i VI VII i i iv VIIm i i iv VIIm i iv i VII',
+    drums: hats,
+    raw:  bass(RETURN, WALK, 400),
+    raw2: seq(RETURN, THREES, sine.range(600, 1500).slow(8), .5),
+    raw3: pad(RETURN, 850, .4),
+    raw5: riff(['~', '~', R1, R2, R3, R4, '~', '~', '~', R2, '~', '~', '~', '~', '~', R4], .6),
+    raw4: voice(98 - CUT, 16, .75, .22, clear),
+  }),
+
+  // the sighs begin, one every four bars, Bb to A over G minor and D minor; the horns take the bar before each
+  section('lattice', 8, { role: 'develop', progression: 'VIIm iv i i',
+    drums: hats,
+    raw:  bass(prog(SIGH, 8), ROLL, saw.range(420, 700).slow(8)),
+    raw2: seq(prog(SIGH, 8), THREES, saw.range(700, 1900).slow(8), .55),
+    raw3: pad(prog(SIGH, 8), 1000, .45),
+    raw5: horns(prog('Cm Gm ~ ~', 8)),
+    raw4: voice(114 - CUT, 8, .85, .5, back),
+  }),
+
+  // the build: the struck chord, the square bass, the piano hammered low from the fifth bar; the kick drops out for the last
+  section('gather', 8, { role: 'develop', progression: 'VIIm iv i i',
+    drums: { ...hats, level: .5 * M * GA, exit: 1 },
+    raw:  bass(prog(SIGH, 8), ROLL, saw.range(500, 800).slow(8), GA),
+    raw2: seq(prog(SIGH, 8), THREES, saw.range(1200, 2600).slow(8), .55 * GA),
+    raw3: stab(prog(SIGH, 8), TWICE, saw.range(500, 1200).slow(8), .7 * GA),
+    raw5: horns(prog('Cm Gm Dm ~', 8), 1.1 * GA),
+    raw6: { ...pound(prog(SIGH, 8), .32 * GA), enter: 4 },
+    raw7: { ...dirt(prog(SIGH, 8), .4 * GA), enter: 2 },
+    raw8: { ...roll, level: .5 * M * GA },
+    fx:   { riser: 4, level: .55 * M * GA },
+    raw4: voice(122 - CUT, 8, .95 * GA, .45, back),
+  }),
+
+  // the weight: the guitar wall, the piano, the square bass and the horns under the last sighs; the low riff in the bars between
+  section('immense', 8, { role: 'climax', progression: 'VIIm iv i i',
+    drums: peak,
+    raw:  bass(prog(SIGH, 8), ROLL, 640, 1.05 * IM),
+    raw2: seq(prog(SIGH, 8), THREES, sine.range(1500, 2800).slow(8), .55 * IM),
+    raw3: wall(prog(SIGH, 8), 1.45 * IM),
+    raw5: heavy([R2, '~', '~', R1], 1.5 * IM),
+    raw6: pound(prog(SIGH, 8), .38 * IM),
+    raw7: dirt(prog(SIGH, 8), .7 * IM),
+    raw8: horns(prog('Cm Gm ~ ~', 8), IM, 1100),
+    raw4: voice(130 - CUT, 8, 1.45 * IM),
+  }),
+
+  // the kick stops; the last passage, low, over C minor and Eb: the chorus's side of the key, with nothing driving it
+  section('beneath', 8, { role: 'release', progression: 'VIIm bII bII/1 VI VIIm bII bII/1 VI',
+    raw:  bass(prog(CALM, 8), HELD, 300, .9),
+    raw2: seq(prog(CALM, 8), SLOW, sine.range(600, 1600).slow(8), .5),
+    raw3: pad(prog(CALM, 8), 1100, .5, 1),
+    raw5: air(.4),
+    raw4: voice(138 - CUT, 8, 1.2),
+  }),
+
+  // the kick comes back under the same murmur, the sequence closing
+  section('fading', 8, { role: 'release', progression: 'VIIm VIIm bII/1 iv',
+    drums: hats,
+    raw:  bass(prog(LOW, 8), WALK, 360),
+    raw2: seq(prog(LOW, 8), THREES, saw.range(1600, 600).slow(8), .5),
+    raw3: pad(prog(LOW, 8), 1000, .45),
+    raw4: voice(138, 8, 1.2),
+  }),
+
+  // home: D minor, the riff once more, the kick gone after two bars
+  section('out', 4, { role: 'release', progression: 'i@4',
+    drums: { ...kick, exit: 2 },
+    raw:  { ...bass(prog('Dm', 4), WALK, 300), exit: 2 },
+    raw2: seq(prog('Dm', 4), THREES, saw.range(1100, 250).slow(4), .5),
+    raw3: pad(['Dm', 'Dm', 'Dsus', 'Dm'], saw.range(1200, 400).slow(4), .5, 1),
+    raw5: riff([R1, R2, '~', '~'], .7),
+  }),
+])

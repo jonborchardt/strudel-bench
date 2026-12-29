@@ -1,0 +1,220 @@
+{
+  "prompt": "Dark melodic techno in D minor at 124 under the whole Echoplex vocal, joining the best parts of the three earlier settings",
+  "made": "2026-12-28",
+  "requests": [
+    {
+      "date": "2026-12-28",
+      "ask": "Combine the good parts of the three Echoplex settings into the melodic techno one: new choruses, nothing happy, childish or 80s, voice connected in sigh",
+      "changes": [
+        {
+          "section": "echo",
+          "why": "the climbing sequence and the bell go; the dub setting's struck C minor nine in a long echo carries the chorus"
+        },
+        {
+          "section": "echo2",
+          "why": "the chord opens over sixteen bars, low horns under it, a driven bass from the ninth"
+        },
+        {
+          "section": "walls",
+          "why": "low trombone and horn fifths swelling under the long line"
+        },
+        {
+          "section": "expanse",
+          "why": "16 bars cut to 8 and the square lead gone; the riff two octaves down on guitar and saw (EXP = 16 restores the record's gap)"
+        },
+        {
+          "section": "sigh",
+          "why": "piano struck on the sung words, in sixteenths read from the stem, and the pad from the first bar"
+        },
+        {
+          "section": "lattice",
+          "why": "the verse sequence and the horns instead of the climb and the bell"
+        },
+        {
+          "section": "gather",
+          "why": "new: eight bars of build out of the old climax"
+        },
+        {
+          "section": "immense",
+          "why": "eight bars: guitar wall, hammered piano, driven bass, low riff, all minor chords"
+        },
+        {
+          "section": "fading",
+          "why": "Cm, Cm, Eb/G, Gm in place of the major chords"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ask": "Balance and lighten it so it plays without dropouts",
+      "changes": [
+        {
+          "section": "song",
+          "why": "the supersaw pad is a plain saw, the driven bass a square with no distortion per note: chorus 144% to about 60% of the audio thread"
+        },
+        {
+          "section": "immense",
+          "why": "piano down, guitar wall up, horns rest under the voice; peak .84, 2.7 dB over the next loudest section, voice 6.5 dB under the mix"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ask": "Echo sections still too happy (raw2); the vocal does not fit at the end of expanse, in sigh, lattice and gather",
+      "changes": [
+        {
+          "section": "echo",
+          "layer": "raw2",
+          "why": "the struck chord revoiced: root and fifth low, ninth and minor third on top, filter 700-1500>450-850; rootless it was an Eb major seven"
+        },
+        {
+          "section": "echo2",
+          "layer": "raw2",
+          "why": "the same chord, filter top 2300>1300"
+        },
+        {
+          "section": "sigh",
+          "layer": "raw4",
+          "why": "voice low-passed at 1500, deeper in the cave and in the synths' echo, level 1.1>.75; expanse, lattice and gather likewise"
+        },
+        {
+          "section": "sigh",
+          "layer": "progression",
+          "why": "Bb and C under the sung lines are now G minor and C minor, in expanse's last two bars too"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ask": "choose the best visualization, a spatial one if it fits",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "visual",
+          "why": "tunnel>tunnel-spatial: the same idea in true 3D, a hoop of light per four-on-the-floor kick"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ask": "pinned notes: kick in glass too basic, never the crash, no cymbal in immense, childish drums in expanse, muddy voice in expanse and sigh, piano offset, too many gimmicks?",
+      "changes": [
+        {
+          "section": "glass",
+          "layer": "drums",
+          "why": "a two-bar kick with moving ghost hits; the bass, closed to 170 Hz, pulses between the beats from bar 9"
+        },
+        {
+          "section": "song",
+          "why": "crash and ride removed everywhere: echo, echo2, expanse, immense; open hat gone from immense"
+        },
+        {
+          "section": "expanse",
+          "layer": "drums",
+          "why": "no snare, ride, open hat or crash: closed hats and the two-bar kick from glass"
+        },
+        {
+          "section": "expanse",
+          "layer": "raw4",
+          "why": "low-pass 1500>4200, high-pass 260, space .5>.22, less echo; sigh likewise"
+        },
+        {
+          "section": "sigh",
+          "layer": "raw6",
+          "why": "piano a dotted eighth later, answering the words and off the kick; expanse likewise"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ask": "pinned notes: no piano over the vocals, gather's piano is fine, shorter end, the voice gets too quiet in fading",
+      "changes": [
+        {
+          "section": "sigh",
+          "layer": "raw6",
+          "why": "piano removed; expanse's two piano bars under the same voice removed too"
+        },
+        {
+          "section": "out",
+          "why": "8 bars>4, the kick and bass leave after two"
+        },
+        {
+          "section": "fading",
+          "layer": "raw4",
+          "why": "the last vocal clip in six pieces joined in its own silences, lifted 2 dB, then 5.5 rising to 11 dB over the last phrases"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "ask": "glass bar 3: a volume change is audible, start louder",
+      "changes": [
+        {
+          "section": "glass",
+          "layer": "raw",
+          "why": "pad attack 1.5>.25, release 1.2>.4, filter 500>1000 at the start, level .5>.6: no fade in, no swell in every bar"
+        },
+        {
+          "section": "glass",
+          "layer": "raw2",
+          "why": "filter 350>850 at the start, level .5>.6"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "ask": "glass raw5 still gets louder about 1.8 s in",
+      "changes": [
+        {
+          "section": "glass",
+          "layer": "raw5",
+          "why": "the noise's filter held at 2200 instead of sweeping 700..5000: the hiss climbed 5 dB in four seconds"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ask": "song is good, do a master mix",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "level",
+          "why": "every part up 2.6 dB, echo2, gather and immense giving back 1 to 2 dB: -17.9>-15.8 LUFS, peak .91, immense still the loudest"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "url": "",
+    "title": "Nine Inch Nails - Echoplex (Dark Techno) — a heavy guitar riff and low horns under the vocal",
+    "description": "Nine Inch Nails' \"Echoplex\" as dark melodic techno: 4 minutes 50 in D minor at the record's own 124 BPM, with a rolling sawtooth bass, a turning sixteenth-note sequence, low horns, distorted guitar and a hammered piano under the original vocal.\n\nEvery sung passage of the record's lead vocal stem plays here in order, with its backing vocals, at its own pitch and speed and on the record's own grid. The one change to the timing is a cut: eight bars come out of the long stretch with no singing. Everything under the voice is new, and the chords were read from what is sung. The verses hold an A and fall to F, so they sit in D minor. The choruses become a single C minor chord with its ninth, struck two or three times a bar and left to echo. The riff that opens the song comes back two octaves lower on guitar when the singer steps away, and the climax puts everything under the last sighs before the kick drops out.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-echoplex-dark-techno/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Glass — the sequence, the pad and the riff; the kick arrives halfway\n0:32 Inside — the first verse over the kick and the bass\n0:47 Walls — hats and low horns, the filter opening\n1:07 Echo — the first chorus: one dark C minor chord struck into a long echo\n1:22 Inside again — four bars of the riff, then the second verse\n1:53 Echo again — the second chorus, horns and a dirty bass under it\n2:24 Suspended — the floor goes: whispers over an open fifth\n2:40 Expanse — the riff two octaves down on guitar and saw\n2:55 Sigh — the voice comes back over the bare groove\n3:26 Lattice — the horns lean into every sigh\n3:42 Gather — the build, a piano hammered low\n3:57 Immense — the climax: a wall of guitar, piano and horns\n4:13 Beneath — the kick stops, a murmur over held chords\n4:28 Fading — the kick returns, the voice sinks, and home to D minor\n\nThe vocals come from the official multitrack of \"Echoplex\" (The Slip, 2008), released by Nine Inch Nails under CC BY-NC-SA 3.0, and this track is shared under the same license: attribution to Nine Inch Nails, non-commercial, share-alike.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nhttps://www.nin.com/\n\nEvery song here is a text file. This one is songs/echoplex-dark-techno.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, a flight down a tunnel of light.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe drum kit is a Roland JD-990 and the piano a Steinway, from the public Strudel packs, each under its own license; the horns and guitar are General MIDI soundfonts; the rim click is a CC0 recording from Freesound. The reverb is a real mine: \"Gill Heads Mine\" by Andrew Chadwick, from the OpenAIR library, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), shortened for this song. https://strudel.cc/learn/samples/",
+    "tags": [
+      "nine inch nails",
+      "nin",
+      "nin remix",
+      "echoplex",
+      "the slip",
+      "remix",
+      "dark techno",
+      "melodic techno",
+      "industrial techno",
+      "techno",
+      "124 bpm",
+      "D minor",
+      "distorted guitar",
+      "creative commons",
+      "cc by-nc-sa",
+      "generative music",
+      "live coding",
+      "strudel",
+      "tidalcycles",
+      "creative coding",
+      "music video"
+    ],
+    "hashtags": [
+      "#nineinchnails",
+      "#darktechno",
+      "#livecoding"
+    ]
+  }
+}

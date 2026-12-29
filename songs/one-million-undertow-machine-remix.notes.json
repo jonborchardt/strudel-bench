@@ -1,0 +1,154 @@
+{
+  "prompt": "Dark trip-hop at 68 under the whole 1,000,000 vocal: verse2's overdriven guitar and machine kick thread the song and answer the voice in the choruses",
+  "made": "2026-12-28",
+  "requests": [
+    {
+      "date": "2026-12-28",
+      "ask": "keep the intro, chorus, drift and drift2; integrate the voice, make verse2 match the shouting, remove the crackle; take the good parts of Foundry",
+      "changes": [
+        {
+          "section": "song",
+          "why": "voice in the verses narrow, dark and driven with a dotted-eighth echo; in the choruses whole, doubled wide; the chant untouched"
+        },
+        {
+          "section": "verse2",
+          "why": "rebuilt on Foundry's kick and gear bass over a C pedal"
+        },
+        {
+          "section": "song",
+          "why": "vinyl dust cut everywhere but the first and last section, and lower there"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ask": "remove all record crackle; voice in the verse seems disconnected; verse2: do not like the sound and pattern in raw",
+      "changes": [
+        {
+          "section": "song",
+          "why": "vinyl dust removed everywhere"
+        },
+        {
+          "section": "verse",
+          "layer": "raw9",
+          "why": "and verse2.raw9 the wall effect, echo and ducking off: as sung, in the band's room, lower"
+        },
+        {
+          "section": "verse",
+          "layer": "raw",
+          "why": "and verse2.raw the turning saw bass replaced by a round bass that lands on the voice's own accents; guitar, electric piano and hats land there too"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ask": "choose the best visualization, a spatial one if it fits",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "visual",
+          "why": "auto>kaiju-spatial: the slow kick is the club, the snare the tank shell, a heavy machine under the shouting"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ask": "pinned listening notes: shorter intro, music box and trumpet out, whistle down, voice more connected, make verse2 (the favourite) fit the song",
+      "changes": [
+        {
+          "section": "fog",
+          "why": "7 bars > 3; music box out; the first line enters at the verse level"
+        },
+        {
+          "section": "song",
+          "why": "verse2's guitar and machine kick thread the whole song: quiet and dark in the verse, walking hollow into the chorus, striking with the shout and answering in the empty bars of every chorus"
+        },
+        {
+          "section": "hollow",
+          "layer": "raw3",
+          "why": "theremin 5 dB down; the band no longer stops a bar before the voice"
+        },
+        {
+          "section": "song",
+          "layer": "raw9",
+          "why": "voice about 2 dB down in the verse and the choruses; verse2 and the drifts unchanged"
+        },
+        {
+          "section": "drift",
+          "why": "and drift2: music box and tremolo strings out, the muted trumpet lines given to the electric piano"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "ask": "set 1 million song to use fireworks-spatial as the default",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "visual",
+          "axis": "world",
+          "why": "kaiju-spatial>fireworks-spatial the user's pick for this song's world"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ask": "song is good: master mix, YouTube details",
+      "changes": [
+        {
+          "section": "verse2",
+          "layer": "drums2",
+          "why": "and chorus3.drums2 level .44>.36: the snare over the voice and piano made most of the clipped peaks"
+        },
+        {
+          "section": "chorus2",
+          "why": "electric piano .45>.4 and saw bass .4>.34 (chorus3 .38>.33): peaks that landed together"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ask": "its default visual should be fireworks spatial",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "visual",
+          "why": "kaiju-spatial>fireworks-spatial"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "url": "",
+    "title": "Nine Inch Nails - 1,000,000 (Undertow Machine Remix) — dark trip-hop at half speed, SP-12 and guitar",
+    "description": "A remix of Nine Inch Nails' \"1,000,000\" as dark trip-hop: 3 minutes 53 in C minor at 68 BPM, half the record's speed, with an SP-12 beat, a sub bass, an overdriven guitar, electric piano, a theremin and a low piano.\nThe vocal is the whole performance at the speed it was recorded, so the shouting runs in double time over a band that will not hurry.\n\nThe only thing taken from the record is its vocals, lead and backing. Every sung passage is played once, in the record's order, unstretched and at its own pitch. Everything under it is new. The verses are written to the voice: he leans on the off-beats, so the bass, the electric piano, the guitar and the hats lean there with him while the kick and the snare hold the slow beat against him. In the choruses he shouts one bar and leaves the next empty, and the guitar answers in the gap. A machine kick, faint under the first verse, takes over in the second.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-one-million-undertow-machine-remix/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Fog — a low piano C, two electric piano chords, and the voice is in\n0:12 Verse — a slow beat, with the bass, the piano and a dark guitar landing on the voice's accents\n0:40 Hollow — no voice: a theremin far back, the guitar walking in\n0:54 Chorus — he shouts one bar, the guitar answers in the next\n1:22 Second verse — the machine: a kick on every eighth, the guitar wide open\n1:54 Second chorus — the voice wide, strings behind it, a saw bass under it\n2:22 Last chorus — the machine, the strings and the theremin together\n2:50 Drift — the chant, over kick, rim and electric piano\n3:19 Drift 2 — the voice calls across the chant, the full beat once more\n3:47 Ash — the low piano, the last chord\n\nThe vocals come from the official multitrack of \"1,000,000\" (The Slip, 2008), released by Nine Inch Nails under CC BY-NC-SA 3.0, and this track is shared under the same license: attribution to Nine Inch Nails, non-commercial, share-alike.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nhttps://www.nin.com/\n\nEvery song here is a text file. This one is songs/one-million-undertow-machine-remix.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, here a fireworks display over a bay at night, launched by the song.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe SP-12 and System 100 drums come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/ The guitar, the electric piano and the strings are General MIDI soundfonts.",
+    "tags": [
+      "nine inch nails",
+      "nin remix",
+      "1000000",
+      "1,000,000",
+      "the slip",
+      "remix",
+      "trip-hop",
+      "dark trip-hop",
+      "industrial",
+      "downtempo",
+      "sp-12",
+      "theremin",
+      "creative commons",
+      "cc by-nc-sa",
+      "C minor",
+      "generative music",
+      "live coding",
+      "strudel",
+      "tidalcycles",
+      "creative coding",
+      "music video"
+    ],
+    "hashtags": [
+      "#nineinchnails",
+      "#triphop",
+      "#livecoding"
+    ]
+  }
+}

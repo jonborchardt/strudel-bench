@@ -1,0 +1,294 @@
+// Discipline (downtempo): a cinematic downtempo score in Eb minor at 61 under the whole vocal of Nine Inch Nails' "Discipline"
+// (The Slip multitracks, CC BY-NC-SA 3.0): every sounding passage of the release's three vocal stems, lead, backing and the
+// wordless third (samples/user/discipline-voice, regions.json), but for one false start before the first line, each played once, whole, unstretched and unpitched, at the instant
+// it is sung on the record. Nothing else from the record is used: a piano, a cello, a double bass and a sub, strings, horns,
+// timpani and a concert bass drum, a frame drum, bowed glass and a bowed psaltery.
+//
+// TIME. The record runs at 122; this runs at 61, so one bar here is two of the record's and the voice is sung in double time over
+// it, at its own speed. The song starts on the record's intro marker (3.934 s, exactly one bar of 61), which puts every marker of
+// the record on a bar line here: the verses at 6 and 20, the choruses at 14 and 28, the backing vocal at 44, the lead back at 51.
+//
+// PITCH. Read from the stems: the lead circles Bb, Ab and Gb and lands on F and Eb; the backing vocal pedals on Gb; the third voice
+// runs the Eb minor pentatonic up to a held Bb. So Eb minor, harmonised slowly: the verse is Ebm, Cb, Abm, Bbm (the minor five the
+// line's own F and Db spell), and the F it lands on over Cb is a sharp eleventh, left hanging in the piano. The chorus opens to Cb,
+// a suspended Db and Gb major, the one moment of light. The only D natural is the cello's, in the bars no one sings.
+
+const BAR = 240 / 61, OFF = 3.934426;
+// [clip, its start on the stem in seconds (the song's time is that minus OFF), gain, begin, end, low-pass]
+// the lead's first clip, a false start of two syllables before the opening line (dsc_lead_01, 24.07), is left out: it read as a stutter
+// the two chorus clips are played in two halves that meet in a breath: the shouted second half is turned down and darkened
+const V = [
+  ['dsc_lead_02', 26.28, .64], ['dsc_lead_03', 57.92, .71, 0, .51813], ['dsc_lead_03', 69.842, .52, .51813, 1, 2800], ['dsc_lead_04', 81.22, .7], ['dsc_lead_05', 88.24, .7],
+  ['dsc_lead_06', 112.83, .77, 0, .53265], ['dsc_lead_06', 124.804, .58, .53265, 1, 2800], ['dsc_lead_07', 206.61, .51], ['dsc_lead_08', 226.59, .5], ['dsc_lead_09', 243.97, .53], ['dsc_lead_10', 251.82, .52],
+  ['dsc_lead_11', 259.71, .47], ['dsc_lead_12', 269.53, .43], ['dsc_lead_13', 277.39, .62], ['dsc_lead_14', 291.18, .51],
+  ['dsc_bv_01', 166.24, 1.2], ['dsc_bv_02', 177.86, .35],
+  ['dsc_woo_01', 131.9, .55], ['dsc_woo_02', 242.06, .6], ['dsc_woo_03', 257.65, .6], ['dsc_woo_04', 273.54, .6], ['dsc_woo_05', 280.85, .6], ['dsc_woo_06', 289.13, .6],
+];
+// the clips of one stem that start inside bars [s0, s0 + bars), each fired once at its own instant and left to ring out
+const clips = (kind, s0, bars, fx = (p) => p) => stack(silence, ...V
+  .filter(([n, t]) => n.startsWith('dsc_' + kind) && t - OFF >= s0 * BAR && t - OFF < (s0 + bars) * BAR)
+  .map(([n, t, g, b, e, cut]) => { const p = s(n).gain(g), q = e ? p.begin(b).end(e) : p; return fx(cut ? q.lpf(cut) : q).slow(bars).late((t - OFF) / BAR - s0); }));
+// the lead nearly dry and down among the instruments, the same in every section; the backing vocal a dark choir at the back; the third voice far off
+const lead = (s0, bars, level = 1.2) => ({ level, space: .12, width: .3, pattern: clips('lead', s0, bars, (p) => p.hpf(120)) });
+const back = (s0, bars, level = .96) => ({ level, space: .75, width: .7, pattern: clips('bv', s0, bars, (p) => p.hpf(200).lpf(2600)) });
+const woo = (s0, bars, level = 1.08) => ({ level, space: .8, width: .6, pattern: clips('woo', s0, bars, (p) => p.lpf(3200)) });
+
+// master: every part's level is 1.2; the two storms give most of that back in their own gains, so they stay the peak without being crushed
+
+// ---- harmony: one chord name per bar, or two joined by + for a bar that changes half way ----
+const B = (xs) => '<' + xs.join(' ') + '>';
+const each = (c, f) => (c.includes('+') ? '[' + c.split('+').map((x) => (x === '~' ? '~' : f(x, true))).join(' ') + ']' : f(c, false));
+const per = (chords, f) => B(chords.map((c) => (c === '~' ? '~' : each(c, f))));
+const VERSE = ['Ebm', 'Cb', 'Abm', 'Bbm'], VERSE2 = ['Ebm', 'Cb', 'Abm', 'Db'], CHORUS = ['Cb', 'Db', 'Gb', 'Cb+Ebm'];
+const TURN = ['Cb', 'Abm', 'Gb', 'Ebm'], STORM = ['Cb', 'Gb+Ebm', 'Abm', 'Gb+Ebm'];
+
+const BACK = [...TURN, ...TURN, 'Cb', 'Abm', 'Gb', 'Ebm+~'];   // its last half bar is left to the voice
+
+// ---- the piano ----
+// its sparse figure: a low fifth on one, three notes climbing late, and the top one left to hang (the F over Cb is the #11)
+const SPARSE = {
+  Ebm: '[eb2,bb2] ~ gb3 bb3 ~ f4 ~ ~', Cb: '[b1,gb2] ~ eb3 bb3 ~ f4 ~ ~', Abm: '[ab1,eb2] ~ b2 gb3 ~ eb4 ~ ~',
+  Bbm: '[bb1,f2] ~ db3 ab3 ~ db4 ~ ~', Db: '[db2,ab2] ~ gb3 ab3 ~ eb4 ~ ~', Gb: '[gb1,db2] ~ bb2 db3 ~ ab3 bb3 ~',
+  Bb: '[bb1,f2] ~ d3 ab3 ~ d4 ~ ~',
+};
+// its rolling figure: up through the chord to the seventh or the ninth and back, in eighths
+const ROLL = {
+  Ebm: 'eb2 bb2 eb3 gb3 bb3 gb3 eb3 bb2', Cb: 'b1 gb2 b2 eb3 bb3 eb3 b2 gb2', Abm: 'ab1 eb2 ab2 b2 gb3 b2 ab2 eb2',
+  Gb: 'gb1 db2 gb2 bb2 ab3 bb2 gb2 db2', Bbm: 'bb1 f2 bb2 db3 ab3 db3 bb2 f2', Db: 'db2 ab2 db3 gb3 ab3 gb3 db3 ab2',
+  Bb: 'bb1 f2 bb2 d3 ab3 d3 bb2 f2',
+};
+const half = (text) => text.split(' ').slice(0, 4).join(' ');
+const keys = (pat, gain, more = {}) => ({ level: 1.2, space: .45, width: .4, position: -.1,
+  humanize: { timingMs: 14, velocity: .12, correlation: 'phrase' }, pattern: note(pat).s('piano').gain(gain), ...more });
+// a note held for n of its own steps and then damped: left to ring out, the rolling figure piles up until playback breaks
+const damp = (part, n) => ({ ...part, pattern: part.pattern.clip(n).release(.8) });
+const sparse = (ch, gain = .7) => damp(keys(per(ch, (c, h) => '[' + (h ? half(SPARSE[c]) : SPARSE[c]) + ']'), gain,
+  { velocity: '1 .7 .75 .85 .7 .95 .7 .7' }), 8);
+const roll = (ch, gain = .6) => damp(keys(per(ch, (c, h) => '[' + (h ? half(ROLL[c]) : ROLL[c]) + ']'), gain,
+  { velocity: '1 .7 .8 .85 .95 .8 .75 .7' }), 3);
+// the theme, alone: two bars that end on the ninth, two that answer, and at the very end two that come home
+const ASK = ['[~ bb4 ~ gb4 f4@2 eb4@2]', '[~ db4 ~ eb4 gb4@2 f4@2]'];
+const ANSWER = ['[~ bb4 ~ gb4 f4@2 eb4@2]', '[~ db4 eb4 ~ bb3@4]'];
+const HOME = ['[~ bb4 ~ gb4 f4@2 db4@2]', '[~ bb3 db4 ~ eb4@4]'];
+const theme = (lines, gain = .75) => keys(B(lines), gain, { space: .6, position: .1 });
+// the same theme in octaves, for the storm: once every four bars, in the two the lead leaves
+const OCT = ['[~ [bb4,bb5] ~ [gb4,gb5] [f4,f5]@2 [eb4,eb5]@2]', '~', '[~ [db5,db6] ~ [eb5,eb6] [gb5,gb6]@2 [f5,f6]@2]', '~'];
+
+// ---- the low strings ----
+const LOW = { Ebm: 'eb2', Cb: 'b1', Abm: 'ab1', Gb: 'gb1', Bbm: 'bb1', Db: 'db2', Bb: 'bb1' };
+const SUB = { Ebm: 'eb2', Cb: 'b1', Abm: 'ab2', Gb: 'gb2', Bbm: 'bb1', Db: 'db2', Bb: 'bb1' };
+const FIVE = { Ebm: 'bb2', Cb: 'gb2', Abm: 'eb2', Gb: 'db2', Bbm: 'f2', Db: 'ab2', Bb: 'f2' };
+const OCTAVE = { Ebm: 'eb3', Cb: 'b2', Abm: 'ab2', Gb: 'gb2', Bbm: 'bb2', Db: 'db3', Bb: 'bb2' };
+const bass = (ch, gain = .5) => ({ level: 1.2, space: .35, width: .3,
+  pattern: note(per(ch, (c) => LOW[c])).s('gm_contrabass').attack(.3).release(1.4).gain(gain) });
+const sub = (ch, gain = .4) => ({ level: 1.2, space: .15,
+  pattern: note(per(ch, (c) => SUB[c])).s('sine').attack(.4).release(1).gain(gain * .6) });
+// low strings held under the end of the first chorus, to let the shouting down into the piano
+const settle = (line, gain = .4) => ({ level: 1.2, space: .5, width: .4, position: -.15,
+  pattern: note(B(line)).s('gm_cello').attack(.9).release(2).lpf(1400).gain(gain) });
+// a saw pad whose filter only opens: under the glass, and through the last bars before the storm
+const PAD = { Ebm: '[eb3,bb3,gb4]', Cb: '[b2,gb3,eb4]', Abm: '[ab2,eb3,b3]', Gb: '[gb2,db3,bb3]' };
+const pad = (ch, cut, gain = .1) => ({ level: 1.2, space: .7, width: .7, position: .25,
+  pattern: note(per(ch, (c) => PAD[c])).s('sawtooth').attack(1.2).release(1.8).lpf(cut).lpq(2).gain(gain) });
+const pizz = (ch, gain = .5) => ({ level: 1.2, space: .4, width: .3, position: .15,
+  pattern: note(per(ch, (c) => '[' + LOW[c] + ' ~ ~ ' + FIVE[c] + ' ~ ~ ' + OCTAVE[c] + ' ~]')).s('gm_pizzicato_strings').gain(gain) });
+// the cello: a held line under the voice, a solo of its own, and a triplet ostinato against the piano's straight eighths
+const bowed = (line, gain = .5, position = -.3) => ({ level: 1.2, space: .5, width: .3, position,
+  humanize: { timingMs: 18, velocity: .1, correlation: 'phrase' },
+  pattern: note(B(line)).s('gm_cello').attack(.2).release(.9).gain(gain) });
+const ostinato = (ch, gain = .5) => ({ level: 1.2, space: .4, width: .4, position: -.3,
+  pattern: note(per(ch, (c, h) => '[' + LOW[c] + ' ' + FIVE[c] + ' ' + OCTAVE[c] + ']*' + (h ? 2 : 4))).s('gm_cello').clip(.8).release(.2)
+    .velocity('1 .6 .75').gain(gain) });
+
+// ---- the upper strings, the horns ----
+const HIGH = { Ebm: '[bb3,eb4,gb4]', Cb: '[b3,eb4,gb4,bb4]', Abm: '[b3,eb4,ab4]', Gb: '[bb3,db4,gb4]', Bbm: '[bb3,db4,f4]',
+  Db: '[ab3,db4,gb4]', Bb: '[bb3,d4,f4]' };
+const TOP = { Ebm: 'bb5', Cb: 'bb5', Abm: 'b5', Gb: 'db6', Bbm: 'f5', Db: 'ab5', Bb: 'f5' };
+const strings = (ch, gain = .4, attack = 1.8, cut = 2600) => ({ level: 1.2, space: .75, width: .75, position: .2,
+  pattern: note(per(ch, (c) => HIGH[c])).s('gm_string_ensemble_1').attack(attack).release(2.4).lpf(cut).gain(gain) });
+const tremolo = (ch, gain = .3) => ({ level: 1.2, space: .75, width: .8, position: .3,
+  pattern: note(per(ch, (c) => HIGH[c])).s('gm_tremolo_strings').attack(1).release(2).lpf(2400).gain(gain) });
+const violins = (ch, gain = .35) => ({ level: 1.2, space: .7, width: .6, position: .35,
+  pattern: note(per(ch, (c) => TOP[c])).s('gm_string_ensemble_2').attack(.9).release(2.2).lpf(4200).gain(gain) });
+const horns = (line, gain = .5) => ({ level: 1.2, space: .65, width: .5, position: -.2,
+  pattern: note(B(line)).s('gm_french_horn').attack(.12).release(.9).gain(gain) });
+
+// ---- percussion: a frame drum that never settles into a beat, timpani on the roots, a concert bass drum for the arrivals ----
+const pulse = (gain = .9, grid = 'framedrum:7 ~ ~ ~ ~ ~ ~ framedrum:4 ~ ~ framedrum:7 ~ ~ ~ ~ ~') => ({ level: 1.2, space: .5, width: .4, position: .2,
+  humanize: { timingMs: 10, velocity: .15, correlation: 'bar' }, pattern: s(grid).gain(gain) });
+const timp = (line, gain = .7) => ({ level: 1.2, space: .5, width: .4, position: -.35, pattern: note(B(line)).s('gm_timpani').gain(gain) });
+const drum = (line, gain = 1) => ({ level: 1.2, space: .55, width: .5, position: .15, pattern: s(B(line)).gain(gain) });
+
+// ---- the air: a minor second of bowed glass, a bowed psaltery far off, a breath of noise ----
+const glass = (line, gain = .5) => ({ level: 1.2, space: .85, width: .7, position: .4, pattern: note(B(line)).s('wineglass_slow').gain(gain * 5) });
+const scrape = (line, gain = .4) => ({ level: 1.2, space: .85, width: .6, position: -.45, pattern: note(B(line)).s('psaltery_bow').gain(gain * 5) });
+const breath = (gain = .08) => ({ level: 1.2, space: .7, width: .8,
+  pattern: s('pink').attack(1.5).release(1.5).hpf(500).lpf(sine.range(700, 2600).slow(7)).gain(gain) });
+
+song({ cps: 61 / 240, key: 'Eb:minor', seed: 61, visual: { world: 'permafrost-spatial', composition: 'single' }, saturate: .1, packs: ['discipline-voice', 'rooms'],
+       room: { ir: 'hall', size: 3.2, damping: 4200 } }, [
+
+  // 0:00 the piano alone with its theme; a minor second of glass behind it
+  section('alone', 2, { role: 'establish', progression: 'i i',
+    raw:  theme(ASK),
+    raw2: glass(['[bb5,b5]', '~'], .35),
+  }),
+
+  // 0:08 the sparse figure, the sub under its third bar; the voice begins in the last one
+  section('room', 4, { role: 'establish', progression: 'i VI iv v',
+    raw:  sparse(VERSE),
+    raw2: { ...sub(VERSE, .3), enter: 2 },
+    raw3: breath(),
+    raw4: lead(2, 4),
+  }),
+
+  // 0:24 the first verse: the double bass and the cello come in with the voice and stay under it, a slow line climbing to Gb
+  section('verse', 8, { role: 'develop', progression: 'i VI iv v i VI iv VII',
+    raw:  sparse([...VERSE, ...VERSE2]),
+    raw2: sub([...VERSE, ...VERSE2], .3),
+    raw3: bass([...VERSE, ...VERSE2], .4),
+    raw5: bowed(['bb2', '[b2@3 db3]', 'eb3', '[db3@2 f3@2]', 'gb3', 'f3', 'eb3', '[db3@3 eb3]'], .45),
+    raw6: ((p) => ({ ...p, pattern: p.pattern.velocity('<1 1 .5 1 1 1 1 1>') }))(scrape(['~', '~', 'f5', '~', '~', '~', '~', 'ab5'], .3)),   // the f5 at half: it stuck out
+    raw7: breath(),
+    raw4: lead(6, 8),
+  }),
+
+  // 0:55 the first chorus: the strings for the first time, swelling into Cb, a suspended Db, Gb major; the piano rolls
+  section('chorus', 4, { role: 'develop', progression: 'VI VII III [VI i]',
+    raw:  roll(CHORUS, .55),
+    raw2: sub(CHORUS, .35),
+    raw3: bass(CHORUS, .5),
+    raw5: strings(CHORUS, .4),
+    raw6: bowed(['b2', 'db3', 'gb3', '[eb3@2 bb2@2]'], .45),
+    raw7: { ...settle(['~', '~', '[gb2,db3]', '[[gb2,eb3]@2 [eb2,bb2]@2]']), enter: 2 },
+    raw4: lead(14, 4),
+  }),
+
+  // 1:11 the low strings hold on and fade under the piano, which answers its own theme; the next line starts under its last notes
+  section('still', 2, { role: 'release', progression: 'i i',
+    raw:  theme(ANSWER),
+    raw2: glass(['~', '[f5,gb5]'], .3),
+    raw3: { ...settle(['[eb2,bb2,gb3]', '~'], .32), exit: 1 },
+    raw4: lead(18, 2),
+  }),
+
+  // 1:19 the second verse: a frame drum that will not settle, the cello with a line of its own, tremolo from the fifth bar
+  section('verse2', 8, { role: 'develop', progression: 'i VI iv v i VI iv VII',
+    raw:  sparse([...VERSE, ...VERSE2]),
+    raw2: sub([...VERSE, ...VERSE2], .35),
+    raw3: bass([...VERSE, ...VERSE2], .45),
+    raw5: bowed(['[eb3@3 gb3]', '[f3@2 eb3@2]', '[b2@3 eb3]', '[db3@2 f3@2]', '[gb3@3 bb3]', '[bb3@2 f3@2]', '[ab3@2 gb3 eb3]', '[db3@2 ab3@2]'], .45),
+    raw6: pulse(.8),
+    raw7: { ...tremolo([...VERSE, ...VERSE2], .16), enter: 4 },
+    raw8: scrape(['~', 'bb5', '~', '~', '~', '~', 'gb5', '~'], .3),
+    raw4: lead(20, 8),
+  }),
+
+  // 1:50 the second chorus: violins over the strings, the bass drum on its downbeat, the timpani rolling out of it
+  section('chorus2', 4, { role: 'develop', progression: 'VI VII III [VI i]',
+    raw:  roll(CHORUS, .6),
+    raw2: sub(CHORUS, .4),
+    raw3: bass(CHORUS, .55),
+    raw5: strings(CHORUS, .5, 1.2),
+    raw6: violins(CHORUS, .3),
+    raw7: bowed(['b2', 'db3', 'gb3', '[eb3@2 bb2@2]'], .5),
+    raw8: drum(['bassdrum1:7', '~', 'bassdrum1:4', '~'], .8),
+    raw9: timp(['~', '~', '~', '[~ ~ ~ ~ eb2*8]'], .4),
+    raw4: lead(28, 4),
+  }),
+
+  // 2:06 glass: no bass at all; the third voice far off, the piano in single high notes under each held Bb
+  section('glass', 4, { role: 'release', progression: 'i VI III iv',
+    raw:  keys(B(['[~ ~ ~ ~ ~ bb4 ~ f5]', '[~ eb5 ~ ~ ~ bb4 ~ ~]', '[~ ~ db5 ~ ~ ~ ab4 ~]', '[~ eb5 ~ ~ b4 ~ ~ ~]']), .55, { space: .7, position: .15 }),
+    raw2: glass(['[bb5,b5]', '~', '[f5,gb5]', '~'], .45),
+    raw3: breath(.1),
+    raw5: pad(['Ebm', 'Cb', 'Gb', 'Abm'], saw.range(300, 1300).slow(4), .05),
+    raw4: woo(32, 4, .78),
+  }),
+
+  // 2:21 the cello alone over the rolling piano, in the bars no one sings; its last bar climbs a Bb major to the leading tone
+  section('cello', 4, { role: 'develop', progression: 'i VI iv V',
+    raw:  roll(['Ebm', 'Cb', 'Abm', 'Bb'], .45),
+    raw2: pizz(['Ebm', 'Cb', 'Abm', 'Bb'], .45),
+    raw3: bowed(['[eb3@2 gb3 bb3@3 ab3 gb3]', '[f3@3 eb3 gb3@2 eb3@2]', '[eb3@2 b3 ab3@3 gb3 f3]', '[d3@2 f3@2 bb3@2 d4@2]'], .7, -.15),
+    raw5: sub(['Ebm', 'Cb', 'Abm', 'Bb'], .3),
+    raw6: drum(['~', '~', 'sus_cymbal:7', '~'], .6),
+  }),
+
+  // 2:37 the leading tone is not answered: low octaves, the frame drum, tremolo at the edge of hearing; the backing vocal, faint
+  section('hollow', 4, { role: 'release', progression: 'i i VI VI',
+    raw:  keys(B(['[[eb1,eb2] ~ ~ ~ ~ ~ ~ ~]', '[~ ~ ~ ~ ~ ~ bb4 ~]', '[[b0,b1] ~ ~ ~ ~ ~ ~ ~]', '[~ ~ ~ ~ ~ f5 ~ ~]']), .6),
+    raw2: tremolo(['Ebm', 'Ebm', 'Cb', 'Cb'], .14),
+    raw3: pulse(.7),
+    raw5: sub(['Ebm', 'Ebm', 'Cb', 'Cb'], .35),
+    raw6: breath(.1),
+    raw4: back(40, 4),
+  }),
+
+  // 2:53 the backing vocal's pedal Gb, every chord holding it; the cello starts its triplets against the piano
+  section('gather', 4, { role: 'develop', progression: 'i VI iv III',
+    raw:  sparse(['Ebm', 'Cb', 'Abm', 'Gb']),
+    raw2: sub(['Ebm', 'Cb', 'Abm', 'Gb'], .4),
+    raw3: bass(['Ebm', 'Cb', 'Abm', 'Gb'], .45),
+    raw5: { ...ostinato(['Ebm', 'Cb', 'Abm', 'Gb'], .3), enter: 2 },
+    raw6: tremolo(['Ebm', 'Cb', 'Abm', 'Gb'], .2),
+    raw7: pulse(.8),
+    raw4: back(44, 4),
+  }),
+
+  // 3:08 twelve bars that only grow: the strings louder every bar, the piano rolling, the timpani from the ninth, with a filter
+  // opening; the lead returns, and has the last half bar to itself
+  section('back', 12, { role: 'develop', progression: 'VI iv III i VI iv III i VI iv III i',
+    raw:  roll(BACK, .5),
+    raw2: sub(BACK, .4),
+    raw3: bass(BACK, .5),
+    raw5: ostinato(BACK, .65),
+    raw6: { ...strings(BACK, .3, 1.5), pattern: strings(BACK, .3, 1.5).pattern.gain(saw.range(.15, .5).slow(12)) },
+    raw7: ((p) => ({ ...p, pattern: p.pattern.mask('<1@11 [1 0]>') }))(pulse(.85, 'framedrum:7 ~ ~ ~ ~ ~ framedrum:4 ~ ~ ~ framedrum:7 ~ ~ framedrum:4 ~ ~')),
+    raw8: { ...timp(['b1', '~', 'gb1', '[~ ~ ~ eb2]', 'b1', '~', 'gb1', '[~ ~ ~ eb2]', 'b1', 'ab1', 'gb1', '[eb2*4 eb2*8 ~ ~]'], .5), enter: 8 },
+    raw10: { ...pad(BACK, saw.range(200, 2600).slow(4), .12), enter: 8 },
+    raw9: drum(['~', '~', '~', '~', '~', '~', '~', '~', '~', '~', 'sus_cymbal:7', '~'], .7),
+    raw4: lead(48, 12),
+  }),
+
+  // 3:55 the storm: full strings and violins, the triplets driven, timpani and the bass drum; the piano's theme in octaves in the
+  // two bars of every four that the lead leaves empty
+  section('storm', 8, { role: 'develop', progression: 'VI [III i] iv [III i] VI [III i] iv [III i]',
+    raw:  roll([...STORM, ...STORM], .53),
+    raw2: sub([...STORM, ...STORM], .40),
+    raw3: bass([...STORM, ...STORM], .53),
+    raw5: ostinato([...STORM, ...STORM], .88),
+    raw6: strings([...STORM, ...STORM], .48, .7, 3200),
+    raw7: violins([...STORM, ...STORM], .53),
+    raw8: timp(['[b1 ~ ~ b1]', '[gb1 ~ eb2 ~]', '[ab1 ~ ~ ab1]', '[gb1 ~ eb2 eb2*2]', '[b1 ~ ~ b1]', '[gb1 ~ eb2 ~]', '[ab1 ~ ~ ab1]', '[gb1 ~ eb2*2 eb2*4]'], .66),
+    raw9: drum(['bassdrum1:7', '~', 'bassdrum1:6', '~', 'bassdrum1:7', '~', 'bassdrum1:6', '~'], .52),
+    raw10: damp(keys(B([...OCT, ...OCT]), .58, { space: .55, position: .1 }), 3),
+    raw4: lead(60, 8, 1.06),
+    raw11: woo(60, 8, .85),
+  }),
+
+  // 4:27 it does not let up: the horns take the theme under the violins, the tremolo joins, the drum on every bar
+  section('storm2', 8, { role: 'climax', progression: 'VI [III i] iv [III i] VI [III i] iv [III i]',
+    raw:  roll([...STORM, ...STORM], .53),
+    raw2: sub([...STORM, ...STORM], .40),
+    raw3: bass([...STORM, ...STORM], .53),
+    raw5: ostinato([...STORM, ...STORM], .88),
+    raw6: strings([...STORM, ...STORM], .44, .7, 3200),
+    raw7: violins([...STORM, ...STORM], .53),
+    raw8: timp(['[b1 ~ ~ b1]', '[gb1 ~ eb2 ~]', '[ab1 ~ ~ ab1]', '[gb1 ~ eb2 eb2*2]', '[b1 ~ ~ b1]', '[gb1 ~ eb2 ~]', '[ab1 ~ ab1*2 ab1*4]', '[gb1*4 eb2*8]'], .66),
+    raw9: drum(['bassdrum1:7', 'bassdrum1:4', 'bassdrum1:6', 'bassdrum1:4', 'bassdrum1:7', 'bassdrum1:4', 'bassdrum1:6', 'bassdrum1:7'], .63),
+    raw10: horns(['[bb3@3 gb3 f3@2 eb3@2]', '[db3@2 eb3@2 gb3@4]', '[ab3@3 gb3 eb3@4]', '[db3@2 gb3@2 bb3@4]', '[bb3@3 gb3 f3@2 eb3@2]', '[db3@2 eb3@2 gb3@4]', '[b3@3 ab3 gb3@4]', '[gb3@4 eb3@4]'], .79),
+    raw12: tremolo([...STORM, ...STORM], .22),
+    raw4: lead(68, 8, 1.06),
+    raw11: woo(68, 8, .85),
+  }),
+
+  // 4:59 ash: one bass drum stroke, the strings letting go, and the piano brings the theme home; the cello has the last note
+  section('ash', 4, { role: 'release', progression: 'i VI i i',
+    raw:  theme([...HOME, '[[eb2,bb2,eb3] ~ ~ ~ ~ ~ ~ ~]', '~'], .7),
+    raw2: strings(['Ebm', 'Cb', '~', '~'], .3, 1.5),
+    raw3: bowed(['~', '~', '[~ ~ bb2@2 eb3@4]', '~'], .5, 0),
+    raw5: drum(['bassdrum1:7', '~', '~', '~'], .7),
+    raw6: glass(['~', '~', '~', '[bb5,b5]'], .3),
+  }),
+])

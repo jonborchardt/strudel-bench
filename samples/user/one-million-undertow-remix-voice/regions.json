@@ -1,0 +1,347 @@
+{
+ "source": "1,000,000 Multi-Tracks/Audio Files/1,000,000 LV.flac and 1,000,000 BV.flac (archive.org NineInchNails-TheSlipMulti-trackStems)",
+ "sampleRate": 44100,
+ "gate": "onset -55 dBFS, edges to -70 dBFS (up to 500 ms before, 1.5 s after), passages closer than 300 ms are one clip",
+ "tempo": "136 bpm, bar 0 at 0 s (1,000,000 Markers and Tempo.mid)",
+ "regions": [
+  {
+   "name": "omu_lv_01",
+   "start": 23.82,
+   "seconds": 7.48,
+   "rmsDb": -23.0,
+   "peakDb": -8.9,
+   "firstDb": -63.4,
+   "lastDb": -57.6,
+   "stem": "LV",
+   "fade": "5 ms where it ends: cut inside a continuous passage at a dip under -50 dBFS"
+  },
+  {
+   "name": "omu_lv_02",
+   "start": 31.3,
+   "seconds": 5.54,
+   "rmsDb": -24.4,
+   "peakDb": -9.6,
+   "firstDb": -63.1,
+   "lastDb": -54.3,
+   "stem": "LV",
+   "fade": "5 ms where it starts and ends: cut inside a continuous passage at a dip under -50 dBFS"
+  },
+  {
+   "name": "omu_lv_03",
+   "start": 36.84,
+   "seconds": 7.26,
+   "rmsDb": -22.9,
+   "peakDb": -10.2,
+   "firstDb": -54.4,
+   "lastDb": -52.3,
+   "stem": "LV",
+   "fade": "5 ms where it starts and ends: cut inside a continuous passage at a dip under -50 dBFS"
+  },
+  {
+   "name": "omu_lv_04",
+   "start": 44.1,
+   "seconds": 9.76,
+   "rmsDb": -23.5,
+   "peakDb": -8.8,
+   "firstDb": -59.4,
+   "lastDb": -69.7,
+   "stem": "LV",
+   "fade": "5 ms where it starts: cut inside a continuous passage at a dip under -50 dBFS"
+  },
+  {
+   "name": "omu_lv_05",
+   "start": 67.25,
+   "seconds": 3.35,
+   "rmsDb": -22.1,
+   "peakDb": -10.6,
+   "firstDb": -27.9,
+   "lastDb": -69.4,
+   "stem": "LV"
+  },
+  {
+   "name": "omu_lv_06",
+   "start": 74.04,
+   "seconds": 3.66,
+   "rmsDb": -21.1,
+   "peakDb": -10.6,
+   "firstDb": -66.8,
+   "lastDb": -66.8,
+   "stem": "LV"
+  },
+  {
+   "name": "omu_lv_07",
+   "start": 81.38,
+   "seconds": 3.62,
+   "rmsDb": -20.6,
+   "peakDb": -9.8,
+   "firstDb": -31.8,
+   "lastDb": -67.4,
+   "stem": "LV"
+  },
+  {
+   "name": "omu_lv_08",
+   "start": 88.24,
+   "seconds": 8.32,
+   "rmsDb": -23.8,
+   "peakDb": -10.0,
+   "firstDb": -69.2,
+   "lastDb": -66.2,
+   "stem": "LV"
+  },
+  {
+   "name": "omu_lv_09",
+   "start": 97.38,
+   "seconds": 15.11,
+   "rmsDb": -20.6,
+   "peakDb": -7.0,
+   "firstDb": -68.9,
+   "lastDb": -48.9,
+   "stem": "LV",
+   "fade": "5 ms where it ends: cut inside a continuous passage at a dip under -50 dBFS"
+  },
+  {
+   "name": "omu_lv_10",
+   "start": 112.49,
+   "seconds": 18.09,
+   "rmsDb": -20.5,
+   "peakDb": -7.0,
+   "firstDb": -52.8,
+   "lastDb": -65.7,
+   "stem": "LV",
+   "fade": "5 ms where it starts: cut inside a continuous passage at a dip under -50 dBFS"
+  },
+  {
+   "name": "omu_lv_11",
+   "start": 134.01,
+   "seconds": 4.01,
+   "rmsDb": -20.5,
+   "peakDb": -10.4,
+   "firstDb": -52.8,
+   "lastDb": -66.2,
+   "stem": "LV"
+  },
+  {
+   "name": "omu_lv_12",
+   "start": 141.19,
+   "seconds": 4.04,
+   "rmsDb": -20.4,
+   "peakDb": -10.1,
+   "firstDb": -46.2,
+   "lastDb": -64.2,
+   "stem": "LV"
+  },
+  {
+   "name": "omu_lv_13",
+   "start": 148.42,
+   "seconds": 11.08,
+   "rmsDb": -21.8,
+   "peakDb": -10.0,
+   "firstDb": -35.4,
+   "lastDb": -69.5,
+   "stem": "LV"
+  },
+  {
+   "name": "omu_lv_14",
+   "start": 162.2,
+   "seconds": 4.06,
+   "rmsDb": -20.5,
+   "peakDb": -10.6,
+   "firstDb": -56.7,
+   "lastDb": -66.2,
+   "stem": "LV"
+  },
+  {
+   "name": "omu_lv_15",
+   "start": 169.31,
+   "seconds": 4.4,
+   "rmsDb": -19.9,
+   "peakDb": -10.9,
+   "firstDb": -55.6,
+   "lastDb": -66.1,
+   "stem": "LV"
+  },
+  {
+   "name": "omu_lv_16",
+   "start": 176.03,
+   "seconds": 4.27,
+   "rmsDb": -29.3,
+   "peakDb": -16.3,
+   "firstDb": -68.9,
+   "lastDb": -69.1,
+   "stem": "LV"
+  },
+  {
+   "name": "omu_lv_17",
+   "start": 216.26,
+   "seconds": 3.52,
+   "rmsDb": -26.7,
+   "peakDb": -14.0,
+   "firstDb": -62.2,
+   "lastDb": -69.0,
+   "stem": "LV",
+   "channels": "right channel, written mono (the stem is panned hard right here)"
+  },
+  {
+   "name": "omu_lv_18",
+   "start": 223.32,
+   "seconds": 3.51,
+   "rmsDb": -26.7,
+   "peakDb": -14.0,
+   "firstDb": -60.0,
+   "lastDb": -64.5,
+   "stem": "LV",
+   "channels": "right channel, written mono (the stem is panned hard right here)"
+  },
+  {
+   "name": "omu_lv_19",
+   "start": 230.37,
+   "seconds": 3.52,
+   "rmsDb": -26.7,
+   "peakDb": -13.9,
+   "firstDb": -63.9,
+   "lastDb": -64.5,
+   "stem": "LV",
+   "channels": "right channel, written mono (the stem is panned hard right here)"
+  },
+  {
+   "name": "omu_bv_01",
+   "start": 67.25,
+   "seconds": 3.51,
+   "rmsDb": -23.2,
+   "peakDb": -11.1,
+   "firstDb": -64.1,
+   "lastDb": -69.7,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_02",
+   "start": 74.05,
+   "seconds": 3.65,
+   "rmsDb": -23.2,
+   "peakDb": -11.6,
+   "firstDb": -68.4,
+   "lastDb": -69.5,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_03",
+   "start": 81.38,
+   "seconds": 3.69,
+   "rmsDb": -22.3,
+   "peakDb": -9.8,
+   "firstDb": -65.3,
+   "lastDb": -65.0,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_04",
+   "start": 88.26,
+   "seconds": 8.62,
+   "rmsDb": -25.0,
+   "peakDb": -10.7,
+   "firstDb": -59.8,
+   "lastDb": -66.4,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_05",
+   "start": 127.25,
+   "seconds": 3.65,
+   "rmsDb": -19.3,
+   "peakDb": -5.6,
+   "firstDb": -59.3,
+   "lastDb": -69.6,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_06",
+   "start": 134.04,
+   "seconds": 4.19,
+   "rmsDb": -20.0,
+   "peakDb": -5.6,
+   "firstDb": -64.5,
+   "lastDb": -60.1,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_07",
+   "start": 139.9,
+   "seconds": 0.89,
+   "rmsDb": -24.0,
+   "peakDb": -8.8,
+   "firstDb": -69.9,
+   "lastDb": -68.2,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_08",
+   "start": 140.9,
+   "seconds": 19.53,
+   "rmsDb": -20.5,
+   "peakDb": -4.8,
+   "firstDb": -62.1,
+   "lastDb": -68.5,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_09",
+   "start": 162.28,
+   "seconds": 4.08,
+   "rmsDb": -21.5,
+   "peakDb": -6.7,
+   "firstDb": -65.0,
+   "lastDb": -69.5,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_10",
+   "start": 169.25,
+   "seconds": 9.28,
+   "rmsDb": -20.2,
+   "peakDb": -6.2,
+   "firstDb": -69.8,
+   "lastDb": -69.9,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_11",
+   "start": 183.27,
+   "seconds": 7.27,
+   "rmsDb": -33.4,
+   "peakDb": -11.7,
+   "firstDb": -69.9,
+   "lastDb": -57.9,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_12",
+   "start": 190.54,
+   "seconds": 20.72,
+   "rmsDb": -29.3,
+   "peakDb": -9.5,
+   "firstDb": -58.1,
+   "lastDb": -65.0,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_13",
+   "start": 211.26,
+   "seconds": 14.21,
+   "rmsDb": -26.7,
+   "peakDb": -7.2,
+   "firstDb": -63.7,
+   "lastDb": -69.5,
+   "stem": "BV"
+  },
+  {
+   "name": "omu_bv_14",
+   "start": 225.69,
+   "seconds": 13.78,
+   "rmsDb": -26.1,
+   "peakDb": -7.2,
+   "firstDb": -68.1,
+   "lastDb": -68.6,
+   "stem": "BV"
+  }
+ ]
+}
