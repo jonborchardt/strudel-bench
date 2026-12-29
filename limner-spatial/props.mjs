@@ -7,11 +7,11 @@ import { poseOf, REST } from './pose.mjs';
 import { BONES, side } from './rig.mjs';
 const { cos, sin, abs, max, min, PI } = Math;
 export const PROPS = ['none', 'flower', 'orb', 'staff', 'cane', 'crutch', 'book', 'bag'];
-const front = (b) => max(b.belly, b.chestDepth + b.bust * 0.8), bookOf = (p, rig) => { const s = p.prop.hand === 'left' ? -1 : 1, h = (p.prop.length ?? min(25, 0.5 * rig.T)) / 2; return { s, h, w: h * 0.74, x: -s * p.build.chest * 0.06, y: rig.shoulderY - 0.42 * rig.T, z: front(p.build) + 7.5 }; };
+const front = (b) => max(b.belly, b.chestDepth + b.bust * 0.8), bookOf = (p, rig) => { const s = rig.holds, h = (p.prop.length ?? min(25, 0.5 * rig.T)) / 2; return { s, h, w: h * 0.74, x: -s * p.build.chest * 0.06, y: rig.shoulderY - 0.42 * rig.T, z: front(p.build) + 7.5 }; };
 /** Hands for what is held: some of a pose's numbers. */
 export function holding(p, rig) {
   const b = p.build, { style, length } = p.prop, z = front(b), y = rig.shoulderY, R = rig.UA + rig.FA, k = b.hands, to = (s, r) => ({ reach: s < 0 ? [r, null] : [null, r] }), g = rig.grip;
-  if (style === 'none') return {}; if (style === 'orb') return { reach: [-1, 1].map((s) => ({ on: 'chest', at: [s * 5, y - 27, z + 19] })) };
+  if (!rig.holds) return {}; if (style === 'orb') return { reach: [-1, 1].map((s) => ({ on: 'chest', at: [s * 5, y - 27, z + 19] })) };
   if (style === 'flower') return { reach: [null, { on: 'chest', at: [b.shoulders * 0.55, y - 12, z + 21] }] };
   if (style === 'book') { const q = bookOf(p, rig); return to(q.s, { on: 'chest', at: [q.x + q.s * (q.w * 0.45 + 9 * k), q.y - q.h * 0.55, q.z + 3 + 1.6 * k], elbow: [1, -0.6, -0.1] }); }
   const s = g.s, out = max(b.shoulders + 0.16 * R, b.hips + 9);
@@ -21,7 +21,7 @@ export function holding(p, rig) {
   return to(s, { on: 'feet', at: [s * (max(b.shoulders + 5, b.hips + 8) + 3.7 * k), min(y - 0.3 * R, max(y - 0.95 * R, 24 + 10.8 * k)), 2] });
 }
 /** A pose with whatever is held still in the hand that holds it: a stance that wants that hand for something else gives way. */
-export function keepHold(q, p, rig) { if (/^(none|flower)$/.test(p.prop.style)) return q; const { reach } = holding(p, rig); return { ...q, reach: [0, 1].map((i) => reach[i] ?? q.reach?.[i] ?? null) }; }
+export function keepHold(q, p, rig) { if (!rig.holds || p.prop.style === 'flower') return q; const { reach } = holding(p, rig); return { ...q, reach: [0, 1].map((i) => reach[i] ?? q.reach?.[i] ?? null) }; }
 
 /** The things on the `prop` bone, x and z from the middle of the fist; y is the height over the floor, or for a bag from the fist. */
 function inFist(p, rig) {
@@ -39,7 +39,7 @@ function inFist(p, rig) {
 }
 const pair = (f) => [f(-1), f(1)];
 export function propParts(p, rig) {
-  const b = p.build, style = p.prop.style; if (rig.grip) return inFist(p, rig);
+  const b = p.build, style = p.prop.style; if (!rig.holds) return []; if (rig.grip) return inFist(p, rig);
   if (style === 'book') { const { x, y, z, w, h } = bookOf(p, rig), t = 2.4, cover = (X, Y, Z) => { const X1 = X - x, Y1 = Y - y, Z1 = Z - z; return smax(box(0, 0, 0, w, h, t, 0.6)(X1, Y1, Z1), -box(1.4, 0, 0, w + 0.2, h + 2, t - 0.55, 0.2)(X1, Y1, Z1), 0.2); }; return [{ name: 'book', f: cover, bounds: [x - w - 2, y - h - 2, z - t - 2, x + w + 2, y + h + 2, z + t + 2], cell: 0.3, color: hex(p.prop.color), mat: 7, bone: 'chest' }, { name: 'pages', f: box(x + 0.5, y, z, w - 0.9, h - 0.6, t - 0.4, 0.2), bounds: [x - w, y - h, z - t - 1, x + w + 1, y + h, z + t + 1], cell: 0.4, color: [0.93, 0.89, 0.78], mat: 6, bone: 'chest' }]; }
   if (style === 'orb') { const y = rig.shoulderY - 19, z = max(b.belly, b.chestDepth) + 19, r = 8; return [{ name: 'orb', f: ell(0, y, z, r, r, r), bounds: [-r - 1, y - r - 1, z - r - 1, r + 1, y + r + 1, z + r + 1], cell: 0.5, color: hex(p.prop.color), mat: 6, bone: 'chest' }]; }
   const W = rig.wrist(1), k = b.hands, x = W[0] + (0.643 * 9.8 - 0.766 * 3.4) * k, y = W[1] + (-0.766 * 9.8 - 0.643 * 3.4) * k, T = 24, petals = Array.from({ length: 6 }, (_, i) => { const a = (i * PI) / 3; return ell(x + 3.3 * cos(a) * 0.766 + 0.96, y + 3.3 * cos(a) * 0.643 - 1.15, T + 3.3 * sin(a), 2.1, 2.1, 2.1); }); // it faces the way the forearm points

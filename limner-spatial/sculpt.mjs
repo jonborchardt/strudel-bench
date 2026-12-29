@@ -10,7 +10,7 @@ export const STRIDE = 16;
 const { abs, min, max, ceil } = Math, ID = Object.fromEntries(BONES.map((n, i) => [n, i]));
 
 /** `which`: all of them, or only the 'head', the 'hat' (with the hair under it) the 'body' or the 'prop'. */
-export function partsOf(person, which = null) { const rig = rigOf(person); return { rig, parts: which === 'prop' ? propParts(person, rig) : [...(which === 'body' ? [] : headParts(person, rig, which)), ...(which && which !== 'body' ? [] : bodyParts(person, rig)), ...(which || !person.prop || person.prop.style === 'none' ? [] : propParts(person, rig))] }; }
+export function partsOf(person, which = null) { const rig = rigOf(person); return { rig, parts: which === 'prop' ? propParts(person, rig) : [...(which === 'body' ? [] : headParts(person, rig, which)), ...(which && which !== 'body' ? [] : bodyParts(person, rig)), ...(which || !person.prop || !rig.holds ? [] : propParts(person, rig))] }; }
 /** `coarse` > 1 makes a quick, rougher mesh. `slice` = [k, n] cuts only the k-th of n layers (the layers meet exactly), so a big part can be shared among workers. */
 export function meshPart(part, parts, coarse = 1, slice = null) {
   const f = part.f, b = [...part.bounds], h = part.cell * coarse, [X, Y0, Z] = [0, 1, 2].map((i) => ceil((b[i + 3] - b[i]) / h) + 1); let Y = Y0, from = 1, to = Y0 - 1;

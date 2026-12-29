@@ -10,9 +10,10 @@ export const DEFAULTS = {
   brows: { thick: 1, lift: 0, arch: 0, color: null, length: 1, tilt: 0, gap: 0 },
   nose: { length: 1, width: 1, tip: 1, out: 1, hook: 0, bend: 0.7, point: 0, angle: 0, bridge: 1, nostril: 1, root: 0 },
   ears: { size: 1, point: 0, out: 1, hoops: 0 },
-  mouth: { width: 1, full: 1, tusks: 0 },
+  mouth: { width: 1, full: 1, tusks: 0, gaps: 0, teeth: '#e6dcc6' },
   hands: { bony: 0 },
   uneven: { eye: 0, lid: 0, cheek: 0, ear: 0, mouth: 0, jaw: 0, shoulder: 0, arm: 0, spine: 0 }, // left against right: above 0 it is the side at +x that is higher, longer or wider open
+  limbs: { legL: 'whole', legR: 'whole', armL: 'whole', armR: 'whole', color: '#6b4a2e' }, // a leg may be a peg from below the knee, an arm a hook from the wrist, and either 'none'
   hair: { style: 'swept', color: '#7c3b22', volume: 1, length: undefined, part: 5, fringe: 0, wave: 0, line: 0, recede: 0, sides: 1, lock: 0, curl: 0, curlSize: 1, stray: 0, gray: 0, ribbon: false, ribbonColor: '#7d1d22' }, // hair.mjs HAIRS; from `line` on they go on any of them
   beard: { style: 'full', length: 1, color: null, moustache: true, stubble: 0, cheeks: 1, wide: 1, point: 0, curl: 0, thick: 1, span: 1 }, // full | curtain | goatee | sideburns | moustache | none; the last three are the moustache's
   hat: { style: 'none', color: '#3b3f7a', trim: '#2a2a2d', crown: undefined, brim: undefined }, // hair.mjs HATS

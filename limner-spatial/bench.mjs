@@ -2,7 +2,7 @@
 // a rough head is ready in about a tenth of a second and a slider can be dragged over it.
 import { personOf } from './person.mjs';
 import { partsOf } from './sculpt.mjs';
-import { heelOf, gripOf } from './rig.mjs';
+import { heelOf, gripOf, handOf } from './rig.mjs';
 const LAYER = 9000; // about how many grid points of surface one worker takes at a time
 
 /** `cut(person, which, coarse)` -> { rig, person, meshes } as `load` takes it, or null if `signal` was aborted first. `which`: null for everything, or 'head' | 'hat' | 'body' | 'prop'. Lower `rank` goes first; `slow` work never takes the last two workers, so a quick cut always finds one. */
@@ -34,7 +34,7 @@ export function createBench({ size = Math.max(2, Math.min(8, (globalThis.navigat
 
 /** A person as the shares that are cut apart, [{ which, settings, key, shape }]: a head, a body and what is held, each with only the settings it is made from. Two people with the same `key` can wear the same meshes; the same `shape` means only colours differ, and `repaint` will do. */
 export function sharesOf(settings) {
-  const { stance: _, age: _a, hands, outfit, prop, worn: { eyepatch, patchColor, ...worn }, uneven: { shoulder, arm, spine, lid: _l, ...lop }, eyes: { iris: _i, pupil: _p, ...eyes }, ...p } = personOf(settings), heel = heelOf(outfit), s = gripOf({ prop }), fist = { prop: s ? { style: 'staff', hand: prop.hand } : { style: 'none' } }; // a heel lifts the head and what is held; a hand that holds is closed
-  return [['head', { ...p, uneven: lop, eyes, worn: { eyepatch, patchColor }, outfit: { trim: outfit.trim, heel } }], ['body', { hands, uneven: { shoulder, arm, spine }, skin: p.skin, blush: p.blush, build: p.build, head: { jawLength: p.head.jawLength }, worn, ...fist, outfit }], ...(prop.style === 'none' ? [] : [['prop', { build: p.build, uneven: { shoulder, arm }, prop, outfit: { heel } }]])]
+  const { stance: _, age: _a, hands, outfit, prop, worn: { eyepatch, patchColor, ...worn }, uneven: { shoulder, arm, spine, lid: _l, ...lop }, eyes: { iris: _i, pupil: _p, ...eyes }, limbs, ...p } = personOf(settings), heel = heelOf(outfit), s = gripOf({ prop, limbs }), fist = { prop: s ? { style: 'staff', hand: s < 0 ? 'left' : 'right' } : { style: 'none' } }; // a heel lifts the head and what is held; a hand that holds is closed
+  return [['head', { ...p, uneven: lop, eyes, worn: { eyepatch, patchColor }, outfit: { trim: outfit.trim, heel } }], ['body', { hands, uneven: { shoulder, arm, spine }, skin: p.skin, blush: p.blush, build: p.build, head: { jawLength: p.head.jawLength }, worn, limbs, ...fist, outfit }], ...(!handOf({ prop, limbs }) ? [] : [['prop', { build: p.build, uneven: { shoulder, arm }, limbs, prop, outfit: { heel } }]])]
     .map(([which, s]) => ({ which, settings: s, key: which + JSON.stringify(s), shape: which + JSON.stringify(s, (k, v) => (['lid', 'color', 'ribbonColor', 'gray', 'stubble', 'tie', 'roll', 'chain', 'metal', 'pattern', 'patternSize'].includes(k) || (typeof v === 'string' && v[0] === '#') ? 0 : v)) }));
 }

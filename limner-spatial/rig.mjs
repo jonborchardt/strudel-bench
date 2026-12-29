@@ -6,13 +6,16 @@ export const ARM = (s) => [s * 0.643, -0.766, 0];
 const { min, max } = Math;
 /** What a heel comes to: nothing without a shoe. */
 export const heelOf = (o) => (o.shoe === 'bare' ? 0 : o.heel);
-/** The hand that is closed round something: -1, 1, or 0 for neither. */
-export const gripOf = (p) => (/^(staff|cane|crutch|bag)$/.test(p.prop.style) ? (p.prop.hand === 'left' ? -1 : 1) : 0);
+/** The hand that holds, -1 or 1: the one asked for, or the other if that one is not there; 0 for nothing held, or nothing to hold it with. */
+export const handOf = (p) => { const { style } = p.prop, has = (s) => p.limbs['arm' + side(s)] === 'whole', s = style === 'flower' || p.prop.hand !== 'left' ? 1 : -1; return style === 'none' ? 0 : style === 'orb' ? (has(1) && has(-1) ? s : 0) : has(s) ? s : style !== 'flower' && has(-s) ? -s : 0; };
+/** The same if it has to close round the thing: a fist. */
+export const gripOf = (p) => (/^(staff|cane|crutch|bag)$/.test(p.prop.style) ? handOf(p) : 0);
 export function rigOf(p) {
   const b = p.build, u = p.uneven, lift = 0.84 * heelOf(p.outfit), hipY = 84 * b.legs + 9 * (b.feet - 1) * 0.5 + lift, shoulderY = hipY + 49 * b.trunk, K = b.head, ankle = 9 * Math.min(1, b.feet) + lift, HD = [0, shoulderY + b.neck + 19 * K * Math.max(0.9, p.head.jawLength), b.headForward + 7 * b.stoop], kneeY = ankle + (hipY - ankle) * 0.493;
   const S = (s) => [s * b.shoulders, shoulderY - 2.6 * b.slope + s * u.shoulder / 2, -1], UA = 26 * b.arms, FA = 24 * b.arms, armK = (s) => 1 + s * u.arm, E = (s) => along(S(s), ARM(s), UA * armK(s)), EX = 6.4 * p.eyes.spacing, my0 = -12.9 * p.head.jawLength, my = Math.min(my0, Math.max(my0 - 2.2, -0.7 - 5.4 * p.nose.length - 3.4 * p.nose.tip * (1 - p.nose.point) - 1.6 * p.nose.point + 0.8 * min(0, p.nose.angle))); // a nose that hangs over the mouth moves it down a little
   const s = gripOf(p), w = s && along(E(s), ARM(s), FA * armK(s)), l = 10.8 * b.hands, n = 3.7 * b.hands;
-  return { grip: s ? { s, at: [w[0] + s * (0.643 * l - 0.766 * n), w[1] - 0.766 * l - 0.643 * n, w[2]], upright: /^(staff|cane)$/.test(p.prop.style), stands: p.prop.style !== 'bag' } : null, /* the middle of the fist */ scale: b.scale, stoop: b.stoop, K, HD, hipY, shoulderY, T: shoulderY - hipY, UA, FA, armK, shoulder: S, elbow: E, wrist: (s) => along(E(s), ARM(s), FA * armK(s)), hip: (s) => [s * b.stride, hipY, 0], knee: (s) => [s * (b.stride + 0.5), kneeY, 1], ankle: (s) => [s * (b.stride + 1), ankle, -1],
+  const gone = [-1, 1].map((q) => p.limbs['leg' + side(q)] === 'none');
+  return { gone, /* legs that are not there */ lone: gone[0] === gone[1] ? 0 : gone[0] ? 1 : -1, /* the one that is, if there is one */ holds: handOf(p), grip: s ? { s, at: [w[0] + s * (0.643 * l - 0.766 * n), w[1] - 0.766 * l - 0.643 * n, w[2]], upright: /^(staff|cane)$/.test(p.prop.style), stands: p.prop.style !== 'bag' } : null, /* the middle of the fist */ scale: b.scale, stoop: b.stoop, K, HD, hipY, shoulderY, T: shoulderY - hipY, UA, FA, armK, shoulder: S, elbow: E, wrist: (s) => along(E(s), ARM(s), FA * armK(s)), hip: (s) => [s * b.stride, hipY, 0], knee: (s) => [s * (b.stride + 0.5), kneeY, 1], ankle: (s) => [s * (b.stride + 1), ankle, -1],
     lidded: (s) => p.eyes.lidded * (1 + 0.4 * s * u.lid), mouthTilt: 0.283 * u.mouth / p.mouth.width, lidTilt: p.eyes.tilt, eye: (s) => [s * EX, 0.9 * s * u.eye, 12.9 - 1.2 * p.eyes.depth], EX, ER: 2.75 * p.eyes.size, my, noseEnd: -5.4 * p.nose.length - 1 - 3.4 * p.nose.tip * (1 - p.nose.point) + 0.8 * min(0, p.nose.angle), // in the head's own coordinates: the eyes' line is 0
     height: (HD[1] + 21.5 * p.head.height * K) * b.scale, /* in the room; everything else here is as it was sculpted, before `scale` */ pelvisY: hipY + 4, spineY: hipY + 16 * b.trunk, neckY: shoulderY + b.neck * 0.45, headY: HD[1] - 17 * K,
     inHead: (q) => [q[0] * K + HD[0], q[1] * K + HD[1], q[2] * K + HD[2]] };
