@@ -46,8 +46,8 @@ export function hatOf(style, { fw, hh, nb, side0 }, color, trim) {
   return { line: null, parts: [] };
 }
 
-export function glassesOf(style, { EX, plain, side0, frontOf }, color) {
-  const [a, b, sq] = { round: [4.4, 4.4, 0], rect: [5, 3.5, 1], aviator: [5, 4.5, 0.35] }[style] ?? [4.6, 3.8, 0.6], clear = [...Array(12)].map((_, i) => { const t = i * PI / 6, x = EX * 1.05 + a * sin(t), y = b * cos(t) - 0.4; return frontOf(plain, x, y) + 0.022 * x * x + 0.55; }), zf = min(max(16.6, ...clear), 21), z0 = (x) => zf - 0.022 * x * x, col = hex(color);
+export function glassesOf(style, { EX, plain, side0, frontOf, saddle }, color) {
+  const [a, b, sq] = { round: [4.4, 4.4, 0], rect: [5, 3.5, 1], aviator: [5, 4.5, 0.35] }[style] ?? [4.6, 3.8, 0.6], clear = [...Array(12)].map((_, i) => { const t = i * PI / 6, x = EX * 1.05 + a * sin(t), y = b * cos(t) - 0.4; return frontOf(plain, x, y) + 0.022 * x * x + 0.55; }), zf = min(max(16.6, saddle, ...clear), 21), z0 = (x) => zf - 0.022 * x * x, col = hex(color);
   const ring = (s) => (x, y, z) => { const u = (x - s * EX * 1.05) / a, v = (y + 0.4) / b, n = 2 + 6 * sq, k = (abs(u) ** n + abs(v) ** n) ** (1 / n), q = (k - 1) * min(a, b); return hypot(q, z - z0(x)) - 0.42; }, ex = max(side0 + 0.5, EX * 1.05 + a); // rims clear of the brow and the cheek, arms along the head to its ears
   return [{ name: 'glasses', f: un(0.3, ...both(ring), cone([-EX * 1.05 + a, 0.8, z0(2)], [EX * 1.05 - a, 0.8, z0(2)], 0.4, 0.4), ...both((s) => un(0.2, cone([s * (EX * 1.05 + a), 1, z0(EX + a)], [s * ex, 1, z0(EX + a) - 3.5], 0.42, 0.42), cone([s * ex, 1, z0(EX + a) - 3.5], [s * (ex + 0.4), 0, -3], 0.42, 0.42)))), bounds: [-ex - 2, -7, -5, ex + 2, 6, zf + 2], cell: 0.24, color: col, mat: 6, bone: 'head' }];
 }

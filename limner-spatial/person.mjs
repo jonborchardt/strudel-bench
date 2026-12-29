@@ -7,7 +7,7 @@ export const DEFAULTS = {
   head: { width: 0.97, height: 1, jaw: 0.97, jawLength: 1, boxy: true, chin: 1, ridge: 1, cheek: 1, lines: 2, depth: 1, crown: 0, forehead: 0, cheekY: 0, cheekOut: 1, hollow: 0, plump: 0, jowl: 0, jawAngle: 0, chinWidth: 1, chinOut: 0 },
   eyes: { spacing: 0.97, size: 1, white: '#f1e7d6', iris: '#548c85', pupil: 0.25, lid: null, lash: 0, bags: 1 },
   brows: { thick: 1, lift: 0, arch: 0, color: null },
-  nose: { length: 1, width: 1, tip: 1, out: 1, hook: 0, bend: 0.7 },
+  nose: { length: 1, width: 1, tip: 1, out: 1, hook: 0, bend: 0.7, point: 0, angle: 0, bridge: 1, nostril: 1, root: 0 },
   ears: { size: 1, point: 0, out: 1, hoops: 0 },
   mouth: { width: 1, full: 1, tusks: 0 },
   hair: { style: 'swept', color: '#7c3b22', volume: 1, length: undefined, part: 5, fringe: 0, wave: 0 }, // hair.mjs HAIRS
