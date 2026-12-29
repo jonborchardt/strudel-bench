@@ -1,0 +1,260 @@
+// Letting You (ritual, procession): the ritual orchestral as something coming closer. The voice of Nine Inch Nails' "Letting
+// You" (The Slip multitracks, CC BY-NC-SA 3.0) is first another drum, single shouts struck with the taiko and left to ring in
+// the hall; then whole lines heard through a wall; and the wall is thinner at each chorus, until the last one is in the room.
+//
+// THE VOICE. WALL(cutoff, dry) is the distance: 1.7 kHz and mostly hall at first, words just readable; 7 kHz and close at the end. The
+// lines are not stretched, repitched or repeated, and move only by whole bars, so each keeps its chord. The shouts are cut from
+// the verse lines that are not sung whole here, and are placed by their attack, on the drums' own count of 3+3+2+2.
+//
+// TIME. 56.875 in five, half the record's 113.75. PITCH. B minor with its Phrygian second.
+
+const BAR = 240 / 91;      // one bar of the record
+const BIG = 2 * BAR;       // one bar of this song
+const at = (t) => (t / BAR - 3) / 2;   // a stem time in bars of this song, before any move
+const WALL = (cut, dry, open = 0) => (p) => (open ? p.hpf(120).lpf(cut).lpenv(open).lpa(4).lps(1) : p.hpf(120).lpf(cut)).dry(dry);
+// [clip, start on the stem in seconds, bars moved, gain, treatment]
+const V = [
+  ['ly_01', 28.8700, 4, .42, WALL(1700, .35)], ['ly_03', 39.5304, 4, .42, WALL(1800, .35)], ['ly_04', 44.8051, 4, .42, WALL(2000, .35)],
+  ['ly_05', 50.0299, 4, .82, WALL(2400, .45)], ['ly_06', 54.6546, 4, .82, WALL(2400, .45)], ['ly_07', 59.9493, 4, .82, WALL(2400, .45)], ['ly_08', 66.4141, 4, .82, WALL(2400, .45)],
+  ['ly_09', 86.8600, 8, .32, WALL(2800, .5)], ['ly_11', 97.5124, 8, .32, WALL(2900, .5)], ['ly_12', 102.8471, 8, .32, WALL(3000, .5)],
+  ['ly_13', 107.3019, 8, 1.05, WALL(3600, .6)], ['ly_14', 112.7166, 8, 1.05, WALL(3600, .6)], ['ly_15', 119.1813, 8, 1.05, WALL(3600, .6)], ['ly_16', 124.4360, 8, 1.05, WALL(3600, .6)],
+  ['ly_17', 139.2600, 8, .45, WALL(1300, .55, 1.8)], ['ly_18', 145.3449, 8, .42, WALL(2800, .65, 1)],
+  ['ly_19', 149.8197, 10, .95, WALL(7000, .85)], ['ly_20', 154.8744, 10, .95, WALL(7000, .85)], ['ly_21', 160.1591, 10, .95, WALL(7000, .85)], ['ly_22', 166.6338, 10, .95, WALL(7000, .85)],
+];
+const lead = (s0, bars, level = 1) => ({ level, space: .85, width: .3,
+  pattern: stack(silence, ...V.filter(([, t, m]) => at(t) + m >= s0 && at(t) + m < s0 + bars)
+    .map(([n, t, m, g, fx]) => fx(s(n).gain(g)).slow(bars).late(at(t) + m - s0))) });
+// single shouts: [clip, its length, from, to] in seconds, each cut from its attack to the dip after it
+const X = [['ly_02', 4.96, 0, .84], ['ly_10', 6.19, 4.11, 4.74], ['ly_10', 6.19, 4.74, 5.41], ['ly_10', 6.19, 0, 1], ['ly_02', 4.96, 2.41, 3.2]];
+// hits: [bar, eighth of the bar (0..9), which shout]; pan alternates, so they come from all round the hall
+const shouts = (bars, hits, cut, dry, gain = 1) => ({ level: 1, space: .95, width: .5,
+  pattern: stack(silence, ...hits.map(([b, e, k], i) => s(X[k][0]).begin(X[k][2] / X[k][1]).end(X[k][3] / X[k][1])
+    .attack(.004).release(.12).hpf(180).lpf(cut).dry(dry).gain(gain).pan(i % 2 ? .72 : .28).slow(bars).late(b + e / 10))) });
+// the backing vocal, only in the last chorus: the crowd arriving behind the voice
+const W = [['lyb_10', 149.6500], ['lyb_11', 154.9144], ['lyb_12', 160.2191], ['lyb_13', 166.2838]];
+const crowd = (s0, bars) => ({ level: 1, space: .8, width: .8,
+  pattern: stack(silence, ...W.filter(([, t]) => at(t) + 10 >= s0 && at(t) + 10 < s0 + bars)
+    .map(([n, t]) => s(n).gain(.6).attack(.15).hpf(220).lpf(2800).dry(.5).slow(bars).late(at(t) + 10 - s0))) });
+
+// ---- harmony: chord names per bar, two names where it turns on the half bar; nothing voiced in the voice's octave (B3..G4) ----
+const per = (bars, map) => '<' + bars.map((b) => '[' + b.split(' ').map((c) => map[c] ?? '~').join(' ') + ']').join(' ') + '>';
+const LOW  = { Bm: 'b1', CB: 'b1', B5: 'b1', G: 'g1', Em: 'e2', A: 'a1', Fs: 'f#1', C: 'c2' };
+const BONE = { Bm: '[f#2,b2,d3]', CB: '[g2,c3,e3]', B5: '[f#2,b2,f#3]', G: '[g2,b2,d3]', Em: '[g2,b2,e3]', A: '[a2,c#3,e3]',
+  Fs: '[f#2,a#2,c#3]', C: '[g2,c3,e3]' };
+const HIGH = { Bm: '[b4,d5,f#5]', CB: '[c5,e5,g5]', B5: '[b4,f#5,b5]', G: '[b4,d5,g5]', Em: '[b4,e5,g5]', A: '[c#5,e5,a5]',
+  Fs: '[a#4,c#5,f#5]', C: '[c5,e5,g5]' };
+const GRIND = { Bm: '[b4,c5,f#5]', CB: '[b4,c5,g5]', B5: '[b4,c5,f#5,b5]', C: '[b4,c5,e5]', Fs: '[f#5,g5,c#6]' };   // the voice's own semitone, held high
+
+// ---- the ground: double basses and a tuba on the root, an organ pedal under the loud bars ----
+const basses = (ch, gain = .6) => ({ level: 1, space: .35, width: .3,
+  pattern: note(per(ch, LOW)).s('gm_contrabass').attack(.3).release(1.5).gain(gain) });
+const tuba = (ch, gain = .6) => ({ level: 1, space: .4, width: .3, position: .2,
+  pattern: note(per(ch, LOW)).add(note(12)).s('gm_tuba').attack(.15).release(1).gain(gain) });
+// the pedal: the organ's C2 pipe slowed a semitone to B1 (and a fifth above it for F sharp)
+const pedal = (bars, gain = .5) => ({ level: 1, space: .5, width: .6,
+  pattern: s('pipeorgan_loud_pedal:3').speed(B(bars)).clip(1).attack(.4).release(1.2).gain(gain) });
+const B = (xs) => '<' + xs.map((x) => '[' + x + ']').join(' ') + '>';
+const PB = '.9439', PC = '1', PFs = '.7071', PE = '1.2599', PG = '.7492';   // B1, C2, F#1, E2, G1 from the C2 pipe
+
+// ---- the trombones: a chord swelling through the bar, or stabbed on the drums' count ----
+const bones = (ch, gain = .5, attack = 1.6) => ({ level: 1, space: .5, width: .6, position: -.25,
+  pattern: note(per(ch, BONE)).s('gm_trombone').attack(attack).release(1.4).gain(gain * 1.5) });
+const stabs = (ch, rhythm, gain = .6) => ({ level: 1, space: .45, width: .6, position: -.25,
+  pattern: note(per(ch, BONE)).struct(rhythm).s('gm_trombone').clip(.8).release(.25).gain(gain * 1.4) });
+
+// ---- the strings: the semitone held high and trembling; chords swelling in the loud bars; cellos counting 3+3+2+2 ----
+const grind = (ch, gain = .3) => ({ level: 1, space: .75, width: .8, position: .25,
+  pattern: note(per(ch, GRIND)).s('gm_tremolo_strings').attack(1.5).release(2).lpf(3800).gain(gain * 1.4) });
+const swell = (ch, gain = .4, attack = 1.4) => ({ level: 1, space: .7, width: .75, position: .15,
+  pattern: note(per(ch, HIGH)).s('gm_string_ensemble_1').attack(attack).release(2.2).lpf(4200).gain(gain * 1.1) });
+const CEL = { Bm: ['b2', 'f#2'], CB: ['b2', 'g2'], B5: ['b2', 'f#2'], G: ['g2', 'd3'], Em: ['e2', 'b2'], A: ['a2', 'e3'],
+  Fs: ['f#2', 'c#3'], C: ['c3', 'g2'] };
+const half = ([r, f]) => [r, r, r, r, r, r, r, r, f, f].join(' ');   // ten sixteenths: three, three, two on the root, two on the fifth
+const count = (ch, gain = .5) => ({ level: 1, space: .3, width: .4, position: -.35,
+  pattern: note(B(ch.map((b) => { const cs = b.split(' '); return (cs.length > 1 ? cs : [cs[0], cs[0]]).map((c) => half(CEL[c])).join(' '); })))
+    .s('gm_cello').clip(.8).release(.12).velocity('[1 .55 .55 1 .55 .55 1 .6 1 .6]*2').gain(gain * 1.8) });
+
+// ---- the lines: a horn alone in the empty bars, trumpets over the chorus; ten eighths to the bar ----
+const horn = (line, gain = .6) => ({ level: 1, space: .6, width: .3, position: .3, humanize: { timingMs: 18, velocity: .1, correlation: 'phrase' },
+  pattern: note(B(line)).s('gm_french_horn').attack(.12).release(.9).gain(gain) });
+const trumpets = (line, gain = .5) => ({ level: 1, space: .55, width: .5, position: -.1, humanize: { timingMs: 12, velocity: .1, correlation: 'phrase' },
+  pattern: note(B(line)).s('gm_trumpet').attack(.05).release(.5).gain(gain * 2.2) });
+const T_EM = 'b4@3 e5@3 g5@2 f#5@2', T_FS = 'f#5@4 e5@2 c#5@2 a#4@2', T_B5 = 'b4@2 f#5@4 e5@2 f#5@2';
+const T_GF = 'g5@3 d5@2 f#5@3 c#5@2', T_CF = 'g5@3 e5@2 f#5@5';
+
+// ---- the drums: a taiko counting 3+3+2+2, a concert bass drum, a floor tom answering, timpani on the roots ----
+const taiko = (rhythm, gain = .9, n = 'b1') => ({ level: 1, space: .4, width: .4, position: -.15, humanize: { timingMs: 8, velocity: .12, correlation: 'bar' },
+  pattern: note(n).struct(rhythm).s('gm_taiko_drum').gain(gain) });
+const R_SLOW  = 'x ~ ~ x ~ ~ x ~ x ~';
+const R_MARCH = 'x ~ x x ~ ~ x ~ x x ~ ~ x ~ x ~ x ~ x x';
+const R_WRATH = 'x ~ x x x ~ x x x ~ x ~ x x x ~ x x x x';
+const hits = (pat, gain = .8, position = .15) => ({ level: 1, space: .5, width: .5, position, pattern: s(pat).gain(gain * .65) });
+const timp = (line, gain = .7) => ({ level: 1, space: .45, width: .4, position: -.35, pattern: note(B(line)).s('gm_timpani').gain(gain) });
+// a cymbal crescendo whose peak (4 s in) lands on the next downbeat
+const rise = (bars, gain = .6) => ({ level: 1, space: .6, width: .7,
+  pattern: s('sus_cymbal:6').slow(bars).late(bars - 4 / BIG).gain(gain) });
+
+// the procession's own tune, rising where the voice falls: horns an octave down at first, trumpets at the end
+const P_EM = 'e5@3 g5@2 b5@5', P_FS = 'a#5@3 f#5@3 c#5@4', P_B5 = 'b4@3 c5@3 b4@2 f#5@2', P_GF = 'd5@3 g5@2 f#5@5', P_CF = 'e5@3 g5@2 f#5@5';
+const horns = (line, gain = .6) => ({ level: 1, space: .6, width: .5, position: .3, humanize: { timingMs: 18, velocity: .1, correlation: 'phrase' },
+  pattern: note(B(line)).sub(note(12)).s('gm_french_horn').attack(.1).release(.8).gain(gain) });
+const FEET = 'x ~ ~ x ~ ~ x ~ x ~', FEET2 = 'x ~ ~ [x x] ~ ~ x ~ x [~ x]';   // the walk, and the walk with the drums closing in
+
+song({ bpm: 56.875, meter: '5/4', key: 'B:minor', seed: 58, visual: { world: 'caldera', composition: 'single' }, saturate: .1,
+       packs: ['letting-you-voice', 'rooms'], room: { ir: 'hall', size: 3.2, damping: 4500 } }, [
+
+  // the ground: one great blow, then the organ's lowest B and the basses under everything, low brass rising out of them bar by
+  // bar; the horns call twice in octaves, and a timpani roll and a cymbal carry it into the walk. No voice
+  section('ground', 4, { role: 'establish', progression: 'i i bII i',
+    raw:  basses(['Bm', 'Bm', 'CB', 'Bm'], .7),
+    raw2: { ...grind(['Bm', 'Bm', 'CB', 'Bm'], .2), enter: 1 },
+    raw3: hits('<[bassdrum2:3, gong:3] bassdrum2:3 [bassdrum2:3, gong:4] [bassdrum2:3 ~ ~ ~ ~ ~ ~ tom2_mallet:4 tom2_mallet:4 tom2_mallet:5]>', 1, 0),
+    raw5: horn(['~', '~@4 [f#2,f#3]@2 [b2,b3]@4', '~@4 [g2,g3]@2 [c3,c4]@4', '[b2,b3]@3 [f#2,f#3]@5 ~@2'], .7),
+    raw6: pedal([PB, PB, PB, PB], .5),
+    raw7: { ...bones(['Bm', 'Bm', 'CB', 'Bm'], .4, 2.5), enter: 1 },
+    raw8: { ...tuba(['Bm', 'Bm', 'CB', 'Bm'], .5), enter: 2 },
+    raw9: timp(['~', '~', '~', '~@5 b1*4 b1*4 b1*4 b1*8 b1*8'], .5),
+    raw10: rise(4, .6),
+    raw11: { level: 1, space: .3, width: 0, pattern: note('b1').s('sine').attack(.6).release(1.2).gain('<.15 .17 .19 .21>') },   // the felt low B, 62 Hz
+    raw12: taiko('<[x ~ ~ ~ ~ ~ ~ ~ ~ ~] [x ~ ~ ~ ~ ~ ~ ~ ~ ~] [x ~ ~ ~ ~ ~ x ~ ~ ~] [x ~ ~ x ~ ~ x ~ ~ ~]>', .8),
+  }),
+
+  // the walk: the taiko starts and shouts land with it, one to a bar, then two, then three, from both sides of the hall
+  section('walk', 4, { role: 'develop', progression: 'i i bII i',
+    raw:  basses(['Bm', 'Bm', 'CB', 'Bm'], .55),
+    raw2: taiko(FEET, .85),
+    raw3: hits('<[bassdrum2:3, gong:4] bassdrum1:6 bassdrum1:6 [bassdrum1:6 ~ ~ ~ ~ ~ ~ ~ tom2_mallet:4 tom2_mallet:5]>', .85),
+    raw5: grind(['Bm', 'Bm', 'CB', 'Bm'], .18),
+    raw6: { ...bones(['Bm', 'Bm', 'CB', 'Bm'], .3, 2.5), enter: 2 },
+    raw7: { level: 1, space: .3, width: 0, pattern: note('b1').s('sine').attack(.6).release(1.2).gain(.15) },   // the low B goes on under the walk
+    raw20: shouts(4, [[0, 0, 0], [1, 0, 1], [1, 6, 2], [2, 0, 3], [3, 0, 4], [3, 3, 1], [3, 6, 2]], 1500, .2, .45),
+    raw21: lead(4, 4),
+  }),
+
+  // the wall: the same walk nearer, the cellos counting, and lines behind it, far off but with their words
+  section('wall', 4, { role: 'develop', progression: 'i [bII i] [VI iv] [VII VM]',
+    raw:  basses(['Bm', 'CB Bm', 'G Em', 'A Fs'], .6),
+    raw2: taiko(FEET2, .8),
+    raw3: count(['Bm', 'CB Bm', 'G Em', 'A Fs'], .4),
+    raw5: hits('<bassdrum1:6 bassdrum1:6 bassdrum1:6 [bassdrum1:6 ~ ~ ~ ~ ~ tom2_mallet:4 tom2_mallet:4 tom2_mallet:5 tom2_mallet:5]>', .85),
+    raw6: { ...bones(['~', 'CB Bm', 'G Em', 'A Fs'], .35, 1.2) },
+    raw7: { ...rise(4, .6) },
+    raw20: lead(8, 4),
+  }),
+
+  // the first wrath: horns carry the tune, no trumpets yet; the voice is followed through the wall
+  section('wrath', 4, { role: 'develop', progression: 'iv VM i [VI VM]',
+    raw:  basses(['Em', 'Fs', 'B5', 'G Fs'], .7),
+    raw2: tuba(['Em', 'Fs', 'B5', 'G Fs'], .5),
+    raw3: stabs(['Em', 'Fs', 'B5', 'G Fs'], FEET, .5),
+    raw5: swell(['Em', 'Fs', 'B5', 'G Fs'], .35, .8),
+    raw6: horns([P_EM, P_FS, P_B5, P_GF], .8),
+    raw7: taiko(R_MARCH, .85),
+    raw8: hits('<[gong:3, bassdrum2:3] bassdrum1:6 bassdrum2:3 bassdrum1:6>', .7),
+    raw9: timp(['e2 ~ ~ e2 ~ ~ e2 ~ b1 ~', 'f#2 ~ ~ f#2 ~ ~ f#2 ~ c#2 ~', 'b1 ~ ~ b1 ~ ~ b1 ~ f#2 ~', 'g2 ~ ~ g2 ~ f#2 ~ ~ f#2*2 f#2*4'], .55),
+    raw20: lead(12, 4),
+  }),
+
+  // ash: the procession passes out of hearing; a horn laments, one shout is left ringing at the end
+  section('ash', 3, { role: 'release', progression: 'i bII i',
+    raw:  pedal([PB, PB, PB], .4),
+    raw2: basses(['Bm', 'CB', 'Bm'], .4),
+    raw3: horn(['f#3@3 b3@4 c4@3', 'c4@3 g3@4 e3@3', 'f#3@6 ~@4'], .55),
+    raw5: { ...grind(['Bm', 'CB', 'Bm'], .14), enter: 1 },
+    raw6: { ...taiko(FEET, .45), enter: 2 },
+    raw20: shouts(3, [[2, 6, 3]], 1000, .1, .42),
+  }),
+
+  // the second walk: shouts on every accent of the count, the brass striking with them
+  section('walk2', 4, { role: 'develop', progression: 'i i bII i',
+    raw:  basses(['Bm', 'Bm', 'CB', 'Bm'], .6),
+    raw2: taiko(R_MARCH, .85),
+    raw3: count(['Bm', 'Bm', 'CB', 'Bm'], .4),
+    raw5: stabs(['Bm', 'Bm', 'CB', 'Bm'], 'x ~ ~ ~ ~ ~ x ~ ~ ~', .45),
+    raw6: hits('<[bassdrum2:3, gong:4] bassdrum1:6 bassdrum2:3 [bassdrum1:6 ~ ~ ~ ~ ~ ~ ~ tom2_mallet:4 tom2_mallet:5]>', .8),
+    raw7: grind(['Bm', 'Bm', 'CB', 'Bm'], .2),
+    raw20: shouts(4, [[0, 0, 0], [0, 6, 1], [1, 0, 3], [1, 6, 2], [1, 8, 1], [2, 0, 4], [2, 6, 2], [3, 0, 0], [3, 3, 1], [3, 6, 2], [3, 8, 1]], 2200, .3, .42),
+    raw21: lead(19, 4),
+  }),
+
+  // the second wall, thinner: the tuba under it, the timpani rolling through its last bar
+  section('wall2', 4, { role: 'develop', progression: 'i [bII i] [VI iv] [VII VM]',
+    raw:  basses(['Bm', 'CB Bm', 'G Em', 'A Fs'], .65),
+    raw2: count(['Bm', 'CB Bm', 'G Em', 'A Fs'], .5),
+    raw3: bones(['Bm', 'CB Bm', 'G Em', 'A Fs'], .4, .7),
+    raw5: taiko(R_MARCH, .85),
+    raw6: { ...tuba(['Bm', 'CB Bm', 'G Em', 'A Fs'], .45), enter: 2 },
+    raw7: rise(4, .7),
+    raw8: timp(['b1 ~ ~ ~ ~ ~ b1 ~ ~ ~', '~', 'g2 ~ ~ ~ ~ e2 ~ ~ ~ ~', 'a2*2 a2*2 a2*4 a2*4 a2*4 f#2*4 f#2*4 f#2*8 f#2*8 f#2*8'], .5),
+    raw20: lead(23, 4),
+  }),
+
+  // the second wrath: horns and trumpets in octaves, the organ under them, the voice at the door
+  section('wrath2', 4, { role: 'develop', progression: 'iv VM i [VI VM]',
+    raw:  basses(['Em', 'Fs', 'B5', 'G Fs'], .7),
+    raw2: tuba(['Em', 'Fs', 'B5', 'G Fs'], .47),
+    raw3: stabs(['Em', 'Fs', 'B5', 'G Fs'], FEET, .55),
+    raw5: swell(['Em', 'Fs', 'B5', 'G Fs'], .4, .6),
+    raw6: horns([P_EM, P_FS, P_B5, P_GF], .7),
+    raw7: taiko(R_WRATH, .78),
+    raw8: hits('<[gong:3, bassdrum2:3] bassdrum1:6 bassdrum2:3 [bassdrum1:6 ~ ~ ~ ~ tom2_mallet:4 tom2_mallet:5 tom2_mallet:4 tom2_mallet:5 tom2_mallet:4]>', .58),
+    raw9: timp(['e2 ~ ~ e2 ~ ~ e2 ~ b1 ~', 'f#2 ~ ~ f#2 ~ ~ f#2 ~ c#2 ~', 'b1 ~ ~ b1 ~ ~ b1 ~ f#2 ~', 'g2 ~ ~ g2 ~ f#2 ~ ~ f#2*2 f#2*4'], .6),
+    raw10: pedal([PE, PFs, PB, PG + ' ' + PFs], .35),
+    raw11: trumpets([P_EM, P_FS, P_B5, P_GF], .25),
+    raw20: lead(27, 4),
+  }),
+
+  // the square: drums and shouts face each other across the hall, nothing else but the pedal and a bell
+  section('square', 2, { role: 'release', progression: 'bII VM',
+    raw:  taiko(FEET, .95),
+    raw2: hits('<[tubularbells2:1 ~ ~ ~ ~ tubularbells2:3 ~ ~ ~ ~] ~>', .5, 0),
+    raw3: hits('<[~ ~ ~ ~ ~ tom2_mallet:4 ~ ~ tom2_mallet:5 ~] [~ ~ tom2_mallet:4 ~ ~ tom2_mallet:5 ~ tom2_mallet:4 tom2_mallet:5 tom2_mallet:4]>', 1),
+    raw5: pedal([PC, PFs], .4),
+    raw20: shouts(2, [[0, 0, 0], [0, 3, 1], [0, 6, 2], [0, 8, 1], [1, 0, 3], [1, 3, 2], [1, 6, 1]], 3000, .45, .42),
+    raw21: lead(31, 2),
+  }),
+
+  // the gate: two lines while the wall opens, then two bars of the orchestra coming through it
+  section('gate', 4, { role: 'develop', progression: 'i [bII i] [VI iv] [VII VM]',
+    raw:  basses(['Bm', 'CB Bm', 'G Em', 'A Fs'], .65),
+    raw2: count(['Bm', 'CB Bm', 'G Em', 'A Fs'], .5),
+    raw3: bones(['Bm', 'CB Bm', 'G Em', 'A Fs'], .45, .8),
+    raw5: taiko(R_MARCH, .85),
+    raw6: { ...stabs(['~', '~', 'G Em', 'A Fs'], R_SLOW, .45), enter: 2 },
+    raw7: rise(4, .75),
+    raw8: timp(['~', '~', 'g2 ~ ~ g2 ~ e2 ~ ~ e2 ~', 'a2*2 a2*2 a2*4 a2*4 a2*4 f#2*4 f#2*4 f#2*8 f#2*8 f#2*8'], .55),
+    raw9: { ...trumpets(['~', '~', 'b4@3 d5@2 e5@3 g5@2', 'a5@5 f#5@3 a#5@2'], .4), enter: 2 },
+    raw10: grind(['Bm', 'CB Bm', 'Bm', '~'], .25),
+    raw20: lead(33, 4),
+    raw21: crowd(33, 4),
+  }),
+
+  // the last wrath: the wall is down; the voice in the room with everyone, the crowd behind it, the trumpets on top
+  section('wrath3', 4, { role: 'climax', progression: 'iv VM i [bII VM]',
+    raw:  basses(['Em', 'Fs', 'B5', 'C Fs'], .62),
+    raw2: tuba(['Em', 'Fs', 'B5', 'C Fs'], .5),
+    raw3: stabs(['Em', 'Fs', 'B5', 'C Fs'], R_SLOW, .5),
+    raw5: swell(['Em', 'Fs', 'B5', 'C Fs'], .45, .5),
+    raw6: trumpets([P_EM, P_FS, P_B5, P_CF], .45),
+    raw7: taiko(R_WRATH, .78),
+    raw8: hits('<[gong:3, bassdrum2:3, clash:0] bassdrum2:3 [bassdrum2:3, tubularbells2:1] bassdrum1:6>', .52),
+    raw9: timp(['e2 ~ ~ e2 ~ ~ e2 ~ b1 ~', 'f#2 ~ ~ f#2 ~ ~ f#2 ~ c#2 ~', 'b1 ~ ~ b1 ~ ~ b1 ~ f#2 ~', 'c2 ~ ~ c2 ~ f#2*2 f#2*2 f#2*4 f#2*4 f#2*8'], .7),
+    raw10: count(['Em', 'Fs', 'B5', 'C Fs'], .5),
+    raw11: pedal([PE, PFs, PB, PC + ' ' + PFs], .4),
+    raw12: horns([P_EM, P_FS, P_B5, P_CF], .7),
+    raw20: lead(37, 4),
+    raw21: { ...crowd(37, 4), level: .85 },
+  }),
+
+  // ruin: one blow, the walk going away with one last shout in it, the bare fifth let go
+  section('ruin', 4, { role: 'release', progression: 'i@4',
+    raw:  basses(['B5', 'B5', 'B5', '~'], .6),
+    raw2: hits('<[gong:3, bassdrum2:3] ~ bassdrum1:6 ~>', .8, 0),
+    raw3: { ...bones(['B5', 'B5', '~', '~'], .4, .3) },
+    raw5: grind(['B5', 'Bm', 'Bm', '~'], .22),
+    raw6: { ...taiko(FEET, .4), enter: 1, exit: 1 },
+    raw7: pedal([PB, PB, '~', '~'], .4),
+    raw8: { level: 1, space: .5, width: .5, position: -.3, pattern: s('<~ ~ ~ tubularbells2:1>').gain(.32).clip(.3).release(1.4) },   // let go before the file ends
+    raw20: shouts(4, [[2, 0, 0]], 700, .05, .45),
+  }),
+])

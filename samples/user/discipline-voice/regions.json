@@ -1,0 +1,218 @@
+{
+ "source": "Discipline Multi-Tracks/Audio Files/{Discipline Lead,Discipline BV,Discipline Woo Voc}.flac (archive.org NineInchNails-TheSlipMulti-trackStems)",
+ "sampleRate": 44100,
+ "tempo": "122 bpm, constant (Discipline Markers and Tempo.mid); the songs begin at the record's intro marker, 3.934426 s (two bars) into the stems",
+ "gate": "onset -55 dBFS, edges to -70 dBFS, passages closer than 400 ms are one clip",
+ "regions": [
+  {
+   "name": "dsc_lead_02",
+   "start": 26.28,
+   "seconds": 30.5,
+   "rmsDb": -25.5,
+   "peakDb": -7.9,
+   "firstDb": -68.7,
+   "lastDb": -68.7,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_lead_03",
+   "start": 57.92,
+   "seconds": 23.01,
+   "rmsDb": -25.9,
+   "peakDb": -5.3,
+   "firstDb": -69.5,
+   "lastDb": -61.7,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_lead_04",
+   "start": 81.22,
+   "seconds": 6.7,
+   "rmsDb": -25.6,
+   "peakDb": -7.2,
+   "firstDb": -60.5,
+   "lastDb": -69.5,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_lead_05",
+   "start": 88.24,
+   "seconds": 23.71,
+   "rmsDb": -25.5,
+   "peakDb": -6.8,
+   "firstDb": -66.2,
+   "lastDb": -69.5,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_lead_06",
+   "start": 112.83,
+   "seconds": 22.48,
+   "rmsDb": -25.4,
+   "peakDb": -6.6,
+   "firstDb": -66.2,
+   "lastDb": -60.2,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_lead_07",
+   "start": 206.61,
+   "seconds": 20.13,
+   "rmsDb": -22.7,
+   "peakDb": -2.3,
+   "firstDb": -59.7,
+   "lastDb": -55.7,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_lead_08",
+   "start": 226.59,
+   "seconds": 14.04,
+   "rmsDb": -22.4,
+   "peakDb": -1.8,
+   "firstDb": -55.8,
+   "lastDb": -68.7,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_lead_09",
+   "start": 243.97,
+   "seconds": 4.6,
+   "rmsDb": -21.9,
+   "peakDb": -7.4,
+   "firstDb": -30.6,
+   "lastDb": -63.9,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_lead_10",
+   "start": 251.82,
+   "seconds": 6.49,
+   "rmsDb": -21.7,
+   "peakDb": -2.6,
+   "firstDb": -30.9,
+   "lastDb": -69.5,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_lead_11",
+   "start": 259.71,
+   "seconds": 9.6,
+   "rmsDb": -19.8,
+   "peakDb": -2.8,
+   "firstDb": -28.5,
+   "lastDb": -68.7,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_lead_12",
+   "start": 269.53,
+   "seconds": 2.2,
+   "rmsDb": -16.4,
+   "peakDb": -2.8,
+   "firstDb": -50.5,
+   "lastDb": -65.7,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_lead_13",
+   "start": 277.39,
+   "seconds": 10.65,
+   "rmsDb": -23.1,
+   "peakDb": -2.3,
+   "firstDb": -59.2,
+   "lastDb": -68,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_lead_14",
+   "start": 291.18,
+   "seconds": 12.35,
+   "rmsDb": -19.7,
+   "peakDb": -2.1,
+   "firstDb": -41.8,
+   "lastDb": -64.7,
+   "stem": "Discipline Lead.flac"
+  },
+  {
+   "name": "dsc_bv_01",
+   "start": 166.24,
+   "seconds": 10.84,
+   "rmsDb": -34.4,
+   "peakDb": -11.3,
+   "firstDb": -68.7,
+   "lastDb": -64.3,
+   "stem": "Discipline BV.flac"
+  },
+  {
+   "name": "dsc_bv_02",
+   "start": 177.86,
+   "seconds": 125.53,
+   "rmsDb": -22.4,
+   "peakDb": -4.6,
+   "firstDb": -64.7,
+   "lastDb": -67.4,
+   "stem": "Discipline BV.flac"
+  },
+  {
+   "name": "dsc_woo_01",
+   "start": 131.9,
+   "seconds": 15.2,
+   "rmsDb": -24.6,
+   "peakDb": -9.9,
+   "firstDb": -44.6,
+   "lastDb": -67.4,
+   "stem": "Discipline Woo Voc.flac"
+  },
+  {
+   "name": "dsc_woo_02",
+   "start": 242.06,
+   "seconds": 14.24,
+   "rmsDb": -26.6,
+   "peakDb": -9.2,
+   "firstDb": -48,
+   "lastDb": -62.4,
+   "stem": "Discipline Woo Voc.flac"
+  },
+  {
+   "name": "dsc_woo_03",
+   "start": 257.65,
+   "seconds": 8.5,
+   "rmsDb": -27.1,
+   "peakDb": -9.9,
+   "firstDb": -66.2,
+   "lastDb": -69.5,
+   "stem": "Discipline Woo Voc.flac"
+  },
+  {
+   "name": "dsc_woo_04",
+   "start": 273.54,
+   "seconds": 7.46,
+   "rmsDb": -27.8,
+   "peakDb": -10.2,
+   "firstDb": -41.9,
+   "lastDb": -57.1,
+   "stem": "Discipline Woo Voc.flac"
+  },
+  {
+   "name": "dsc_woo_05",
+   "start": 280.85,
+   "seconds": 7.9,
+   "rmsDb": -27.2,
+   "peakDb": -9.2,
+   "firstDb": -59.2,
+   "lastDb": -68,
+   "stem": "Discipline Woo Voc.flac"
+  },
+  {
+   "name": "dsc_woo_06",
+   "start": 289.13,
+   "seconds": 8.47,
+   "rmsDb": -27.7,
+   "peakDb": -10.8,
+   "firstDb": -64.3,
+   "lastDb": -68.7,
+   "stem": "Discipline Woo Voc.flac"
+  }
+ ]
+}

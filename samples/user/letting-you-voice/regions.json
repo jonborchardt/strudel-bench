@@ -1,0 +1,214 @@
+{
+ "source": "LettingU LV.flac and LettingU BV.flac (archive.org NineInchNails-TheSlipMulti-trackStems)",
+ "sampleRate": 44100,
+ "channels": "the lead stem is the same in both channels (difference -54 dBFS) and is written mono; the backing stem is written in stereo as it is",
+ "cuts": "each passage is cut near every second bar of the record (2.637 s a bar) at the quietest 20 ms between 1.1 s before and .5 s after the bar line. A cut is a 10 ms linear crossfade: a clip fades in over its first 10 ms and the clip before it runs 10 ms past the cut fading out, so two neighbours started at their own stem times add up to the stem",
+ "lead": [
+  {
+   "name": "ly_01",
+   "start": 28.87,
+   "seconds": 5.716,
+   "rmsDb": -22.0,
+   "peakDb": -11.2,
+   "cutDb": -49.4
+  },
+  {
+   "name": "ly_02",
+   "start": 34.5757,
+   "seconds": 4.965,
+   "rmsDb": -21.9,
+   "peakDb": -11.6,
+   "cutDb": -50.3
+  },
+  {
+   "name": "ly_03",
+   "start": 39.5304,
+   "seconds": 5.285,
+   "rmsDb": -21.9,
+   "peakDb": -11.9,
+   "cutDb": -51.9
+  },
+  {
+   "name": "ly_04",
+   "start": 44.8051,
+   "seconds": 5.235,
+   "rmsDb": -22.2,
+   "peakDb": -11.9,
+   "cutDb": -29.4
+  },
+  {
+   "name": "ly_05",
+   "start": 50.0299,
+   "seconds": 4.635,
+   "rmsDb": -26.6,
+   "peakDb": -10.0,
+   "cutDb": -50.4
+  },
+  {
+   "name": "ly_06",
+   "start": 54.6546,
+   "seconds": 5.305,
+   "rmsDb": -26.6,
+   "peakDb": -11.4,
+   "cutDb": -64.3
+  },
+  {
+   "name": "ly_07",
+   "start": 59.9493,
+   "seconds": 6.475,
+   "rmsDb": -26.4,
+   "peakDb": -8.4,
+   "cutDb": -46.1
+  },
+  {
+   "name": "ly_08",
+   "start": 66.4141,
+   "seconds": 5.696,
+   "rmsDb": -27.8,
+   "peakDb": -8.7
+  },
+  {
+   "name": "ly_09",
+   "start": 86.86,
+   "seconds": 4.478,
+   "rmsDb": -20.1,
+   "peakDb": -10.6,
+   "cutDb": -44.4
+  },
+  {
+   "name": "ly_10",
+   "start": 91.3277,
+   "seconds": 6.195,
+   "rmsDb": -20.2,
+   "peakDb": -12.2,
+   "cutDb": -48.0
+  },
+  {
+   "name": "ly_11",
+   "start": 97.5124,
+   "seconds": 5.345,
+   "rmsDb": -20.8,
+   "peakDb": -12.9,
+   "cutDb": -31.1
+  },
+  {
+   "name": "ly_12",
+   "start": 102.8471,
+   "seconds": 4.465,
+   "rmsDb": -20.8,
+   "peakDb": -12.9,
+   "cutDb": -48.8
+  },
+  {
+   "name": "ly_13",
+   "start": 107.3019,
+   "seconds": 5.425,
+   "rmsDb": -25.9,
+   "peakDb": -12.0,
+   "cutDb": -49.6
+  },
+  {
+   "name": "ly_14",
+   "start": 112.7166,
+   "seconds": 6.475,
+   "rmsDb": -26.5,
+   "peakDb": -10.1,
+   "cutDb": -49.6
+  },
+  {
+   "name": "ly_15",
+   "start": 119.1813,
+   "seconds": 5.265,
+   "rmsDb": -26.3,
+   "peakDb": -9.0,
+   "cutDb": -55.7
+  },
+  {
+   "name": "ly_16",
+   "start": 124.436,
+   "seconds": 5.374,
+   "rmsDb": -27.6,
+   "peakDb": -8.7
+  },
+  {
+   "name": "ly_17",
+   "start": 139.26,
+   "seconds": 6.095,
+   "rmsDb": -24.6,
+   "peakDb": -11.9,
+   "cutDb": -40.7
+  },
+  {
+   "name": "ly_18",
+   "start": 145.3449,
+   "seconds": 4.485,
+   "rmsDb": -23.7,
+   "peakDb": -11.7,
+   "cutDb": -37.7
+  },
+  {
+   "name": "ly_19",
+   "start": 149.8197,
+   "seconds": 5.065,
+   "rmsDb": -26.5,
+   "peakDb": -10.0,
+   "cutDb": -50.4
+  },
+  {
+   "name": "ly_20",
+   "start": 154.8744,
+   "seconds": 5.295,
+   "rmsDb": -26.6,
+   "peakDb": -11.5,
+   "cutDb": -52.2
+  },
+  {
+   "name": "ly_21",
+   "start": 160.1591,
+   "seconds": 6.485,
+   "rmsDb": -26.4,
+   "peakDb": -8.1,
+   "cutDb": -55.8
+  },
+  {
+   "name": "ly_22",
+   "start": 166.6338,
+   "seconds": 5.376,
+   "rmsDb": -27.6,
+   "peakDb": -8.7
+  }
+ ],
+ "backing": [
+  {
+   "name": "lyb_10",
+   "start": 149.65,
+   "seconds": 5.274,
+   "rmsDb": -21.1,
+   "peakDb": -5.9,
+   "cutDb": -28.3
+  },
+  {
+   "name": "lyb_11",
+   "start": 154.9144,
+   "seconds": 5.315,
+   "rmsDb": -20.8,
+   "peakDb": -5.3,
+   "cutDb": -31.0
+  },
+  {
+   "name": "lyb_12",
+   "start": 160.2191,
+   "seconds": 6.075,
+   "rmsDb": -19.3,
+   "peakDb": -3.8,
+   "cutDb": -23.3
+  },
+  {
+   "name": "lyb_13",
+   "start": 166.2838,
+   "seconds": 6.366,
+   "rmsDb": -20.6,
+   "peakDb": -4.6
+  }
+ ]
+}

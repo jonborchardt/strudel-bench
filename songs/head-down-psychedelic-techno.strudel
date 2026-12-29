@@ -1,0 +1,232 @@
+// Head Down (dark psychedelic techno at 122, Bb): a new arrangement under the whole vocal of Nine Inch Nails' "Head Down"
+// (The Slip multitracks, CC BY-NC-SA 3.0): all 26 passages of the release's lead and backing vocal stems
+// (samples/user/head-down-psychedelic-techno-voice, regions.json), each played whole, unstretched and unpitched, at the instant it is
+// sung on the record; four shouts of the second verse also come back elsewhere, moved by whole bars. Nothing else from
+// the record is used.
+//
+// TIME. The record's own tempo map (Head Down Markers and Tempo.mid) is a constant 122, and so is this song, so the
+// record's seconds are this song's seconds and its bars are these bars. The sections sit on the record's markers: the
+// first verse at bar 14, the first chorus at 38, the second verse at 58, the second chorus at 74. The voice ends in
+// bar 92; everything after is this song's own.
+//
+// PITCH. Read from the stems bar by bar. The verse lines are shouted on D, Db, E, F and Gb: a cluster around the
+// third and the tritone of Bb, so the verses stand on a Bb pedal with a Cb grinding over it, and the bell that
+// phases five against sixteen is made of exactly those five notes. The first chorus never leaves the Bb in the bass but
+// once: where the voice sings D natural (bars eight and nine) the floor slips up a semitone and the D is the minor
+// third of a B diminished; it ends hanging on a held Eb. The second gives the same tune its own chords, Gb and a Bb
+// major and an F7, and comes home to a five-bar Bb. The relapse takes the semitone slip back and stops on it.
+//
+// SPACE. The song loses its grip as it goes. The first verse is dry and shut; each later section sends more of the voice
+// into a dotted-eighth echo and a hall, and the two floorless passages (dissolve, unmoored) open everything.
+
+const BAR = 240 / 122;
+const D316 = BAR * 3 / 16;
+const echo = (wet, fb = .5) => (p) => p.delay(wet).delaytime(D316).delayfeedback(fb);
+// [clip, start on the stem in seconds = start in this song, gain, optional treatment]
+const V = [
+  ['hdt_v1_1', 26.79, 1], ['hdt_v1_2', 30.36, 1], ['hdt_v1_3', 34.81, 1], ['hdt_v1_4', 38.51, 1, echo(.45, .6)],
+  ['hdt_v1_5', 42.96, 1], ['hdt_v1_6', 46.70, 1], ['hdt_v1_7', 50.35, 1], ['hdt_v1_8', 53.80, 1, echo(.5, .65)],
+  ['hdt_bv_1', 55.57, .55, echo(.4, .6)],
+  ['hdt_v2_1', 113.42 - 20 * BAR, 1.05, echo(.3)],      // the second verse's shout, 20 bars early: it throws chorus one in
+  ['hdt_ch1', 75.86, .62, echo(.14, .4)],
+  ['hdt_bv_2', 112.97, .5, (p) => echo(.5, .6)(p.hpf(500))], ['hdt_v2_1', 113.42, 1.05, echo(.3)],
+  ['hdt_v2_2', 117.47, 1.05, echo(.3)], ['hdt_v2_3', 121.90, 1.05, echo(.3)], ['hdt_v2_4', 125.37, 1.05, echo(.55, .65)],
+  ['hdt_v2_5', 129.65, 1.05, echo(.3)], ['hdt_v2_6', 133.22, 1.05, echo(.3)], ['hdt_v2_7', 137.39, 1.05, echo(.3)],
+  ['hdt_v2_8', 141.39, 1.05, echo(.6, .7)],
+  // the backing lines of the second verse come through a wall, echoing: the same words from another room
+  ...[['hdt_bv_3', 121.49], ['hdt_bv_4', 125.03], ['hdt_bv_5', 129.27], ['hdt_bv_6', 132.92], ['hdt_bv_7', 137.02]]
+    .map(([n, t]) => [n, t, .8, (p) => echo(.6, .65)(p.lpf(1400).lpq(2))]),
+  ['hdt_v2_1', 113.42 + 16 * BAR, 1.05, echo(.3)],      // and again into chorus two
+  ['hdt_ch2', 146.68, .64, echo(.22, .5)], ['hdt_bv_8', 164.74, .34, echo(.3, .55)],
+  // the record's voice is over by 3:02; four verse shouts come back into the relapse, whole bars from where they were, thin and breaking up
+  ...[['hdt_v2_1', 113.42, 40], ['hdt_v2_2', 117.47, 40], ['hdt_v2_4', 125.37, 40], ['hdt_v2_8', 141.39, 36]]
+    .map(([n, t, moved]) => [n, t + moved * BAR, .95, (p) => echo(.65, .68)(p.hpf(350))]),
+];
+// the clips that start inside bars [s0, s0 + bars), each fired once at its own instant and left to ring out
+const voice = (s0, bars, level = 1.2, space = .2) => ({ level, space, width: .3,
+  pattern: stack(silence, ...V.filter(([, t]) => t >= s0 * BAR && t < (s0 + bars) * BAR)
+    .map(([n, t, g, fx = (p) => p]) => fx(s(n).gain(g)).slow(bars).late(t / BAR - s0))) });
+
+// ---- harmony: one chord name per bar ----
+const prog = (text, bars) => {
+  const xs = text.split(' ').flatMap((tok) => { const [c, n = 1] = tok.split('*'); return Array(+n).fill(c); });
+  return Array.from({ length: bars }, (_, i) => xs[i % xs.length]);
+};
+const per = (chords, f) => '<' + chords.map(f).join(' ') + '>';
+const PEDAL = 'Bbm*16';
+const CH1 = 'Bbm*6 Ebm Bo*2 Ebm*2 Bbm*2 Ebm*3';
+const LOW1 = 'Bbm*7 Bo*2 Bbm*7';                          // chorus one's floor: Bb, and the one slip up to B
+const SLIP = 'Bbm*3 Bo';
+const CH2 = 'Bbm*2 Gb Bbm*3 Gb Bb*2 F*2 Bbm*5';
+const ROOT = { Bbm: 34, Bb: 34, Ebm: 39, Gb: 42, F: 41, Bo: 35 };   // midi: Bb1, Eb2, Gb2, F2, B1
+
+// ---- the floor: a sine on every offbeat, between the kicks ----
+const sub = (ch, level = 1) => ({ level, space: 0,
+  pattern: note(per(ch, (c) => '[~ ' + ROOT[c] + ']*4')).s('sine').decay(.2).sustain(.25).release(.06).gain(.85) });
+
+// ---- the line: sixteen steps on the root an octave up, the semitone above it grinding, its filter never still ----
+const fig = (r) => '[' + [r, r, '~', r + 12, '~', r, r + 1, '~', r, '~', r + 10, r, '~', r + 12, r + 3, '~'].join(' ') + ']';
+// the same line without its octave leaps: it only grinds, the semitone above the root and the tone below
+const low = (r) => '[' + [r, r, '~', r, '~', r, r + 1, '~', r, '~', r - 2, r, '~', r, r + 1, '~'].join(' ') + ']';
+const acid = (ch, cut, level = .7, q = 9, line = fig) => ({ level, space: .15, width: .3, position: -.15,
+  pattern: note(per(ch, (c) => line(ROOT[c] + 12))).s('sawtooth').lpf(cut).lpq(q).lpenv(2.5).lpdecay(.09)
+    .decay(.13).sustain(.15).release(.04).gain(1) });
+
+// ---- the bell: five notes against sixteen steps, so it never lands twice in the same place; FM, echoing, drifting across ----
+const BELL = { V: 'f5 db5 e5 gb5 d5', X: 'f4 b4 e5 gb4 db5', Bbm: 'f5 db5 bb5 c6 ab5', Bb: 'f5 d5 bb5 c6 d6', Ebm: 'gb5 eb5 bb5 db6 f5',
+  Gb: 'gb5 db5 bb5 f5 ab5', F: 'f5 a5 eb5 gb5 c6' };
+const bell = (ch, level = .5, wet = .5, top = 12000) => ({ level, space: .6, width: .6,
+  pattern: note(per(ch, (c) => '{' + BELL[c] + '}%16')).s('sine').fm(2.2).fmh(3.01).fmdecay(.08).fmsustain(0)
+    .decay(.1).sustain(0).release(.08).hpf(700).lpf(top).delay(wet).delaytime(D316).delayfeedback(.6)
+    .pan(sine.range(.2, .8).slow(7)).gain(.85) });
+
+// ---- the stab: one driven minor chord after the two and after the four, thrown into the echo ----
+const STAB = { Bbm: '[bb3,db4,f4]', Bb: '[bb3,d4,f4]', Ebm: '[bb3,eb4,gb4]', Gb: '[bb3,db4,gb4]', F: '[a3,c4,eb4,gb4]', Bo: '[b3,d4,f4]' };
+const stab = (ch, level = .6, cut = 1500) => ({ level, space: .5, width: .5, position: .25,
+  pattern: note(per(ch, (c) => '[~ ~ ~ ' + STAB[c] + ' ~ ~ ~ ~ ~ ~ ' + STAB[c] + ' ~ ~ ~ ~ ~]')).s('sawtooth')
+    .lpf(cut).lpq(4).decay(.16).sustain(0).release(.1).distort(1.4).distortvol(.55)
+    .delay(.5).delaytime(D316).delayfeedback(.6).gain(1) });
+
+// ---- the air: a wide chord opening over the bar, only where the floor goes or the chorus needs a sky ----
+const AIR = { Bbm: '[f4,bb4,db5,ab5]', Bb: '[f4,bb4,d5,a5]', Ebm: '[gb4,bb4,eb5,f5]', Gb: '[gb4,bb4,db5,f5]', F: '[f4,a4,c5,eb5]',
+  Cb: '[gb4,b4,eb5,bb5]',
+  lowBbm: '[bb2,f3,bb3,db4]', lowEbm: '[bb2,eb3,gb3,bb3]', lowBo: '[b2,f3,b3,d4]' };   // chorus one: close and low, under the voice
+const air = (ch, level = .6, cut = sine.range(500, 2600).slow(8)) => ({ level, space: .85, width: .7, position: -.15,
+  pattern: note(per(ch, (c) => AIR[c])).s('sawtooth').attack(.7).release(1.6).lpf(cut).lpq(3)
+    .vib(.25).vibmod(.18).gain(.3) });
+
+// ---- the baritone: alone over the drones once the voice is gone; it climbs to the fifth and slides off ----
+const SAX = ['~@8', '~@4 f2 ab2 bb2 db3', 'f3@6 eb3@2', 'db3@3 c3 bb2@2 f2@2', '~ ~ gb2 bb2 eb3@4', 'db3@4 bb2@4', 'b2@3 bb2 gb2@4', 'gb2@2 f2@6'];
+const sax = (bars, level = 1) => ({ level, space: .7, width: .3, position: -.2, humanize: { timingMs: 16, velocity: .12, correlation: 'phrase' },
+  pattern: note('<' + bars.map((x) => '[' + x + ']').join(' ') + '>').s('gm_baritone_sax').attack(.06).release(.35).lpf(1900)
+    .vib(4.2).vibmod(.14).delay(.25).delaytime(D316).delayfeedback(.45).gain(1) });
+
+// ---- the drone: Bb, a second Bb nine cents sharp beating against it, and the fifth ----
+const drone = (level = .7, cut = sine.range(160, 520).slow(12)) => ({ level, space: .6, width: .6,
+  pattern: note('[34, 34.09, 41]').s('sawtooth').attack(.8).release(1.8).lpf(cut).lpq(5).gain(.4) });
+
+// ---- the slide: a sixteenth line with no notes in it, gliding up a fifth and back; nothing to hold on to ----
+const slide = (lo, hi, level = .5, bars = 8) => ({ level, space: .7, width: .7, position: .2,
+  pattern: note(sine.range(lo, hi).slow(bars).segment(16)).s('triangle').decay(.08).sustain(0).release(.06)
+    .delay(.6).delaytime(D316).delayfeedback(.7).pan(sine.range(.15, .85).slow(3)).gain(.5) });
+
+// ---- the kit: a 909, the kick on every beat; the toms count in threes over it ----
+const kick = { level: .7, articulation: .65, weight: .62, brightness: .42, space: .2, fill: false, template: { bd: 'x...x...x...x...' } };
+const shut = { ...kick, template: { bd: 'x...x...x...x...', hh: 'o.x.o.x.o.x.o.x.' } };
+const open = { ...kick, template: { bd: 'x...x...x...x...', hh: 'oox.oox.oox.oox.', oh: '..x...x...x...x.', cp: '....x.......x...' } };
+const dim = { ...kick, brightness: .3, template: { bd: 'x...x...x...x...', hh: 'o.o.o.o.o.o.o.o.', sd: '........x.......' } };   // no open hat, no clap on two and four: one snare, half time
+const full = { ...open, template: { ...open.template, rd: 'x.o.x.o.x.o.x.o.' } };
+const threes = (level = .5) => ({ sound: 'RolandTR909_lt', rhythm: 'x..x..x..x..x..x', level, position: -.3,
+  brightness: .35, articulation: .7, space: .4 });
+const shaker = (level = .4) => ({ sound: 'RolandTR909_hh', rhythm: '.x.x.x.x.x.x.x.x', level, position: .3, brightness: .7, articulation: .8 });
+
+song({ cps: 122 / 240, key: 'Bb:minor', seed: 122, visual: { world: 'accretion-spatial', composition: 'single' }, saturate: .34, kit: 'RolandTR909',
+       packs: ['head-down-psychedelic-techno-voice', 'rooms'], room: { ir: 'hall', size: 3.2, damping: 4200 } }, [
+
+  // 0:00 the drone alone, beating
+  section('static', 6, { role: 'establish', progression: 'i',
+    raw:  drone(.8),
+    raw2: { ...slide(70, 77, .3, 6), enter: 2 },
+  }),
+
+  // 0:12 the kick and the offbeat floor; the line is there but shut; the first shout is the pickup out of it
+  section('pulse', 8, { role: 'develop', progression: 'i',
+    drums: { ...kick, level: .64 },
+    raw:  drone(.6),
+    raw2: sub(prog(PEDAL, 8), .9),
+    raw3: { ...acid(prog(PEDAL, 8), saw.range(160, 520).slow(8), .5), enter: 2 },
+    raw4: voice(6, 8, 1.8),
+    fx: { riser: 2, level: 1 },
+  }),
+
+  // 0:28 verse one: dry, shut, close. The bell starts counting in fives.
+  section('verse1', 16, { role: 'develop', progression: 'i',
+    drums: shut,
+    raw:  sub(prog(PEDAL, 16)),
+    raw2: acid(prog(PEDAL, 16), sine.range(320, 950).slow(16), .65),
+    raw3: { ...bell(prog('V*16', 16), .4, .35), enter: 4 },
+    raw5: drone(.4, 240),
+    raw4: voice(14, 16, 1.5, .15),
+  }),
+
+  // 0:59 dissolve: the floor goes and the room opens; the slide wanders; the kick comes back for the last two bars
+  section('dissolve', 8, { role: 'release', progression: 'i@4 VI@2 iv@2',
+    drums: { ...kick, level: .6, enter: 6 },
+    raw:  air(prog('Bbm*4 Gb*2 Ebm*2', 8), .7, saw.range(350, 3200).slow(8)),
+    raw2: slide(65, 77, .5),
+    raw3: bell(prog('V*8', 8), .45, .65),
+    raw5: drone(.6),
+    raw4: voice(30, 8, 1.4, .3),
+    fx: { riser: 4, level: .8 },
+  }),
+
+  // 1:15 chorus one: heavy and shut. The floor stays on Bb and slips once to B; low minor chords, the bell an octave down
+  section('chorus1', 16, { role: 'develop', progression: 'i@6 iv bii@2 iv@2 i@2 iv@3',
+    drums: { ...dim, level: .74 },
+    raw:  sub(prog(LOW1, 16), 1.05),
+    raw2: acid(prog(LOW1, 16), sine.range(260, 850).slow(8), .8, 9, low),
+    raw3: bell(prog('X*16', 16), .35, .45, 1500),
+    raw5: air(prog(CH1, 16).map((c) => 'low' + c), .6, sine.range(220, 700).slow(8)),
+    raw6: stab(prog(CH1, 16), .5, 750),
+    raw4: voice(38, 16, 1.6, .3),
+    fx: { impact: true, level: .6 },
+  }),
+
+  // 1:46 the drop: four bars of drone and echo; the second verse's first shout comes out of it
+  section('drop', 4, { role: 'release', progression: 'i',
+    raw:  drone(.8),
+    raw2: slide(58, 70, .4, 4),
+    raw4: voice(54, 4, 1.25, .35),
+    fx: { riser: 2, level: .5 },
+  }),
+
+  // 1:54 verse two: harder. The toms count threes against the four, the line opens, the backing lines echo behind a wall.
+  section('verse2', 16, { role: 'develop', progression: 'i',
+    drums: { ...open, template: { bd: 'x...x...x...x...', hh: 'oox.oox.oox.oox.', oh: '..x...x...x...x.' } },
+    perc: threes(.2),
+    raw:  sub(prog(PEDAL, 16)),
+    raw2: acid(prog(PEDAL, 16), saw.range(450, 2400).slow(16), .7, 11),
+    raw3: bell(prog('V*16', 16), .5, .55),
+    raw6: { ...stab(prog(PEDAL, 16), .5, 1100), enter: 8 },
+    raw4: voice(58, 16, 1.65, .3),
+  }),
+
+  // 2:25 chorus two: the peak. The ride, the threes, the F7 the first chorus never reached, and five bars of Bb.
+  section('chorus2', 16, { role: 'climax', progression: 'i@2 VI i@3 VI IM@2 V7@2 i@5',
+    drums: { ...full, level: .78 },
+    perc: threes(.22),
+    perc2: shaker(.4),
+    raw:  sub(prog(CH2, 16), 1.05),
+    raw2: acid(prog(CH2, 16), sine.range(800, 3400).slow(8), .8, 11),
+    raw3: bell(prog(CH2, 16), .55, .55),
+    raw5: air(prog(CH2, 16), .6),
+    raw6: stab(prog(CH2, 16), .6, 1900),
+    raw4: voice(74, 16, 1.5, .4),
+    fx: { impact: true, level: .6 },
+  }),
+
+  // 2:57 unmoored: the voice finishes into the hall with no floor under it; the baritone takes over
+  section('unmoored', 8, { role: 'release', progression: 'i@4 bII@4',
+    raw:  air(prog('Bbm*4 Cb*4', 8), .7, sine.range(400, 2200).slow(8)),
+    raw2: slide(58, 77, .55),
+    raw3: bell(prog('V*8', 8), .5, .7),
+    raw5: drone(.7),
+    raw6: sax(SAX),
+    raw4: voice(90, 8, 1.3, .5),
+    drums: { ...kick, level: .52, brightness: .25, enter: 4 },
+    fx: { riser: 4, level: .8 },
+  }),
+
+  // 3:12 relapse: the machine again with only scraps of him in it, darker than it was: the half-time snare, no ride, the floor
+  // slipping to B every fourth bar. The line's filter opens all the way through and the song stops dead at the top of it.
+  section('relapse', 16, { role: 'develop', progression: 'i@3 bii',
+    drums: { ...dim, level: .76 },
+    perc: threes(.22),
+    raw:  sub(prog(SLIP, 16), 1.05),
+    raw2: acid(prog(SLIP, 16), saw.range(280, 1500).slow(16), .8, 12, low),
+    raw3: bell(prog('X*16', 16), .45, .5, 2000),
+    raw6: stab(prog(SLIP, 16), .5, 800),
+    raw4: voice(98, 16, 1.55, .4),
+    raw5: { ...slide(58, 70, .35, 8), enter: 8 },
+  }),
+])

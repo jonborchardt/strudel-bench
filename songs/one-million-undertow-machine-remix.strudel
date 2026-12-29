@@ -1,0 +1,221 @@
+// 1,000,000 (Undertow machine remix): dark trip-hop at 68 with a machine under the shouting,
+// under the whole vocal of Nine Inch Nails' "1,000,000"
+// (The Slip multitracks, CC BY-NC-SA 3.0): every passage of the release's lead and backing vocal stems
+// (samples/user/one-million-undertow-remix-voice, regions.json), each played once, whole, unpitched, unstretched, at the
+// instant it is sung on the record, less the four empty bars cut off the front. Nothing else from the record is used: an SP-12 beat, a sub bass, a machine kick, a
+// guitar that shadows and answers the voice, an electric piano, a theremin, strings and a low piano are written new.
+//
+// TIME. The record runs at 136 and this at 68, exactly half: the voice plays at the speed it was recorded and one bar here
+// is two of the record's, four whole bars of this song cut from its empty start, so every sung phrase still starts where its bar does. The shouting
+// is in double time over a band that will not hurry.
+//
+// PITCH. The voice shouts a cluster round C with a Db above it, a B below and, in the last choruses, F, E and G. So the
+// verses turn C minor, Ab major seven, F minor nine and a Db major seven with its sharp eleven (the voice's Db with the G
+// it also hits), and the choruses lean on F minor and Db and close on a G seven flat nine: the B the voice sings there.
+//
+// THE VOICE. It is never effected, only placed: the verses are as sung, in the band's room and under it; the choruses are
+// wide. In the verses he hardly breathes and leans on the off sixteenths, hardest on the last two of each half bar (read
+// off the stem), so the band is written to that: straight, not swung, with the bass, the guitar, the electric piano and the
+// hats all landing on his accents, and only the kick and the snare holding the slow beat against him.
+// In the choruses he shouts one bar and leaves the next: the guitar lands with him, then answers in the bar he leaves.
+//
+// THE THREAD. The second verse's guitar and machine kick run through the whole song: quiet under the first verse, answering in
+// every chorus, so that verse is where they have been heading and not another song.
+
+const BAR = 240 / 68;
+// [clip, start on the stem in seconds, gain]; the song starts at the record's bar 4, so a section's s0 is its own bar + 4
+const V = [
+  ['omu_lv_01', 23.82, 0.7], ['omu_lv_02', 31.3, 0.7], ['omu_lv_03', 36.84, 0.7], ['omu_lv_04', 44.1, 0.7],
+  ['omu_lv_05', 67.25, 0.7], ['omu_lv_06', 74.04, 0.7], ['omu_lv_07', 81.38, 0.7], ['omu_lv_08', 88.24, 0.7],
+  ['omu_lv_09', 97.38, 0.7], ['omu_lv_10', 112.49, 0.7], ['omu_lv_11', 134.01, 0.7], ['omu_lv_12', 141.19, 0.7],
+  ['omu_lv_13', 148.42, 0.7], ['omu_lv_14', 162.2, 0.7], ['omu_lv_15', 169.31, 0.7], ['omu_lv_16', 176.03, 0.7],
+  ['omu_lv_17', 216.26, 0.7], ['omu_lv_18', 223.32, 0.7], ['omu_lv_19', 230.37, 0.7], ['omu_bv_01', 67.25, 0.5],
+  ['omu_bv_02', 74.05, 0.5], ['omu_bv_03', 81.38, 0.5], ['omu_bv_04', 88.26, 0.5], ['omu_bv_05', 127.25, 0.5],
+  ['omu_bv_06', 134.04, 0.5], ['omu_bv_07', 139.9, 0.5], ['omu_bv_08', 140.9, 0.5], ['omu_bv_09', 162.28, 0.5],
+  ['omu_bv_10', 169.25, 0.5], ['omu_bv_11', 183.27, 0.9], ['omu_bv_12', 190.54, 0.9], ['omu_bv_13', 211.26, 0.9],
+  ['omu_bv_14', 225.69, 0.9],
+];
+// the clips that start inside bars [s0, s0 + bars), each fired once at its own instant and left to ring out
+const clips = (s0, bars, fx) => stack(silence, ...V.filter(([, t]) => t >= s0 * BAR && t < (s0 + bars) * BAR)
+  .map(([n, t, g]) => fx(s(n).gain(g * 1.5)).slow(bars).late(t / BAR - s0)));
+// as sung, with a little of the hall the band is in
+const voice = (s0, bars, level = 1) => ({ level, space: .3, width: .3, pattern: clips(s0, bars, (p) => p.hpf(90)) });
+// the verses: as sung, under the band and in the same room as its electric piano
+const near = (s0, bars, level = 1) => ({ level, space: .45, width: .3, pattern: clips(s0, bars, (p) => p.hpf(120).lpf(5200)) });
+// the choruses: the voice whole, and a second copy 15 ms behind it on the other side
+const open = (s0, bars, level = 1) => ({ level, space: .45, width: .3,
+  pattern: stack(clips(s0, bars, (p) => p.hpf(110).pan(.36)), clips(s0, bars, (p) => p.hpf(200).pan(.8).velocity(.6)).late(.015 / BAR)) });
+
+const B = (xs) => '<' + xs.join(' ') + '>';
+const per = (chords, map) => B(chords.map((c) => map[c] ?? '~'));
+const VERSE = ['Cm', 'Ab', 'Fm', 'Db'];
+
+// ---- the beat: an SP-12, swung, low-passed, played a little late; two bars long so it never quite repeats ----
+const SOUNDS = { bd: 'bd:2', sd: 'sd:5', hh: 'hh:1', oh: 'oh:0', rim: 'rim:1' };
+const kit = (template, o = {}) => ({ template, density: .75, groove: .62, brightness: .38, weight: .62, space: .45, level: .4,
+  humanize: { timingMs: 14, velocity: .12, correlation: 'bar' },
+  sounds: Object.fromEntries(Object.entries(SOUNDS).filter(([k]) => k in template || k !== 'rim')), ...o });
+const FULL = { bd: 'X.....x..o......|X.....x...x..o..', sd: '....X.......X...|....X..o....X..o', hh: 'x.x.x.xox.x.x.x.|x.x.x.xox.x.xox.' };
+const THIN = { bd: 'X.........x.....|X.....x.........', rim: '....x.......x...|....x.......x..x' };
+
+// ---- the machine: a System 100 kick on every eighth, the SP-12 straight over it, its hats leaning where the voice does ----
+const MACHINE = { template: { bd: 'X.x.x.x.x.x.x.x.|X.x.x.x.x.x.x.xo' }, density: .75, articulation: .65, weight: .6, space: .3, level: .33,
+  sounds: { bd: 'RolandSystem100_bd:8' } };
+const LEAN = 'oxoxoXoXoxoxoXoX';
+const OVER = { sd: '....X.......X...|....X..o....X.oX', hh: LEAN };
+// a saw for the choruses, on the chord's root, over the held sine
+const LOW = { Cm: ['c2', 'c3'], Ab: ['ab1', 'ab2'], Fm: ['f2', 'f3'], Db: ['db2', 'db3'], G7: ['g1', 'g2'] };
+const belt = (ch, cut, gain = .4) => ({ level: 1, space: .2, duck: 'drums', duckDepth: .5, duckAttack: .15,
+  pattern: note(B(ch.map((c) => { const [l, h] = LOW[c]; return '[~ ' + [l, l, '~ ~', l, h, '~ ~', l, l, '~ ~', l, h, l].join(' ') + ']*2'; })))
+    .s('sawtooth').hpf(90).lpf(cut).lpq(7).decay(.11).sustain(.3).release(.04).gain(gain * 1.6) });
+const drone = (gain, cut) => ({ level: 1, space: .5, width: .7, position: .3,
+  pattern: note('[g2,c3]').s('sawtooth').lpf(sine.range(cut * .6, cut).slow(6)).lpq(3).attack(.4).release(.6).gain(gain) });
+
+// ---- the bass: a sine with a triangle on top of it, C2 to Ab2, where a small speaker still has it ----
+const HELD = { Cm: '[c2@7 ~]', Ab: '[ab2@7 ~]', Fm: '[f2@7 ~]', Db: '[db2@7 ~]', G7: '[g2@7 ~]' };
+const WALK = { Cm: '[c2@3 ~ ~ c2 ~ g2]', Ab: '[ab2@3 ~ ~ ab2 g2 ~]', Fm: '[f2@3 ~ ~ f2 ~ c2]', Db: '[db2@3 ~ ~ db2 ~ ab2]', G7: '[g2@3 ~ ~ g2 ~ b1]' };
+// the verses' line: the root held on the beat, then two notes on the voice's own two accents, every half bar
+const SPOKE = { Cm: '[c2@3 ~ ~ c2 ~ eb2 c2@3 ~ ~ g2 ~ bb2]', Ab: '[ab2@3 ~ ~ ab2 ~ g2 ab2@3 ~ ~ eb2 ~ g2]',
+  Fm: '[f2@3 ~ ~ f2 ~ ab2 f2@3 ~ ~ c2 ~ eb2]', Db: '[db2@3 ~ ~ db2 ~ f2 db2@3 ~ ~ ab2 ~ b1]' };
+const bass = (ch, map = WALK, gain = .8, duck = { duck: 'drums', duckDepth: .5, duckAttack: .15 }) => ({ level: 1, space: .15, ...duck,
+  pattern: stack(note(per(ch, map)).s('sine').attack(.01).release(.2).gain(gain * .55),
+    note(per(ch, map)).s('triangle').lpf(420).attack(.01).release(.2).gain(gain * .32)) });
+
+// ---- the electric piano: one chord a bar and its echo before the next, drifting side to side ----
+const KEYS = { Cm: '[g3,bb3,d4,eb4]', Ab: '[g3,ab3,c4,eb4]', Fm: '[f3,ab3,c4,g4]', Db: '[f3,g3,ab3,c4]', G7: '[f3,ab3,b3,d4]' };
+const ON = 'x@4 ~ x@2 ~ ~ ~ ~ ~ ~ x@2 ~';
+const keys = (ch, gain = .5, struct = 'x@5 ~ x@2') => ({ level: 1, space: .6, width: .6, position: -.2,
+  humanize: { timingMs: 16, velocity: .15, correlation: 'phrase' },
+  pattern: note(per(ch, KEYS)).struct(struct).s('gm_epiano1').clip(.95).release(.8).hpf(180).lpf(2400).gain(gain).pan(sine.range(.2, .75).slow(3)) });
+
+// ---- the shadow: a guitar in the voice's own octave, struck with his accents, on the notes he leans on; dark, and open only in the second verse ----
+const SHADE = { Cm: '[~ ~ ~ ~ ~ [g3,c4] ~ [g3,c4] ~ ~ ~ [g3,c4] ~ [gb3,c4] ~ [g3,c4]]', Ab: '[~ ~ ~ ~ ~ [ab3,c4] ~ [ab3,c4] ~ ~ ~ ~ ~ [ab3,c4] ~ [g3,bb3]]',
+  Fm: '[~ ~ ~ ~ ~ [ab3,c4] ~ [ab3,c4] ~ ~ ~ [ab3,c4] ~ [ab3,c4] ~ [ab3,db4]]', Db: '[~ ~ ~ ~ ~ [ab3,db4] ~ [ab3,db4] ~ ~ ~ ~ ~ [ab3,db4] ~ [gb3,b3]]',
+  G7: '[~ ~ ~ ~ ~ [ab3,b3] ~ [ab3,b3] ~ ~ ~ [ab3,b3] ~ [ab3,b3] ~ [f3,b3]]' };
+// the choruses: three strikes with his shout, then the verse's figure in the bar he leaves empty
+const HIT = { Cm: '[g3,c4]', Ab: '[ab3,c4]', Fm: '[ab3,c4]', Db: '[ab3,db4]', G7: '[ab3,b3]' };
+const trade = (ch) => B(ch.map((c, i) => i % 2 ? SHADE[c] : '[~ ~ H ~ ~ ~ H ~ ~ ~ H ~ ~ ~ ~ ~]'.replaceAll('H', HIT[c])));
+const shadow = (ch, gain, { cut = 1000, line = per(ch, SHADE), ...o } = {}) => ({ level: 1, space: .45, width: .4, position: .25,
+  humanize: { timingMs: 8, velocity: .12, correlation: 'phrase' },
+  pattern: note(line).s('gm_overdriven_guitar').clip(.8).release(.08).hpf(160).lpf(cut).gain(gain), ...o });
+
+// ---- the theremin: a sine with a nervous vibrato, an octave over the voice, in the bars it leaves ----
+const wail = (lines, gain = .32) => ({ level: 1, space: .75, width: .5, position: .3,
+  pattern: note(B(lines)).s('sine').vib(5.5).vibmod(.3).attack(.14).release(.7).lpf(3200).gain(gain) });
+// ---- the answers in the drift: the electric piano again, one note at a time ----
+const answer = (lines, gain = .5) => ({ level: 1, space: .65, width: .3, position: .25,
+  humanize: { timingMs: 14, velocity: .1, correlation: 'phrase' },
+  pattern: note(B(lines)).s('gm_epiano1').release(.8).hpf(180).lpf(2400).gain(gain) });
+const strings = (ch, gain = .3) => ({ level: 1, space: .8, width: .8, position: -.3,
+  pattern: note(per(ch, { Cm: '[g4,c5,eb5]', Ab: '[ab4,c5,eb5]', Fm: '[ab4,c5,f5]', Db: '[ab4,db5,f5]', G7: '[g4,b4,d5]' }))
+    .s('gm_tremolo_strings').attack(1.2).release(2).lpf(2600).gain(gain) });
+const toll = (bars, gain = .8) => ({ level: 1, space: .7, width: .5,
+  pattern: note(B(bars)).s('piano').release(3).gain(gain * .75) });
+
+song({ cps: 68 / 240, key: 'C:minor', seed: 68, visual: { world: 'fireworks-spatial', composition: 'single' }, saturate: .25, kit: 'EmuSP12',
+       packs: ['one-million-undertow-remix-voice', 'rooms'], room: { ir: 'hall', size: 3.2, damping: 4500 } }, [
+
+  // 0:00 a low piano C, two chords on the electric piano, and he is in
+  section('fog', 3, { role: 'establish', progression: 'i bII i',
+    raw2: toll(['[c1,c2]', '~', '~'], .55),
+    raw3: { ...keys(['Cm', 'Db', 'Cm'], .45), enter: 1 },
+    raw5: { ...bass(['Cm', 'Db', 'Cm'], HELD, .6, {}), enter: 2 },
+    raw9: near(4, 3, .56),
+  }),
+
+  // 0:11 the first verse: the beat straight under him, the bass, the electric piano and the guitar on his accents;
+  // the machine kick comes up under the second half
+  section('verse', 8, { role: 'develop', progression: 'i VI iv bII i VI iv bII',
+    drums: kit({ ...FULL, hh: LEAN }, { groove: .5 }),
+    drums2: { ...MACHINE, level: .15, enter: 4 },
+    raw:  bass([...VERSE, ...VERSE], SPOKE, .62),
+    raw2: keys([...VERSE, ...VERSE], .45, ON),
+    raw3: shadow([...VERSE, ...VERSE], 2.2),
+    raw9: near(7, 8, .56),
+  }),
+
+  // 0:39 four bars with no voice: the theremin, far back, over a thinned beat; the guitar walks the band into the chorus
+  section('hollow', 4, { role: 'release', progression: 'i VI iv bII',
+    drums: kit(THIN),
+    raw:  bass(VERSE, HELD, .7),
+    raw2: keys(VERSE, .4),
+    raw3: wail(['[g5@3 ab5 g5@2 eb5@2]', '[c5@4 eb5@2 d5@2]', '[c5@3 d5 eb5@2 f5@2]', '[g5@4 ab5@2 c6@2]'], .2),
+    raw4: { ...shadow(VERSE, 2.3), enter: 2 },
+  }),
+
+  // 0:53 the first chorus: kick and rim, a held bass, the guitar striking with the shout and answering it;
+  // the machine kick comes in for the last two bars and carries on into the verse
+  section('chorus', 8, { role: 'develop', progression: 'iv bII VI V7 iv bII i bII',
+    drums: kit(THIN),
+    raw:  bass(['Fm', 'Db', 'Ab', 'G7', 'Fm', 'Db', 'Cm', 'Db'], HELD, .8),
+    raw2: keys(['Fm', 'Db', 'Ab', 'G7', 'Fm', 'Db', 'Cm', 'Db'], .4, 'x@8'),
+    raw3: wail(['~', '[~ ~ ab5@2 g5@2 f5@2]', '~', '[~ ~ d5@2 f5 ab5 b5@2]', '~', '[~ ~ c6@2 ab5@2 f5@2]', '~', '~'], .24),
+    raw4: toll(['[f1,f2]', '~', '~', '~', '[f1,f2]', '~', '~', '~'], .6),
+    raw5: shadow([], 2.8, { line: trade(['Fm', 'Db', 'Ab', 'G7', 'Fm', 'Db', 'Cm', 'Db']) }),
+    drums2: { ...MACHINE, level: .2, enter: 6 },
+    raw9: open(19, 8, .56),
+  }),
+
+  // 1:21 the second verse: the same line harder: a kick on every eighth, the guitar overdriven; the kick stops for the last bar
+  section('verse2', 9, { role: 'develop', progression: 'i VI iv bII i VI iv bII i',
+    drums: { ...MACHINE, exit: 1 },
+    drums2: kit(OVER, { groove: .5, brightness: .5, width: .65, level: .36 }),
+    raw:  bass([...VERSE, ...VERSE, 'Cm'], SPOKE, .9),
+    raw2: shadow([...VERSE, ...VERSE, 'Cm'], 1.3, { cut: 2200 }),
+    raw3: drone(.16, 420),
+    raw4: keys([...VERSE, ...VERSE, 'Cm'], .4, ON),
+    raw9: near(27, 9, .78),
+  }),
+
+  // 1:53 the second chorus: the voice opens wide again; the SP-12 comes back in over the saw, strings far back, the theremin answering
+  section('chorus2', 8, { role: 'develop', progression: 'i V7 iv bII iv V7 iv bII',
+    drums: kit(FULL, { groove: .5 }),
+    raw:  bass(['Cm', 'G7', 'Fm', 'Db', 'Fm', 'G7', 'Fm', 'Db'], HELD, .7),
+    raw2: keys(['Cm', 'G7', 'Fm', 'Db', 'Fm', 'G7', 'Fm', 'Db'], .4),
+    raw3: wail(['~', '[~ ~ d5@2 f5@2 ab5@2]', '~', '[~ ~ c6@2 ab5 g5 f5@2]', '~', '[~ ~ b5@2 ab5@2 g5@2]', '~', '~'], .32),
+    raw4: strings(['Cm', 'G7', 'Fm', 'Db', 'Fm', 'G7', 'Fm', 'Db'], .26),
+    raw5: toll(['[c1,c2]', '~', '~', '~', '[f1,f2]', '~', '~', '~'], .55),
+    raw6: belt(['Cm', 'G7', 'Fm', 'Db', 'Fm', 'G7', 'Fm', 'Db'], 520, .34),
+    raw7: shadow([], 2.8, { line: trade(['Cm', 'G7', 'Fm', 'Db', 'Fm', 'G7', 'Fm', 'Db']) }),
+    raw9: open(36, 8, .6),
+  }),
+
+  // 2:21 the last chorus: the machine and the strings together, the theremin singing through instead of waiting
+  section('chorus3', 8, { role: 'climax', progression: 'VI bII iv V7 bII V7 i i',
+    drums: MACHINE,
+    drums2: kit(OVER, { groove: .5, brightness: .5, width: .65, level: .36 }),
+    raw:  bass(['Ab', 'Db', 'Fm', 'G7', 'Db', 'G7', 'Cm', 'Cm'], HELD, .62),
+    raw2: keys(['Ab', 'Db', 'Fm', 'G7', 'Db', 'G7', 'Cm', 'Cm'], .42),
+    raw3: wail(['[eb5@4 c5@4]', '[f5@4 ab5@4]', '[c6@6 ab5@2]', '[g5@3 f5 d5@4]', '[f5@4 ab5@4]', '[b5@4 d6@4]', '[c6@8]', '[g5@4 eb5@2 c5@2]'], .36),
+    raw4: strings(['Ab', 'Db', 'Fm', 'G7', 'Db', 'G7', 'Cm', 'Cm'], .42),
+    raw5: toll(['[ab0,ab1]', '~', '[f1,f2]', '~', '[db1,db2]', '~', '[c1,c2]', '~'], .36),
+    raw6: belt(['Ab', 'Db', 'Fm', 'G7', 'Db', 'G7', 'Cm', 'Cm'], 760, .33),
+    raw7: shadow([], 3.1, { line: trade(['Ab', 'Db', 'Fm', 'G7', 'Db', 'G7', 'Cm', 'Cm']) }),
+    raw9: open(44, 8, .62),
+  }),
+
+  // 2:49 the chant, far off: kick and rim again, single notes on the electric piano between his lines
+  section('drift', 8, { role: 'release', progression: 'i VI iv bII i VI iv bII',
+    drums: kit(THIN),
+    raw:  bass([...VERSE, ...VERSE], HELD, .7),
+    raw2: keys([...VERSE, ...VERSE], .4),
+    raw3: answer(['[~ ~ g4@2 ~ eb4 d4 c4]', '~', '[~ ~ ab4@2 ~ g4 f4 c4]', '[~ ~ ~ ~ g4@4]', '[~ ~ g4@2 ~ bb4 ab4 g4]', '~', '[~ ~ c5@2 ~ ab4 g4 f4]', '[~ ~ ~ ~ db4@4]'], .5),
+    raw9: voice(52, 8, 1.2),
+  }),
+
+  // 3:18 the lead calls three times across the chant: the full beat once more, the theremin and the electric piano trading in between
+  section('drift2', 8, { role: 'develop', progression: 'i VI iv bII i VI i i',
+    drums: { ...kit(FULL), exit: 1 },
+    raw:  bass(['Cm', 'Ab', 'Fm', 'Db', 'Cm', 'Ab', 'Cm', 'Cm']),
+    raw2: keys(['Cm', 'Ab', 'Fm', 'Db', 'Cm', 'Ab', 'Cm', 'Cm'], .45),
+    raw3: wail(['[g5@4 eb5@4]', '~', '[~ ~ ~ ~ ab5@2 g5@2]', '~', '[~ ~ ~ ~ eb5@2 d5@2]', '~', '[~ ~ ~ ~ g5@4]', '[c5@8]'], .3),
+    raw4: answer(['~', '~', '[c4@2 eb4@2 ~ ~ ~ ~]', '~', '[c4@2 d4 eb4 ~ ~ ~ ~]', '~', '[g4@2 f4 eb4 ~ ~ ~ ~]', '~'], .6),
+    raw9: voice(60, 8, .85),
+  }),
+
+  // 3:46 the low piano, the last chord
+  section('ash', 2, { role: 'release', progression: 'i@2',
+    raw:  toll(['[c1,c2]', '~'], .8),
+    raw2: keys(['Cm', '~'], .45, 'x@8'),
+  }),
+])
