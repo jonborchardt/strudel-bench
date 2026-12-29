@@ -14,6 +14,7 @@ test('widths and lengths follow their settings', () => {
 });
 test('parts are named as they are worn', () => { assert.ok(m({ 'beard.style': 'full' }).parts.includes('beard')); assert.ok(!m().parts.includes('beard')); });
 test('a face is no distance from itself, and some from another', () => { const a = m(), b = m({ 'nose.length': 1.4, 'head.jaw': 0.8 }); assert.equal(faceDistance(a, a), 0); assert.ok(faceDistance(a, b) > 0.2); assert.equal(faceDistance(a, b), faceDistance(b, a)); });
+test('a crowd is not one family: whoever is most like you is still somebody else', () => { const M = Array.from({ length: 40 }, (_, i) => measure({ ...folk(i + 1, 'human'), outfit: { style: 'tee' } })), near = M.map((a, i) => Math.min(...M.filter((_, j) => j !== i).map((b) => faceDistance(a, b)))).sort((a, b) => a - b); assert.ok(near[20] > 1.1 && near[0] > 0.7, `${near[20]}, ${near[0]}`); });
 test('everything measured is a number, on every kind', () => { for (const kind of ['human', 'gnome', 'goblin', 'visitor', 'giant']) for (const body of ['feminine', 'masculine']) for (const [k, v] of Object.entries(measure(personOf(folk(2, kind, body))))) if (k !== 'parts') assert.ok(Number.isFinite(v), `${kind} ${body} ${k}: ${v}`); });
 
 const faceItems = GROUPS.filter((g) => ['head', 'eyes and brows', 'nose, mouth, ears', 'uneven', 'marks'].includes(g.name)).flatMap((g) => g.items).filter((c) => c.kind === 'num');

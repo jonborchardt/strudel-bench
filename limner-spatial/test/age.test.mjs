@@ -3,7 +3,11 @@ import { test } from 'node:test'; import assert from 'node:assert/strict';
 import { personOf, folk, aged, rigOf, KINDS, sharesOf } from '../index.mjs'; import { ITEMS, params, at } from '../schema.mjs'; import { measure } from '../measure.mjs';
 const adult = personOf({ build: { legs: 0.96, trunk: 0.96, head: 0.92, hands: 1.05, feet: 0.95, neck: 12, neckR: 6.4, shoulders: 20.5, chest: 19.5, waist: 17, hips: 17.5, belly: 12.5, chestDepth: 13, hipDepth: 14.5, stride: 9, thigh: 8.2, shin: 6, armR: 4.6, headForward: 3.5 }, head: { boxy: false, lines: 0 }, beard: { style: 'none', moustache: false }, hair: { style: 'crop' }, outfit: { style: 'tee' } });
 const size = (p) => { const m = measure(personOf(p)); return m; };
-test('thirty is the person as they are', () => { assert.deepEqual(aged(adult, 30), adult); const p = folk(3, 'human', 'feminine'); assert.deepEqual(aged(p, 30), p); assert.throws(() => aged(adult, NaN)); });
+test('thirty is the person as they are', () => { assert.deepEqual(aged(adult, 30), adult); const p = folk(3, 'human', 'feminine', 30); assert.deepEqual(aged(p, 30), p); assert.throws(() => aged(adult, NaN)); });
+test('a seed has an age, and can be asked for at another', () => {
+  const ages = Array.from({ length: 200 }, (_, i) => folk(i, 'human').age).sort((a, b) => a - b); assert.ok(ages[0] >= 18 && ages[199] <= 85); assert.ok(ages.filter((y) => y >= 22 && y <= 60).length > 140);
+  const kid = params({ who: 'human', seed: 34, ov: { age: 7 } }).person; assert.equal(kid.age, 7); assert.equal(kid.head.folds, 0); assert.ok(rigOf(kid).height < 130); assert.equal(kid.hair.color, folk(34, 'human', null, 30).hair.color); assert.equal(folk(34, 'human', null, 7).skin, folk(34).skin); // not an old one made small
+});
 test('children are as tall as children', () => { for (const [y, cm] of [[3, 96], [7, 122], [10, 138], [14, 163]]) for (const p of [adult, folk(5, 'human', 'masculine'), folk(5, 'human', 'feminine')]) assert.ok(Math.abs(rigOf(personOf(aged(p, y))).height - cm) < 3, `${y}: ${rigOf(personOf(aged(p, y))).height}`); assert.ok(Math.abs(rigOf(aged(adult, 18)).height - rigOf(adult).height) < 0.5); });
 test('a child is not a small grown-up', () => {
   const by = [3, 7, 10, 14, 18].map((y) => size(aged(adult, y))); for (let i = 1; i < by.length; i++) assert.ok(by[i].headShare < by[i - 1].headShare, `${by.map((m) => m.headShare)}`);

@@ -46,7 +46,7 @@ const VIEW = { set: 'studio', motion: 'idle', turn: 0.24, tilt: 0.03, zoom: 1 };
 
 /** What a state comes to: { person, rig, pose, paint, marks, view }, ready for `poseOf` and `draw`. */
 export function params(st) {
-  const grown = structuredClone(KINDS[st.who] ? personOf(folk(st.seed, st.who, st.ov.body)) : st.ov.body ? asBody(personOf(PEOPLE[st.who]), st.ov.body) : personOf(PEOPLE[st.who])), settings = st.ov.age === undefined ? grown : personOf(aged(grown, st.ov.age)), all = { ...settings, view: { ...VIEW }, paint: {}, pose: {} }, posed = [];
+  const grown = structuredClone(KINDS[st.who] ? personOf(folk(st.seed, st.who, st.ov.body, st.ov.age)) : st.ov.body ? asBody(personOf(PEOPLE[st.who]), st.ov.body) : personOf(PEOPLE[st.who])), settings = st.ov.age === undefined || KINDS[st.who] ? grown : personOf(aged(grown, st.ov.age)), all = { ...settings, view: { ...VIEW }, paint: {}, pose: {} }, posed = [];
   for (const [k, v] of Object.entries(st.ov)) if (k.startsWith('pose.')) posed.push([k.slice(5), v]); else put(all, k, v);
   const { view, paint, pose: _, ...person } = all, rig = rigOf(person), named = Object.fromEntries(posed), face = named.face ?? 'deadpan', stance = named.stance ?? 'plain';
   const pose = keepHold({ ...restOf(person), ...holding(person, rig), ...structuredClone(stanceOf(stance, rig, person.build)), ...structuredClone(FACES[face]) }, person, rig);

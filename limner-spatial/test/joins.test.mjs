@@ -1,6 +1,6 @@
 // Where one part meets the next: what is under a thing must not come out through it.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { personOf, rigOf, partsOf } from '../index.mjs';
+import { personOf, rigOf, partsOf, folk } from '../index.mjs';
 
 const solid = (p, name) => partsOf(personOf(p)).parts.find((q) => q.name === name).f;
 
@@ -17,6 +17,11 @@ test('a pointed ear is covered by a hood', () => {
     for (let y = -4; y < 12; y += 0.5) for (let z = -10; z < 0; z += 0.5) for (let x = 14; x < 40; x += 0.25) { const q = rig.inHead([x, y, z]); if (skin(...q) < 0 && x > far) { far = x; at = q; } }
     assert.ok(far > 18, 'there is an ear'); assert.ok(hat(...at) < 0, `point ${point}: its tip is out of the hood`);
   }
+});
+
+test('a large ear that stands out is covered by a hood', () => {
+  for (const p of [{ ears: { size: 1.7, out: 1.7 }, hat: { style: 'hood' } }, { ears: { size: 1.4, out: 1.4 }, uneven: { ear: 1 }, hat: { style: 'hood' } }, folk(32)]) { const rig = rigOf(personOf(p)), skin = solid(p, 'skin'), hat = solid(p, 'hat');
+  for (let y = -14; y < 11; y += 0.5) for (let z = -10; z < 5; z += 0.5) { let x = 40; while (x > 10 && skin(...rig.inHead([x, y, z])) > 0) x -= 0.25; if (x > 21) assert.ok(hat(...rig.inHead([x, y, z])) < 0, `out at ${[x, y, z]}`); } }
 });
 
 test('bare shoulders end inside their own bounds', () => {

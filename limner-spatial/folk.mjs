@@ -1,6 +1,8 @@
 // People nobody wrote down: `folk(seed, kind)` gives the settings of one person of a kind, the same one every time. A kind
 // is only ranges and lists over the settings in person.mjs; nothing is sculpted specially for it.
 import { rng } from './solids.mjs';
+import { aged } from './age.mjs';
+import { shaped } from './shape.mjs';
 
 const HUMAN = { legs: [1.02, 1.12], trunk: [0.96, 1.04], arms: [1.02, 1.08], head: [0.88, 0.97], hands: [0.95, 1.12], feet: [0.86, 1.02], neck: [13, 19], neckR: [6, 9], shoulders: [18.5, 25], chest: [17, 25], waist: [13.5, 22], hips: [16, 22], belly: [10, 15.5], chestDepth: [12, 15.5], hipDepth: [13, 17], stride: [8.4, 10.4], thigh: [7.8, 9.6], shin: [5.6, 7.2], armR: [4.2, 5.9], headForward: [3, 4.5] };
 const SKIN = ['#f0c8ae', '#e7b99a', '#d9a184', '#c98d68', '#a86f4c', '#8a5636', '#6b4029', '#4e2f22'], HAIR = ['#1c1716', '#2a1d18', '#4a2c1c', '#7c3b22', '#a5622e', '#c99a55', '#8d8a86', '#e6e0d2'], EYES = ['#548c85', '#6a7f3a', '#3f6fa0', '#6b4423', '#8a6a2c', '#4a5560'];
@@ -34,8 +36,30 @@ export const KINDS = {
 };
 
 const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), light = (c) => rgb(c).reduce((a, v) => a + v, 0) / 765, toward = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
-/** The settings of one person: `personOf` them, or change them first. `body` is 'feminine' or 'masculine'; left out, the seed picks. Hair and clothes come from what is common for the body, except for one in eight, who wear what they like. */
-export function folk(seed = 1, kind = 'human', body = null) {
+// How far one head goes from another: [most it moves either way, least, most]. Nobody moves far in everything: a few things
+// about somebody are what you would know them by, and the rest strays less.
+const APART = {
+  head: { width: [0.1, 0.78, 1.12], height: [0.11, 0.82, 1.24], depth: [0.13, 0.85, 1.18], crown: [0.9, -1, 1], forehead: [0.95, -1, 1], jaw: [0.14, 0.84, 1.24], jawLength: [0.11, 0.84, 1.2], jawAngle: [0.95, -1, 1], chin: [0.12, 0.8, 1.35], chinWidth: [0.42, 0.65, 1.55], chinOut: [2.4, -2.2, 3.6], cheekY: [1.8, -2, 2], cheekOut: [0.24, 0.78, 1.35], ridge: [0.5, 0.2, 1.8] },
+  eyes: { size: [0.17, 0.8, 1.36], spacing: [0.08, 0.82, 1.15], depth: [1, -0.8, 1.4], tilt: [0.27, -0.3, 0.3], lidded: [0.2, 0.75, 1.25] }, brows: { thick: [0.35, 0.35, 1.55], lift: [0.8, -0.8, 2.6], arch: [0.6, -0.4, 1.7], length: [0.26, 0.65, 1.28], tilt: [0.7, -0.8, 0.8], gap: [0.8, -0.35, 1.2] },
+  nose: { length: [0.34, 0.5, 1.6], width: [0.3, 0.48, 1.55], tip: [0.32, 0.5, 1.5], out: [0.34, 0.5, 1.6], hook: [0.8, -1.2, 1.5], angle: [0.95, -1, 1], bridge: [0.45, 0.55, 1.6], nostril: [0.45, 0.55, 1.6], root: [1.2, -1.3, 1.3] }, mouth: { width: [0.22, 0.7, 1.55], full: [0.28, 0.45, 1.45] }, ears: { size: [0.3, 0.6, 1.7], out: [0.35, 0.7, 1.7] },
+}, AS_THEY_ARE = { depth: 1, jawAngle: 0, chinWidth: 1, chinOut: 0, cheekY: 0, cheekOut: 1, crown: 0, forehead: 0, tilt: 0, lidded: 1, length: 1, gap: 0, angle: 0, bridge: 1, nostril: 1, root: 0, out: 1 };
+/** Everything that came after the first settings, on a generator of its own, so that a seed keeps the face it had and goes on from there. */
+function apart(him, her, kind, years) {
+  const r = rng(Math.imul(him.seed + 11, 1597334677) ^ Object.keys(KINDS).indexOf(kind) * 7919); for (let i = 0; i < 4; i++) r(); const u = () => 2 * r() - 1, some = (p, v) => { const a = r(), b = r(); return a < p ? v(b) : 0; }, human = kind === 'human', all = Object.entries(APART).flatMap(([g, m]) => Object.keys(m).map((k) => [g, k]));
+  const known = new Set(Array.from({ length: 5 }, () => all[Math.floor(r() * all.length)].join('.'))), own = { ...KINDS[kind] };
+  for (const [g, k] of all) { const v = u(), [most, lo, hi] = APART[g][k], strong = known.has(`${g}.${k}`); if (!human && own[g]?.[k]) continue; /* what makes a kind stays as the kind has it */ const was = him[g][k] ?? AS_THEY_ARE[k], to = was + most * (strong ? Math.sign(v) * (0.75 + 0.25 * Math.abs(v)) : v * 0.75) * (human ? 1 : 0.6); him[g][k] = +(Math.min(Math.max(hi, was), Math.max(Math.min(lo, was), to))).toFixed(3); }
+  him.head.jaw = Math.max(him.head.jaw, +(him.head.width * 0.93).toFixed(3)); // cheeks far wider than the jaw look wrong on anybody
+  if (human) { const n = him.nose; n.nostril = Math.min(n.nostril, +(1.5 / n.width).toFixed(3)); n.length = Math.min(n.length, +(1.3 * him.head.jawLength).toFixed(3)); } // and a nose stops short of the mouth
+  const [frame, muscle, fat] = [0.8 * u(), 0.9 * u() ** 3 + 0.1, 0.9 * u() * Math.abs(u())]; him.head.hollow = +some(0.3, (t) => t * 0.9 * (fat < 0 ? 1 : 0.4)).toFixed(2); him.eyes.hood = +some(0.3, (t) => 0.25 + 0.75 * t).toFixed(2); him.nose.point = +some(0.35, (t) => 0.3 + 0.7 * t).toFixed(2); him.head.folds = +some(0.4, (t) => 0.8 * t).toFixed(2);
+  him.uneven = Object.fromEntries(['eye', 'lid', 'cheek', 'ear', 'mouth', 'jaw'].map((k) => [k, +(0.75 * u() ** 3).toFixed(2)]));
+  const h = him.hair, pale = light(him.skin), drawn = r(), y = years ?? Math.round(drawn < 0.8 ? 22 + 38 * (drawn / 0.8) : drawn < 0.86 ? 18 + 4 * (drawn - 0.8) / 0.06 : 60 + 25 * (drawn - 0.86) / 0.14); h.line = +(0.9 * u()).toFixed(2); h.sides = +(1 + 0.35 * u()).toFixed(2); h.stray = +some(0.4, (t) => t).toFixed(2); h.fringe = +some(0.4, (t) => t).toFixed(2); h.lock = +some(0.3, (t) => t).toFixed(2); h.curl = +some(0.2, (t) => 0.4 + 0.6 * t).toFixed(2);
+  him.beard = { ...him.beard, cheeks: +(1 - some(0.5, (t) => 0.8 * t)).toFixed(2), wide: +(1 + 0.25 * u()).toFixed(2), point: +some(0.3, (t) => t).toFixed(2) }; const cut = r(); if (human && him.beard.style === 'full' && cut < 0.55) him.beard.style = ['goatee', 'moustache', 'curtain', 'sideburns'][Math.floor(cut / 0.1375)];
+  him.mark = { freckles: +some(pale > 0.55 ? 0.13 : 0.03, (t) => 0.25 + 0.4 * t).toFixed(2), ruddy: +some(0.14, (t) => 0.15 + 0.35 * t).toFixed(2), weather: +some(y > 40 ? 0.3 : 0.05, (t) => 0.2 + 0.4 * t).toFixed(2), veins: +some(y > 55 ? 0.2 : 0, (t) => 0.2 + 0.35 * t).toFixed(2), mottle: +some(y > 65 ? 0.2 : 0.02, (t) => 0.2 + 0.35 * t).toFixed(2), wart: +some(0.05, (t) => 0.4 + 0.6 * t).toFixed(2), scar: +some(0.05, (t) => 0.5 + 0.5 * t).toFixed(2) };
+  const o = him.outfit, p = r(), n = r(); o.loose = +some(0.3, (t) => 0.9 * t).toFixed(2); o.length = +(0.5 * u()).toFixed(2); if (human && p < 0.22 && !o.metal) { o.pattern = ['stripe', 'check', 'dots'][Math.floor(p / 0.0734)]; o.patternColor = o.trim; } if (human && n < 0.1) { o.neck = n < 0.05 ? 'scarf' : 'kerchief'; o.neckColor = o.under; } if (r() < 0.4) o.shoe = 'shoe';
+  const done = aged(shaped(her ? asBody(him, 'feminine') : him, human ? { frame, muscle, fat } : { frame: 0.4 * frame, muscle: 0.4 * muscle, fat: 0.4 * fat }), y); return { ...done, age: y, mouth: { ...done.mouth, full: Math.max(0.52, done.mouth.full) } }; // thinner, and the teeth look out
+}
+/** The settings of one person: `personOf` them, or change them first. `body` is 'feminine' or 'masculine'; left out, the seed picks. Hair and clothes come from what is common for the body, except for one in eight, who wear what they like. `years` is their age, 18 to 85 if the seed picks. */
+export function folk(seed = 1, kind = 'human', body = null, years = null) {
   const k = KINDS[kind]; if (!k) throw new Error(`no such kind of people: ${kind}`);
   const r = rng(Math.imul(seed + 1, 2654435761) ^ Object.keys(KINDS).indexOf(kind) * 7919); for (let i = 0; i < 4; i++) r();
   const pick = (a) => a[Math.floor(r() * a.length)], within = (o) => Object.fromEntries(Object.entries(o).map(([n, v]) => [n, Array.isArray(v) ? +(v[0] + (v[1] - v[0]) * r()).toFixed(2) : v]));
@@ -54,5 +78,5 @@ export function folk(seed = 1, kind = 'human', body = null) {
     hat: { style: hat, color: pick(LOOKS)[0], trim }, glasses: { style: !k.skin && r() < 0.18 ? pick(['round', 'aviator', 'rect']) : 'none' }, outfit: { style: usual(k.wear === EVERYDAY ? null : k.wear, own.wear), color, under, trim, legs, boots: pick(['#2b2224', '#4a2c1f', '#1b1a1c', '#d8d2c4']), soles: pick(['#c98a3c', '#1b1417', '#c9c3b6']) },
     stance: { open: [0.72, 0.7], ...(build.headForward > 9 ? { bow: 0.1, headPitch: -0.08 } : {}), ...(kind === 'orc' ? { slant: 0.2, browTilt: [0.18, 0.16], arm: [[0.52, -0.85, 0.06], [0.52, -0.85, 0.06]], fore: [[0.02, -0.93, 0.36], [0.02, -0.93, 0.36]] } : {}) },
   };
-  return her ? asBody(him, 'feminine') : him;
+  return apart(him, her, kind, years);
 }
