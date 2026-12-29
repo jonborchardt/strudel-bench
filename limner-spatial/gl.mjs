@@ -5,7 +5,7 @@ import { PACKED, STRIDE, packMesh } from './sculpt.mjs';
 import { mul, nrm, cross, dot, less } from './pose.mjs';
 import { hex } from './solids.mjs';
 import { wornBy } from './wear.mjs';
-const SM = 4096, NB = BONES.length, CALM = new Float32Array(8), PATTERNED = /^(main|mainroll|hooddown|coat|gown|tunic)$/, PATTERN = { stripe: 1, check: 2, dots: 3, sparkle: 4 }, FLEX = (n) => (/^(skin|beard|mouth|wart)$/.test(n) ? 1 : /^(lipU|stache)/.test(n) ? 2 : /^(lip|tongue|tusk)/.test(n) ? 3 : 0);
+const SM = 4096, NB = BONES.length, CALM = new Float32Array(8), PATTERNED = /^(main|mainroll|hooddown|coat|gown|tunic)$/, PATTERN = { stripe: 1, check: 2, dots: 3, sparkle: 4 }, FLEX = (n) => (/^(skin|beard|whiskers|mouth|wart)$/.test(n) ? 1 : /^(lipU|stache)/.test(n) ? 2 : /^(lip|tongue|tusk)/.test(n) ? 3 : 0);
 const VS = `#version 300 es
 layout(location=0) in vec3 p0; layout(location=1) in vec3 n; layout(location=2) in float ao; layout(location=3) in vec3 c; layout(location=4) in vec3 bi; layout(location=5) in vec3 bw;
 uniform mat4 uB[${NB}],uV,uS; uniform float uFlip; out vec3 vP,vN,vW,vC,vS; out float vA;

@@ -15,8 +15,8 @@ export const DEFAULTS = {
   hands: { bony: 0 },
   uneven: { eye: 0, lid: 0, cheek: 0, ear: 0, mouth: 0, jaw: 0, shoulder: 0, arm: 0, spine: 0 }, // left against right: above 0 it is the side at +x that is higher, longer or wider open
   limbs: { legL: 'whole', legR: 'whole', armL: 'whole', armR: 'whole', color: '#6b4a2e' }, // a leg may be a peg from below the knee, an arm a hook from the wrist, and either 'none'
-  hair: { style: 'swept', color: '#7c3b22', volume: 1, length: undefined, part: 5, fringe: 0, wave: 0, line: 0, recede: 0, sides: 1, lock: 0, curl: 0, curlSize: 1, stray: 0, gray: 0, ribbon: false, ribbonColor: '#7d1d22' }, // hair.mjs HAIRS; from `line` on they go on any of them
-  beard: { style: 'full', length: 1, color: null, moustache: true, stubble: 0, cheeks: 1, wide: 1, point: 0, curl: 0, thick: 1, span: 1 }, // full | curtain | goatee | sideburns | moustache | none; the last three are the moustache's
+  hair: { style: 'swept', color: '#7c3b22', volume: 1, length: undefined, part: 5, fringe: 0, wave: 0, line: 0, recede: 0, sides: 1, lock: 0, curl: 0, curlSize: 1, stray: 0, density: 1, thick: 1, bend: 0.5, mess: 0, gray: 0, ribbon: false, ribbonColor: '#7d1d22' }, // hair.mjs HAIRS; from `line` on they go on any of them
+  beard: { style: 'full', length: 1, color: null, moustache: true, stubble: 0, cheeks: 1, wide: 1, point: 0, curl: 0, thick: 1, span: 1, density: 1, mess: 0, burns: 0 }, // full | curtain | goatee | sideburns | moustache | none; `curl`, `thick` and `span` are the moustache's
   hat: { style: 'none', color: '#3b3f7a', trim: '#2a2a2d', crown: undefined, brim: undefined }, // hair.mjs HATS
   glasses: { style: 'none', color: '#1a1a1c' },
   prop: { style: 'none', color: '#d3222b', hand: 'right', length: undefined, rough: 0 }, // props.mjs PROPS: held, with a pose whose hands go to it

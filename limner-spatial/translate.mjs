@@ -25,7 +25,7 @@ export function settle(e) {
 export const asksFor = (ov) => Object.entries(ov).map(([k, v]) => (k in WHOLE ? `${k} ${v}` : says({ [k]: v })[0]));
 /** What is wrong with an entry, in words: nothing, or it cannot be used. */
 export function faults(e) {
-  const out = [], by = {}; for (const k of ['from', 'near', 'no', 'want']) if (!Array.isArray(e[k])) out.push(`"${k}" is missing or not a list`); if (out.length) return out;
+  const out = [], by = {}; for (const k of ['want', 'near', 'no', 'from']) if (!Array.isArray(e[k])) out.push(`"${k}" is missing or not a list`); if (out.length) return out;
   try { wordsOf({ ...e, from: e.from.map(([w, o]) => [w, o]) }); } catch (x) { out.push(x.message); }
   for (const [w, o] of asked(e)) { if (!o || typeof o !== 'object') { out.push(`"${w}": no settings`); continue; } for (const [k, v] of Object.entries(o)) {
     if (k in by) out.push(`"${w}": ${k} was already asked for by "${by[k]}"`); by[k] = w; const c = Object.hasOwn(ITEMS, k) ? ITEMS[k] : null;

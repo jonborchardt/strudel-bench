@@ -6,6 +6,7 @@ import { bodyParts } from './body.mjs';
 import { propParts } from './props.mjs';
 import { rigOf, BONES } from './rig.mjs';
 import { clamp, hypot } from './solids.mjs';
+import { sweep } from './locks.mjs';
 export const STRIDE = 16;
 const { abs, min, max, ceil } = Math, ID = Object.fromEntries(BONES.map((n, i) => [n, i]));
 
@@ -13,6 +14,7 @@ const { abs, min, max, ceil } = Math, ID = Object.fromEntries(BONES.map((n, i) =
 export function partsOf(person, which = null) { const rig = rigOf(person); return { rig, parts: which === 'prop' ? propParts(person, rig) : [...(which === 'body' ? [] : headParts(person, rig, which)), ...(which && which !== 'body' ? [] : bodyParts(person, rig)), ...(which || !person.prop || !rig.holds ? [] : propParts(person, rig))] }; }
 /** `coarse` > 1 makes a quick, rougher mesh. `slice` = [k, n] cuts only the k-th of n layers (the layers meet exactly), so a big part can be shared among workers. */
 export function meshPart(part, parts, coarse = 1, slice = null) {
+  if (part.locks) return sweptPart(part, parts, coarse, slice);
   const f = part.f, b = [...part.bounds], h = part.cell * coarse, [X, Y0, Z] = [0, 1, 2].map((i) => ceil((b[i + 3] - b[i]) / h) + 1); let Y = Y0, from = 1, to = Y0 - 1;
   if (slice) { const [k, n] = slice, pad = ceil(6 / h) + 2, a = max(1, (Y0 * k / n) | 0), e = min(Y0 - 1, (Y0 * (k + 1) / n) | 0), lo = max(0, a - pad); Y = min(Y0, e + pad) - lo; b[1] += lo * h; from = a - lo; to = e - lo; } // the grid reaches past the layer as far as a crevice is felt
   const G = new Float32Array(X * Y * Z), at = (i, j, k) => (k * Y + j) * X + i;
@@ -33,6 +35,12 @@ export function meshPart(part, parts, coarse = 1, slice = null) {
     let o = 0; if (near) for (const [t, w] of [[0.9, 0.5], [2.4, 0.3], [5.5, 0.2]]) { const a = x + n[0] * t, c = y + n[1] * t, g = z + n[2] * t; let d = min(t, own(a, c, g)); for (const [q, B] of near) if (d > 0 && a > B[0] && a < B[3] && c > B[1] && c < B[4] && g > B[2] && g < B[5]) d = min(d, q(a, c, g)); o += w * clamp(1 - d / t); }
     const W = [0, 0, 0, 0, 0, 0]; (part.weights ? part.weights(x, y, z) : [[part.bone, 1]]).slice(0, 3).forEach(([q, k], j) => { W[j] = ID[q]; W[j + 3] = k; }); V.set([x, y, z, ...n, 1 - o, ...(part.paint ? part.paint(x, y, z) : part.color), ...W], i * STRIDE); }
   return { name: part.name, mat: part.mat, at: part.at ?? null, cut: !!part.cut, V, I: new Uint32Array(I) };
+}
+/** Single locks are swept as they are, a share of them to each slice. */
+function sweptPart(part, parts, coarse, slice) {
+  const { V: Q, I } = sweep(slice ? part.locks.filter((_, i) => i % slice[1] === slice[0]) : part.locks, part.mid, coarse), V = new Float32Array(Q.length * STRIDE), near = coarse > 3 ? [] : [...parts.filter((o) => o !== part && !o.locks && /^(hair|skin|hat|band|beard)$/.test(o.name)).map((o) => [o.f, o.bounds]), [part.f, part.bounds]];
+  Q.forEach(({ p: [x, y, z], n }, i) => { let o = 0; for (const [t, w] of [[0.9, 0.5], [2.4, 0.3]]) { const a = x + n[0] * t, c = y + n[1] * t, g = z + n[2] * t; let d = t; for (const [q, B] of near) if (d > 0 && a > B[0] && a < B[3] && c > B[1] && c < B[4] && g > B[2] && g < B[5]) d = Math.min(d, q(a, c, g)); o += w * clamp(1 - d / t); } const W = [0, 0, 0, 0, 0, 0]; (part.weights ? part.weights(x, y, z) : [[part.bone, 1]]).slice(0, 3).forEach(([q, k], j) => { W[j] = ID[q]; W[j + 3] = k; }); V.set([x, y, z, ...n, 1 - o, ...(part.paint ? part.paint(x, y, z) : part.color), ...W], i * STRIDE); });
+  return { name: part.name, mat: part.mat, at: null, cut: false, V, I: new Uint32Array(I) };
 }
 /** A mesh as the card takes it: 24 bytes a vertex (position in 1/100 cm and the crevice as 16-bit; normal, colour, bones and weights as bytes). */
 export const PACKED = 24;
