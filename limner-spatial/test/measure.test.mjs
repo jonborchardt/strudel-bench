@@ -1,6 +1,6 @@
 // What a person measures, read off the solids: the check that a setting does to the sculpture what its name says.
 import { test } from 'node:test'; import assert from 'node:assert/strict';
-import { personOf, rigOf, partsOf, meshPart, folk } from '../index.mjs'; import { ITEMS, GROUPS } from '../schema.mjs'; import { measure, faceDistance } from '../measure.mjs';
+import { personOf, rigOf, partsOf, meshPart, folk, poseOf, restOf, FACES, BONES } from '../index.mjs'; import { ITEMS, GROUPS } from '../schema.mjs'; import { measure, faceDistance } from '../measure.mjs';
 export const PLAINLY = { hair: { style: 'none' }, beard: { style: 'none', moustache: false }, head: { boxy: false, lines: 0 }, nose: { bend: 0 }, outfit: { style: 'tee' } };
 const lay = (o, path, v) => { const [a, b] = path.split('.'); return { ...o, [a]: { ...o[a], [b]: v } }; };
 /** A plain person with these settings, by path. */
@@ -46,3 +46,12 @@ test('an aquiline, a scooped and a pointed nose are further apart than two sizes
   const [a, b, c] = [{ 'nose.hook': 1.4 }, { 'nose.hook': -1.2 }, { 'nose.point': 1 }].map((o) => m(o)), size = faceDistance(m({ 'nose.length': 0.9 }), m({ 'nose.length': 1.08 })); for (const [x, y] of [[a, b], [a, c], [b, c]]) assert.ok(faceDistance(x, y) > size, `${faceDistance(x, y)} against ${size}`); });
 test('no daylight between a nose and its face', () => { for (const o of [{ 'nose.hook': 1.4, 'nose.angle': -0.5, 'nose.length': 1.15 }, { 'nose.point': 0.9, 'nose.length': 1.5, 'nose.out': 1.4, 'nose.angle': -1, 'nose.width': 0.55 }, { 'nose.point': 1, 'nose.out': 1.7, 'nose.hook': 1.6, 'nose.width': 0.35, 'nose.bridge': 0.4 }]) {
   const { rig, parts } = partsOf(one(o), 'head'), f = parts.find((q) => q.name === 'skin').f, H = rig.HD, K = rig.K; for (let y = 1; y > -5.4 * (o['nose.length'] ?? 1); y -= 0.25) { let z = 45; while (f(H[0], H[1] + y * K, H[2] + z * K) > 0) z -= 0.1; for (z -= 0.3; z > 4; z -= 0.1) assert.ok(f(H[0], H[1] + y * K, H[2] + z * K) < 0, `${JSON.stringify(o)} at ${y}, ${z.toFixed(1)}`); } } });
+
+// ---- eyes and brows
+moves('eyes.depth', 'eyeDepth', { cm: 0.8 });
+test('eyes that are built wide open still blink shut, and tilt as they are built', () => {
+  const bone = (ov, q) => { const p = one(ov), b = poseOf(rigOf(p), { ...restOf(p), ...FACES.neutral, ...q }), i = 16 * BONES.indexOf('lidUR'), h = 16 * BONES.indexOf('head'); return [b.slice(i, i + 12), b.slice(h, h + 12)]; }, up = (ov, q) => { const [l, h] = bone(ov, q); return Math.atan2(l[4] * h[8] + l[5] * h[9] + l[6] * h[10], l[4] * h[4] + l[5] * h[5] + l[6] * h[6]); }; // how far the lid is turned on the head about x
+  assert.ok(up({ 'eyes.lidded': 1.3 }) < up() - 0.1, 'wider'); assert.ok(up({ 'eyes.lidded': 0.6 }) > up() + 0.1, 'narrower'); assert.ok(Math.abs(up({ 'eyes.lidded': 1.3 }, { blink: 1 }) - up({}, { blink: 1 })) < 1e-9, 'blink');
+  assert.notDeepEqual(bone({ 'eyes.tilt': 0.3 }), bone()); });
+test('a face at rest is the same left and right', () => { const q = { ...restOf(one()), ...FACES.neutral }; for (const k of ['open', 'brow', 'browTilt']) assert.equal(q[k][0], q[k][1], k); assert.deepEqual([q.slant, q.smile, q.skew], [0, 0, 0]); });
+test('brows run as long, as far apart and as tilted as they are asked to', () => { const span = (ov) => { const { parts, rig } = partsOf(one(ov), 'head'), q = parts.find((x) => x.name === 'browR'), { V } = meshPart(q, parts, 1.5); let a = 99, b = 0, ya = 0, yb = 0; for (let i = 0; i < V.length; i += 16) { if (V[i] < a) { a = V[i]; ya = V[i + 1]; } if (V[i] > b) { b = V[i]; yb = V[i + 1]; } } return { in: a / rig.K, long: (b - a) / rig.K, rise: ya - yb }; }, o = span(); assert.ok(span({ 'brows.length': 1.3 }).long > o.long * 1.15); assert.ok(span({ 'brows.gap': -1 }).in < 0.3 && span({ 'brows.gap': 1.5 }).in > o.in + 1); assert.ok(span({ 'brows.tilt': 1 }).rise > o.rise + 1); });
