@@ -62,9 +62,11 @@ void main(){ if(uFlip<0.&&vW.y<0.) discard; if(uMat>22.5){ o=vec4(vC,1); return;
   float nl=dot(n,uL),big=step(19.5,uMat)*step(uMat,21.5),sh=0.; for(int i=0;i<16;i++){ float a=float(i)*2.4,r=sqrt(float(i)+.5)*mix(.00026,.0013,big); sh+=texture(uD,vec3(vS.xy+r*vec2(cos(a),sin(a)),vS.z-mix(.0016,.003,big))); } sh/=16.;
   vec3 c=vC*uTint,D=uShade; if(uPat>.5) c=woven(c,vP); if(uMarked&&(uMat<1.5||abs(uMat-4.5)<.6)){ vec3 h=(vP-uHead.xyz)/uHead.w; c=marked(c,h,h.y>-34.&&abs(h.x)<19.&&uMat<4.5); } if(uPaint!=0&&(uMat<1.5||abs(uMat-4.)<.5)) c=makeup(c,(vP-uHead.xyz)/uHead.w); if(uMarks>.5&&abs(uMat-5.)<.5) c=mix(c,vec3(.07,.09,.13),.82*ink(vP)); if(on(1024)) c=uTint; float fall=1.-uFall*smoothstep(130.,560.,length(vW.xz-vec2(0.,-20.)));
   if(big>.5){ c=mix(c,D,.5*(1.-sh)); if(uMat>20.5) c=mix(c,D,.42*(1.-cut(nl-.30,.03))+.16*(1.-cut(nl-.62,.03))); c=mix(c,D,.75*(1.-vA)); o=vec4(c*fall,uAlpha); return; }
-  sh=smoothstep(.25,.75,sh); float lit=min(cut(nl-.08,.012),mix(1.,sh,smoothstep(.0,.1,nl))),hf=cut(nl-.56,.02),top=cut(nl-.93,.02);
+  // the hollow under the eye is shaded by the nose, the brow and its own crease all at once, which left a hard dark patch on every face: there, both shadows are let off by half
+  float hol=0.; if(uMat<1.5){ vec3 h=(vP-uHead.xyz)/uHead.w; hol=.55*smoothstep(1.25,.5,length(vec2((abs(h.x)-uFace.x*.86)/6.2,(h.y+4.2)/5.2)))*smoothstep(4.,8.,h.z); }
+  sh=mix(smoothstep(.25,.75,sh),1.,hol); float lit=min(cut(nl-.08,.012),mix(1.,sh,smoothstep(.0,.1,nl))),hf=cut(nl-.56,.02),top=cut(nl-.93,.02);
   if(uMat>2.5&&uMat<3.5){ vec3 d=normalize(vP-uE.xyz); float a=acos(clamp(d.z,-1.,1.)); c=mix(c,uIris*.3,1.-cut(a-.56,.0)); c=mix(c,uIris,1.-cut(a-.47,.0)); c=mix(c,vec3(.04),1.-cut(a-uPupil,.0)); c=mix(c,vec3(1),1.-cut(length(d.xy-vec2(.17,.19))-.085,.0)); o=vec4(mix(c,D,.30*(1.-lit)),uAlpha); return; }
-  float ax=smoothstep(.35,.95,vA); c=mix(c,D,.085*(1.-hf)); c=mix(c,D,(uMat>1.5&&uMat<2.5?.42:.33)*(1.-lit)); c=mix(c,D,.40*(1.-ax)); c=mix(c,vec3(1.,.93,.80),(uMat>5.5?0.:.07)*top*lit*ax);
+  float ax=mix(smoothstep(.35,.95,vA),1.,hol); c=mix(c,D,.085*(1.-hf)); c=mix(c,D,(uMat>1.5&&uMat<2.5?.42:.33)*(1.-lit)); c=mix(c,D,.40*(1.-ax)); c=mix(c,vec3(1.,.93,.80),(uMat>5.5?0.:.07)*top*lit*ax);
   if(uMetal>.5){ vec3 r=reflect(-v,n); float b=r.y*2.6+r.x*.9+n.x*.7; c*=mix(.62,1.,cut(sin(b*1.25)-.05,.10)); c=mix(c,vec3(1.,.90,.62),.75*cut(sin(b*1.25+.5)-.90,.03)*lit+.2*top); }
   if(uMat>3.5&&uMat<4.5) c=mix(c,vec3(.13,.06,.06),.9*(1.-cut(vP.y-uE.y-.15*uE.w,.0))*step(uE.z+.35*uE.w,vP.z));
   o=vec4(c*(uMat>21.5?fall:1.),uAlpha); }`;

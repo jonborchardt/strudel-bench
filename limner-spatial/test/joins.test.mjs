@@ -1,0 +1,20 @@
+// Where one part meets the next: what is under a thing must not come out through it.
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { personOf, rigOf, partsOf } from '../index.mjs';
+
+const solid = (p, name) => partsOf(personOf(p)).parts.find((q) => q.name === name).f;
+
+test('a bare neck of any thickness stays inside the shoulders it stands on', () => {
+  for (const style of ['bare', 'hides']) for (const neckR of [5, 10, 13, 16]) {
+    const p = { build: { neckR }, outfit: { style } }, SY = rigOf(personOf(p)).shoulderY, skin = solid(p, 'skin'), body = solid(p, style === 'bare' ? 'skintorso' : 'body');
+    for (let y = SY - 24; y <= SY + 4; y += 2) for (let a = 0; a < 6.28; a += 0.4) for (let r = 0; r < 20; r += 1) { const x = r * Math.sin(a), z = r * Math.cos(a) - 1; if (skin(x, y, z) < -0.05) assert.ok(body(x, y, z) < 0.05, `${style} ${neckR}: the neck is out at ${[x, y, z].map((v) => v.toFixed(1))}`); }
+  }
+});
+
+test('a pointed ear is covered by a hood', () => {
+  for (const point of [0.6, 1, 1.4]) {
+    const p = { ears: { point }, hat: { style: 'hood' } }, rig = rigOf(personOf(p)), skin = solid(p, 'skin'), hat = solid(p, 'hat'); let far = 0, at;
+    for (let y = -4; y < 12; y += 0.5) for (let z = -10; z < 0; z += 0.5) for (let x = 14; x < 40; x += 0.25) { const q = rig.inHead([x, y, z]); if (skin(...q) < 0 && x > far) { far = x; at = q; } }
+    assert.ok(far > 18, 'there is an ear'); assert.ok(hat(...at) < 0, `point ${point}: its tip is out of the hood`);
+  }
+});
