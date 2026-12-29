@@ -42,6 +42,6 @@ export function tailor(k, out, seen) {
     if (o.collar === 'crew') add('neckline', ring(nk + 1.7, SY + 8, 1.4, 1.2), B(14), 0.34, W, 6, 'chest', CUT);
     if (o.collar === 'stand') add('neckline', gap(ring(nk + 1.6, SY + 10, 2.6, 0.8)), B(18), 0.32, W, 6, up, CUT);
     if (o.collar === 'high') add('neckline', gap((x, y, z) => { const q = hypot(x, z + 0.8), v = y - SY - 11 - (z > 0 ? -z * 0.1 : 0); return hypot(max(0, abs(q - nk - 2.2 - 0.12 * max(0, v)) - 0.5), max(0, abs(v) - 5)) - 0.9; }), B(22), 0.36, W, 7, up, CUT);
-    if (o.collar === 'shirt') add('neckpoints', (x, y, z) => { const c = ring(nk + 1.5, SY + 9.5, 2.6, 0.7)(x, y, z), w = [-1, 1].map((s) => cone([s * 1.6, SY + 9, nk + 1.6], [s * 6.2, SY + 3.4, nk + 1.6], 1, 0.5)(x, y, (z - nk) * 0.8 + nk)); return smin(z > 0 ? smax(c, 0.45 - abs(x), 0.4) : c, min(...w), 0.6); }, B(16), 0.3, W, 6, 'chest', CUT);
+    if (o.collar === 'shirt' && !/^(scarf|kerchief)$/.test(o.neck)) add('neckpoints', (x, y, z) => { const c = ring(nk + 1.5, SY + 9.5, 2.6, 0.7)(x, y, z), w = [-1, 1].map((s) => cone([s * 1.6, SY + 9, nk + 1.6], [s * 6.2, SY + 3.4, nk + 1.6], 1, 0.5)(x, y, (z - nk) * 0.8 + nk)); return smin(z > 0 ? smax(c, 0.45 - abs(x), 0.4) : c, min(...w), 0.6); }, B(16), 0.3, W, 6, 'chest', CUT);
     if (o.collar === 'hood') { const [f, box] = hoodOf({ nk, SY }); add('hooddown', f, box, 0.46, W, 7, 'chest', CUT); } }
 }
