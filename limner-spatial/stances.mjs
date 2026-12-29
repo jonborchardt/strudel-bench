@@ -10,6 +10,7 @@ export const STANCES = {
   contrapposto: () => ({ sway: 3.2, hipRoll: 0.07, lean: -0.08, headRoll: 0.05, ...arms(HANG, POCKET), ...feet([0], [4, 5]) }),
   'hands on hips': () => ({ ...arms(HIP, HIP), ...feet([3], [3]), headPitch: -0.05 }),
   swagger: () => ({ ...arms(HIP, POCKET), sway: 3, hipRoll: 0.08, lean: -0.11, headRoll: 0.09, headPitch: -0.07, ...feet([2], [6, 4]) }),
+  'hands in pockets': () => ({ ...arms(POCKET, POCKET), headPitch: 0.05, sway: 1.2, hipRoll: 0.03, lean: -0.03, ...feet([1], [3, 3]) }),
   'arms folded': (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, b.chest * 0.34, -26, front(b) + 4, [1, -0.5, 0.1]), on(g, -b.chest * 0.3, -22, front(b) + 7, [1, -0.5, 0.1])], bow: -0.03, headPitch: 0.06 }),
   thinking: (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, b.chest * 0.2, -27, front(b) + 6), face(g, 3, -23, 15)], headPitch: 0.12, headRoll: 0.08, gaze: [0.2, 0.15] }),
   'hand on heart': (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, 5, -17, front(b) + 4), null], headPitch: 0.1 }),
