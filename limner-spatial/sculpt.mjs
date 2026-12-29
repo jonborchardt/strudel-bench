@@ -12,6 +12,13 @@ const { abs, min, max, ceil } = Math, ID = Object.fromEntries(BONES.map((n, i) =
 
 /** `which`: all of them, or only the 'head', the 'hat' (with the hair under it) the 'body' or the 'prop'. */
 export function partsOf(person, which = null) { const rig = rigOf(person); return { rig, parts: which === 'prop' ? propParts(person, rig) : [...(which === 'body' ? [] : headParts(person, rig, which)), ...(which && which !== 'body' ? [] : bodyParts(person, rig)), ...(which || !person.prop || !rig.holds ? [] : propParts(person, rig))] }; }
+/** Leaves out the bits under five centimetres that hang on to nothing: what was cut away left them. Then only the quads of this layer: `row` has each one's. */
+function crumbs(P, I, row, from, to) {
+  const up = new Int32Array(P.length / 3).map((_, i) => i), root = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }; for (let t = 0; t < I.length; t += 3) { const r = root(I[t]); up[root(I[t + 1])] = r; up[root(I[t + 2])] = r; }
+  const size = new Map(); for (const v of I) { const r = root(v); let q = size.get(r); if (!q) size.set(r, q = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]); for (let a = 0; a < 3; a++) { q[a] = min(q[a], P[v * 3 + a]); q[a + 3] = max(q[a + 3], P[v * 3 + a]); } }
+  const small = new Set([...size].filter(([, q]) => max(q[3] - q[0], q[4] - q[1], q[5] - q[2]) < 5).map(([r]) => r)); if (small.size === size.size) small.clear();
+  let n = 0; for (let t = 0; t < I.length; t += 3) if (row[t / 6 | 0] >= from && row[t / 6 | 0] < to && !small.has(root(I[t]))) { I[n++] = I[t]; I[n++] = I[t + 1]; I[n++] = I[t + 2]; } I.length = n;
+}
 /** `coarse` > 1 makes a quick, rougher mesh. `slice` = [k, n] cuts only the k-th of n layers (the layers meet exactly), so a big part can be shared among workers. */
 export function meshPart(part, parts, coarse = 1, slice = null) {
   if (part.locks) return sweptPart(part, parts, coarse, slice);
@@ -25,8 +32,10 @@ export function meshPart(part, parts, coarse = 1, slice = null) {
   for (let k = 0; k < Z - 1; k++) for (let j = 0; j < Y - 1; j++) for (let i = 0; i < X - 1; i++) { const o = at(i, j, k), v = (e) => G[o + (e & 1) + ((e >> 1) & 1) * X + ((e >> 2) & 1) * X * Y]; let neg = 0, sx = 0, sy = 0, sz = 0, c = 0; for (let e = 0; e < 8; e++) neg += v(e) < 0; if (!neg || neg === 8) continue;
     for (let e = 0; e < 8; e++) for (const m of [1, 2, 4]) if (!(e & m)) { const p = v(e), q = v(e | m); if ((p < 0) !== (q < 0)) { const t = p / (p - q); sx += (e & 1) + (m === 1 ? t : 0); sy += ((e >> 1) & 1) + (m === 2 ? t : 0); sz += ((e >> 2) & 1) + (m === 4 ? t : 0); c++; } }
     id[o] = P.length / 3; P.push(b[0] + (i + sx / c) * h, b[1] + (j + sy / c) * h, b[2] + (k + sz / c) * h); }
-  for (let k = 1; k < Z - 1; k++) for (let j = from; j < to; j++) for (let i = 1; i < X - 1; i++) { const o = at(i, j, k), s = G[o] < 0; for (const [d, u, v] of [[1, X, X * Y], [X, X * Y, 1], [X * Y, 1, X]]) if (s !== G[o + d] < 0) { const q = [id[o], id[o - u], id[o - u - v], id[o - v]]; if (q.some((e) => e < 0)) continue; if (s) I.push(q[0], q[1], q[2], q[0], q[2], q[3]); else I.push(q[0], q[2], q[1], q[0], q[3], q[2]); } }
-  if (slice) { const used = new Map(), Q = []; I.forEach((v, n) => { let u = used.get(v); if (u === undefined) { used.set(v, u = used.size); Q.push(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); } I[n] = u; }); P = Q; }
+  const clean = /^(hair|skin|beard)$/.test(part.name), at2 = []; // its loose bits are looked for past the layer, and then the layer is taken
+  for (let k = 1; k < Z - 1; k++) for (let j = clean ? 1 : from; j < (clean ? Y - 1 : to); j++) for (let i = 1; i < X - 1; i++) { const o = at(i, j, k), s = G[o] < 0; for (const [d, u, v] of [[1, X, X * Y], [X, X * Y, 1], [X * Y, 1, X]]) if (s !== G[o + d] < 0) { const q = [id[o], id[o - u], id[o - u - v], id[o - v]]; if (q.some((e) => e < 0)) continue; if (s) I.push(q[0], q[1], q[2], q[0], q[2], q[3]); else I.push(q[0], q[2], q[1], q[0], q[3], q[2]); if (clean) at2.push(j); } }
+  if (clean) crumbs(P, I, at2, from, to);
+  if (slice || clean) { const used = new Map(), Q = []; I.forEach((v, n) => { let u = used.get(v); if (u === undefined) { used.set(v, u = used.size); Q.push(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); } I[n] = u; }); P = Q; }
   const own = (x, y, z) => { const p = (x - b[0]) / h, q = (y - b[1]) / h, r = (z - b[2]) / h, i = p | 0, j = q | 0, k = r | 0; if (p < 0 || q < 0 || r < 0 || i > X - 2 || j > Y - 2 || k > Z - 2) return 1e3; const o = at(i, j, k), u = p - i, v = q - j, w = r - k, l = (a) => (G[a] * (1 - u) + G[a + 1] * u) * (1 - v) + (G[a + X] * (1 - u) + G[a + X + 1] * u) * v; return l(o) * (1 - w) + l(o + X * Y) * w; };
   const near = part.mat === 3 || part.mat === 4 ? null : parts.filter((o) => o !== part && !/^(eye|lid|lash|button|sole|tie|roll|chain|hooddown|strings|collar)/.test(o.name)).map((o) => [o.f, o.bounds]);
   const N = P.length / 3, V = new Float32Array(N * STRIDE), e = h * 0.35;
