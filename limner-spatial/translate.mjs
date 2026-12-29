@@ -3,7 +3,7 @@
 // WHOLE are the words about all of somebody at once: they are settled first, together, into plain settings, and everything
 // a phrase asks for by name is laid over that. An entry is data; what is here is the same for whoever it describes.
 import { params, ITEMS } from './schema.mjs';
-import { PLAIN, stateOf, wordsOf } from './described.mjs';
+import { PLAIN, stateOf, wordsOf, says } from './described.mjs';
 import { asBody, BODIES } from './folk.mjs';
 import { aged } from './age.mjs';
 import { shaped } from './shape.mjs';
@@ -21,6 +21,8 @@ export function settle(e) {
   const base = params(stateOf({ from: [], near: [], plain: PLAIN2 })).person, person = personOf(aged(shaped(body === base.body ? base : asBody(base, body), build), age)), plain = { ...PLAIN2 }; for (const k of SHAPE) { const v = at(person, k); if (v !== undefined) plain[k] = v; } plain.body = body;
   return { ...e, whole, plain, from: e.from.map(([w, o]) => [w, rest(o), o]), near: e.near.map(([w, why, o]) => [w, why, rest(o), o]) };
 }
+/** Settings as they read beside a phrase, the WHOLE words by their own names. */
+export const asksFor = (ov) => Object.entries(ov).map(([k, v]) => (k in WHOLE ? `${k} ${v}` : says({ [k]: v })[0]));
 /** What is wrong with an entry, in words: nothing, or it cannot be used. */
 export function faults(e) {
   const out = [], by = {}; for (const k of ['from', 'near', 'no', 'want']) if (!Array.isArray(e[k])) out.push(`"${k}" is missing or not a list`); if (out.length) return out;

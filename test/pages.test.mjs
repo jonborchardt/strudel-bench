@@ -41,7 +41,7 @@ test('pages build assembles a static site that works under /<repo>/ and applies 
     // Asserted against the build above rather than a second one: a full build is ~340s, and this needs no new one.
     for (const f of ['limner/index.mjs', 'limner/portrait.mjs', 'limner/people.mjs', 'limner/stances.mjs', 'limner/registry.mjs', 'limner/rng.mjs', 'limner/primitives.mjs', 'limner/package.json', 'limner/casts/undead.mjs', 'limner/parts/undead.mjs', 'limner/brand/limner-logo.svg', 'limner/brand/limner-favicon-black.svg', 'limner/brand/limner-favicon-white.svg'])
       assert.ok(fs.existsSync(path.join(out, f)), `${f} ships`);
-    for (const f of ['index.mjs', 'gl.mjs', 'props.mjs', 'bench.mjs', 'worker.mjs', 'schema.mjs', 'described.mjs', 'package.json']) assert.ok(fs.existsSync(path.join(out, 'limner-spatial', f)), `limner-spatial/${f} ships`);
+    for (const f of ['index.mjs', 'gl.mjs', 'props.mjs', 'bench.mjs', 'worker.mjs', 'schema.mjs', 'described.mjs', 'described-v2.mjs', 'ordinary.mjs', 'translate.mjs', 'verify.mjs', 'measure.mjs', 'age.mjs', 'shape.mjs', 'benchmark/v1/1-face.webp', 'package.json']) assert.ok(fs.existsSync(path.join(out, 'limner-spatial', f)), `limner-spatial/${f} ships`);
     for (const f of ['limner-spatial/test', 'limner-spatial/scripts', 'limner/test', 'limner/scripts', 'limner/faces.html', 'limner/parts.html', 'limner/casts.html'])
       assert.ok(!fs.existsSync(path.join(out, f)), `${f} must not ship`);
     // the pages reach limner by a relative path, not through an import map: relative because a project page lives under
