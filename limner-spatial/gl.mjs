@@ -5,7 +5,7 @@ import { PACKED, STRIDE, packMesh } from './sculpt.mjs';
 import { mul, nrm, cross, dot, less } from './pose.mjs';
 import { hex } from './solids.mjs';
 import { wornBy } from './wear.mjs';
-const SM = 4096, NB = BONES.length, CALM = new Float32Array(8), PATTERNED = /^(main|mainroll|hooddown|coat|gown|tunic)$/, PATTERN = { stripe: 1, check: 2, dots: 3, sparkle: 4 }, FLEX = (n) => (/^(skin|beard|whiskers|mouth|wart)$/.test(n) ? 1 : /^(lipU|stache)/.test(n) ? 2 : /^(lip|tongue|tusk)/.test(n) ? 3 : 0);
+const SM = 4096, NB = BONES.length, CALM = new Float32Array(8), PATTERNED = { main: /^(main|mainroll|hooddown|neckline|neckpoints|coat|gown|tunic)$/, under: /^(under|knit|roll|tank|vest)$/, legs: /^(trousers|skirt)$/ }, PATTERN = { stripe: 1, check: 2, dots: 3, sparkle: 4 }, FLEX = (n) => (/^(skin|beard|whiskers|mouth|wart)$/.test(n) ? 1 : /^(lipU|stache)/.test(n) ? 2 : /^(lip|tongue|tusk)/.test(n) ? 3 : 0);
 const VS = `#version 300 es
 layout(location=0) in vec3 p0; layout(location=1) in vec3 n; layout(location=2) in float ao; layout(location=3) in vec3 c; layout(location=4) in vec3 bi; layout(location=5) in vec3 bw;
 uniform mat4 uB[${NB}],uV,uS; uniform float uFlip; out vec3 vP,vN,vW,vC,vS; out float vA;
@@ -105,7 +105,7 @@ export function createRenderer(cv) { let drawn = 0; // asking for errors stalls 
   const still = new Float32Array(Array.from({ length: NB }, () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]).flat());
   return {
     /** Sends one sculpted person to the card; the result goes in `draw`'s list as `body`. */
-    load: ({ person, rig, meshes }) => { const worn = wornBy(person), o = person.outfit, S = rig.shoulder(1), pat = PATTERN[o.pattern] && { kind: PATTERN[o.pattern], size: o.patternSize, color: hex(o.patternColor), arm: [S[0], S[1], person.build.armR + 1.4 * o.loose] }; return { rig, person, iris: hex(person.eyes.iris), pupil: person.eyes.pupil, parts: meshes.map((m) => ({ ...up(m), tint: m.cut ? worn(m.name) : WHITE, pat: pat && PATTERNED.test(m.name) ? pat : null })) }; },
+    load: ({ person, rig, meshes }) => { const worn = wornBy(person), o = person.outfit, S = rig.shoulder(1), pat = PATTERN[o.pattern] && { kind: PATTERN[o.pattern], size: o.patternSize, color: hex(o.patternColor), arm: [S[0], S[1], person.build.armR + 1.4 * o.loose] }; return { rig, person, iris: hex(person.eyes.iris), pupil: person.eyes.pupil, parts: meshes.map((m) => ({ ...up(m), tint: m.cut ? worn(m.name) : WHITE, pat: pat && PATTERNED[o.patternOn].test(m.name) ? pat : null })) }; },
     unload: (body) => { for (const q of body.parts) { gl.deleteVertexArray(q.vao); for (const b of q.buffers) gl.deleteBuffer(b); } },
     get lost() { return gl.isContextLost(); },
     /** `people`: [{ body, bones, dress?, paint?, marks?, iris?, face? }], bones from poseOf and face from faceOf; `dress` is a list of { parts, tint } drawn in place of the body's own, tint(name) giving [r, g, b, metal?] or null for a part not worn. `cam`: { eye, at, fov, roll? }. */
