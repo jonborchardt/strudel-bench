@@ -88,6 +88,12 @@ export default {
     return s;
   },
 
+  /** An edit while playing: the shells climb for the hits of the song as it is now. */
+  rescore(s, score) {
+    s.slotOf = Object.fromEntries(Object.entries(score.cast).map(([n, c]) => [n, c.slot])); s.sections = score.sections; s.cps = score.cps;
+    s.climax = Object.fromEntries(score.sections.filter((x) => x.role === 'climax').map((x) => [x.name, true]));
+  },
+
   step(s, dt, events, clock) {
     s.t += dt; s.n++;
     s.flash = decay(s.flash, 5, dt); s.bass = decay(s.bass, 3, dt); s.haze = decay(s.haze, 1.2, dt);

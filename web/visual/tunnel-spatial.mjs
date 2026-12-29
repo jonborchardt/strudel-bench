@@ -48,7 +48,7 @@ export function viewOf(s) {
 
   // the ribs: every other one in a sparse scene; lit by the flat world's own rings, and by each front as it passes
   const rib0 = Math.floor(x0 - RIB_AT) - 1, ribs = new Float32Array(RIBS), struck = new Map(s.rings.map((r) => [Math.round((s.way + r.z - Z_NEAR) / SPACING - 0.5), r.hot])), every = smooth(0.68, 0.95, scene.wall);
-  for (let i = 0; i < RIBS; i++) { const n = rib0 + i, x = n + RIB_AT; ribs[i] = (n % 2 === 0 ? 1 : every) * (0.22 + 0.6 * glow) * (0.65 + 0.4 * s.ground) * lit * lerp(0.75, 1.3, (s.weight - 0.6) / 1.2) + 0.8 * (struck.get(n) ?? 0) * lit; for (const [f, g] of front) ribs[i] += 1.5 * g * Math.exp(-(((x - f) / 1.1) ** 2)); if (i > 0 && i < 18) rings.push([x, 0.9 / s.radius, 0.13, 0.03, Math.min(1.1, ribs[i]) * (0.05 + 0.14 * s.fog), hue]); }
+  for (let i = 0; i < RIBS; i++) { const n = rib0 + i, x = n + RIB_AT; ribs[i] = (n % 2 === 0 ? 1 : every) * (0.22 + 0.6 * glow) * (0.65 + 0.4 * s.ground) * lit * lerp(0.75, 1.3, (s.weight - 0.6) / 1.2) + 0.8 * (struck.get(n) ?? 0) * lit; for (const [f, g] of front) ribs[i] += 1.5 * g * Math.exp(-(((x - f) / 1.1) ** 2)); if (i > 0 && i < 18) rings.push([x, 0.9 / s.radius, 0.13, 0.03, Math.min(1.1, ribs[i]) * (0.03 + 0.08 * s.fog), hue]); }
 
   // where the wall was struck
   const puffs = [], strands = [], lamps = [], blows = new Float32Array(BLOWS * 4), spark = mix(hot, rgb(pal.line, 0.9, 0.6), 0.45);
@@ -87,14 +87,17 @@ export function viewOf(s) {
 let G; // undefined: not asked for yet; null: there is no WebGL2 here
 const renderer = () => { if (G === undefined || G?.lost) { try { G = createGL(); } catch (e) { console.error(e.message); G = null; } } return G; };
 
+const dueOf = (score, slotOf) => [...new Set(comingOf(score, -1e-6, score.total).filter((c) => c.role === 'pulse' && slotOf[c.part] === 'impulse').map((c) => c.cycle))].sort((a, b) => a - b);
+
 export default {
   name: 'tunnel-spatial',
   // way: how far we have come, in the flat world's depths; speed: radii a second; blows: where the wall was struck;
   // due: every kick the score predicts, as song cycles; cyc, beats: the clock's
   init(score, rng, size) {
-    const s = flat.init(score, rng, size), due = comingOf(score, -1e-6, score.total).filter((c) => c.role === 'pulse' && s.slotOf[c.part] === 'impulse').map((c) => c.cycle);
-    return { ...s, way: 0, speed: 0, blows: [], due: [...new Set(due)].sort((a, b) => a - b), cyc: 0, beats: 4 };
+    const s = flat.init(score, rng, size);
+    return { ...s, way: 0, speed: 0, blows: [], due: dueOf(score, s.slotOf), cyc: 0, beats: 4 };
   },
+  rescore(s, score) { s.due = dueOf(score, s.slotOf); }, // an edit while playing: the hoops stand where the kicks are now
   step(s, dt, events, clock) {
     const z = s.rings[0].z, phase = s.dentPhase;
     flat.step(s, dt, events, clock);

@@ -12,7 +12,7 @@ test('eventOf: a tapped hap becomes an event with its part, what classifyHap rea
   const g = await ready;
   const [h] = hapsOf(g.s('bd').bank('RolandTR909').gain(.8).pan(.3).lpf(900));
   const e = eventOf(h, 'drums', 'drums', 12.5);
-  assert.deepEqual(e, { t: 12.5, cycle: 0, dur: 1, layer: 'drums', kind: 'drums', voice: 'bd', role: 'pulse', note: null, gain: .8, velocity: 1, pan: .3, cutoff: 900, room: 0 });
+  assert.deepEqual(e, { t: 12.5, cycle: 0, dur: 1, layer: 'drums', kind: 'drums', voice: 'bd', role: 'pulse', note: null, sound: 'bd', gain: .8, velocity: 1, pan: .3, cutoff: 900, room: 0 });
   const [m] = hapsOf(g.note('c3').s('piano').late(.25));
   const e2 = eventOf(m, 'melody', 'melody', 3);
   assert.equal(e2.cycle, .25); assert.equal(e2.note, 48); assert.equal(e2.kind, 'melody');

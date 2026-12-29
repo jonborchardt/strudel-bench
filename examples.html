@@ -45,7 +45,7 @@
 <footer class="site" id="foot"></footer>
 <script src="node_modules/@strudel/web/dist/index.js"></script>
 <script type="module">
-  import { boot, playCode, expandCode, nav, footer } from './web/boot.mjs';
+  import { boot, playCode, preloadClips, clipsFailed, expandCode, nav, footer } from './web/boot.mjs';
   import { GROUPS, MAP } from './web/examples.mjs';
   const $ = (id) => document.getElementById(id);
   $('nav').innerHTML = nav('Examples');
@@ -82,8 +82,16 @@
     const load = async (v, b = null) => { hll.value = base = v.hll ?? (v.code ??= await (await fetch(v.src)).text()); baseBtn = b; sync(); return expand(); };
     const play = async (button, label) => {
       current?.card.classList.remove('playing'); current?.button.classList.remove('on');
-      current = { card: el, button }; el.classList.add('playing'); button.classList.add('on');
-      try { await playCode(ready, hll.value); status(`playing ${ex.title}${label ? `: ${label}` : ''}`); } catch (e) { status(e.message); }
+      const me = current = { card: el, button }; el.classList.add('playing'); button.classList.add('on');
+      const src = hll.value;
+      try {
+        status('loading…');
+        const failed = await preloadClips(ready, src);
+        if (current !== me) return; // stopped, or another card played, while the clips loaded
+        await playCode(ready, src);
+        if (current !== me) { if (!current) strudel.hush(); return; }
+        status(clipsFailed(failed) || `playing ${ex.title}${label ? `: ${label}` : ''}`);
+      } catch (e) { status(e.message); }
     };
     let firstBtn = null;
     const playBtn = document.createElement('button'); playBtn.innerHTML = '&#9654;'; playBtn.title = 'play the source as edited'; playBtn.onclick = () => play(playBtn);

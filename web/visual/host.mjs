@@ -27,6 +27,7 @@ export function eventOf(hap, layer, kind, targetTime, samples = null) {
   return {
     t: targetTime, cycle: hap.whole ? hap.whole.begin.valueOf() : hap.part.begin.valueOf(), dur: hap.duration.valueOf(),
     layer: layer ?? null, kind: kind ?? c.kind, voice: c.voice, role: c.role, note: c.note,
+    sound: typeof v.s === 'string' ? v.s.split(':')[0] : null, // the sample or instrument by name: all that tells a raw part's drum from its voice
     gain: num(v.gain, 1), velocity: num(v.velocity, 1), pan: num(v.pan, 0.5), cutoff: num(v.cutoff, null), room: num(v.room, 0),
   };
 }
@@ -104,7 +105,7 @@ export function createPerformance(world, score, size = { w: 16, h: 9 }) {
     flush() { queue.length = 0; }, // on a pause: the scheduler re-queries from the paused cycle on resume, so what was queued ahead would sound twice
     rebase() { last = null; },
     reset: init,
-    setScore(next) { score = next; }, // a re-evaluation with the same identity: the sections may have moved, the world keeps its state
+    setScore(next) { score = next; world.rescore?.(state, next); }, // a re-evaluation with the same identity: the sections may have moved, the world keeps its state; one that laid the song out at init lays it out again in `rescore`
     advance(now, cycle) {
       if (last === null) last = now;
       acc += Math.min(Math.max(0, now - last), MAX_CATCHUP); last = now;

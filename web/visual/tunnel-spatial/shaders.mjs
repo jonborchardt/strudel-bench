@@ -71,7 +71,7 @@ export const RIB = [COMMON + `in vec3 aV, aM; in vec4 iA; out vec3 vL, vN, vW; f
 void main(){ float X = iA.x+RO+aV.y, a = aV.x*TAU+uTwist*X; vec3 s = surf(a, 1., X); vec2 n = normalize(cross(surf(a+.012, 1., X)-surf(a-.012, 1., X), vec3(0, 0, 1)).xy); if(dot(n, s.xy) > 0.) n = -n;
   vL = vec3(s.xy*(1.-aV.z/uRad), X); vN = vec3(n*aM.y, aM.x); vS = aM.z; fK = ribAt(iA.x); vW = world(vL); gl_Position = proj(vW); }`,
 FS + `in vec3 vL, vN, vW; flat in float fK; in float vS; void main(){ vec3 E = uEye-vW; float D = length(E); mat3 m = basis(vL.z); vec3 V = vec3(dot(E, m[0]), dot(E, m[1]), dot(E, m[2]))/D;
-  vec3 c = lit(vL, normalize(vN), V, mix(vec3(.10), uHue*.3, .3), .22, .12); if(vS > .5){ float q = clamp(vS*2.-3., -1., 1.); c = ribC(fK)*(1.3+3.2*(1.-q*q))+vec3(1.)*fK*.9*pow(1.-q*q, 3.)+uHue*.02; } o = vec4(air(c, D), 1.); }`];
+  vec3 c = lit(vL, normalize(vN), V, mix(vec3(.10), uHue*.3, .3), .22, .12); if(vS > .5){ float q = clamp(vS*2.-3., -1., 1.); c = ribC(fK)*(.6+1.3*(1.-q*q))+vec3(1.)*fK*.25*pow(1.-q*q, 3.)+uHue*.02; } o = vec4(air(c, D), 1.); }`];
 
 // ---------- a hoop of light standing across the tunnel: never thinner than a pixel, it dims instead ----------
 export const HOOP = [COMMON + `in vec2 aV; in vec4 iA, iB; out float vX; flat out vec3 vC; // iA: along, share of the radius, half width, how far it may stand in front of what is there; iB colour

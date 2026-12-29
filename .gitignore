@@ -16,6 +16,8 @@ samples/user/voice/
 !.claude/skills/remix/
 !.claude/skills/world/
 /docs
+# drafts for the blog, with their renders and videos: they stay on this machine
+/blog-ideas/
 dist/
 renders/
 limner/scripts/harden/sheets/

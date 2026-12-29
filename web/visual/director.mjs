@@ -43,6 +43,10 @@ export function createDirector(WORLDS, { createCanvas = defaultCanvas } = {}) {
       for (const k of Object.keys(targets)) delete targets[k];
       return { base, over: over ?? null, every: score.composition?.every ?? BREATH, children: { base: worldOf(base).init(score, rng, size), ...(over ? { over: worldOf(over).init(score, prng((score.seed ?? 1) * 1000 + 1), size) } : {}) }, breath: 0, peak: PEAK[0] };
     },
+    rescore(s, score) {
+      s.every = score.composition?.every ?? BREATH;
+      worldOf(s.base).rescore?.(s.children.base, score); if (s.over) worldOf(s.over).rescore?.(s.children.over, score);
+    },
     step(s, dt, events, clock) {
       s.breath = breathAt(clock.cycle, BREATH, s.every);
       s.peak = ease(s.peak, lerp(PEAK[0], PEAK[1], clock.energy), 1, dt); // the top follows the section's energy over a second or so, never a jump at the boundary
