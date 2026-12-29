@@ -33,7 +33,7 @@ export function createBench({ size = Math.max(2, Math.min(8, (globalThis.navigat
 
 /** A person as the shares that are cut apart, [{ which, settings, key, shape }]: a head, a body and what is held, each with only the settings it is made from. Two people with the same `key` can wear the same meshes; the same `shape` means only colours differ, and `repaint` will do. */
 export function sharesOf(settings) {
-  const { stance: _, outfit, prop, eyes: { iris: _i, pupil: _p, ...eyes }, ...p } = personOf(settings);
-  return [['head', { ...p, eyes, outfit: { trim: outfit.trim } }], ['body', { skin: p.skin, blush: p.blush, build: p.build, head: { jawLength: p.head.jawLength }, outfit }], ...(prop.style === 'none' ? [] : [['prop', { build: p.build, prop }]])]
+  const { stance: _, age: _a, hands, outfit, prop, eyes: { iris: _i, pupil: _p, ...eyes }, ...p } = personOf(settings);
+  return [['head', { ...p, eyes, outfit: { trim: outfit.trim } }], ['body', { hands, skin: p.skin, blush: p.blush, build: p.build, head: { jawLength: p.head.jawLength }, outfit }], ...(prop.style === 'none' ? [] : [['prop', { build: p.build, prop }]])]
     .map(([which, s]) => ({ which, settings: s, key: which + JSON.stringify(s), shape: which + JSON.stringify(s, (k, v) => (['lid', 'color', 'stubble', 'tie', 'roll', 'chain', 'metal'].includes(k) || (typeof v === 'string' && v[0] === '#') ? 0 : v)) }));
 }

@@ -2,14 +2,16 @@
 // widths, radii and lengths marked cm are centimetres. `personOf` lays a partial one over the defaults.
 export const DEFAULTS = {
   body: 'masculine', // or 'feminine': what `folk` and `asBody` shape the numbers below for; nothing is sculpted from the word
+  age: 30, // the same: what `aged` made the numbers below of
   seed: 11, skin: '#e7b99a', blush: '#cc5140', lips: '#a4534a',
-  build: { legs: 1, trunk: 1, arms: 1, head: 1, hands: 1.2, feet: 1, neck: 15, neckR: 10, shoulders: 25, chest: 27.5, waist: 27.5, hips: 27.5, belly: 20, chestDepth: 16, hipDepth: 21, stride: 11, thigh: 10.4, shin: 8, armR: 6.2, headForward: 5, bust: 0 }, // neck and widths in cm
-  head: { width: 0.97, height: 1, jaw: 0.97, jawLength: 1, boxy: true, chin: 1, ridge: 1, cheek: 1, lines: 2, depth: 1, crown: 0, forehead: 0, cheekY: 0, cheekOut: 1, hollow: 0, plump: 0, jowl: 0, jawAngle: 0, chinWidth: 1, chinOut: 0 },
+  build: { legs: 1, trunk: 1, arms: 1, head: 1, hands: 1.2, feet: 1, neck: 15, neckR: 10, shoulders: 25, chest: 27.5, waist: 27.5, hips: 27.5, belly: 20, chestDepth: 16, hipDepth: 21, stride: 11, thigh: 10.4, shin: 8, armR: 6.2, headForward: 5, bust: 0, stoop: 0 }, // neck and widths in cm
+  head: { width: 0.97, height: 1, jaw: 0.97, jawLength: 1, boxy: true, chin: 1, ridge: 1, cheek: 1, lines: 2, depth: 1, crown: 0, forehead: 0, cheekY: 0, cheekOut: 1, hollow: 0, plump: 0, jowl: 0, jawAngle: 0, chinWidth: 1, chinOut: 0, folds: 0, neckFolds: 0 },
   eyes: { spacing: 0.97, size: 1, white: '#f1e7d6', iris: '#548c85', pupil: 0.25, lid: null, lash: 0, bags: 1, depth: 0, tilt: 0, hood: 0, lidded: 1, shade: 0 },
   brows: { thick: 1, lift: 0, arch: 0, color: null, length: 1, tilt: 0, gap: 0 },
   nose: { length: 1, width: 1, tip: 1, out: 1, hook: 0, bend: 0.7, point: 0, angle: 0, bridge: 1, nostril: 1, root: 0 },
   ears: { size: 1, point: 0, out: 1, hoops: 0 },
   mouth: { width: 1, full: 1, tusks: 0 },
+  hands: { bony: 0 },
   hair: { style: 'swept', color: '#7c3b22', volume: 1, length: undefined, part: 5, fringe: 0, wave: 0 }, // hair.mjs HAIRS
   beard: { style: 'full', length: 1, color: null, moustache: true, stubble: 0 }, // full | moustache | none
   hat: { style: 'none', color: '#3b3f7a', trim: '#2a2a2d' }, // hair.mjs HATS
