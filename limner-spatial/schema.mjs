@@ -39,7 +39,7 @@ export const ITEMS = Object.fromEntries(GROUPS.flatMap((g) => g.items).map((c) =
 const NULLS = new Set(['hair.length', 'hat.crown', 'hat.brim', 'outfit.pockets', 'prop.length']); // a number whose default is the style's own
 
 export const WHO = [...Object.keys(KINDS), ...Object.keys(PEOPLE)];
-export const blank = () => ({ who: 'human', seed: 4, ov: {} });
+export const blank = () => ({ who: 'human', seed: 2, ov: {} });
 export const at = (o, path) => path.split('.').reduce((v, k) => v?.[k], o);
 const put = (o, path, v) => { const ks = path.split('.'), last = ks.pop(); let t = o; for (const k of ks) t = t[k] ??= {}; t[last] = v; };
 const VIEW = { set: 'studio', motion: 'idle', turn: 0.24, tilt: 0.03, zoom: 1 };

@@ -269,7 +269,7 @@ function playground(s, { w = 420, ratio = 1, list, onInput = () => {}, scene, tu
 }
 /** Who wears the variations: a kind and a seed. */
 const bodyPick = (go) => { const b = el('select', {}, ['either body', ...BODIES].map((n, i) => `<option value="${i ? n : ''}">${n}</option>`).join('')); b.setAttribute('aria-label', 'body'); b.onchange = go; return b; };
-function sitterPicker(onPick, who = 'human', seed = 4) {
+function sitterPicker(onPick, who = 'human', seed = 2) {
   const wrap = el('div', { className: 'picks' }), k = el('select', {}, WHO.map((n) => `<option>${n}</option>`).join('')), n = el('button', {}, 'another'), bd = bodyPick(() => onPick()); k.value = who; k.setAttribute('aria-label', 'sitter'); let sd = seed;
   const current = () => (KINDS[k.value] ? folk(sd, k.value, bd.value || null) : bd.value ? asBody(personOf(PEOPLE[k.value]), bd.value) : PEOPLE[k.value]), call = () => (KINDS[k.value] ? `folk(${sd}, '${k.value}'${bd.value ? `, '${bd.value}'` : ''})` : bd.value ? `asBody(personOf(PEOPLE.${k.value}), '${bd.value}')` : `PEOPLE.${k.value}`), go = () => { n.disabled = !KINDS[k.value]; onPick(); }; k.onchange = go; n.onclick = () => { sd++; go(); };
   wrap.append(el('span', { className: 'tags' }, 'sitter:'), k, bd, n); return { node: wrap, current, call };
