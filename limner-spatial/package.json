@@ -7,6 +7,6 @@
   "type": "module",
   "engines": { "node": ">=18" },
   "exports": { ".": "./index.mjs", "./schema.mjs": "./schema.mjs", "./package.json": "./package.json" },
-  "files": ["index.mjs", "solids.mjs", "person.mjs", "rig.mjs", "head.mjs", "hair.mjs", "body.mjs", "wear.mjs", "props.mjs", "sculpt.mjs", "pose.mjs", "gl.mjs", "folk.mjs", "stances.mjs", "bench.mjs", "worker.mjs", "schema.mjs", "described.mjs", "README.md"],
+  "files": ["index.mjs", "solids.mjs", "person.mjs", "rig.mjs", "head.mjs", "hair.mjs", "body.mjs", "wear.mjs", "props.mjs", "sculpt.mjs", "pose.mjs", "gl.mjs", "folk.mjs", "stances.mjs", "bench.mjs", "worker.mjs", "schema.mjs", "described.mjs", "benchmark", "README.md"],
   "scripts": { "test": "node --test \"test/*.test.mjs\"" }
 }
