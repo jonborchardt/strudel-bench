@@ -2,7 +2,7 @@
 // gives a few of a pose's numbers: lay it over `restOf(person)`. `idle` breathes life into any pose.
 const HANG = [[0.36, -0.93, 0.02], [0.10, -0.95, 0.28]], HIP = [[0.72, -0.66, -0.16], [-0.62, -0.74, 0.26]], POCKET = [[0.46, -0.87, -0.14], [-0.22, -0.92, 0.32]], UP = [[0.80, -0.42, 0.42], [0.10, 0.94, 0.34]];
 const arms = (l, r) => ({ arm: [l[0], r[0]], fore: [l[1], r[1]] }), feet = (l, r) => ({ foot: [l, r].map(([x = 0, z = 0]) => ({ x, y: 0, z, p: 0 })) });
-const on = (g, x, y, z, elbow) => ({ on: 'chest', at: [x, g.shoulderY + y * g.T / 49, z], ...(elbow ? { elbow } : {}) }), front = (b) => Math.max(b.belly, b.chestDepth + b.bust * 0.8) + 6; // y as on the first man
+const on = (g, x, y, z, elbow) => ({ on: 'chest', at: [x, g.shoulderY + y * g.T / 49, z], ...(elbow ? { elbow } : {}) }), front = (g, b) => Math.max(b.belly, b.chestDepth + b.bust * 0.8) + 6 + (g.pad ?? 0); // y as on the first man
 const face = (g, x, y, z) => ({ on: 'chest', at: g.inHead([x, y, z]) });
 
 export const STANCES = {
@@ -11,9 +11,9 @@ export const STANCES = {
   'hands on hips': () => ({ ...arms(HIP, HIP), ...feet([3], [3]), headPitch: -0.05 }),
   swagger: () => ({ ...arms(HIP, POCKET), sway: 3, hipRoll: 0.08, lean: -0.11, headRoll: 0.09, headPitch: -0.07, ...feet([2], [6, 4]) }),
   'hands in pockets': () => ({ ...arms(POCKET, POCKET), headPitch: 0.05, sway: 1.2, hipRoll: 0.03, lean: -0.03, ...feet([1], [3, 3]) }),
-  'arms folded': (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, b.chest * 0.34, -26, front(b) + 4, [1, -0.5, 0.1]), on(g, -b.chest * 0.3, -22, front(b) + 7, [1, -0.5, 0.1])], bow: -0.03, headPitch: 0.06 }),
-  thinking: (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, b.chest * 0.2, -27, front(b) + 6), face(g, 3, -23, 15)], headPitch: 0.12, headRoll: 0.08, gaze: [0.2, 0.15] }),
-  'hand on heart': (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, 5, -17, front(b) + 4), null], headPitch: 0.1 }),
+  'arms folded': (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, b.chest * 0.34, -26, front(g, b) + 4, [1, -0.5, 0.1]), on(g, -b.chest * 0.3, -22, front(g, b) + 7, [1, -0.5, 0.1])], bow: -0.03, headPitch: 0.06 }),
+  thinking: (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, b.chest * 0.2, -27, front(g, b) + 6), face(g, 3, -23, 15)], headPitch: 0.12, headRoll: 0.08, gaze: [0.2, 0.15] }),
+  'hand on heart': (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, 5, -17, front(g, b) + 4), null], headPitch: 0.1 }),
   waving: () => ({ arm: [HANG[0], [0.86, -0.1, 0.3]], fore: [HANG[1], [0.28, 0.95, 0.12]], headRoll: 0.07, lean: 0.03 }),
   'hands up': () => ({ ...arms(UP, UP), bow: -0.03 }),
   shrug: () => ({ arm: [[0.5, -0.82, 0.2], [0.5, -0.82, 0.2]], fore: [[0.72, 0.3, 0.62], [0.72, 0.3, 0.62]], headRoll: 0.14, brow: [2.2, 2.2], smile: -0.4 }),
@@ -21,9 +21,9 @@ export const STANCES = {
   welcome: () => ({ arm: [[0.8, -0.5, 0.34], [0.8, -0.5, 0.34]], fore: [[0.78, 0.12, 0.62], [0.78, 0.12, 0.62]], headPitch: -0.06, smile: 0.6 }),
   triumph: () => ({ arm: [[0.62, 0.76, 0.1], [0.62, 0.76, 0.1]], fore: [[0.2, 0.97, 0.05], [0.2, 0.97, 0.05]], bow: -0.09, headPitch: -0.14, jaw: 0.14, smile: 0.7, ...feet([5], [5]) }),
   guard: (g, b) => ({ ...arms(HANG, HANG), reach: [face(g, -6, -15, 30), face(g, 7, -20, 24)], yaw: 0.35, headYaw: -0.3, bow: 0.12, drop: -6, browTilt: [0.26, 0.24], ...feet([4, 9], [5, -9]) }),
-  offering: (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, -8, -29, front(b) + 14), on(g, 8, -29, front(b) + 14)], headPitch: 0.1, bow: 0.05 }),
+  offering: (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, -8, -29, front(g, b) + 14), on(g, 8, -29, front(g, b) + 14)], headPitch: 0.1, bow: 0.05 }),
   military: () => ({ arm: [[0.2, -0.98, -0.04], [0.2, -0.98, -0.04]], fore: [[0.04, -0.995, 0.06], [0.04, -0.995, 0.06]], bow: -0.07, headPitch: 0.04, drop: -0.6, ...feet([-3], [-3]) }),
-  frail: (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, -b.chest * 0.16, -34, front(b) + 5), on(g, b.chest * 0.12, -30, front(b) + 6)], bow: 0.24, headPitch: 0.02, drop: -7, sway: 1, ...feet([-2], [-1, 5]) }),
+  frail: (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, -b.chest * 0.16, -34, front(g, b) + 5), on(g, b.chest * 0.12, -30, front(g, b) + 6)], bow: 0.24, headPitch: 0.02, drop: -7, sway: 1, ...feet([-2], [-1, 5]) }),
   bowing: () => ({ arm: [[0.3, -0.94, -0.1], [0.3, -0.94, -0.1]], bow: 0.62, headPitch: 0.3, drop: -3 }),
   slumped: () => ({ arm: [[0.22, -0.95, 0.2], [0.22, -0.95, 0.2]], fore: [[0, -0.97, 0.24], [0, -0.97, 0.24]], bow: 0.17, headPitch: 0.34, drop: -4.5, open: [0.35, 0.33] }),
   'over the shoulder': () => ({ yaw: 2.3, twist: -0.4, headYaw: -1.05, ...arms(HANG, HIP) }),
