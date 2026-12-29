@@ -314,7 +314,7 @@ export const DESCRIBED = [
 /** Who each of DESCRIBED turned out to be, in order. Told only after the figures were done; nothing reads them but the page. */
 export const NAMES = ['Sherlock Holmes', 'Hercule Poirot', 'Ichabod Crane', 'Ebenezer Scrooge', "Frankenstein's Creature", 'Quasimodo', 'Long John Silver', 'Captain Ahab', 'Alice in Wonderland', 'Gandalf', 'Rubeus Hagrid', 'Mr. Spock', 'Mr. T', 'Dolly Parton', 'Abraham Lincoln', 'Albert Einstein'];
 
-export const stateOf = (d) => ({ who: 'skipper', seed: 11, ov: Object.assign({}, PLAIN, ...[...d.from, ...d.near.map(([a, , b]) => [a, b])].map(([, o]) => o)) });
+export const stateOf = (d) => ({ who: 'skipper', seed: 11, ov: Object.assign({}, d.plain ?? PLAIN, ...[...d.from, ...d.near.map(([a, , b]) => [a, b])].map(([, o]) => o)) });
 export const linkOf = (d) => encode(stateOf(d));
 /** The words of a description in order, each run marked by how it fared: [{ text, how: null | 'got' | 'near' | 'no', why, ov }]. */
 export function wordsOf(d) {

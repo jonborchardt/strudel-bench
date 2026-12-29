@@ -1,0 +1,14 @@
+// node scripts/settings.mjs > settings.txt: everything a person can be asked to be, as text, for whoever translates a
+// description (TRANSLATE.md) and never saw the code: every setting with its range, what a plain person has and what it does,
+// the words about all of somebody, the measures a claim can name with how they fall among ordinary people, the parts there can be.
+import { GROUPS, params } from '../schema.mjs'; import { stateOf } from '../described.mjs'; import { WHOLE, PLAIN2, settle } from '../translate.mjs'; import { measure } from '../measure.mjs'; import { folk } from '../index.mjs';
+const plain = stateOf(settle({ from: [], near: [] })).ov, say = (v) => (v === null ? 'auto' : v), n = (v) => +v.toPrecision(3), out = [];
+out.push('# About the whole person: settled first, together, before anything below', ...Object.entries(WHOLE).map(([k, v]) => `${k} | ${v}`), '');
+out.push('# Settings: path | range or choices | what a plain adult has | what it does');
+for (const g of GROUPS) { if (g.name === 'view') continue; out.push('', `## ${g.name}: ${g.about}`); for (const c of g.items) if (c.path !== 'body' && c.path !== 'age' && c.path !== 'seed') out.push(`${c.path} | ${c.kind === 'num' ? `${c.min} to ${c.max}` : c.kind === 'pick' ? c.options.join(', ') : c.kind === 'flag' ? 'true or false' : `#rrggbb${c.auto ? ' or null (auto)' : ''}`} | ${say(plain[c.path] ?? (c.kind === 'flag' ? false : c.path.startsWith('pose.') ? 'as the face and stance have it' : ''))} | ${c.about}`); }
+const m = measure(params(stateOf(settle({ from: [], near: [] }))).person), crowd = Array.from({ length: 60 }, (_, i) => measure(folk(i + 1, 'human'))), names = new Set(m.parts); crowd.forEach((c) => c.parts.forEach((p) => names.add(p)));
+out.push('', '# Measures: centimetres, or radians for an angle. name | the plain adult | one in ten is under | the middle | one in ten is over');
+for (const [k, v] of Object.entries(m)) if (typeof v === 'number') { const s = crowd.map((c) => c[k]).sort((a, b) => a - b); out.push(`${k} | ${n(v)} | ${n(s[6])} | ${n(s[30])} | ${n(s[54])}`); }
+for (const o of [['prop', 'prop.style'], ['neck', 'outfit.neck'], ['worn']]) for (const v of o[1] ? GROUPS.flatMap((g) => g.items).find((c) => c.path === o[1]).options : ['x']) { const ov = o[1] ? { [o[1]]: v } : { 'worn.watch': true, 'worn.necklace': 1, 'worn.rings': 1, 'limbs.legL': 'peg', 'limbs.armR': 'hook', 'mark.wart': 1, 'glasses.style': 'round', 'hat.style': 'cap', 'beard.style': 'full', 'ears.hoops': 1, 'outfit.vest': true, 'outfit.apron': true, 'hair.ribbon': true, 'hair.style': 'long' }; measure(params({ who: 'skipper', seed: 11, ov: { ...PLAIN2, ...ov } }).person).parts.forEach((p) => names.add(p)); }
+out.push('', '# Parts there can be, for `has` and `hasNot` (a claim names the start of one)', [...names].sort().join(' '));
+console.log(out.join('\n'));
