@@ -153,7 +153,7 @@
 } }</script>
 <script src="node_modules/@strudel/web/dist/index.js"></script>
 <script type="module">
-  import { boot, playCode, expandCode, evalCode, nav, footer, localPacks, setSaturation } from './web/boot.mjs';
+  import { boot, playCode, preloadClips, clipsFailed, expandCode, evalCode, nav, footer, localPacks, setSaturation } from './web/boot.mjs';
   import { kitsIn, buildRequest, notesView, notesFile, youtubeView, verifyRows, shareEncode, shareDecode, levelRows, keyDefault, addableKeys, takesWith } from './web/compose.mjs';
   import { banReason, packsOf, packKind, registerSamples, resolveSample, sampleDef, SAMPLES, SYNTHS, PATCHES } from './lib/packs.mjs';
   import { encodeMp3 } from './web/mp3.mjs';
@@ -189,6 +189,8 @@
   const status = (text) => ($('status').textContent = text);
   let loaded = '';      // text as last loaded from disk (or saved)
   let playing = false;
+  let playRun = 0, loading = false; // the play() under way: it waits for clips, and whatever makes it unwanted meanwhile (stop, pause, another song, a render, a newer play) moves the number on
+  let primed = null; // the source the stage has been set up for
   let sections = []; // of the song on the transport (the last evaluation while stopped, the playing one otherwise), for the scrubber
   let table = [], findings = []; // the check's table over those sections (lib/lint.mjs tableOf: energy, form letters) and the lint over it, for the strip and the lint panel
   let songMeta = {}; // the evaluated song's header (cps, visual, ...), for the stage's theme pick
@@ -272,6 +274,7 @@
     }
   }
   async function loadSong() {
+    if (loading) cancelPlay(); // it was for the song before
     const name = $('song').value;
     songBtn();
     location.hash = name;
@@ -295,6 +298,7 @@
     const src = code.text;
     // the song's declared sample packs and what they are here; a missing pack plays silence for its sounds, never a substitute
     const want = packsOf(src);
+    preloadClips(ready, src).catch(() => {}); // the clips start loading with the song, so Play rarely waits for them
     $('packs').hidden = !want.length;
     $('packs').innerHTML = 'Packs ' + want.map((p) => { const k = packKind(localPacks[p]); return `<span class="pack ${k}">${p} · ${k}</span>`; }).join('');
     // why it sounds this way: source comments + the metadata file's changes, per section; a change shows where it
@@ -327,7 +331,8 @@
     catch (e) { $('xerr').textContent = e.message; return; } // keep the last good expansion under the error
     if (src !== code.text) return; // typed on: a newer expansion is queued
     $('xerr').textContent = '';
-    if (!playing) setSections(await evalCode(ready, src).catch(() => null)); // the transport knows the song before the first play; while playing it follows the scheduler's version
+    const known = playing ? null : await evalCode(ready, src).catch(() => null);
+    if (!playing) setSections(known); // the transport knows the song before the first play; while playing it follows the scheduler's version
     syncTransport();
     const lines = gen.split('\n'), old = new Set(shown); // ponytail: set membership, not a diff; a moved line does not flash, and the next edit's re-render ends the flash
     let first; // the first line this edit changed, scrolled into view below
@@ -339,7 +344,11 @@
     }));
     if (first) $('expanded').scrollTop = first.offsetTop - $('expanded').clientHeight / 2; // within the pane: a page scroll would move the mixer under the pointer
     shown = lines;
+    if (!playing && src === code.text) prime(known, src);
   }
+  // the stage's world is built (and its first frame drawn) while nothing sounds: a 3D world takes a second or two over it, and
+  // done after the scheduler starts that is longer than its lookahead, so the song's first hits were dropped
+  function prime(pat, src) { if (!pat || primed === src) return; stage.setScore(stageScore(pat)); worldLabel(); primed = src; }
   let expandTimer;
   const expandSoon = () => { clearTimeout(expandTimer); expandTimer = setTimeout(expand, 300); };
 
@@ -604,18 +613,29 @@
     if (k === 'z' && !e.shiftKey) { e.preventDefault(); travel(past, future); }
     else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); travel(future, past); }
   });
+  function cancelPlay() { playRun++; loading = false; syncTransport(); }
   async function play() {
     $('err').textContent = '';
-    const wasPlaying = playing;
+    const wasPlaying = playing, run = ++playRun;
     const src = code.text;
     // the worklet module (distort, shape, supersaw, ...) loads on the first click; the scheduler used to start before it landed,
     // so the first hits carrying one threw "not defined in AudioWorkletGlobalScope" in the trigger and were dropped (4 hits on
     // every first Play, traced 2026-09-20). initAudio resolves once the module is in; after the first time it is a no-op.
     await strudel.initAudio();
-    const pat = await playCode(ready, src);
+    if (run !== playRun) return;
+    loading = true; syncTransport();
+    let pat, failed;
+    try {
+      failed = await preloadClips(ready, src);
+      if (run === playRun && !wasPlaying && primed !== src) prime(await evalCode(ready, src).catch(() => null), src);
+      if (run !== playRun) return;
+      pat = await playCode(ready, src);
+      if (run !== playRun) { if (!playing && !loading) strudel.hush(); return; } // stopped while it evaluated, which starts the scheduler
+    } finally { if (run === playRun) { loading = false; syncTransport(); } }
+    if (failed.length) $('err').textContent ||= clipsFailed(failed);
     songPat = pat; evaluated = src; playing = true;
     setSections(pat);
-    stage.setScore(stageScore(pat)); worldLabel(); // the score of this evaluation; Play from stopped starts the world over, a resume or an Update keeps it
+    stage.setScore(stageScore(pat)); worldLabel(); primed = src; // the score of this evaluation; Play from stopped starts the world over, a resume or an Update keeps it
     if (!wasPlaying && paused == null) stage.reset();
     stage.start();
     if (!wasPlaying && paused == null && loop) paused = loop.offset; // Play from stopped starts at the pin
@@ -627,6 +647,7 @@
     expand();
   }
   async function stop() {
+    cancelPlay();
     if (playing) strudel.hush();
     playing = false; paused = null; evaluated = null;
     stage.stop();
@@ -635,17 +656,19 @@
   }
   async function pause() {
     if (!playing) return play(); // resumes from `paused` if set
+    cancelPlay();
     const n = (await ready).scheduler.now();
     paused = loop ? toSong(n) : n % Number($('pos').max || 1);
     strudel.hush(); playing = false;
     stage.pause();
     syncTransport();
   }
-  const toggle = () => (playing ? pause() : play());
+  const toggle = () => (playing ? pause() : loading ? cancelPlay() : play());
   function syncTransport() { // buttons say what the next press does; the position readout follows the clock (setInterval below) or the resume point
     const c = playing ? null : paused ?? 0;
-    $('play').innerHTML = playing ? '&#10074;&#10074; Pause' : paused != null ? '&#9654; Resume' : '&#9654; Play';
-    $('stop').disabled = !playing && paused == null;
+    $('play').innerHTML = loading && !playing ? 'Loading&hellip;' : playing ? '&#10074;&#10074; Pause' : paused != null ? '&#9654; Resume' : '&#9654; Play';
+    $('stop').disabled = !playing && !loading && paused == null;
+    $('update').disabled = loading;
     $('update').hidden = !playing || code.text === evaluated;
     $('transport').classList.toggle('playing', playing);
     if (!scoping) scopeDraw(); // starts the frame loop on play; a stopped one draws flat once
@@ -736,7 +759,7 @@
   }
   $('export').onclick = () => exporting(async () => {
     const name = `${base()}${pinned ? '.' + pinned : ''}.mp3`; // pinned: that section alone
-    if (playing) await stop(); // the render replaces the audio context, so it cannot run under live playback
+    if (playing || loading) await stop(); // the render replaces the audio context, so it cannot run under live playback
     await strudel.getAudioContext().resume(); // this click is the gesture that lets the live context finish loading its worklets
     xstate('busy', `rendering ${esc(name)}…`);
     let buf;
@@ -761,7 +784,7 @@
     return exportVideo({ pick, audio, world: worldOf(score), score, stream, title: titleOf(name, code), seconds, out, progress: (k, n) => progress(`frames ${Math.round((k / n) * 100)}%`) });
   }
   $('video').onclick = () => exporting(async () => {
-    if (playing) await stop(); // the render replaces the audio context
+    if (playing || loading) await stop(); // the render replaces the audio context
     await strudel.getAudioContext().resume();
     xstate('busy', 'video: checking codecs…');
     const pick = await pickCodecs(), name = `${base()}.${pick.ext}`;
@@ -871,7 +894,7 @@
   function edited() { // the source changed under a control: derived views follow, and the player picks it up shortly
     sourceChanged(); expandSoon();
     clearTimeout(updateTimer);
-    if (playing) updateTimer = setTimeout(play, 150);
+    if (playing) updateTimer = setTimeout(() => { if (playing) play(); }, 150);
   }
   const pending = []; // mixer edits since the last save, for the notes file: { section, text }; a drag coalesces to its last value
   function did(edit, msg, coalesce, section = mixSection) { // one control edit: run it, commit, say what it did, follow up; a refused edit says why instead. section: where the edit lands, for the notes (the shown section unless the control says otherwise)
@@ -1157,7 +1180,7 @@
   const pv = createPreviewer({ // web/preview.mjs: the same one-button preview the sample workshop uses
     ready,
     status: (t) => ($('mixstatus').textContent = t),
-    before: async () => { if (playing) await pause(); },
+    before: async () => { if (playing) await pause(); else if (loading) cancelPlay(); },
     hush: () => strudel.hush(),
     resume: () => strudel.getAudioContext().resume(),
     gain: (p, g) => p.mul(strudel.gain(g)),
@@ -1553,7 +1576,7 @@
     $('verify').disabled = $('apply').disabled = $('measure').disabled = true; // measure and verify share one offline renderer
     $('vout').hidden = true;
     try {
-      if (playing) await stop(); // the render replaces the audio context
+      if (playing || loading) await stop(); // the render replaces the audio context
       await strudel.getAudioContext().resume(); // this click is the gesture that lets the live context finish loading its worklets
       const src = code.text, after = p.src;
       const s = sections.find((x) => x.name === mixSection);
@@ -1582,7 +1605,7 @@
     const ev = sections.find((x) => x.name === mixSection); if (!ev) return;
     $('measure').disabled = $('verify').disabled = $('apply').disabled = true; // measure and verify share one offline renderer
     try {
-      if (playing) await stop(); // the render replaces the audio context
+      if (playing || loading) await stop(); // the render replaces the audio context
       await strudel.getAudioContext().resume(); // this click is the gesture that lets the live context finish loading its worklets
       const song = await strudel.evaluate(code.text, false); // once, not once per render
       // with saturate above 0 a part alone passes its own orbit's shaper; in the mix a shared bus is driven harder, so per-part dB lean a little optimistic
@@ -1692,7 +1715,7 @@
   async function renderToServer({ song, cycles, section, layer, name, mp3, video }) {
     const fail = (message) => fetch('render-error', { method: 'POST', body: JSON.stringify({ name, message }) });
     status(`rendering ${name}…`);
-    if (playing) await stop(); // the render replaces the audio context
+    if (playing || loading) await stop(); // the render replaces the audio context
     try {
       const code = await (await fetch(`songs/${song}`)).text();
       if (video) { // scripts/video.mjs: the whole song as a video into renders/, streamed to the server in placed chunks as it is muxed

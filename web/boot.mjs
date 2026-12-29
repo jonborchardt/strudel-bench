@@ -1,7 +1,8 @@
 // Shared page bootstrap: initStrudel with the local packs (or the Strudel CDN on GitHub Pages), lib/ loaded into
 // the scope, and strudel's own error log routed to the caller. Both index.html and examples.html start here.
 import { dump } from '../lib/dump.mjs';
-import { packKind, registerSamples } from '../lib/packs.mjs';
+import { packKind, packsOf, registerSamples } from '../lib/packs.mjs';
+import { soundUrl } from './sampler.mjs';
 import { registerSoundfonts } from './soundfonts.mjs';
 
 /** The local packs this environment has (samples/user/packs.json): `{ name: { sounds, deploy, license } }`; on GitHub Pages only the deployed ones. */
@@ -98,7 +99,44 @@ function limit(output) {
   output.limiter = wall;
 }
 
-/** Evaluate and start playing `code`; song() files carry their tempo in metadata, bare layer patterns get the default. */
+/** The files of the declared packs' sounds that `src` names in quotes (every take of each): the clips a song fires by name. */
+export function clipUrls(src, packs, soundMap) {
+  const named = new Set([...src.matchAll(/['"]([\w-]+)(?::\d+)?['"]/g)].map((m) => m[1]));
+  return packsOf(src).flatMap((p) => Object.entries(packs[p]?.sounds ?? {})).filter(([n]) => named.has(n))
+    .flatMap(([n, files]) => (Array.isArray(files) ? files : [files]).map((_, i) => soundUrl(soundMap, `${n}:${i}`))).filter(Boolean);
+}
+/**
+ * Load a song's named clips before they are due. superdough fetches a sample at its first hit and drops the hit when the
+ * file lands late, and a 30 s vocal clip did (measured live: both choruses of a remix silent on the first play, though every
+ * offline render had them). Resolves when all are in, or after `wait` ms so a slow network still starts the song, with the
+ * urls that failed by then. superdough keeps a failed load for good, so a file is asked for with a HEAD first: one the
+ * network or the server refuses is not handed to it, and the next call tries again. A hit that came round meanwhile has made
+ * superdough try, and keep the failure, all the same: that file goes back on the sound map under a url it has not seen.
+ */
+const clips = new Map(); // url -> its load, while it runs and once it is in; a failed one leaves
+export async function preloadClips(ready, src, wait = 8000) {
+  await ready;
+  const ac = strudel.getAudioContext();
+  const failed = [], load = async (url) => {
+    const r = await fetch(url.replace('#', '%23'), { method: 'HEAD' });
+    if (!r.ok) throw new Error(`${r.status}`);
+    return strudel.loadBuffer(url, ac).catch(() => {
+      const fresh = `${url}${url.includes('?') ? '&' : '?'}again=${Date.now()}`;
+      for (const { data } of Object.values(strudel.soundMap.get())) { const i = Array.isArray(data?.samples) ? data.samples.indexOf(url) : -1; if (i >= 0) data.samples[i] = fresh; }
+      return strudel.loadBuffer(fresh, ac);
+    });
+  };
+  const all = clipUrls(src, localPacks, strudel.soundMap.get()).map((url) => {
+    if (!clips.has(url)) clips.set(url, load(url));
+    return clips.get(url).catch(() => { clips.delete(url); failed.push(url); });
+  });
+  await Promise.race([Promise.all(all), new Promise((r) => setTimeout(r, wait))]);
+  return failed;
+}
+/** What to tell someone whose clips did not load, or '' when they all did. */
+export const clipsFailed = (urls) => (urls.length ? `did not load, so silent: ${urls.slice(0, 4).map((u) => decodeURIComponent(u.split('/').pop().split('?')[0])).join(', ')}${urls.length > 4 ? ` and ${urls.length - 4} more` : ''}. Press Play again to retry` : '');
+
+/** Evaluate and start playing `code` (await `preloadClips` first, and check that playing is still wanted); song() files carry their tempo in metadata, bare layer patterns get the default. */
 export async function playCode(ready, code) {
   await ready;
   const pat = await strudel.evaluate(code);

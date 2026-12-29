@@ -42,7 +42,9 @@
       "permafrost-spatial": { "base": -0.2, "space": 0.5, "tempo": -0.3, "pad": 0.3, "sections": 0.3, "brightness": -0.2, "organicness": 0.2, "density": -0.2 },
       "accretion-spatial": { "base": -0.2, "space": 0.4, "weight": 0.4, "sections": 0.4, "melody": 0.2, "brightness": -0.3, "organicness": -0.1 },
       "tunnel-spatial": { "base": 0.2,  "drive": 0.5, "density": 0.3, "tempo": 0.4, "repetition": 0.3, "weight": 0.2 },
-      "kaiju-spatial": { "base": -0.2, "aggression": 0.5, "weight": 0.5, "drive": 0.3, "sections": 0.3, "density": 0.3, "brightness": -0.2, "organicness": -0.2, "space": -0.2 }
+      "kaiju-spatial": { "base": -0.2, "aggression": 0.5, "weight": 0.5, "drive": 0.3, "sections": 0.3, "density": 0.3, "brightness": -0.2, "organicness": -0.2, "space": -0.2 },
+      "fireworks-spatial": { "base": -0.2, "drive": 0.4, "brightness": 0.3, "melody": 0.3, "sections": 0.3, "density": 0.2, "organicness": -0.2, "space": 0.1 },
+      "caldera":   { "base": -0.1, "weight": 0.4, "organicness": 0.4, "sections": 0.4, "space": 0.3, "aggression": 0.2, "brightness": -0.3 }
     }
   },
   "temperature": { "major": "warm", "minor": "cool", "dorian": "cool", "phrygian": "dim", "lydian": "pale", "mixolydian": "warm", "default": "cool" },
@@ -219,6 +221,14 @@
     "kaiju-spatial": {
       "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
       "about": "Kaiju in true 3D: the same giant wading down the same street, now between two rows of lit houses with more of its kind wrecking the city behind; its club takes a storey off one side or the other on every kick, a tank shell bursts on it on every snare, people run ahead of it, a tower comes down across its back as the loudest section starts, and the camera goes round it section by section."
+    },
+    "fireworks-spatial": {
+      "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
+      "about": "Fireworks in true 3D: the display hangs over a bay at night, every star falling on its own arc and shown again by the water; each shell climbs ahead of the kick it opens on, and the camera goes from the crowd on the bank to a boat, to the sky, to right underneath."
+    },
+    "caldera": {
+      "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 2, "transition": 1 },
+      "about": "A jungle at night round a live volcano, where something old is going on that is never shown: only its fires, its stones, and the trees moving as it passes. The song cuts the film: the lava answers every kick, the lightning the snare, the camera the melody."
     }
   },
   "themes": {

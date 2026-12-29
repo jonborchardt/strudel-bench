@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { softClipCurve, satCurve } from '../web/boot.mjs';
+import { softClipCurve, satCurve, clipUrls, preloadClips, clipsFailed, localPacks } from '../web/boot.mjs';
 
 test('softClipCurve: identity under the knee, monotonic, a wall at 1', () => {
   const c = softClipCurve(2001, 0.8), at = (x) => c[Math.round(((x + 1) / 2) * 2000)];
@@ -9,6 +9,29 @@ test('softClipCurve: identity under the knee, monotonic, a wall at 1', () => {
   for (let i = 1; i < c.length; i++) assert.ok(c[i] >= c[i - 1], 'monotonic');
   assert.ok(c.every((y) => Math.abs(y) <= 1), 'never past ±1');
   assert.equal(at(0), 0);
+});
+
+test('clipUrls: every take of the declared packs sounds the source names, nothing else', () => {
+  const map = { v_ch: { data: { samples: ['a.wav'] } }, v_hit: { data: { samples: ['b0.wav', 'b1.wav'] } }, v_no: { data: { samples: ['c.wav'] } }, w: { data: { samples: ['d.wav'] } } };
+  const packs = { voice: { sounds: { v_ch: ['a.wav'], v_hit: ['b0.wav', 'b1.wav'], v_no: ['c.wav'] } }, other: { sounds: { w: ['d.wav'] } } };
+  const src = "song({ packs: ['voice', 'missing'] }, [['v_ch', 1], ['v_hit:1', 2], ['w', 3]])";
+  assert.deepEqual(clipUrls(src, packs, map), ['a.wav', 'b0.wav', 'b1.wav']);
+  assert.deepEqual(clipUrls("s('bd')", packs, map), []);
+});
+
+test('preloadClips: a clip the server refuses is named, never handed to superdough, and tried again', async () => {
+  const was = [globalThis.fetch, globalThis.strudel], asked = [], kept = new Set(); let up = false;
+  globalThis.fetch = async (url, o) => { assert.equal(o.method, 'HEAD'); return { ok: up || !url.includes('b.wav'), status: 503 }; };
+  const map = { t_a: { data: { samples: ['x/a.wav'] } }, t_b: { data: { samples: ['x/b.wav'] } } };
+  globalThis.strudel = { getAudioContext: () => ({}), soundMap: { get: () => map }, loadBuffer: async (url) => { if (kept.has(url)) throw new Error('kept'); asked.push(url); } };
+  localPacks.t = { sounds: { t_a: ['a.wav'], t_b: ['b.wav'] } };
+  try {
+    const src = "song({ packs: ['t'] }, ['t_a', 't_b'])", failed = await preloadClips(null, src);
+    assert.deepEqual(failed, ['x/b.wav']); assert.deepEqual(asked, ['x/a.wav']); assert.match(clipsFailed(failed), /b\.wav/); assert.equal(clipsFailed([]), '');
+    up = true; kept.add('x/b.wav'); // a hit came round while it was down, and superdough kept that failure
+    assert.deepEqual(await preloadClips(null, src), []); assert.equal(asked.length, 2, 'the one that was in is not asked for twice');
+    assert.match(asked[1], /^x\/b\.wav\?again=/); assert.equal(map.t_b.data.samples[0], asked[1], 'the next hit plays the good one');
+  } finally { [globalThis.fetch, globalThis.strudel] = was; delete localPacks.t; }
 });
 
 const R = 4;

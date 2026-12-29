@@ -1,9 +1,9 @@
 // kaiju-spatial's shaders. World units are the flat world's heights (a storey is .075, so one is about forty metres):
 // x along the street, y up from it, z toward the near kerb, the houses' fronts at z = 0. Colours are linear light.
 export { PRINT } from '../permafrost-spatial/shaders.mjs';
-const FULL = '#version 300 es\nin vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }';
+export const FULL = '#version 300 es\nin vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }';
 
-const COMMON = `#version 300 es
+export const COMMON = `#version 300 es
 precision highp float; precision highp int; precision highp sampler3D; precision highp sampler2DShadow;
 #define sat(x) clamp(x, 0., 1.)
 uniform vec3 uEye, uRt, uUp, uFw, uMoon, uMoonC, uAmb, uGlowC, uLow; // uGlowC: the burning city's light, from below; uLow: the air near the ground
@@ -21,7 +21,7 @@ vec4 place(vec3 p){ return uCast > .5 ? uShM*vec4(p, 1.) : proj(p); }
 vec3 airC(float y){ return mix(uLow, uAmb*.35, sat(y*.9)); }
 vec3 air(vec3 c, vec3 P){ float D = length(P-uEye); return mix(airC(P.y), c, exp(-D*uFog*exp(-max(P.y, 0.)*.8))); }
 `;
-const FS = COMMON + `out vec4 o;
+export const FS = COMMON + `out vec4 o;
 float shade(vec3 P, vec3 N){ vec4 q = uShM*vec4(P+N*.006, 1.); vec3 s = q.xyz*.5+.5; if(max(abs(q.x), abs(q.y)) > .98) return 1.; s.z -= .0007; float t = 0.; for(int i = 0; i < 6; i++){ float a = float(i)*2.4, r = .45*sqrt(float(i)+.4)/1024.; t += texture(uShad, vec3(s.xy+vec2(cos(a), sin(a))*r, s.z)); } return t/6.; }
 /** Everything that lights a point: the moon and its shadow, the sky, the fires' glow from below, the lamps and flashes, the searchlights. */
 vec3 lit(vec3 P, vec3 N, vec3 V, vec3 alb, float gloss, float f0){

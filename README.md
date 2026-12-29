@@ -116,7 +116,6 @@ On Compose:
     test/                node:test suite; test/fixtures/ are the songs the golden test pins
     factory.json         the checks an orch job must pass (see Contributing)
     .claude/skills/      strudel/ (the song-editing skill) and limner-harden/; the only versioned paths under .claude/
-    blog-ideas/portraits/  portrait material for a blog post
 
 Gitignored, so absent on a fresh clone: `renders/`, `dist/`, `out/`, `docs/`, the downloaded pack audio under `samples/packs/`, `.env`.
 
