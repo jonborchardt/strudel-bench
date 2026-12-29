@@ -22,3 +22,19 @@ for (const [name, end] of Object.entries(ends)) for (const more of [{}, { beard:
   const p = one(Object.fromEntries(faceItems.map((c, i) => [c.path, c[end(i)]])), { ...PLAINLY, ...more }), { parts } = partsOf(p, 'head');
   for (const q of parts) { const { V, I } = meshPart(q, parts, 4 * (q.cell < 0.3 ? 0.6 : 1)); assert.ok(I.length > 12, `${q.name} is empty`); for (let i = 0; i < V.length; i += 16) { for (let a = 0; a < 16; a++) if (!Number.isFinite(V[i + a])) assert.fail(`${q.name} has a hole in it`); for (let a = 0; a < 3; a++) assert.ok(Math.abs(V[i + a]) < 327, q.name); } }
 });
+
+// ---- the bones: each setting, from end to end, moves the measure it is named for, and never the eyes
+const moves = (path, key, { least = 0.05, sign = 1, base = {}, cm = 1 } = {}) => test(`${path} moves ${key}`, () => {
+  const c = ITEMS[path]; assert.ok(c, 'no such setting'); const a = m({ ...base, [path]: c.min }), b = m({ ...base, [path]: c.max }), d = (b[key] - a[key]) * sign; assert.ok(d > Math.abs(a[key]) * least || d > cm, `${key}: ${a[key]} to ${b[key]}`); if (!path.startsWith('eyes')) assert.equal(a.eyeGap, b.eyeGap); });
+moves('head.depth', 'headDepth'); moves('head.crown', 'crownShare'); moves('head.forehead', 'foreheadSlope', { sign: -1 }); moves('head.cheekY', 'cheekHeight'); moves('head.cheekOut', 'cheekWidth'); moves('head.hollow', 'cheekHollow'); moves('head.plump', 'cheekFull'); moves('head.jowl', 'jowl'); moves('head.jawAngle', 'jawWidth'); moves('head.chinWidth', 'chinWidth'); moves('head.chinOut', 'chinOut');
+test('high wide cheekbones over hollow cheeks, both at once', () => { const a = m(), b = m({ 'head.hollow': 1.2, 'head.cheekOut': 1.3 }); assert.ok(b.cheekWidth > a.cheekWidth * 1.04, `${a.cheekWidth} ${b.cheekWidth}`); assert.ok(b.cheekHollow > a.cheekHollow + 0.8, `${a.cheekHollow} ${b.cheekHollow}`); });
+test('the hair lies on the skull whatever its shape', () => {
+  for (const style of ['crop', 'buzz', 'part', 'long', 'swept']) for (const over of [{}, { depth: 1.2, crown: 1, forehead: 1 }, { depth: 0.82, crown: -1, forehead: -1 }, { depth: 1.2, crown: -1, forehead: -1 }]) {
+    const { rig, parts } = partsOf(personOf({ ...PLAINLY, head: { ...PLAINLY.head, ...over }, hair: { style } }), 'head'), skin = parts.find((q) => q.name === 'skin').f, hair = parts.find((q) => q.name === 'hair').f, H = rig.HD, K = rig.K;
+    for (let a = 1.75 * Math.PI; a < 3.2 * Math.PI; a += 0.3) for (const up of [0.5, 0.8, 1.1, 1.4]) { const d = [Math.cos(up) * Math.sin(a), Math.sin(up), -Math.abs(Math.cos(up) * Math.cos(a))], hit = (f) => { let t = 60; while (t > 0 && f(H[0] + d[0] * t, H[1] + 4 * K + d[1] * t, H[2] - 3 * K + d[2] * t) > 0) t -= 0.1; return t; }, s = hit(skin), h = hit(hair); assert.ok(h > s - 0.6 && /* a parting shows the scalp */ h < s + 14, `${style} ${JSON.stringify(over)} at ${a.toFixed(2)}, ${up}: skin ${s.toFixed(1)}, hair ${h.toFixed(1)}`); }
+  }
+});
+test('a full beard covers the flesh of a heavy jaw', () => {
+  for (const jaw of [{ jowl: 1.5, plump: 1.3 }, { chinWidth: 1.6, chinOut: 5 }, { jawAngle: 1, jowl: 1.5, jaw: 1.12, boxy: true }]) { const { rig, parts } = partsOf(personOf({ ...PLAINLY, head: { ...PLAINLY.head, ...jaw }, beard: { style: 'full' } }), 'head'), at = (n) => { const f = parts.find((q) => q.name === n).f; return (a, y) => { let t = 40; while (t > 0 && f(rig.HD[0] + rig.K * t * Math.sin(a), rig.HD[1] + rig.K * y, rig.HD[2] + rig.K * t * Math.cos(a)) > 0) t -= 0.1; return t; }; }, skin = at('skin'), beard = at('beard');
+    for (let a = 0.45; a < 1.3; a += 0.15) for (const d of [-1, -3.5, -6]) if (skin(a, rig.my + d) > 9) /* nearer in is the neck */ assert.ok(beard(a, rig.my + d) > skin(a, rig.my + d), `${JSON.stringify(jaw)} at ${a.toFixed(2)}, ${d}: beard ${beard(a, rig.my + d).toFixed(1)}, skin ${skin(a, rig.my + d).toFixed(1)}`); }
+});
