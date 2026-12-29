@@ -11,6 +11,7 @@ export const DEFAULTS = {
   nose: { length: 1, width: 1, tip: 1, out: 1, hook: 0, bend: 0.7, point: 0, angle: 0, bridge: 1, nostril: 1, root: 0 },
   ears: { size: 1, point: 0, out: 1, hoops: 0 },
   mouth: { width: 1, full: 1, tusks: 0, gaps: 0, teeth: '#e6dcc6' },
+  mark: { scar: 0, scarX: 7, scarY: -4, scarLength: 9, scarTilt: 0.3, scarColor: '#d98a7c', wart: 0, wartX: 5, wartY: -7, freckles: 0, ruddy: 0, weather: 0, veins: 0, mottle: 0 }, // places are in the head's own centimetres: the eyes' line is 0
   hands: { bony: 0 },
   uneven: { eye: 0, lid: 0, cheek: 0, ear: 0, mouth: 0, jaw: 0, shoulder: 0, arm: 0, spine: 0 }, // left against right: above 0 it is the side at +x that is higher, longer or wider open
   limbs: { legL: 'whole', legR: 'whole', armL: 'whole', armR: 'whole', color: '#6b4a2e' }, // a leg may be a peg from below the knee, an arm a hook from the wrist, and either 'none'
