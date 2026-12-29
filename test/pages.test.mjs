@@ -41,7 +41,8 @@ test('pages build assembles a static site that works under /<repo>/ and applies 
     // Asserted against the build above rather than a second one: a full build is ~340s, and this needs no new one.
     for (const f of ['limner/index.mjs', 'limner/portrait.mjs', 'limner/people.mjs', 'limner/stances.mjs', 'limner/registry.mjs', 'limner/rng.mjs', 'limner/primitives.mjs', 'limner/package.json', 'limner/casts/undead.mjs', 'limner/parts/undead.mjs', 'limner/brand/limner-logo.svg', 'limner/brand/limner-favicon-black.svg', 'limner/brand/limner-favicon-white.svg'])
       assert.ok(fs.existsSync(path.join(out, f)), `${f} ships`);
-    for (const f of ['limner/test', 'limner/scripts', 'limner/faces.html', 'limner/parts.html', 'limner/casts.html'])
+    for (const f of ['index.mjs', 'gl.mjs', 'props.mjs', 'bench.mjs', 'worker.mjs', 'schema.mjs', 'described.mjs', 'package.json']) assert.ok(fs.existsSync(path.join(out, 'limner-spatial', f)), `limner-spatial/${f} ships`);
+    for (const f of ['limner-spatial/test', 'limner-spatial/scripts', 'limner/test', 'limner/scripts', 'limner/faces.html', 'limner/parts.html', 'limner/casts.html'])
       assert.ok(!fs.existsSync(path.join(out, f)), `${f} must not ship`);
     // the pages reach limner by a relative path, not through an import map: relative because a project page lives under
     // /<repo>/, and by path because an import map belongs to a document and cannot be given to a worker
@@ -180,6 +181,7 @@ test('npm test names both suites explicitly: glob discovery would walk the node_
   const { scripts } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   assert.match(scripts.test, /"test\/\*\.test\.mjs"/, 'the host suite is named');
   assert.match(scripts.test, /"limner\/test\/\*\.test\.mjs"/, "and limner's, so a beard change cannot stop being tested by accident");
+  assert.match(scripts.test, /"limner-spatial\/test\/\*\.test\.mjs"/, "and limner-spatial's");
   assert.match(scripts.test, /--test-concurrency=1/, 'serially, because the host suite writes _t_ fixtures into shared directories');
   assert.ok(fs.existsSync(path.join(ROOT, 'limner', 'test', 'ops-golden.test.mjs')), 'and the suite it names exists');
 });
@@ -244,7 +246,7 @@ test('web/visual/limner.mjs is the only crossing, and it reaches the barrel rath
 // It is also the one page whose graph legitimately holds bare specifiers, because its import map provides them -- so the
 // rule here is that the map covers every one of them, which is exactly what was missed when limner became a package.
 test('every bare specifier in a page\'s module graph is in that page\'s import map', () => {
-  for (const page of ['index.html', 'examples.html', 'limner.html', 'listen.html', 'samples.html']) {
+  for (const page of ['index.html', 'examples.html', 'limner.html', 'limner-spatial.html', 'listen.html', 'samples.html']) {
     const file = path.join(ROOT, page);
     if (!fs.existsSync(file)) continue;
     const html = fs.readFileSync(file, 'utf8');

@@ -7,6 +7,11 @@ samples/packs/*
 # part of that product, and a public git repo is exactly that. The pack stays on the machine that licensed it, so
 # songs/hunted.strudel checks and plays here and reports a missing pack anywhere else.
 samples/user/voice/
+# samples/user/why-im-hot-*: Die Antwoord's free acapella of Dis Iz Why I'm Hot. No licence to redistribute it was found, and
+# the words and hook come from MIMS's song, which others own. Leaving the hook out does not change either, so the packs stay
+# on this machine: songs/why-im-hot-*.strudel play here and report a missing pack anywhere else.
+samples/user/why-im-hot-voice/
+samples/user/why-im-hot-neurofunk-voice/
 .playwright-mcp/
 .claude/*
 !.claude/skills/

@@ -1,0 +1,68 @@
+{
+  "prompt": "experimental funk and glitch led by the Help Me Somebody preacher: angular bass, syncopated drums, interruptions, the band answering his phrasing; F7#9 at 111.5",
+  "made": "2026-12-29",
+  "requests": [
+    {
+      "date": "2026-12-29",
+      "ask": "three versions of Help Me Somebody by Brian Eno and David Byrne: experimental funk and glitch",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "cps",
+          "why": "111.5: one of the two tempos the voice's own syllables line up with best"
+        },
+        {
+          "section": "song",
+          "layer": "key",
+          "why": "F7#9: the preacher sits between Ab and A, the minor and major third of F; the refrain is its fifth, root and seventh"
+        },
+        {
+          "section": "strut",
+          "layer": "raw3",
+          "why": "the clavinet is played from the table of his syllables, so the band answers his phrasing literally; move a clip and it moves"
+        },
+        {
+          "section": "alone",
+          "layer": "raw2",
+          "why": "his stresses throw the kick and the snare"
+        },
+        {
+          "section": "snag",
+          "layer": "raw2",
+          "why": "the interruptions are written holes, one letter a bar"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "url": "",
+    "title": "Brian Eno & David Byrne - Help Me Somebody (Experimental Funk / Glitch Remix)",
+    "description": "A remix of \"Help Me Somebody\" by Brian Eno and David Byrne as experimental funk: 2 minutes 26 on F7#9 at 111.5 BPM, with an angular slap bass, a small dry kit, a clavinet, brass and a rack of broken machines taking their orders from the preacher's voice.\n\nThe only thing taken from the record is its voice, unstretched and at its own pitch. Everything under it is new, and it follows him: the time of every syllable is written into the song, and the clavinet, the brass and the rattle are played from that list, so they hit what he hits. In the middle the band leaves him alone and he is the drummer, every stress a kick or a snare. He sits between A flat and A and never chooses, which is the minor and major third of F at once, so the whole song is that one chord.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-help-me-somebody-experimental-funk/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Twitch — one syllable stuck in the machine\n0:18 Strut — the sermon, the clavinet in his rhythm\n0:53 Snag — the riff, and everything that can go wrong with it\n1:10 Argue — he comes back at the wrong moment\n1:27 Alone — he is the drummer\n1:44 Possessed — the litany and the refrain, brass on his mouth\n2:19 Unplug\n\nThe voice comes from the official remix stems of \"Help Me Somebody\" (My Life in the Bush of Ghosts), released by Brian Eno and David Byrne in 2006 under CC BY-NC-SA 2.5, and this track is shared under the same terms: attribution to Brian Eno and David Byrne, non-commercial, share-alike. This remix is unofficial.\nhttps://creativecommons.org/licenses/by-nc-sa/2.5/\nhttps://archive.org/details/help_me_somebody_stems\n\nEvery song here is a text file. This one is songs/help-me-somebody-experimental-funk.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, one long marble machine of wood and brass.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe kit is CC0 recordings by tripjazz from Freesound; the bass, clavinet, brass and muted guitar are General MIDI soundfonts and the woodblock is from the public Strudel packs, each under its own license. The reverb is a real drum room, recorded by Daniel Johnston, OpenAIR, University of York, CC BY 4.0, shortened for this song. https://strudel.cc/learn/samples/",
+    "tags": [
+      "brian eno",
+      "david byrne",
+      "help me somebody",
+      "my life in the bush of ghosts",
+      "remix",
+      "experimental funk",
+      "glitch",
+      "funk",
+      "slap bass",
+      "clavinet",
+      "talking heads",
+      "111 bpm",
+      "F7#9",
+      "generative music",
+      "live coding",
+      "strudel",
+      "tidalcycles",
+      "creative coding",
+      "music video"
+    ],
+    "hashtags": [
+      "#brianeno",
+      "#funk",
+      "#livecoding"
+    ]
+  }
+}

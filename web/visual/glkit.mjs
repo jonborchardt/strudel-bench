@@ -45,6 +45,9 @@ export function createKit(name, sources, ints = [], mats = []) {
     gl.linkProgram(P); return { P, sh, loc: new Map(), ok: undefined };
   };
   const progs = Object.fromEntries(Object.entries({ ...sources, down: [VERT, DOWN], blur: [VERT, BLUR] }).map(([k, s]) => [k, prog(s)])); // all started before any is asked for, so the driver builds them side by side
+  const side = gl.getExtension('KHR_parallel_shader_compile');
+  /** Whether every program has been built, without waiting for it: use() waits, which the first time is seconds. */
+  const built = () => !side || Object.values(progs).every((p) => p.ok || gl.getProgramParameter(p.P, side.COMPLETION_STATUS_KHR));
   const at = (p, k) => { let l = p.loc.get(k); if (l === undefined) { l = gl.getUniformLocation(p.P, k); p.loc.set(k, l); } return l; };
   const INTS = new Set([...ints, 'uSrc', 'uBloomA', 'uBloomB', 'uLn']), MATS = new Set(mats);
   const set = (p, u) => { for (const k in u) { const l = at(p, k), v = u[k]; if (l === null) continue; if (INTS.has(k)) gl.uniform1i(l, v); else if (typeof v === 'number') gl.uniform1f(l, v); else if (MATS.has(k)) gl.uniformMatrix4fv(l, false, v); else if (v.length === 2) gl.uniform2fv(l, v); else if (v.length === 3) gl.uniform3fv(l, v); else gl.uniform4fv(l, v); } };
@@ -102,5 +105,5 @@ export function createKit(name, sources, ints = [], mats = []) {
     gl.texImage3D(gl.TEXTURE_3D, 0, gl.R16F, 32, 32, 32, 0, gl.RED, gl.FLOAT, new Float32Array(32768).map(r));
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.REPEAT], [gl.TEXTURE_WRAP_R, gl.REPEAT]]) gl.texParameteri(gl.TEXTURE_3D, k, v);
   };
-  return { canvas, gl, use, buffer, attrs, send, quad, full, texture, frame, into, tex, targets, finish, noise };
+  return { canvas, gl, use, built, buffer, attrs, send, quad, full, texture, frame, into, tex, targets, finish, noise };
 }

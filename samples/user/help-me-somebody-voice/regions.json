@@ -1,0 +1,205 @@
+{
+ "source": "Lead Voice.wav (Help Me Somebody stems, 2006), https://archive.org/details/help_me_somebody_stems",
+ "sampleRate": 48000,
+ "note": "the record is hand-played and drifts between about 147 and 150 bpm; its refrain returns every 6.40 s, four bars at 150. The sermon is free speech, so clips are placed by their stressed syllables, not by the record's bars",
+ "regions": [
+  {
+   "name": "hms_a1",
+   "start": 107.7825,
+   "seconds": 3.9475,
+   "rmsDb": -24.5,
+   "peakDb": -7.8,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_a2",
+   "start": 111.73,
+   "seconds": 5.1825,
+   "rmsDb": -24.2,
+   "peakDb": -8.3,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_call1",
+   "start": 117.505,
+   "seconds": 1.5375,
+   "rmsDb": -29.5,
+   "peakDb": -7.2,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_b1",
+   "start": 120.7125,
+   "seconds": 4.175,
+   "rmsDb": -26.2,
+   "peakDb": -9.5,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_b2",
+   "start": 124.8875,
+   "seconds": 2.07,
+   "rmsDb": -30.2,
+   "peakDb": -13.8,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_b3",
+   "start": 126.9575,
+   "seconds": 3.1925,
+   "rmsDb": -27.0,
+   "peakDb": -9.9,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_b4",
+   "start": 130.15,
+   "seconds": 3.9025,
+   "rmsDb": -31.9,
+   "peakDb": -9.4,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_c1",
+   "start": 185.6725,
+   "seconds": 2.43,
+   "rmsDb": -30.7,
+   "peakDb": -12.7,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_murmur",
+   "start": 189.2875,
+   "seconds": 3.165,
+   "rmsDb": -40.6,
+   "peakDb": -17.0,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_d1",
+   "start": 192.4525,
+   "seconds": 4.575,
+   "rmsDb": -28.6,
+   "peakDb": -10.0,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_d2",
+   "start": 197.0275,
+   "seconds": 3.76,
+   "rmsDb": -27.1,
+   "peakDb": -9.9,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_d3",
+   "start": 200.7875,
+   "seconds": 3.345,
+   "rmsDb": -25.2,
+   "peakDb": -7.3,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_d4",
+   "start": 204.1325,
+   "seconds": 3.7125,
+   "rmsDb": -25.2,
+   "peakDb": -7.6,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_d5",
+   "start": 207.845,
+   "seconds": 4.4,
+   "rmsDb": -24.3,
+   "peakDb": -9.7,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_help",
+   "start": 217.015,
+   "seconds": 1.555,
+   "rmsDb": -31.1,
+   "peakDb": -13.3,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_ref1",
+   "start": 231.25,
+   "seconds": 1.855,
+   "rmsDb": -26.4,
+   "peakDb": -7.5,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_ref2",
+   "start": 256.815,
+   "seconds": 1.8625,
+   "rmsDb": -26.5,
+   "peakDb": -7.9,
+   "fadeMs": [
+    4,
+    8
+   ]
+  },
+  {
+   "name": "hms_ref3",
+   "start": 288.705,
+   "seconds": 2.3325,
+   "rmsDb": -27.4,
+   "peakDb": -7.9,
+   "fadeMs": [
+    4,
+    8
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+// A person is this object and nothing else. Most numbers are multiples of the first man sculpted (1 = as on him);
+// widths, radii and lengths marked cm are centimetres. `personOf` lays a partial one over the defaults.
+export const DEFAULTS = {
+  body: 'masculine', // or 'feminine': what `folk` and `asBody` shape the numbers below for; nothing is sculpted from the word
+  seed: 11, skin: '#e7b99a', blush: '#cc5140', lips: '#a4534a',
+  build: { legs: 1, trunk: 1, arms: 1, head: 1, hands: 1.2, feet: 1, neck: 15, neckR: 10, shoulders: 25, chest: 27.5, waist: 27.5, hips: 27.5, belly: 20, chestDepth: 16, hipDepth: 21, stride: 11, thigh: 10.4, shin: 8, armR: 6.2, headForward: 5, bust: 0 }, // neck and widths in cm
+  head: { width: 0.97, height: 1, jaw: 0.97, jawLength: 1, boxy: true, chin: 1, ridge: 1, cheek: 1, lines: 2 },
+  eyes: { spacing: 0.97, size: 1, white: '#f1e7d6', iris: '#548c85', pupil: 0.25, lid: null, lash: 0, bags: 1 },
+  brows: { thick: 1, lift: 0, arch: 0, color: null },
+  nose: { length: 1, width: 1, tip: 1, out: 1, hook: 0, bend: 0.7 },
+  ears: { size: 1, point: 0, out: 1, hoops: 0 },
+  mouth: { width: 1, full: 1, tusks: 0 },
+  hair: { style: 'swept', color: '#7c3b22', volume: 1, length: undefined, part: 5, fringe: 0, wave: 0 }, // hair.mjs HAIRS
+  beard: { style: 'full', length: 1, color: null, moustache: true, stubble: 0 }, // full | moustache | none
+  hat: { style: 'none', color: '#3b3f7a', trim: '#2a2a2d' }, // hair.mjs HATS
+  glasses: { style: 'none', color: '#1a1a1c' },
+  prop: { style: 'none', color: '#d3222b' }, // none flower orb: held, with a pose whose hands go to it
+  outfit: { style: 'overcoat', color: '#1f5a5c', under: '#e0a02c', trim: '#e8d9b8', legs: '#4b2a44', boots: '#2b2224', soles: '#c98a3c', tie: true, roll: false, chain: false, metal: false }, // overcoat | gown | hides | tunic, or one of wear.mjs CUTS; the last four are for the CUTS that have them
+  stance: {}, // laid over REST: how this one stands when nothing is asked
+};
+const merge = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b ?? {})) { if (!(k in a) && a !== DEFAULTS.stance) throw new Error(`no such setting: ${k}`); o[k] = v && a[k] && typeof v === 'object' && !Array.isArray(v) && k !== 'stance' ? merge(a[k], v) : v; } return o; };
+export const personOf = (p = {}) => merge(DEFAULTS, p);
+
+export const PEOPLE = {
+  skipper: {},
+  countess: {
+    body: 'feminine', seed: 4, skin: '#d9a184', blush: '#b8443c', lips: '#9c1f2b',
+    build: { legs: 1.18, trunk: 0.96, arms: 1.1, head: 0.88, hands: 0.92, feet: 0.78, neck: 23, neckR: 5, shoulders: 16.5, chest: 14.5, waist: 10.5, hips: 15.5, belly: 9, chestDepth: 11, hipDepth: 12, stride: 7.5, thigh: 7, shin: 5, armR: 3.4, headForward: 3, bust: 3 },
+    head: { width: 0.8, height: 1.1, jaw: 0.74, jawLength: 1.16, boxy: false, chin: 0.8, ridge: 0.35, cheek: 0.72, lines: 0 },
+    eyes: { spacing: 0.84, size: 1.06, iris: '#6a7f3a', lid: '#8d5a78', lash: 1, bags: 0 }, brows: { thick: 0.42, lift: 2.6, arch: 1.1, color: '#1d1a22' },
+    nose: { length: 1.25, width: 0.55, tip: 0.6, out: 1.15, hook: 0.9, bend: 0 }, ears: { size: 0.75, out: 0.8 }, mouth: { width: 0.8, full: 1.15 },
+    hair: { style: 'bun', color: '#24202c' }, beard: { style: 'none' }, outfit: { style: 'gown', color: '#e6dcc6', under: '#e6dcc6', trim: '#1f5a5c', legs: '#24202c', boots: '#7d1d22', soles: '#3a1417' },
+    stance: { headPitch: -0.07, headYaw: 0.06, open: [0.42, 0.42], slant: 0.14, browTilt: [0.02, 0.10], bow: -0.02 },
+  },
+  warlord: {
+    seed: 9, skin: '#7f9a5a', blush: '#5d7038', lips: '#5f5a3a',
+    build: { legs: 0.98, trunk: 1.12, arms: 1.22, head: 1.02, hands: 1.65, feet: 1.25, neck: 7, neckR: 13.5, shoulders: 35, chest: 34, waist: 26, hips: 24, belly: 20, chestDepth: 22, hipDepth: 19, stride: 13.5, thigh: 12.5, shin: 9.5, armR: 9.6, headForward: 15 },
+    head: { width: 1.02, height: 0.86, jaw: 1.24, jawLength: 1.08, boxy: true, chin: 1.35, ridge: 1.6, cheek: 1.1, lines: 1 },
+    eyes: { spacing: 0.98, size: 0.8, white: '#f0dfa0', iris: '#b5541c', pupil: 0.2, bags: 1.2 }, brows: { thick: 0.75, lift: -0.4, color: '#20251c' },
+    nose: { length: 0.72, width: 1.35, tip: 0.85, out: 0.62, hook: 0, bend: -0.9 }, ears: { size: 1.05, point: 1, out: 1.15 }, mouth: { width: 1.55, full: 0.8, tusks: 1 },
+    hair: { style: 'mohawk', color: '#20251c' }, beard: { style: 'none' }, outfit: { style: 'hides', color: '#5a3d28', under: '#8a7356', trim: '#d9c9a0', legs: '#4a3226', boots: '#33261f', soles: '#1d1613' },
+    stance: { bow: 0.13, headPitch: -0.08, slant: 0.22, browTilt: [0.2, 0.16], brow: [-0.7, -0.4], open: [0.66, 0.7], arm: [[0.52, -0.85, 0.06], [0.52, -0.85, 0.06]], fore: [[0.02, -0.93, 0.36], [0.02, -0.93, 0.36]] },
+  },
+  tinker: {
+    seed: 21, skin: '#e2a07c', blush: '#c8402f', lips: '#a04a40',
+    build: { legs: 0.4, trunk: 0.62, arms: 0.66, head: 0.94, hands: 1.05, feet: 1.05, neck: 8, neckR: 8, shoulders: 17.5, chest: 19.5, waist: 22, hips: 21, belly: 21, chestDepth: 14, hipDepth: 18, stride: 9.5, thigh: 8.5, shin: 7, armR: 5.2, headForward: 3 },
+    head: { width: 1.06, height: 0.92, jaw: 1, jawLength: 0.85, chin: 0.9, ridge: 0.7, cheek: 1.3, lines: 1 },
+    eyes: { spacing: 0.98, size: 1.18, iris: '#3f6fa0', bags: 1.2 }, brows: { thick: 1.25, lift: 1.2, arch: 0.8, color: '#e9e4d8' },
+    nose: { length: 0.62, width: 1.45, tip: 1.4, out: 1.35, bend: -0.5 }, ears: { size: 1.5, point: 0.45, out: 1.5 },
+    hair: { style: 'none', color: '#e9e4d8' }, beard: { style: 'full', length: 1.55, color: '#e9e4d8' }, hat: { style: 'cone', color: '#3d4f9c' }, outfit: { style: 'tunic', color: '#4f7a3a', under: '#e0a02c', trim: '#e0a02c', legs: '#6b3f2a', boots: '#4a2a1c', soles: '#2b1a12' },
+    stance: { open: [0.85, 0.85], browTilt: [-0.1, -0.12], smile: 0.35, headPitch: -0.06 },
+  },
+};

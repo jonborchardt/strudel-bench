@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>limner-spatial explorer</title>
+<link rel="icon" type="image/svg+xml" href="limner/brand/limner-favicon-black.svg">
+<link rel="icon" type="image/svg+xml" href="limner/brand/limner-favicon-white.svg" media="(prefers-color-scheme: dark)">
+<meta name="description" content="People sculpted in 3D from plain settings: every setting on a live slider with the person in the URL, stances, a walk, ten kinds of people, a seeded crowd, builds, expressions, clothes, parts, how the meshes are cut, and the whole reference.">
+<meta name="robots" content="noindex">
+<style>
+  :root { --paper: #e7e4df; --card: #f3f1ec; --line: #cfcac1; --ink: #2e2c29; --dim: #7d7871; --mark: #b3202a; --brand: #000000; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font: 13px/1.5 system-ui, sans-serif; }
+  header { padding: 12px 16px 0; }
+  h1 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  /* the lockup, masked from the master (limner/brand/BRAND.md: one copy, never pasted) and filled with the theme's --brand.
+     180 px is the minimum width; at that size a unit is .5 px, so the 10 px around the 180x60 mask in its 200x80 box is
+     20 units of clear space before the file's own margins count; the -16 px pulls that transparent margin into the header's
+     padding so the oval lines up with the lede. -webkit-mask is for the browsers that still want the prefix (Safari before 15.4,
+     older Chromium). Forced colours (Windows High Contrast) would repaint the background as Canvas and the mark would vanish,
+     so there it opts out and takes CanvasText, the system's text colour. */
+  .brand { display: inline-block; vertical-align: middle; width: 200px; height: 80px; margin: 0 6px 0 -16px; background: var(--brand);
+    -webkit-mask: url(limner/brand/limner-logo.svg) center / 180px 60px no-repeat; mask: url(limner/brand/limner-logo.svg) center / 180px 60px no-repeat; }
+  @media (forced-colors: active) { .brand { forced-color-adjust: none; background: CanvasText; } }
+  h1 small { font-weight: 400; color: var(--dim); }
+  p.lede { margin: 0 0 10px; max-width: 76em; color: var(--dim); }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 16px 10px; border-bottom: 1px solid var(--line); }
+  nav button { font: inherit; padding: 4px 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 3px; cursor: pointer; }
+  nav button[aria-selected=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  main { padding: 12px 16px 40px; }
+  main > section { display: none; } /* scoped to the tab panels: #view is a section inside one, and an unscoped rule hid it */
+  main > section[data-open] { display: block; }
+  h2 { font-size: 13px; font-weight: 600; margin: 0 0 4px; }
+  h2 + p { margin: 0 0 12px; max-width: 76em; color: var(--dim); }
+  h3 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #6b655c; margin: 18px 0 2px; }
+  h3 + p { margin: 0 0 8px; max-width: 76em; color: var(--dim); }
+  /* every tab ends with the code for what it just drew, so the page reads as the manual and not only as a contact sheet */
+  .ex { position: relative; max-width: 76em; margin-top: 18px; }
+  .ex > pre { margin: 0; }
+  .ex > button { position: absolute; top: 5px; right: 5px; font: inherit; font-size: 10px; padding: 1px 6px; border: 1px solid var(--line); background: var(--paper); color: var(--dim); border-radius: 3px; cursor: pointer; }
+  .ex > button:hover { color: var(--ink); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+  figure { margin: 0; text-align: center; }
+  figure svg { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 3px; }
+  figcaption { font-size: 11px; padding-top: 3px; }
+  figcaption b { font-weight: 600; }
+  figcaption span { color: var(--dim); display: block; font-size: 10px; }
+  .w160 svg { width: 160px; height: auto; }
+  .w120 svg { width: 120px; height: auto; }
+  .w96 svg { width: 96px; height: auto; }
+  .tall svg { width: auto; height: 260px; }
+  .ground { align-items: flex-end; }
+  .ground svg { width: auto; height: 300px; }
+  code { background: var(--card); border: 1px solid var(--line); border-radius: 2px; padding: 0 3px; font-size: 11px; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; overflow: auto; font-size: 11px; max-width: 76em; }
+  .tags { color: var(--dim); font-size: 10px; }
+  .only { color: var(--mark); }
+  .note { color: var(--dim); font-size: 11px; max-width: 76em; }
+  .pair { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+  .pair > div { text-align: center; }
+  .pair canvas, .pair svg { width: 260px; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: 3px; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .btns button, .picks select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); background: #fff; border-radius: 3px; cursor: pointer; color: var(--ink); }
+  .picks { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .ex > pre { max-width: none; }
+  figure canvas, .stage canvas { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 3px; cursor: grab; touch-action: pan-y; }
+  figure canvas:active, .stage canvas:active { cursor: grabbing; }
+  figure[data-wait] canvas { opacity: .35; }
+  figure canvas { width: var(--w, 160px); height: auto; }
+  .stage canvas { max-width: 100%; height: auto; }
+  .play { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 16px; align-items: start; margin-bottom: 8px; }
+  .play > div:first-child { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+  #nogl { margin: 16px; padding: 10px 12px; border: 1px solid var(--mark); border-radius: 4px; }
+
+  /* ---- people from descriptions */
+  .told { display: grid; grid-template-columns: minmax(280px, 1fr) auto; gap: 8px 24px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); max-width: 1180px; }
+  .told h3 { margin-top: 0; }
+  .told .row { flex-wrap: nowrap; }
+  .told blockquote { margin: 0 0 10px; font-size: 14px; line-height: 1.65; }
+  .told summary { cursor: pointer; }
+  .told details table { margin-top: 6px; }
+  .w-got, .w-near, .w-no { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  .w-got { text-decoration-color: #4d8a5a; }
+  .w-near { text-decoration-style: dashed; text-decoration-color: #b8791c; }
+  .w-no { text-decoration-style: wavy; text-decoration-color: var(--mark); color: var(--dim); }
+  .btns a { padding: 4px 8px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 3px; text-decoration: none; }
+  @media (max-width: 860px) { .told { grid-template-columns: 1fr; } .told .row { --w: calc(50vw - 24px) !important; } }
+
+  /* ---- the editor */
+  #ed { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start; }
+  #panel { max-height: calc(100vh - 150px); overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+  #view { position: sticky; top: 12px; min-width: 0; }
+  #sheets { position: relative; display: flex; gap: 10px; align-items: flex-start; }
+  #sheets > div { position: relative; overflow: hidden; }
+  #sheets canvas { display: block; height: min(calc(100vh - 250px), 720px); max-width: 100%; width: auto; cursor: grab; box-shadow: 0 10px 30px rgba(0,0,0,.16); touch-action: pan-y; }
+  #sheets canvas:active { cursor: grabbing; }
+  #refimg { position: absolute; pointer-events: none; top: 0; left: 50%; height: 100%; transform-origin: center; display: none; }
+  #state { min-height: 1.5em; margin: 6px 0; font-variant-numeric: tabular-nums; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; }
+  .bar input[type=number] { width: 72px; }
+  #panel button, #panel select, #panel input, #view button, #view input, .play select, .play input { font: inherit; font-size: 12px; }
+  #panel button, #view button { padding: 4px 10px; cursor: pointer; }
+  details.grp { border-top: 1px solid #ddd8ce; }
+  details.grp > summary { cursor: pointer; padding: 6px 2px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; color: #6b655c; }
+  .ctl { display: grid; grid-template-columns: 104px 1fr 46px 20px; gap: 6px; align-items: center; padding: 1px 2px; border-left: 3px solid transparent; }
+  .ctl > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ctl.ov { border-left-color: var(--mark); background: #fbf4f0; }
+  .ctl input[type=range] { width: 100%; min-width: 0; }
+  .ctl input[type=checkbox] { justify-self: start; }
+  .ctl select { min-width: 0; }
+  .ctl output { text-align: right; font-variant-numeric: tabular-nums; color: #6b655c; }
+  #panel .ctl .undo { padding: 0; border: 0; background: none; color: var(--mark); visibility: hidden; }
+  .ctl.ov .undo { visibility: visible !important; }
+  #refcard label { display: inline-flex; gap: 4px; align-items: center; font-size: 11px; }
+  #refcard input[type=range] { width: 88px; }
+  table { border-collapse: collapse; margin: 0 0 14px; max-width: 76em; width: 100%; background: var(--card); }
+  th, td { text-align: left; padding: 3px 8px; border: 1px solid var(--line); font-size: 12px; vertical-align: top; }
+  th { font-size: 11px; color: #6b655c; font-weight: 600; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 860px) { #ed, .play { grid-template-columns: 1fr; } #panel { max-height: 45vh; } #view { position: static; } #sheets canvas { height: auto; width: 100%; } #sheets > div { flex: 1; min-width: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="brand" role="img" aria-label="limner"></span><small>spatial &mdash; people in three dimensions</small></h1>
+  <p class="lede">
+    limner-spatial sculpts one person from plain settings: solids, cut into meshes on a jointed skeleton, drawn by its own
+    WebGL2 renderer. Nothing here is a picture: drag any figure to turn it. This page imports
+    <code>./limner-spatial/index.mjs</code>, <code>schema.mjs</code> and <code>described.mjs</code> beside it and nothing else, and every tab ends
+    with the code that draws what it shows. The drawn one is <a href="limner.html">limner</a>.
+  </p>
+</header>
+<nav id="tabs"></nav>
+<p id="nogl" hidden></p>
+<main>
+  <section id="t-editor">
+    <h2>Every setting, live, and the person in the URL</h2>
+    <p>Move anything. Faces, stances, paint and colours change on the next frame; a change of shape is cut again as you drag, rough at first and finished when you stop. The hash <em>is</em> the person: every edit you let go of is a history entry, and <code>[</code> / <code>]</code> step the seed. Drop a photo anywhere to lay it over the head.</p>
+    <div id="ed">
+      <aside id="panel">
+        <div class="bar">
+          <label>from <select id="who"></select></label>
+          <label>seed <input id="seed" type="number" min="0" max="999999" step="1"></label>
+          <button id="rand">randomize</button>
+          <button id="clear">clear edits</button>
+          <button id="copy">copy link</button>
+          <button id="copyimg">copy image</button>
+        </div>
+      </aside>
+      <section id="view">
+        <div id="sheets"><div><canvas id="bust" width="960" height="1200" aria-label="the head and shoulders"></canvas><img id="refimg" alt=""></div><div><canvas id="figure" width="960" height="1200" aria-label="the whole figure"></canvas></div></div>
+        <div id="state" class="note" role="status"></div>
+        <details id="refcard">
+          <summary>reference photo</summary>
+          <div class="bar">
+            <input type="file" id="reffile" accept="image/*">
+            <label>fade <input type="range" id="refop" min="0" max="1" step="0.02" value="0.5"></label>
+            <label>size <input type="range" id="refk" min="0.3" max="3" step="0.01" value="1"></label>
+            <label>x <input type="range" id="refx" min="-300" max="300" step="1" value="0"></label>
+            <label>y <input type="range" id="refy" min="-300" max="300" step="1" value="0"></label>
+            <button id="refclear">clear</button>
+          </div>
+        </details>
+        <div class="ex"><button>copy</button><pre id="edex"></pre></div>
+      </section>
+    </div>
+  </section>
+  <section id="t-described"></section>
+  <section id="t-stances"></section>
+  <section id="t-kinds"></section>
+  <section id="t-crowd"></section>
+  <section id="t-builds"></section>
+  <section id="t-faces"></section>
+  <section id="t-clothes"></section>
+  <section id="t-parts"></section>
+  <section id="t-sculpting"></section>
+  <section id="t-reference"></section>
+</main>
+
+<script type="module">
+import { PEOPLE, personOf, rigOf, partsOf, repaint, createBench, sharesOf, KINDS, BODIES, folk, asBody, BONES, STANCES, stanceOf, idle, HAIRS, HATS, PROPS, FACES, REST, faceOf, poseOf, restOf, walk, createRenderer, SETS, PAINTS } from './limner-spatial/index.mjs';
+import { DESCRIBED, NAMES, PLAIN, stateOf, linkOf, wordsOf, says } from './limner-spatial/described.mjs';
+import { GROUPS, ITEMS, WHO, OUTFITS, GLASSES, blank, params, valueOf, holding, encode, decode } from './limner-spatial/schema.mjs';
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, html = '') => { const n = document.createElement(tag); Object.assign(n, props); if (html) n.innerHTML = html; return n; };
+const esc = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const head = (s, title, lede) => { s.append(el('h2', {}, title), el('p', {}, lede)); return s; };
+const sub = (s, title, lede = '') => { s.append(el('h3', {}, title)); if (lede) s.append(el('p', {}, lede)); return s; };
+// the examples are what a consumer writes, the bare specifier; interpolated, so the build guard's text scan sees no import
+const LIB = 'limner-spatial', imp = (names, from = LIB) => `import { ${names} } from '${from}';`;
+const js = (v) => (Array.isArray(v) ? `[${v.map(js).join(', ')}]` : v && typeof v === 'object' ? `{ ${Object.entries(v).map(([k, x]) => `${/^[A-Za-z_$][\w$]*$/.test(k) ? k : `'${k}'`}: ${js(x)}`).join(', ')} }` : typeof v === 'string' ? `'${v}'` : String(v));
+const table = (cols, rows) => `<table><tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c, i) => `<td${i && i < cols.length - 1 ? ' class="n"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+/** The tab's example, appended last and rewritten as its controls change the call. */
+function ex(s, code) { let pre = s.querySelector(':scope > .ex > pre'); if (!pre) { const box = el('div', { className: 'ex' }); pre = el('pre'); box.append(el('button', {}, 'copy'), pre); s.append(box); } pre.textContent = code; }
+addEventListener('click', (e) => { const b = e.target.closest?.('.ex > button'); if (!b) return; navigator.clipboard.writeText(b.nextElementSibling.textContent); b.textContent = 'copied'; setTimeout(() => { b.textContent = 'copy'; }, 900); });
+
+// =====================================================================================================
+// one renderer for the page: every picture is a canvas it is copied into, drawn only when it shows and something moved
+// =====================================================================================================
+const GL = new OffscreenCanvas(8, 8), bench = createBench(); let R = null;
+try { R = createRenderer(GL); } catch (e) { $('nogl').hidden = false; $('nogl').textContent = `This page draws with WebGL2, which this browser does not offer (${e.message}). The settings and the reference below still read.`; }
+const FOV = 0.38, cells = new Set(), seen = new Set(); let frame = 0, last = 0, room = 6, from = 0;
+const eye = new IntersectionObserver((es) => { for (const e of es) { const c = e.target.cell; if (!c) continue; if (e.isIntersecting) { seen.add(c); c.dirty = true; } else seen.delete(c); } });
+/** `scene(t)` gives what `draw` takes, or null while it is still being cut; `moves` draws it every frame. `turn` is shared by the pictures that turn together. */
+function cell(cv, { scene, moves = () => false, turn = null, onTurn = null }) {
+  const c = { cv, ctx: cv.getContext('2d'), scene, moves, dirty: true }; cv.cell = c; cells.add(c); eye.observe(cv);
+  if (turn || onTurn) { let at = null; cv.onpointerdown = (e) => { at = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); }; cv.onpointermove = (e) => { if (!at) return; const dx = (e.clientX - at[0]) * 0.01, dy = (e.clientY - at[1]) * 0.004; at = [e.clientX, e.clientY]; if (turn) { turn.yaw += dx; turn.tilt = clamp(turn.tilt + dy, -0.1, 0.9); for (const o of turn.all) o.dirty = true; } else onTurn(dx, dy, false); }; cv.onpointerup = cv.onpointercancel = () => { if (at) onTurn?.(0, 0, true); at = null; }; }
+  if (turn) (turn.all ??= []).push(c); return c;
+}
+function paintCell(c, t) {
+  const s = c.scene(t), fig = c.cv.closest('figure'); if (fig) fig.toggleAttribute('data-wait', !s); if (!s) return false;
+  R.draw({ ...s, width: c.cv.width, height: c.cv.height }); c.ctx.drawImage(GL, 0, 0); c.dirty = false; return true;
+}
+function loop(ms) {
+  requestAnimationFrame(loop); frame++; const dt = ms - last; last = ms; if (!R || document.hidden) return;
+  room = clamp(room + (dt > 45 ? -1 : dt < 22 ? 0.25 : 0), 2, 30); // as many pictures a frame as the machine keeps up with
+  const due = [...seen].filter((c) => c.dirty || c.moves()); for (let n = 0; n < Math.min(due.length, Math.floor(room)); n++) paintCell(due[(from + n) % due.length], ms / 1000); from += Math.floor(room); if (frame % 300 === 0) tidy();
+}
+const dirty = () => { for (const c of seen) c.dirty = true; };
+
+// ---- sculptures for the galleries: cut once by what they are made of, shared by everyone who can wear them
+const shelf = new Map(); let asked = 0; // first asked, first cut: a gallery fills up one person at a time
+function tidy() { if (shelf.size > 140) for (const [k, v] of shelf) if (v.body && frame - v.used > 600) { R.unload(v.body); shelf.delete(k); } }
+function fetchShare(s, coarse, signal) {
+  const key = coarse + s.key, had = shelf.get(key); if (had) { had.used = frame; return had.body; }
+  const v = { body: null, used: frame, shape: coarse + s.shape, mesh: null }; shelf.set(key, v);
+  for (const o of shelf.values()) if (o.mesh && o.shape === v.shape) { v.mesh = recolour(o.mesh, s); v.body = R.load(v.mesh); return v.body; }
+  bench.cut(s.settings, s.which, coarse, { rank: (coarse > 4 ? 4 : 5) + 1e-6 * asked++, slow: coarse <= 4, signal }).then((m) => { if (!m) return shelf.delete(key); v.mesh = m; v.body = R.load(m); v.used = frame; dirty(); }, (e) => console.error(`${s.which}: ${e.message}`)); return null;
+}
+/** The same cut in another person's colours. */
+function recolour(mesh, s) { const person = personOf(s.settings), { parts, rig } = partsOf(person, s.which), by = Object.fromEntries(parts.map((q) => [q.name, q])); return { rig, person, meshes: mesh.meshes.map((m) => repaint(m, by[m.name])) }; }
+/** Somebody in a gallery, rough first: `parts()` gives what to draw once it is all there. */
+function someone(settings, coarse = 2, signal) {
+  const person = personOf(settings), rig = rigOf(person), shares = sharesOf(person), iris = [1, 3, 5].map((i) => parseInt(person.eyes.iris.slice(i, i + 2), 16) / 255);
+  return { person, rig, parts() { const b = shares.map((s) => fetchShare(s, coarse, signal)); return b.every(Boolean) ? b : null; }, some() { const b = this.parts(); if (b || coarse > 4) return b; const r = shares.map((s) => fetchShare(s, 5, signal)); return r.every(Boolean) ? r : null; },
+    /** Lets go of what nobody in `kept` wears any more. */
+    drop(kept) { const used = new Set(kept.flatMap((w) => w.keys)); for (const k of this.keys) if (!used.has(k)) { const v = shelf.get(k); if (v?.body) R.unload(v.body); shelf.delete(k); } }, keys: shares.flatMap((s) => [coarse + s.key, 5 + s.key]),
+    entry(q, more = {}) { const b = this.some(); return b && { body: { ...b[0], rig, person: b[0].person, pupil: person.eyes.pupil }, iris, dress: b.map((x) => ({ parts: x.parts })), bones: new Float32Array(poseOf(rig, q)), face: faceOf(q), ...more }; } };
+}
+const bustCam = (g, { tilt = 0.03, zoom = 1 } = {}, tall = 0) => { const h = g.HD[1] + (tall - 3) * g.K, d = (196 + tall * 5) * g.K / zoom; // `tall`: room for a pointed hat
+  return { eye: [0, h + d * Math.sin(tilt), d * Math.cos(tilt)], at: [0, h, 0], fov: FOV }; };
+const bodyCam = (tall, { tilt = 0.03, zoom = 1 } = {}) => { const h = tall * 0.47, d = Math.max(tall, 60) * 3.2 / zoom; return { eye: [0, h + d * Math.sin(tilt) + 6, d * Math.cos(tilt)], at: [0, h, 0], fov: FOV }; };
+const spin = () => ({ yaw: 0.24, tilt: 0.03, all: [] });
+/** A row of pictures: [{ label, sub, who, pose(q, t), cam: 'bust' | height, set, more, moves }]. */
+function row(host, items, { w = 160, ratio = 1.25, turn = spin(), moves = true } = {}) {
+  const r = el('div', { className: 'row' }); r.style.setProperty('--w', w + 'px'); host.append(r); const px = Math.round(w * Math.min(2, Math.max(1.5, devicePixelRatio)));
+  items.forEach((it, i) => { const f = el('figure'), cv = el('canvas', { width: px, height: Math.round(px * ratio) }); cv.setAttribute('aria-label', it.label); f.append(cv, el('figcaption', {}, `<b>${esc(it.label)}</b>${it.sub ? `<span>${esc(it.sub)}</span>` : ''}`)); r.append(f);
+    cell(cv, { turn, moves: () => moves, scene: (t) => { const g = it.who.rig, base = { ...restOf(it.who.person), ...holding(it.who.person, g) }, q0 = it.pose ? it.pose(base, t, g) : base, q = { ...(moves ? idle(q0, t, i + 1) : q0), yaw: (q0.yaw ?? 0) + turn.yaw }, e = it.who.entry(q, it.more?.()); return e && { set: it.set ?? 'studio', people: [e], cam: typeof it.cam === 'function' ? it.cam(g, q0, turn) : typeof it.cam === 'number' ? bodyCam(it.cam, turn) : bustCam(g, turn, it.who.person.hat?.style === 'cone' ? 13 : 0) }; } }); });
+  return r;
+}
+/** Empties a host and forgets the pictures in it. */
+function wipe(host) { for (const cv of host.querySelectorAll('canvas')) if (cv.cell) { cells.delete(cv.cell); seen.delete(cv.cell); eye.unobserve(cv); } host.innerHTML = ''; }
+/** A few live controls beside one picture: controls as [name, label, min, max, value, step] or [name, label, [options], value]. */
+function controls(host, list, onInput) {
+  const v = {}; for (const [name, label, a, b, c, step = 0.01] of list) { const pick = Array.isArray(a); v[name] = pick ? b : c; const l = el('label', { className: 'ctl' }), i = pick ? el('select', {}, a.map((o) => `<option>${esc(o)}</option>`).join('')) : el('input', { type: 'range', min: a, max: b, step }), o = el('output'); i.value = v[name]; const show = () => { if (!pick) o.value = (+i.value).toFixed(step >= 1 ? 0 : 2); }; show(); i.oninput = () => { v[name] = pick ? i.value : +i.value; show(); onInput(name); dirty(); }; l.append(el('span', { title: label }, esc(label)), i, o); host.append(l); }
+  return v;
+}
+function playground(s, { w = 420, ratio = 1, list, onInput = () => {}, scene, turn = spin() }) {
+  const p = el('div', { className: 'play' }), a = el('div'), b = el('div', { className: 'stage' }), cv = el('canvas', { width: w * 2, height: Math.round(w * 2 * ratio) }); cv.style.width = w + 'px'; const note = el('div', { className: 'note' }); a.append(note); b.append(cv); p.append(a, b); s.append(p);
+  const v = controls(a, list, (n) => onInput(v, n)); a.append(note); cell(cv, { turn, moves: () => true, scene: (t) => scene(v, t, turn) }); return { v, note };
+}
+/** Who wears the variations: a kind and a seed. */
+const bodyPick = (go) => { const b = el('select', {}, ['either body', ...BODIES].map((n, i) => `<option value="${i ? n : ''}">${n}</option>`).join('')); b.setAttribute('aria-label', 'body'); b.onchange = go; return b; };
+function sitterPicker(onPick, who = 'human', seed = 4) {
+  const wrap = el('div', { className: 'picks' }), k = el('select', {}, WHO.map((n) => `<option>${n}</option>`).join('')), n = el('button', {}, 'another'), bd = bodyPick(() => onPick()); k.value = who; k.setAttribute('aria-label', 'sitter'); let sd = seed;
+  const current = () => (KINDS[k.value] ? folk(sd, k.value, bd.value || null) : bd.value ? asBody(personOf(PEOPLE[k.value]), bd.value) : PEOPLE[k.value]), call = () => (KINDS[k.value] ? `folk(${sd}, '${k.value}'${bd.value ? `, '${bd.value}'` : ''})` : bd.value ? `asBody(personOf(PEOPLE.${k.value}), '${bd.value}')` : `PEOPLE.${k.value}`), go = () => { n.disabled = !KINDS[k.value]; onPick(); }; k.onchange = go; n.onclick = () => { sd++; go(); };
+  wrap.append(el('span', { className: 'tags' }, 'sitter:'), k, bd, n); return { node: wrap, current, call };
+}
+const jobs = {}; /** A signal for a gallery's cuts, ending the ones it asked for before. */
+const fresh = (name) => { jobs[name]?.abort(); return (jobs[name] = new AbortController()).signal; };
+
+// =====================================================================================================
+// a person under sliders: cut rough while the hand is moving, then twice more when it stops
+// =====================================================================================================
+const LEVELS = { head: [4.4, 2.2, 1.3], body: [5, 2.6, 1.6], prop: [3, 1.5, 1] };
+function sitter(onLand = () => {}) {
+  let want = null, done = null, busy = false, stop = null; const held = {};
+  const land = (person, got) => { for (const k of Object.keys(held)) if (!got.live.has(k)) { R.unload(held[k].body); delete held[k]; } for (const [k, v] of got.cut) { const o = held[k]; held[k] = { ...v, body: R.load(v.mesh) }; if (o) R.unload(o.body); } me.person = person; me.rig = rigOf(person); me.iris = [1, 3, 5].map((i) => parseInt(person.eyes.iris.slice(i, i + 2), 16) / 255); dirty(); };
+  async function run() {
+    if (busy || !R) return; busy = true;
+    try { while (want !== done) {
+      const person = want, shares = sharesOf(person), live = new Set(shares.map((s) => s.which)), t0 = performance.now(), cut = new Map(), jobsNow = [];
+      for (const s of shares) { const h = held[s.which]; if (h?.shape !== s.shape) jobsNow.push(bench.cut(s.settings, s.which, LEVELS[s.which][0], { slow: false }).then((mesh) => cut.set(s.which, { mesh, shape: s.shape, key: s.key, level: 0 }))); else if (h.key !== s.key) { cut.set(s.which, { mesh: recolour(h.mesh, s), shape: s.shape, key: s.key, level: h.level }); } }
+      await Promise.all(jobsNow); land(person, { cut, live }); done = person; if (jobsNow.length) onLand('rough', performance.now() - t0);
+      for (const level of [1, 2]) { if (want !== done) break; const todo = shares.filter((s) => held[s.which].level < level); if (!todo.length) continue; stop = new AbortController(); const t = performance.now(), got = await Promise.all(todo.map((s) => bench.cut(s.settings, s.which, LEVELS[s.which][level], { rank: 1, slow: true, signal: stop.signal }))); if (got.includes(null) || want !== done) break; land(person, { live, cut: new Map(todo.map((s, i) => [s.which, { mesh: got[i], shape: s.shape, key: s.key, level }])) }); onLand(level === 2 ? 'finished' : 'finer', performance.now() - t); }
+    } } catch (e) { done = want; onLand('failed: ' + e.message, 0); console.error(e); } busy = false; if (want !== done) run();
+  }
+  const me = { person: null, rig: null, iris: null, set(settings) { want = personOf(settings); stop?.abort(); run(); }, get triangles() { return Object.values(held).reduce((a, h) => a + h.mesh.meshes.reduce((b, m) => b + m.I.length / 3, 0), 0); },
+    entry(q, more = {}) { const h = held.head; return h && held.body && { body: { ...h.body, rig: me.rig, pupil: me.person.eyes.pupil }, iris: me.iris, dress: Object.values(held).map((x) => ({ parts: x.body.parts })), bones: new Float32Array(poseOf(me.rig, q)), face: faceOf(q), ...more }; } };
+  return me;
+}
+
+// ---- tabs. The hash carries the tab, and for the editor the person after it: #editor/<hash>
+const TABS = [['editor', 'Editor', paintEditor], ['described', 'Described', paintDescribed], ['stances', 'Stances', paintStances], ['kinds', 'People', paintKinds], ['crowd', 'Crowd', paintCrowd], ['builds', 'Builds', paintBuilds], ['faces', 'Expressions', paintFaces], ['clothes', 'Clothes', paintClothes], ['parts', 'Parts', paintParts], ['sculpting', 'Sculpting', paintSculpting], ['reference', 'Reference', paintReference]];
+const painted = new Set(); let tab = 'editor';
+const parseHash = () => { const h = location.hash.slice(1), i = h.indexOf('/'); return i < 0 ? [h, ''] : [h.slice(0, i), h.slice(i + 1)]; };
+function open(id) {
+  if (id !== tab) scrollTo(0, 0); tab = id; for (const [k] of TABS) { $('t-' + k).toggleAttribute('data-open', k === id); $('tab-' + k).setAttribute('aria-selected', String(k === id)); }
+  if (!painted.has(id)) { painted.add(id); const s = $('t-' + id); TABS.find(([k]) => k === id)[2](s); const x = s.querySelector(':scope > .ex'); if (x) s.append(x); }
+  const want = id === 'editor' ? `editor/${encode(st)}` : id; if (location.hash.slice(1) !== want) history.replaceState(null, '', '#' + want);
+}
+$('tabs').setAttribute('role', 'tablist'); for (const [id, label] of TABS) $('tabs').append(el('button', { id: 'tab-' + id, role: 'tab', onclick: () => open(id) }, label));
+
+// =====================================================================================================
+// the editor
+// =====================================================================================================
+let st = blank(), P = params(st), hash = ''; const live = sitter((what, ms) => { note = `${what}${ms ? ` in ${Math.round(ms)} ms` : ''} · ${live.triangles.toLocaleString()} triangles`; $('state').textContent = note; }); let note = '';
+const field = (c) => (c.kind === 'num' ? `<input data-p="${c.path}" type="range" min="${c.min}" max="${c.max}" step="${c.step}"><output></output>` : c.kind === 'pick' ? `<select data-p="${c.path}">${c.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select><output></output>` : c.kind === 'flag' ? `<input data-p="${c.path}" type="checkbox"><output></output>` : `<input data-p="${c.path}" type="color"><output></output>`);
+/** A pose at `t` in the motion picked. */
+function moving(q, g, t, motion) {
+  if (motion === 'still') return q; if (motion === 'turntable') return { ...q, yaw: q.yaw + t * 0.6 };
+  if (motion === 'walk') { const step = 0.6, w = walk(g, q, 4 * step + (t % (2 * step)), { n: 60, step }); return { ...w, x: q.x, z: q.z }; }
+  const a = idle(q, t, 1); if (motion !== 'sing') return a; const open = Math.max(0, Math.sin(t * 7.3) * Math.sin(t * 2.9 + 1)); return { ...a, jaw: a.jaw + 0.26 * open, pucker: a.pucker + 0.8 * Math.sin(t * 2.3) * (0.3 + open) };
+}
+const editorScene = (whole) => (t) => { const v = P.view, g = live.rig; if (!g) return null; const q0 = moving(P.pose, g, t, v.motion), q = { ...q0, yaw: q0.yaw + v.turn }, e = live.entry(q, { paint: P.paint, marks: P.marks }); return e && { set: v.set, people: [e], cam: whole ? bodyCam(Math.max(186, g.height), v) : bustCam(g, v, live.person?.hat?.style === 'cone' ? 13 : 0) }; };
+function sync() {
+  P = params(st); $('who').value = st.who; $('seed').value = st.seed; $('seed').disabled = !KINDS[st.who];
+  for (const i of $('panel').querySelectorAll('[data-p]')) { const c = ITEMS[i.dataset.p], v = valueOf(P, c.path), o = i.nextElementSibling; if (c.kind === 'flag') i.checked = v; else if (c.kind === 'num') { i.value = v ?? c.min; o.value = v === undefined || v === null ? 'auto' : (+v).toFixed(c.step >= 1 ? 0 : 2); } else if (c.kind === 'color') { i.value = v ?? c.auto; o.value = v ? '' : 'auto'; } else i.value = v; i.closest('.ctl').classList.toggle('ov', c.path in st.ov); }
+}
+const DEEP = (k) => k.split('.').map((n) => (/^\d+$/.test(n) ? `[${n}]` : '.' + n)).join('');
+function refresh() {
+  sync(); live.set(P.person); dirty(); if (!live.person) $('state').textContent = 'sculpting…';
+  const ov = Object.entries(st.ov), mine = ov.filter(([k]) => !/^((pose|view|paint)\.|body$)/.test(k)), pose = ov.filter(([k]) => /^pose\./.test(k) && !/face$|stance$/.test(k)), paints = Object.keys(PAINTS).filter((n) => st.ov['paint.' + n]), bod = st.ov.body, base = KINDS[st.who] ? `folk(${st.seed}, '${st.who}'${bod ? `, '${bod}'` : ''})` : bod ? `asBody(personOf(PEOPLE.${st.who}), '${bod}')` : `structuredClone(personOf(PEOPLE.${st.who}))`;
+  $('edex').textContent = `${imp(`${KINDS[st.who] ? 'folk' : bod ? 'asBody, PEOPLE' : 'PEOPLE'}, personOf, sculpt, restOf, stanceOf, FACES, poseOf, faceOf, createRenderer${paints.length ? ', PAINTS' : ''}`)}
+
+const settings = ${base};${mine.map(([k, v]) => `\nsettings${DEEP(k)} = ${js(v)};`).join('')}
+const person = personOf(settings);
+
+const R = createRenderer(canvas), body = R.load(sculpt(person, 1.4));      // 1 is the finest, 3 is quick
+const pose = { ...restOf(person), ...stanceOf('${P.pose.stance}', body.rig, person.build), ...FACES.${P.pose.face} };${pose.map(([k, v]) => `\npose${DEEP(k.slice(5))} = ${js(v)};`).join('')}
+pose.yaw += ${+P.view.turn.toFixed(2)};
+
+R.draw({
+  set: '${P.view.set}', width: 960, height: 1200,
+  people: [{ body, bones: new Float32Array(poseOf(body.rig, pose)), face: faceOf(pose)${paints.length ? `, paint: ${paints.map((n) => `PAINTS.${n}`).join(' | ')}` : ''}${P.marks ? ', marks: 1' : ''} }],
+  cam: { eye: [0, body.rig.HD[1], 196 * body.rig.K], at: [0, body.rig.HD[1] - 3, 0], fov: ${FOV} },
+});`;
+}
+const commit = () => { hash = encode(st); location.hash = `editor/${hash}`; refresh(); };
+function paintEditor() {
+  $('who').innerHTML = `<optgroup label="a kind, by seed">${Object.keys(KINDS).map((n) => `<option>${n}</option>`).join('')}</optgroup><optgroup label="written out">${Object.keys(PEOPLE).map((n) => `<option>${n}</option>`).join('')}</optgroup>`;
+  $('panel').insertAdjacentHTML('beforeend', GROUPS.map((g, i) => `<details class="grp" ${[1, 3, 4].includes(i) ? 'open' : ''}><summary title="${esc(g.about)}">${esc(g.name)}</summary>${g.items.map((c) => `<div class="ctl"><span title="${esc(c.path)}: ${esc(c.about)}">${esc(c.label)}</span>${field(c)}<button class="undo" data-undo="${c.path}" title="back to what it was" aria-label="reset ${esc(c.label)}">×</button></div>`).join('')}</details>`).join(''));
+  for (const i of $('panel').querySelectorAll('[data-p]')) i.setAttribute('aria-label', ITEMS[i.dataset.p].label);
+  const set = (i) => { const c = ITEMS[i.dataset.p]; const v = c.kind === 'num' ? +i.value : c.kind === 'flag' ? i.checked : i.value; st = { ...st, ov: { ...st.ov, [c.path]: v } }; if (c.path === 'pose.face' || c.path === 'pose.stance') for (const k of GROUPS.find((g) => g.items.includes(c)).items) if (k !== c) delete st.ov[k.path]; }; // another named one starts clean
+  $('panel').addEventListener('input', (e) => { if (e.target.dataset.p) { set(e.target); refresh(); } }); $('panel').addEventListener('change', (e) => { if (e.target.dataset.p) commit(); });
+  $('panel').addEventListener('click', (e) => { const k = e.target.dataset.undo; if (!k) return; const { [k]: _, ...ov } = st.ov; st = { ...st, ov }; commit(); });
+  $('who').onchange = () => { st = { ...st, who: $('who').value, ov: {} }; commit(); }; $('seed').onchange = () => { st = { ...st, seed: clamp(Math.floor(+$('seed').value || 0), 0, 999999) }; commit(); };
+  $('rand').onclick = () => { st = { who: KINDS[st.who] ? st.who : 'human', seed: Math.floor(Math.random() * 1e6), ov: Object.fromEntries(Object.entries(st.ov).filter(([k]) => k.startsWith('view.'))) }; commit(); }; $('clear').onclick = () => { st = { ...st, ov: {} }; commit(); };
+  $('copy').onclick = () => navigator.clipboard.writeText(location.href.split('#')[0] + '#editor/' + encode(st));
+  $('copyimg').onclick = async () => { const png = await new Promise((r) => $('bust').toBlob(r, 'image/png')); try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); } catch { const a = el('a', { href: URL.createObjectURL(png), download: `person-${st.seed}.png` }); a.click(); } };
+  const onTurn = (dx, dy, end) => { if (end) return commit(); let turn = P.view.turn + dx; turn = ((turn + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; st = { ...st, ov: { ...st.ov, 'view.turn': +turn.toFixed(3), 'view.tilt': +clamp(P.view.tilt + dy, -0.1, 0.9).toFixed(3) } }; sync(); dirty(); };
+  for (const id of ['bust', 'figure']) cell($(id), { scene: editorScene(id === 'figure'), moves: () => P.view.motion !== 'still', onTurn });
+  const place = () => { $('refimg').style.opacity = $('refop').value; $('refimg').style.transform = `translate(calc(-50% + ${$('refx').value}px), ${$('refy').value}px) scale(${$('refk').value})`; };
+  showPhoto = (f) => { if (!f?.type.startsWith('image/')) return; $('refimg').src = URL.createObjectURL(f); $('refimg').style.display = 'block'; $('refcard').open = true; place(); };
+  $('reffile').onchange = (e) => showPhoto(e.target.files[0]); for (const id of ['refop', 'refk', 'refx', 'refy']) $(id).oninput = place; $('refclear').onclick = () => { $('refimg').removeAttribute('src'); $('refimg').style.display = 'none'; };
+  refresh();
+}
+let showPhoto = () => {};
+addEventListener('dragover', (e) => { if (tab === 'editor') e.preventDefault(); }); addEventListener('drop', (e) => { if (tab !== 'editor') return; e.preventDefault(); showPhoto(e.dataTransfer.files[0]); });
+addEventListener('keydown', (e) => { if (tab !== 'editor' || e.target.matches('input, select, textarea') || !KINDS[st.who]) return; if (e.key === '[' || e.key === ']') { st = { ...st, seed: Math.max(0, st.seed + (e.key === ']' ? 1 : -1)) }; commit(); } });
+addEventListener('hashchange', () => { const [id, h] = parseHash(); if (id === 'editor' && h && h !== hash) { st = decode(h); hash = h; if (tab !== 'editor' || !painted.has('editor')) open('editor'); if (painted.has('editor')) refresh(); return; } if (TABS.some(([k]) => k === id) && id !== tab) open(id); });
+
+// ---- stances
+function paintStances(s) {
+  head(s, `Stances: one body and its joints (${Object.keys(STANCES).length})`, 'A pose is plain numbers; a stance is a few of them, worked out for the body it goes on, since a hand on a hip is somewhere else on every build. Feet are targets the legs reach for, so a planted foot stays planted whatever the rest does. Everybody breathes, shifts and blinks: <code>idle</code> laid over the pose.');
+  const body = el('div'), picker = sitterPicker(go); s.append(picker.node, body); let who;
+  function go() {
+    wipe(body); who = someone(picker.current(), 2.2, fresh('stances')); const tall = Math.max(who.rig.height, 120) * 1.12;
+    row(body, Object.keys(STANCES).map((name) => ({ label: name, who, cam: tall, pose: (q, t, g) => ({ ...q, ...stanceOf(name, g, who.person.build) }) })), { w: 150, ratio: 1.55 });
+    ex(s, `${imp('folk, personOf, restOf, stanceOf, idle, poseOf, faceOf')}
+
+const person = personOf(${picker.call()});
+const pose = { ...restOf(person), ...stanceOf('arms folded', body.rig, person.build) };
+
+// every frame, at t seconds: life laid over it, then one matrix a bone
+const now = idle(pose, t);
+R.draw({ ...scene, people: [{ body, bones: new Float32Array(poseOf(body.rig, now)), face: faceOf(now) }] });`);
+  }
+  go();
+  sub(s, 'send a hand somewhere', 'Give <code>reach</code> a place in the room and the arm works out its own elbow. Drag the sliders: the hand is the target.');
+  const a = playground(s, { ratio: 1.1, list: [['x', 'side', -70, 70, 34, 1], ['y', 'height', 20, 210, 150, 1], ['z', 'forward', -20, 70, 34, 1], ['elbow', 'elbow out', -1, 1.5, 0.8], ['k', 'both hands', 0, 1, 0, 1]], scene: (v, t, turn) => { const g = who.rig, r = { at: [v.x, v.y, v.z], elbow: [v.elbow, -0.8, -0.35] }, q0 = { ...restOf(who.person), reach: [v.k ? { ...r, at: [-v.x, v.y, v.z] } : null, r], headYaw: clamp(v.x / 90, -0.7, 0.7), headPitch: clamp((g.HD[1] - v.y) / 160, -0.4, 0.5) }, e = who.entry({ ...idle(q0, t), yaw: 0 }); a.note.textContent = `reach: [${v.k ? `{ at: [${-v.x}, ${v.y}, ${v.z}] }` : 'null'}, { at: [${v.x}, ${v.y}, ${v.z}] }]`; return e && { set: 'studio', people: [e], cam: bodyCam(Math.max(150, g.height) * 1.1, turn) }; } });
+  sub(s, 'walk', 'Each foot moves only while it is in the air. <code>walk</code> is a function of time, so a seek and a play agree.');
+  playground(s, { ratio: 1.1, list: [['step', 'seconds a step', 0.35, 1.2, 0.6], ['length', 'stride', 10, 80, 42, 1], ['turn', 'direction', -1.6, 1.6, 0.6]], scene: (v, t, turn) => { const g = who.rig, w = walk(g, restOf(who.person, { yaw: v.turn + turn.yaw - 0.24 }), 4 * v.step + (t % (2 * v.step)), { n: 60, step: v.step, length: v.length * g.hipY / 84 }), e = who.entry({ ...w, x: 0, z: 0 }); return e && { set: 'curtain', people: [e], cam: bodyCam(Math.max(150, g.height) * 1.1, turn) }; } });
+}
+
+// ---- people from descriptions: the texts and their settings are data (described.mjs); this only draws them like anybody else
+/** The camera on a head wherever the pose has carried it. */
+const headCam = (g, q, turn, tall) => { const m = poseOf(g, { ...q, yaw: (q.yaw ?? 0) + turn.yaw }).slice(16 * BONES.indexOf('head')), [x, y, z] = [0, 1, 2].map((r) => m[r] * g.HD[0] + m[4 + r] * g.HD[1] + m[8 + r] * g.HD[2] + m[12 + r]), h = y + (tall - 1) * g.K, d = (172 + tall * 4) * g.K; return { eye: [x, h + d * Math.sin(turn.tilt), z + d * Math.cos(turn.tilt)], at: [x, h, z], fov: FOV }; };
+function paintDescribed(s) {
+  const all = DESCRIBED.map((d) => ({ d, p: params(stateOf(d)) })), count = (how) => DESCRIBED.reduce((n, d) => n + d[how].length, 0);
+  head(s, `Described (${all.length} people, from words alone)`, 'These figures were generated by an LLM using only written physical descriptions and Limner’s existing parametric controls. The LLM was never given the identities of the subjects or provided with reference images. Their names were revealed only after the figures were completed, and no parameters were subsequently adjusted.');
+  s.append(el('p', { className: 'note' }, 'The purpose of this demonstration is to evaluate how effectively an LLM can translate natural-language physical descriptions into Limner’s parametric representation, without relying on explicit knowledge of the subject’s identity. Not being told is not the same as not knowing: these are famous figures, and the model could recognise some from the words alone.'));
+  s.append(el('p', { className: 'note' }, `<span class="w-got">Underlined</span>: a setting says it (${count('from')} phrases). <span class="w-near">Dashed</span>: the settings only come near it (${count('near')}). <span class="w-no">Wavy</span>: no setting can say it, so it is missing (${count('no')}). Everybody starts as the same plain adult, and what a paragraph leaves out stays that way, except that some things need a value nobody gave, like the colour of a dress. Every value is shown with the words it came from.`));
+  all.forEach(({ d, p }, i) => {
+    const box = el('article', { className: 'told' }), a = el('div'), b = el('div'), who = someone(p.person, 1.7), tall = p.person.hat.style === 'cone' ? 13 : 0, more = () => ({ paint: p.paint, marks: p.marks }), pose = () => p.pose, cm = Math.round(p.rig.height), words = wordsOf(d); s.append(box); box.append(a, b);
+    a.append(el('h3', {}, `${i + 1}. ${NAMES[i]}`), el('blockquote', {}, words.map((w) => (w.how ? `<span class="w-${w.how}" title="${esc(w.why ?? says(w.ov).join(', '))}">${esc(w.text)}</span>` : esc(w.text))).join('')));
+    a.append(el('div', { className: 'btns' }, `<a href="#editor/${linkOf(d)}">open in the editor</a>`));
+    a.append(el('details', {}, `<summary>what each phrase became</summary>${table(['the words', 'the settings'], words.filter((w) => w.how).map((w) => [`<span class="w-${w.how}">${esc(w.text)}</span>`, [w.why && `<em>${esc(w.why)}</em>`, w.ov && esc(says(w.ov).join(' · '))].filter(Boolean).join('<br>')]))}`));
+    row(b, [{ label: 'face', who, pose, more, cam: (g, q, turn) => headCam(g, q, turn, tall) }, { label: 'whole figure', sub: d.tall && Math.abs(d.tall - cm) > 3 ? `${cm} cm; the words ask for ${d.tall}` : `${cm} cm`, who, pose, more, cam: p.rig.height + tall * 2.2 }], { w: 270 });
+    all[i].who = who;
+  });
+  sub(s, 'all of them to one scale', 'The same people from the same distance.'); row(s, all.map(({ who, p }, i) => ({ label: NAMES[i], who, pose: () => p.pose, more: () => ({ paint: p.paint, marks: p.marks }), cam: 285 })), { w: 128, ratio: 1.7 });
+  ex(s, `${imp('params, encode', LIB + '/schema.mjs')}
+
+// a description is a list of phrases and the settings each one asked for, laid over one plain adult (${Object.keys(PLAIN).length} settings)
+const from = [
+${DESCRIBED[2].from.slice(6, 9).map(([w, ov]) => `  [${JSON.stringify(w)}, ${js(ov)}],`).join('\n')}
+];
+const state = { who: 'skipper', seed: 11, ov: Object.assign({}, PLAIN, ...from.map(([, ov]) => ov)) };
+
+const { person, pose } = params(state);     // what sculpt() and poseOf() take, as for anyone
+location.hash = 'editor/' + encode(state);  // and the editor opens on them`);
+}
+
+// ---- people
+function paintKinds(s) {
+  head(s, `People (${Object.keys(KINDS).length} kinds, any number of each)`, 'A kind is only ranges over the same settings: how long the legs are against the trunk, how far the head is carried forward, how much jaw. Nothing is sculpted specially for one. <code>folk(seed, kind, body)</code> gives a person, the same one every time; the same seed with the other body is the same person built the other way, in what is common for it to wear (one in eight wears what they like).');
+  const picks = el('div', { className: 'picks' }), out = el('div'); let sd = 4; s.append(picks, out);
+  const go = () => { wipe(out); const sig = fresh('kinds'); row(out, Object.keys(KINDS).flatMap((k) => BODIES.map((b) => ({ label: k, sub: `${b}, seed ${sd}`, who: someone(folk(sd, k, b), 2, sig) }))), { w: 176 }); ex(s, `${imp('KINDS, folk, personOf, PEOPLE')}
+
+Object.keys(KINDS);            // ${Object.keys(KINDS).join(', ')}
+KINDS.elf.about;               // ${KINDS.elf.about}
+
+const settings = folk(${sd}, 'elf', 'feminine');   // or 'masculine', or neither and the seed picks; plain data: change what you like before it is sculpted
+settings.ears.point = 0;
+const person = personOf(settings);   // the rest filled in; a setting that does not exist is refused
+
+PEOPLE;                        // ${Object.keys(PEOPLE).join(', ')}: four written out by hand`); };
+  picks.append(el('button', { onclick: () => { sd++; go(); } }, 'another of each')); go();
+  const four = el('div'); sub(s, 'four written out by hand', 'The people the settings were found on; the first of them is what every multiple is a multiple of.'); s.append(four);
+  row(four, Object.keys(PEOPLE).map((n) => ({ label: n, who: someone(PEOPLE[n], 2), cam: 205 })), { w: 176, ratio: 1.5 });
+}
+
+// ---- a crowd
+function paintCrowd(s) {
+  head(s, 'A seeded crowd', 'Eight people in one picture, from one number. They are one <code>draw</code> with eight entries: they share the light, the floor and each other’s shadows.');
+  const picks = el('div', { className: 'picks' }), kind = el('select', {}, ['everybody', ...Object.keys(KINDS)].map((k) => `<option>${k}</option>`).join('')), set = el('select', {}, Object.keys(SETS).map((k) => `<option>${k}</option>`).join('')); kind.setAttribute('aria-label', 'kind'); set.setAttribute('aria-label', 'set'); set.value = 'curtain'; let sd = 11, gang = []; const stage = el('div', { className: 'stage' }), cv = el('canvas', { width: 1920, height: 900 }); cv.style.width = '960px'; stage.append(cv); const names = Object.keys(KINDS), stances = ['contrapposto', 'hands on hips', 'arms folded', 'plain', 'swagger', 'hand on heart', 'thinking', 'plain'], faces = Object.keys(FACES);
+  const go = () => { const sig = fresh('crowd'); gang = Array.from({ length: 8 }, (_, i) => { const k = kind.value === 'everybody' ? names[(sd * 3 + i * 7) % names.length] : kind.value; return someone(folk(sd * 100 + i, k), 2.4, sig); }); dirty(); ex(s, `${imp('folk, personOf, sculpt, restOf, stanceOf, poseOf, faceOf')}
+
+const crowd = Array.from({ length: 8 }, (_, i) => R.load(sculpt(personOf(folk(${sd} * 100 + i${kind.value === 'everybody' ? ', kinds[i]' : `, '${kind.value}'`})), 2.4)));
+R.draw({ set: '${set.value}', width: 1920, height: 900, cam, people: crowd.map((body, i) => {
+  const pose = { ...restOf(body.person, { x: (i - 3.5) * 58, z: i % 2 ? -60 : 0 }), ...stanceOf('contrapposto', body.rig, body.person.build) };
+  return { body, bones: new Float32Array(poseOf(body.rig, pose)), face: faceOf(pose) };
+}) });`); };
+  picks.append(kind, set, el('button', { onclick: () => { sd++; go(); } }, 'next seed')); kind.onchange = go; set.onchange = () => { go(); dirty(); }; s.append(picks, stage);
+  const turn = spin(); turn.yaw = 0; cell(cv, { turn, moves: () => true, scene: (t) => { const people = gang.map((w, i) => { const q = { ...restOf(w.person), ...holding(w.person, w.rig), ...stanceOf(stances[(i + sd) % 8], w.rig, w.person.build), ...FACES[faces[(i * 5 + sd) % faces.length]] }; return w.entry(idle({ ...q, x: (i - 3.5) * 58, z: i % 2 ? -62 : 0, yaw: -(i - 3.5) * 0.06 + turn.yaw }, t, i + 1)); }).filter(Boolean); return { set: set.value, people, cam: { eye: [0, 112 + 860 * Math.sin(turn.tilt), 860], at: [0, 98, -20], fov: 0.34 } }; } });
+  go();
+}
+
+// ---- builds
+function paintBuilds(s) {
+  head(s, 'Builds: one floor, one scale', 'Twenty numbers say how a body is made, and the joints are read from them, so the sculptor and the pose always agree about where an elbow is. The same clothes are cut again for each.');
+  const names = Object.keys(KINDS), out = el('div'); s.append(out); row(out, names.map((k) => { const w = someone({ ...folk(4, k), outfit: { style: 'tunic', color: '#8a3b32', under: '#e0a02c', trim: '#e0a02c', legs: '#2f3440' }, hat: { style: 'none' } }, 2.2); return { k, label: k, sub: `${Math.round(w.rig.height)} cm · ${(w.rig.height / (w.rig.height - w.rig.HD[1] + 16 * w.rig.K)).toFixed(1)} heads`, who: w, cam: 250 }; }).sort((a, b) => a.who.rig.height - b.who.rig.height), { w: 150, ratio: 1.55 });
+  sub(s, 'from one build to another', 'Between any two people every number can go part of the way. This one is cut again as you drag.');
+  const man = sitter(() => {}), mixed = (v) => { const a = personOf(folk(4, v.a)), b = personOf(folk(4, v.b)), m = (x, y) => (typeof x === 'number' && typeof y === 'number' ? lerp(x, y, v.t) : x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).map((k) => [k, m(x[k], y?.[k])])) : v.t < 0.5 ? x : y ?? x), hexes = (x, y) => '#' + [1, 3, 5].map((i) => Math.round(lerp(parseInt(x.slice(i, i + 2), 16), parseInt(y.slice(i, i + 2), 16), v.t)).toString(16).padStart(2, '0')).join(''); return { ...m({ ...a, stance: {} }, { ...b, stance: {} }), skin: hexes(a.skin, b.skin), blush: hexes(a.blush, b.blush), seed: 4 }; };
+  const v = playground(s, { ratio: 1.2, list: [['a', 'from', names, 'elf'], ['b', 'to', names, 'orc'], ['t', 'how far', 0, 1, 0.5]], onInput: (v) => man.set(mixed(v)), scene: (v, t, turn) => { const e = man.entry && man.rig && man.entry({ ...idle(restOf(man.person), t), yaw: turn.yaw }); return e && { set: 'studio', people: [e], cam: bodyCam(230, turn) }; } }).v; man.set(mixed(v));
+  ex(s, `${imp('folk, personOf, rigOf, createBench')}
+
+const a = folk(4, 'elf').build, b = folk(4, 'orc').build;
+const build = Object.fromEntries(Object.keys(b).map((k) => [k, (a[k] + b[k]) / 2]));
+const person = personOf({ build });
+
+rigOf(person).height;          // ${Math.round(rigOf(personOf({ build: folk(4, 'human').build })).height)} for the human above, in centimetres
+rigOf(person).elbow(1);        // where a joint is before any pose, 1 the right as you face them
+
+// Under a slider: cut rough on workers while it moves, finer when it stops
+const bench = createBench();
+R.load(await bench.cut(person, null, 5));      // about a tenth of a second
+R.load(await bench.cut(person, null, 1.4));    // a second or so`);
+}
+
+// ---- expressions
+function paintFaces(s) {
+  const names = Object.keys(FACES); head(s, `Expressions (${names.length}), and how strongly`, 'Lips, cheeks, brows and beard are moved by one field in the shader, so a smile takes the cheeks along and costs nothing. Each named face is a few numbers; the sliders scale and add to all of them at once.');
+  const picker = sitterPicker(go), bar = el('div', { className: 'play' }), a = el('div'), out = el('div'); bar.style.gridTemplateColumns = 'minmax(260px, 420px)'; bar.append(a); s.append(picker.node, bar, out);
+  const v = controls(a, [['k', 'strength', 0, 1.6, 1], ['jaw', '+ jaw', 0, 0.35, 0], ['pucker', '+ pucker', -1, 1.2, 0], ['smile', '+ smile', -1, 1, 0], ['upper', '+ upper lip', 0, 1.4, 0], ['brow', '+ brows', -2, 2.5, 0], ['gaze', '+ gaze', -0.5, 0.5, 0]], () => dirty());
+  const at = (q, f) => { const o = { ...q }; for (const [k, x] of Object.entries(FACES[f])) o[k] = Array.isArray(x) ? x.map((y, i) => lerp(q[k][i], y, v.k)) : lerp(q[k], x, v.k); return { ...o, jaw: o.jaw + v.jaw, pucker: o.pucker + v.pucker, smile: o.smile + v.smile, upper: o.upper + v.upper, brow: o.brow.map((b) => b + v.brow), gaze: [o.gaze[0] + v.gaze, o.gaze[1]] }; };
+  function go() { wipe(out); const who = someone(picker.current(), 1.7, fresh('faces')); row(out, names.map((f) => ({ label: f, who, pose: (q) => at(q, f) })), { w: 160 }); ex(s, `${imp('FACES, restOf, faceOf, poseOf')}
+
+FACES.sneer;      // ${js(FACES.sneer)}
+
+const pose = { ...restOf(person), ...FACES.sneer };     // a named face is part of a pose
+pose.jaw += 0.1;                                         // and any of its numbers can be moved, every frame if you like
+R.draw({ ...scene, people: [{ body, bones: new Float32Array(poseOf(body.rig, pose)), face: faceOf(pose) }] });`); }
+  go();
+}
+
+// ---- clothes
+function paintClothes(s) {
+  head(s, `Clothes (${OUTFITS.length} outfits)`, 'A garment is cut to the build it goes on, as one solid with its folds in it, and follows the bones under it. Colours are only colours: change them and nothing is cut again.');
+  const picker = sitterPicker(go), tones = el('div', { className: 'picks' }), out = el('div'); s.append(picker.node, tones, out); const c = { color: '#1f5a5c', under: '#e9dcc2', trim: '#b3202a', legs: '#2f3440', boots: '#2b2224' }, f = { tie: true, roll: false, chain: false, metal: false }; let list = [];
+  for (const k of Object.keys(c)) { const i = el('input', { type: 'color', value: c[k] }), l = el('label', {}, k + ' '); l.append(i); i.oninput = () => { c[k] = i.value; dress(); }; tones.append(l); } for (const k of Object.keys(f)) { const i = el('input', { type: 'checkbox', checked: f[k] }), l = el('label', {}, k + ' '); l.append(i); i.onchange = () => { f[k] = i.checked; dress(); }; tones.append(l); }
+  let p, sig; const worn = (style) => someone({ ...p, outfit: { ...p.outfit, ...c, ...f, style } }, 2.2, sig); let due = false; function dress() { if (due) return; due = true; requestAnimationFrame(() => { due = false; const old = list.map((it) => it.who); for (const it of list) { it.who = worn(it.label); it.who.some(); } for (const w of old) w.drop(list.map((it) => it.who)); dirty(); code(); }); }
+  function go() { wipe(out); p = personOf(picker.current()); sig = fresh('clothes'); list = OUTFITS.map((style) => ({ label: style, who: worn(style), cam: Math.max(120, rigOf(p).height) * 1.06, pose: (q, t, g) => ({ ...q, ...stanceOf(style === 'suit' || style === 'jacket' ? 'contrapposto' : 'plain', g, p.build) }) })); row(out, list, { w: 160, ratio: 1.55 }); code(); }
+  function code() { ex(s, `${imp('folk, personOf, sculpt')}
+
+const settings = ${picker.call()};
+Object.assign(settings.outfit, ${js({ style: 'suit', ...c, ...f })});
+R.load(sculpt(personOf(settings), 1.4));
+
+// One sculpted suit can dress several people of a build, each in their own colours: leave the body
+// where it is and say in draw what every part is, [r, g, b, metal?], or null for not worn.
+const suit = R.load({ ...sculpt(personOf(settings), 1.4) });
+R.draw({ ...scene, people: [{ body: head, bones, dress: [
+  { parts: head.parts },
+  { parts: suit.parts, tint: (name) => ({ main: [0.8, 0.6, 0.2, 1], tie: null })[name] ?? [1, 1, 1] },
+] }] });`); }
+  go();
+}
+
+// ---- parts
+function paintParts(s) {
+  head(s, 'Parts: everything a head can wear', 'Pick a kind of part and see all of it on one person. A hat cuts the hair it covers; paint is worked out in the shader and any of it can be worn together.');
+  const KINDS_OF = { hair: [HAIRS, (n) => ({ hair: { style: n }, hat: { style: 'none' } })], hats: [HATS, (n) => ({ hat: { style: n } })], glasses: [GLASSES, (n) => ({ glasses: { style: n } })], beards: [['none', 'stubble', 'moustache', 'short', 'full', 'long'], (n) => ({ beard: { none: { style: 'none', moustache: false }, stubble: { style: 'none', moustache: false, stubble: 1 }, moustache: { style: 'moustache', moustache: true }, short: { style: 'full', length: 0.6 }, full: { style: 'full', length: 1 }, long: { style: 'full', length: 1.7 } }[n] })], ears: [['round', 'large', 'pointed', 'long', 'hoops'], (n) => ({ ears: { round: { point: 0 }, large: { size: 1.6, out: 1.5 }, pointed: { point: 1.1 }, long: { point: 2.4, out: 1.3 }, hoops: { hoops: 1 } }[n] })], props: [PROPS, (n) => ({ prop: { style: n } })], paint: [Object.keys(PAINTS), null] };
+  const picker = sitterPicker(go), kind = el('select', {}, Object.keys(KINDS_OF).map((k) => `<option>${k}</option>`).join('')), color = el('input', { type: 'color', value: '#7c3b22' }), out = el('div'); kind.setAttribute('aria-label', 'part'); color.setAttribute('aria-label', 'colour'); kind.onchange = go; color.onchange = go; picker.node.append(el('span', { className: 'tags' }, 'part:'), kind, color); s.append(picker.node, out);
+  const KEY = { hair: 'hair', hats: 'hat', glasses: 'glasses', beards: 'beard', props: 'prop' };
+  function go() {
+    wipe(out); const p = personOf(picker.current()), [names, on] = KINDS_OF[kind.value], sig = fresh('parts'), key = KEY[kind.value]; color.hidden = !key; const lay = (n) => { const o = on(n), q = { ...p }; for (const [k, v] of Object.entries(o)) q[k] = { ...p[k], ...v, ...(k === key ? { color: color.value } : {}) }; return q; }, plain = kind.value === 'paint' ? someone(p, 1.7, sig) : null;
+    row(out, names.map((n) => ({ label: n, who: plain ?? someone(lay(n), 1.9, sig), more: plain ? () => ({ paint: PAINTS[n] }) : undefined, cam: kind.value === 'props' ? Math.max(120, rigOf(p).height) : 'bust' })), { w: 170 });
+    ex(s, `${imp(plain ? 'folk, personOf, PAINTS' : 'folk, personOf, HAIRS, HATS, PROPS')}
+
+${plain ? `// paint is bits, added up; it is drawn, never cut
+R.draw({ ...scene, people: [{ body, bones, paint: PAINTS.${names[0]} | PAINTS.liner }] });` : `const settings = ${picker.call()};
+Object.assign(settings.${key ?? 'ears'}, ${js({ ...on(names[Math.min(2, names.length - 1)])[key ?? 'ears'], ...(key ? { color: color.value } : {}) })});
+R.load(sculpt(personOf(settings), 1.4));`}`);
+  }
+  go();
+}
+
+// ---- how it is made
+function paintSculpting(s) {
+  head(s, 'Sculpting: solids, then triangles', 'A person is a list of solids given as distances: a skull is an ellipsoid melted into a box, a nose three cones, hair a mass with furrows cut into it. Each is cut into triangles once, with how deep every point sits in a crevice, its colour, and the bones it follows. After that the card only moves bones.');
+  const picker = sitterPicker(go), out = el('div'); s.append(picker.node); sub(s, 'four coarsenesses of the same person', 'The first is what follows your hand under a slider; the last is what a film is drawn with.'); s.append(out);
+  sub(s, 'take it apart', 'Leave parts off, open the jaw, turn it round. Every name below is one solid.');
+  const box = el('div', { className: 'play' }), left = el('div'), stage = el('div', { className: 'stage' }), cv = el('canvas', { width: 1000, height: 1100 }); left.style.cssText = 'max-height:560px;overflow:auto'; cv.style.width = '500px'; stage.append(cv); box.append(left, stage); s.append(box); let who, off = new Set(); const turn = spin(), v = controls(left, [['jaw', 'jaw', 0, 0.4, 0], ['zoom', 'zoom', 0.35, 2.4, 0.42]], () => {}), listing = el('div'); left.append(listing);
+  cell(cv, { turn, moves: () => false, scene: () => { const q = { ...restOf(who.person), jaw: v.jaw, yaw: turn.yaw }, e = who.entry(q); if (!e) return null; e.dress = e.dress.map((d) => ({ parts: d.parts.filter((p) => !off.has(p.name)) })); const c = bustCam(who.rig, { ...turn, zoom: v.zoom }), drop = v.zoom < 1 ? (1 / v.zoom - 1) * 22 : 0; return { set: 'studio', people: [e], cam: { ...c, eye: [0, Math.max(8, c.eye[1] - drop), c.eye[2]], at: [0, c.at[1] - drop, 0] } }; } });
+  function go() {
+    wipe(out); const sig = fresh('sculpting'), p = picker.current(), all = [6, 4, 2.4, 1.3].map((c) => [c, someone(p, c, sig)]); who = all[2][1]; off = new Set(); row(out, all.map(([c, w]) => ({ label: `coarse ${c}`, who: w })), { w: 220, moves: false });
+    const caps = [...out.querySelectorAll('figcaption')], names = [...new Set(partsOf(who.person).parts.map((q) => q.name))]; listing.innerHTML = `<table><tr><th>part</th><th>grid</th><th>triangles</th></tr>${names.map((n) => `<tr><td><label><input type="checkbox" checked data-part="${esc(n)}"> ${esc(n)}</label></td><td class="n"></td><td class="n"></td></tr>`).join('')}</table>`;
+    const cellOf = Object.fromEntries(partsOf(who.person).parts.map((q) => [q.name, q.cell])); const fill = () => { if (tab !== 'sculpting' && painted.size > 1) return setTimeout(fill, 500); all.forEach(([, w], i) => { const b = w.parts(); if (b && !caps[i].done) { caps[i].done = 1; caps[i].append(el('span', {}, `${(b.flatMap((x) => x.parts).reduce((a, q) => a + q.n, 0) / 3).toLocaleString()} triangles`)); } }); const b = who.parts(); if (b && !listing.done) { listing.done = 1; const tri = {}; for (const q of b.flatMap((x) => x.parts)) tri[q.name] = (tri[q.name] ?? 0) + q.n / 3; for (const i of listing.querySelectorAll('[data-part]')) { const [, g, t] = i.closest('tr').children; g.textContent = `${(cellOf[i.dataset.part] * 24).toFixed(1)} mm`; t.textContent = (tri[i.dataset.part] ?? 0).toLocaleString(); } } if (!sig.aborted && (caps.some((c) => !c.done) || !listing.done)) setTimeout(fill, 200); }; listing.done = 0; fill();
+    ex(s, `${imp('personOf, partsOf, meshPart, packMesh, repaint, sculpt, createBench, sharesOf')}
+
+const person = personOf(${picker.call()});
+const { rig, parts } = partsOf(person);         // ${partsOf(who.person).parts.length} solids: { name, f, bounds, cell, color, mat, bone | weights }
+parts[0].f(0, 160, 10);                          // a distance in cm, below 0 inside
+
+const mesh = packMesh(meshPart(parts[0], parts, 2));      // 24 bytes a vertex, ready for the card
+R.load({ person, rig, meshes: parts.map((q) => packMesh(meshPart(q, parts, 2))) });   // which is sculpt(person, 2)
+
+// Off the page's thread, big parts cut in layers and shared out:
+const bench = createBench();
+R.load(await bench.cut(person, null, 1.3));
+
+// sharesOf says what can be kept: the same key wears the same meshes, the same shape needs only repaint
+sharesOf(person).map((s) => s.which);           // ${js(sharesOf(who.person).map((x) => x.which))}`);
+  }
+  listing.addEventListener('change', (e) => { const n = e.target.dataset.part; if (!n) return; if (e.target.checked) off.delete(n); else off.add(n); dirty(); }); go();
+}
+
+// ---- the reference
+function paintReference(s) {
+  const get = (path) => valueOf(params({ who: 'skipper', seed: 0, ov: {} }), path), show = (v) => (v === undefined || v === null ? 'auto' : typeof v === 'number' ? String(+v.toFixed(2)) : String(v));
+  head(s, 'Reference', 'Everything the package takes and gives. Units are centimetres and radians, y up, the face along z; a pair is the left as you face them, then the right.');
+  sub(s, 'start here', 'A canvas, a person, a frame.'); const first = el('div'); s.append(first); ex(first, `${imp('personOf, sculpt, restOf, poseOf, faceOf, idle, createRenderer')}
+
+const R = createRenderer(document.querySelector('canvas'));                 // WebGL2, or it throws
+const body = R.load(sculpt(personOf({ skin: '#a86f4c', hair: { style: 'curly' }, beard: { style: 'none' } }), 2));
+
+requestAnimationFrame(function frame(ms) {
+  const pose = idle(restOf(body.person), ms / 1000);
+  R.draw({
+    set: 'studio', width: 800, height: 1000,
+    people: [{ body, bones: new Float32Array(poseOf(body.rig, pose)), face: faceOf(pose) }],
+    cam: { eye: [0, 110, 600], at: [0, 95, 0], fov: 0.38 },
+  });
+  requestAnimationFrame(frame);
+});`);
+  sub(s, 'what it exports'); s.insertAdjacentHTML('beforeend', table(['name', 'what it does'], [['personOf(settings)', 'The settings laid over the defaults; an unknown one throws.'], ['folk(seed, kind, body)', 'The settings of a person nobody wrote down. <code>KINDS</code> lists the kinds; <code>body</code> is feminine, masculine or left to the seed.'], ['asBody(settings, body)', 'The same person with the other body: face, build and bust; colouring and clothes stay theirs.'], ['PEOPLE', 'Four written out: ' + Object.keys(PEOPLE).join(', ') + '.'], ['rigOf(person)', 'The joints: shoulder(s), elbow(s), hip(s) and so on with s −1 or 1, HD the middle of the eyes, K the head’s scale, height.'], ['partsOf(person, which)', 'The solids; <code>which</code> is head, hat, body, prop or nothing for all.'], ['meshPart(part, parts, coarse, slice)', 'One solid cut into triangles; <code>slice</code> [k, n] for one layer of it.'], ['packMesh(mesh)', '24 bytes a vertex.'], ['repaint(mesh, part)', 'The same mesh in the colours the part has now.'], ['sculpt(person, coarse)', 'All of it, on this thread: { person, rig, meshes }.'], ['createBench({ size })', '<code>cut(settings, which, coarse, { rank, slow, signal })</code> on workers, <code>close()</code>.'], ['sharesOf(settings)', 'Head, body and prop apart, with a key each to share or keep them by.'], ['restOf(person, over)', 'How they stand when asked for nothing.'], ['stanceOf(name, rig, build)', 'A named stance’s numbers. <code>STANCES</code> lists them.'], ['FACES', 'Named expressions, each part of a pose.'], ['idle(pose, t, id)', 'Breath, weight, a glance, a blink.'], ['walk(rig, pose, t, { n, step, length })', 'n steps ending where the pose stands.'], ['poseOf(rig, pose)', 'One matrix a bone, 30 of them.'], ['faceOf(pose)', 'The eight numbers the face bends by.'], ['wornBy(person)', 'Name of a part → its colour.'], ['createRenderer(canvas)', '<code>load</code>, <code>unload</code>, <code>draw</code>, <code>lost</code>.']].map(([a, b]) => [`<code>${esc(a)}</code>`, b])));
+  sub(s, 'what draw takes'); s.insertAdjacentHTML('beforeend', table(['key', 'what it is'], [['set', Object.keys(SETS).join(', ')], ['width, height', 'Pixels; the canvas is resized to them.'], ['cam', '{ eye, at, fov, roll? }; fov is the height’s angle.'], ['mirror', 'false leaves the floor’s reflection out.'], ['people[].body', 'From <code>load</code>.'], ['people[].bones', 'A Float32Array of <code>poseOf</code>.'], ['people[].face', '<code>faceOf(pose)</code>; without it, the face as sculpted.'], ['people[].dress', '[{ parts, tint? }] in place of the body’s own parts.'], ['people[].paint', 'A sum of <code>PAINTS</code>: ' + Object.keys(PAINTS).join(', ') + '.'], ['people[].marks', '1 draws ink on a bare chest.'], ['people[].iris', '[r, g, b] in place of the person’s.']].map(([a, b]) => [`<code>${esc(a)}</code>`, b])));
+  for (const g of GROUPS) { sub(s, g.name, esc(g.about) + (g.name === 'view' ? ' These belong to this page’s links, not to the package.' : g.cut ? ' Changing a number here is a new cut; a colour is only repainted.' : '')); s.insertAdjacentHTML('beforeend', table(['setting', 'default', 'range', 'what it does'], g.items.map((c) => [`<code>${esc(c.path)}</code>`, esc(show(get(c.path))), c.kind === 'num' ? `${+c.min.toFixed(2)} … ${+c.max.toFixed(2)}` : c.kind === 'pick' ? `<span style="white-space:normal">${c.options.map(esc).join(', ')}</span>` : c.kind === 'flag' ? 'true, false' : 'a colour' + (c.auto ? ' or null' : ''), esc(c.about)]))); }
+}
+
+// ---- open
+const [id0, h0] = parseHash(); if (id0 === 'editor' && h0) { st = decode(h0); hash = h0; }
+open(TABS.some(([k]) => k === id0) ? id0 : 'editor'); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -91,7 +91,7 @@ const readBody = (req) => new Promise((resolve, reject) => {
   req.on('data', (d) => (s += d)).on('end', () => resolve(s)).on('error', reject);
 });
 
-const STATIC = ['node_modules', 'samples', 'lib', 'web', 'limner']; // the folders served as they are
+const STATIC = ['node_modules', 'samples', 'lib', 'web', 'limner', 'limner-spatial']; // the folders served as they are
 function serveStatic(res, urlPath) {
   const file = path.resolve(ROOT, '.' + decodeURIComponent(urlPath));
   if (!STATIC.some((d) => file.startsWith(path.join(ROOT, d) + path.sep)) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {

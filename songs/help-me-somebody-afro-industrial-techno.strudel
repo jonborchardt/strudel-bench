@@ -1,0 +1,193 @@
+// Help Me Somebody (Afro-industrial techno): a twelve-pulse bell on a brake drum against a sixteen-step machine, congas, a
+// distorted bass and a hammered balafon in C phrygian at 130, under the preacher of Brian Eno and David Byrne's "Help Me
+// Somebody" (the 2006 remix stems, CC BY-NC-SA 2.5; samples/user/help-me-somebody-voice). Nothing else from the record is used.
+//
+// TIME. The record is played by hand and drifts between 147 and 150, and the sermon is free speech over it, so there is no
+// record bar to keep. 130 is one of the voice's own pulses: each clip is placed so that its stressed syllables fall on the
+// sixteenths (its anchor, in seconds, is in CLIP), and none is stretched, chopped or repitched.
+//
+// RHYTHM. Four layers that agree only on the downbeat: the kick in four, the bell in twelve, one machine that repeats every five
+// sixteenths and one that repeats every three. Each section adds strokes to the same patterns, so it gets frantic without
+// getting faster.
+//
+// PITCH. The refrain trembles between C and Db, leaps to F and falls through Eb to C: C phrygian. The sermon rides Ab and Bb above it.
+
+const M = .8;                              // the master
+const BAR = 240 / 130, BEAT = BAR / 4, DT = BAR * 3 / 16;
+// clip: [the second inside it that falls on a beat, its makeup gain]
+const CLIP = { a1: [.042, 2.4], a2: [.008, 2.3], call1: [.162, 2.2], b1: [.231, 2.7], b2: [.042, 3.4], b3: [.242, 2.9], b4: [.25, 2.9], c1: [.442, 3.5],
+  murmur: [.162, 7], d1: [.115, 2.9], d2: [.219, 2.8], d3: [.254, 2.3], d4: [.146, 2.3], d5: [.138, 2.4], help: [.285, 3.8], ref1: [.365, 2.3], ref2: [.385, 2.3], ref3: [.454, 2.4] };
+const dry = (p) => p, slap = (p) => p.delay(.22).delaytime(DT).delayfeedback(.4);
+// a public address horn across the yard: the refrain again, late and thin, never first
+const horn = (p) => stack(p, p.hpf(800).lpf(2700).late(.125).pan(.85).velocity(.3), p.hpf(800).lpf(2700).late(.1875).pan(.12).velocity(.22));
+const wall = (p) => p.hpf(300).lpf(1500).delay(.4).delaytime(DT).delayfeedback(.55);
+// [clip, bar, beat, gain, treatment]
+const V = [['murmur', 2, 0, .9, wall], ['ref1', 5, 0, .85, wall], ['ref2', 9, 0, .9, slap], ['call1', 13, 0, 1, slap], ['help', 14, 2, 1, slap],
+  ['a1', 16, 0], ['a2', 19, 0], ['call1', 22, 0, 1, slap], ['b1', 24, 0], ['b2', 26, 2], ['b3', 28, 0], ['b4', 30, 0, .95, slap],
+  ['ref1', 33, 0, 1.4, horn], ['ref2', 37, 0, 1.4, horn], ['ref3', 41, 0, 1.4, horn], ['ref1', 45, 0, 1.4, horn], ['help', 47, 0, 1, slap],
+  ['c1', 49, 0, 1, slap], ['murmur', 51, 0, 1.1, wall], ['call1', 54, 0, 1, slap],
+  ['d1', 56, 0], ['d2', 59, 0], ['d3', 62, 0], ['d4', 65, 0], ['d5', 68, 0, 1.05], ['help', 71, 0, 1.05, slap],
+  ...[72, 74, 76, 78, 80, 82, 84, 86].map((b, i) => [['ref1', 'ref2', 'ref3', 'call1'][i % 4], b + (i % 4 === 3 ? 0 : 1), 0, 1.72, horn]),
+  ['ref2', 89, 0, .9, wall], ['help', 93, 0, .9, wall]]
+  .map(([n, b, q, g = 1, fx = dry]) => ['hms_' + n, b * BAR + q * BEAT - CLIP[n][0], g * CLIP[n][1], fx]);
+const voice = (s0, bars) => ({ level: 1.35 * M, space: .22, width: .3, position: .02,
+  pattern: stack(silence, ...V.filter(([, t]) => t >= s0 * BAR && t < (s0 + bars) * BAR)
+    .map(([n, t, g, fx]) => fx(s(n).hpf(120).gain(g)).slow(bars).late(t / BAR - s0))) });
+
+const B = (xs) => '<' + xs.join(' ') + '>';
+
+// ---- the bell: the twelve-pulse timeline, long long short long long long short, on a car's brake drum ----
+const BELL = '[x ~ x ~ x x ~ x ~ x ~ x]';
+const bell = (level = 1) => ({ level: level * M, space: .3, position: -.3, humanize: { timingMs: 5, velocity: .1, correlation: 'bar' },
+  pattern: s('brakedrum:3').struct(BELL).velocity('1 .6 .85 .6 .8 1 .6 .85 .6 .8 .6 .9').clip(.5).release(.05).hpf(350).gain(.9) });
+
+// ---- the hands: a low drum and a high one that talk across two bars; `busy` fills the high one in ----
+const LOW = '<[x ~ ~ x ~ ~ ~ ~ x ~ ~ ~ ~ ~ x ~] [x ~ ~ x ~ ~ ~ x ~ ~ x ~ ~ ~ x x]>';
+const HIGH = '<[~ ~ x ~ ~ x x ~ ~ x ~ ~ x ~ ~ ~] [~ ~ x ~ ~ x ~ ~ ~ x ~ x x ~ ~ ~]>', BUSY = '<[~ x x ~ x x x ~ ~ x x ~ x x ~ x] [~ x x ~ x x ~ x x x ~ x x x x x]>';
+const hands = (high = HIGH, level = 1) => ({ level: level * M, space: .3, width: .4, position: -.05, humanize: { timingMs: 8, velocity: .14, correlation: 'phrase' },
+  pattern: stack(s('conga:24').struct(LOW).clip(2.6).release(.06).gain(1.9), s('conga:19').struct(high).velocity('1 .7 .85 .75').clip(1.6).release(.05).gain(1.4).pan(.62)) });
+const logs = (level = .8) => ({ level: level * M, space: .35, position: -.4, pattern: s('{slitdrum:5 ~ ~ slitdrum:2 ~ slitdrum:2 ~}%16').clip(2).release(.06).gain(1.6) });
+
+// ---- the machines: one turns every five sixteenths, one every three ----
+// (all ducked alike and dry, so they and the bass share one bus)
+const DUCK = { duck: 'drums', duckDepth: .35, duckAttack: .09 };
+const five = (cut, level = .6) => ({ level: level * M, space: 0, position: .3, ...DUCK,
+  pattern: note('{c3 c3 eb3 c3 db3}%16').s('square').fmi(1.6).fmh(1.5).decay(.07).sustain(.05).release(.02).hpf(140).lpf(cut).lpq(9).lpenv(2).lpdecay(.05).gain(.85) });
+const three = (cut, level = .5) => ({ level: level * M, space: .3, position: -.25,
+  pattern: note('{g4 ~ c4}%16').s('sawtooth').fmi(3).fmh(.51).decay(.045).sustain(0).release(.02).hpf(500).lpf(cut).lpq(6).gain(1.5).delay(.2).delaytime(DT).delayfeedback(.4) });
+
+const FREE = { duck: undefined, duckDepth: undefined, duckAttack: undefined };   // for the sections with no kick to duck under
+
+// ---- the bass: always off the kick, pushed until it tears ----
+const L = { a: '[~ ~ c2 c2 ~ ~ c2 ~ ~ c2 c2 ~ ~ ~ db2 ~]', b: '[~ ~ c2 c2 ~ ~ c2 ~ ~ eb2 ~ db2 ~ ~ c2 ~]', c: '[~ c2 c2 c2 ~ c2 eb2 c2 ~ c2 c2 db2 ~ c2 g2 gb2]',
+  d: '[~ db2 db2 db2 ~ db2 f2 db2 ~ db2 c2 db2 ~ eb2 db2 c2]', e: '[~ ~ ab1 ab1 ~ ~ ab1 ~ ~ c2 ~ bb1 ~ ~ ab1 ~]', h: '[~ ~ db2 db2 ~ ~ db2 ~ ~ f2 ~ eb2 ~ ~ db2 ~]' };
+// (the distortion is a worklet a note; at the climax's eleven notes a bar that broke up live playback, so there the tearing is FM into the
+// bus saturation instead)
+const TEAR = (p) => p.distort('1.6:.42'), RIP = (p) => p.fmi(3.2).fmh(.5).gain(1.8);
+const bass = (plan, cut = 700, level = 1, dirt = TEAR) => ({ level: level * M, space: 0, position: .02, ...DUCK,
+  pattern: dirt(note(B(plan.split(' ').map((k) => L[k]))).s('sawtooth').fmi(.8).fmh(1).lpf(cut).lpq(6).lpenv(2).lpdecay(.09).decay(.2).sustain(.5).release(.04)) });
+
+// ---- the tune: a balafon hit too hard, written on the bell's own strokes, a question and an answer ----
+const Q1 = '[c5 ~ eb5 ~ c5 db5 ~ g4 ~ c5 ~ ~]', A1 = '[~ ~ eb5 ~ f5 eb5 ~ db5 ~ c5 ~ ~]', Q2 = '[g5 ~ f5 ~ eb5 f5 ~ db5 ~ eb5 ~ c5]', A2 = '[~ ~ bb4 ~ db5 ~ ~ c5 ~ ~ ~ ~]';
+const Q3 = '[c6 ~ bb5 ~ ab5 bb5 ~ g5 ~ f5 ~ g5]', A3 = '[ab5 ~ g5 ~ f5 eb5 ~ f5 ~ db5 ~ c5]', R1 = '[~ ~ ~ ~ ~ ~ ~ g4 ~ c5 ~ db5]', R2 = '[~ ~ ~ ~ ~ eb5 ~ db5 ~ c5 ~ ~]';
+const balafon = (line, level = 1, drive = 1.2) => ({ level: level * M, space: .4, width: .3, position: -.12, humanize: { timingMs: 7, velocity: .1, correlation: 'phrase' },
+  pattern: note(B(line)).s('balafon_hard').velocity('1 .7 .85 .7 .9 1 .7 .9 .7 .85 .7 .9').clip(1.7).release(.08).hpf(200).gain(3 * drive).delay(.18).delaytime(DT).delayfeedback(.4) });
+const down = (line) => line.map((l) => l.replace(/([a-g]b?)(\d)/g, (_, n, o) => n + (+o - 2)));
+const press = (line, level = .6) => ({ level: level * M, space: 0, position: .14, ...DUCK,
+  pattern: note(B(down(line))).s('sawtooth').lpf(1700).lpq(5).lpenv(1.6).lpdecay(.08).decay(.12).sustain(.2).release(.03).gain(1.5) });
+
+// ---- the congregation: fifths with a third far above, over the machine floor ----
+const CH = { Cm: '[c3,g3,eb5]', Db: '[db3,ab3,f5]', Ab: '[ab2,eb3,c5]', Bbm: '[bb2,f3,db5]' };
+const choir = (ch, level = .6, cut = 2400) => ({ level: level * M, space: .7, width: .6, position: -.1,
+  pattern: note(B(ch.split(' ').map((c) => CH[c]))).s('gm_choir_aahs').attack(.25).release(.7).lpf(cut).gain(.55) });
+
+// ---- iron: one anvil, one hiss ----
+const anvil = (at, level = 1) => ({ level: level * M, space: .5, position: .34, pattern: s('anvil:8').struct(at).hpf(300).gain(.8) });
+const steam = (at = '~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x x', level = .5) => ({ level: level * M, space: .2, position: -.2,
+  pattern: s('white').struct(at).decay(.045).sustain(0).hpf(5500).gain(1.2).pan('.3 .7') });
+const furnace = (level = .6) => ({ level: level * M, space: .6, width: .6, position: .05,
+  pattern: stack(note('[c2,g2]').s('sawtooth').fmi(sine.range(.3, 3).slow(6)).fmh(.5).clip(1.03).attack(.1).release(.2).lpf(sine.range(200, 900).slow(8)).lpq(5).gain(.28),
+    s('brown').clip(1.03).attack(.1).release(.2).lpf(sine.range(300, 1500).slow(5)).lpq(6).gain(.18)) });
+
+const K = { articulation: .62, weight: .55, space: .2, fill: false, level: .5 * M, sounds: { sd: 'RolandTR909_cp' } };
+const kick = { ...K, density: .3, template: { bd: 'x...x...x...x...' } };
+const walk = { ...K, density: .6, template: { bd: 'x...x...x...x...', sd: '............X...|....x.......X...', hh: '..x...x...x...x.' } };
+const run = { ...K, density: .8, template: { bd: 'x...x...x...x..x|x...x...x..xx...', sd: '....x.......X..o', hh: 'o.x.o.xoo.x.o.xo', oh: '..x...x...x...x.' } };
+const mad = { ...K, density: .85, level: .55 * M, template: { bd: 'x...x...x..xx..x|x..xx...x..xx.xx', sd: '....X..o.o..X..o|....X..o.o..X.oo', hh: 'xoxoxoxoxoxoxoxo', oh: '..x...x...x...x.' } };
+
+song({ cps: 130 / 240, key: 'C:phrygian', seed: 130, visual: { world: 'loom', composition: 'single' }, saturate: .36, kit: 'RolandTR909',
+       packs: ['help-me-somebody-voice', 'rooms'], room: { ir: 'tunnel', size: 1.4, damping: 5200 } }, [
+
+  // 0:00 the bell and the tune at once, the kick and the bass at the fifth bar, a voice behind the wall
+  section('yard', 16, { role: 'establish', progression: 'i@16',
+    raw:  bell(.95),
+    raw2: balafon([Q1, A1, Q1, A2], .9),
+    raw3: { ...hands(HIGH, .9), enter: 2 },
+    drums: { ...kick, enter: 4, exit: 1 },
+    raw5: { ...bass('a a a b', saw.range(350, 750).slow(16), .95), enter: 4, exit: 1 },
+    raw6: { ...five(saw.range(500, 1500).slow(16), .5), enter: 8 },
+    raw4: voice(0, 16),
+  }),
+
+  // 0:30 the sermon: the tune keeps to the ends of his lines
+  section('testify', 16, { role: 'develop', progression: 'i i i bII',
+    drums: walk,
+    raw:  bell(.8),
+    raw2: balafon(['~', '~', R1, '~', '~', R2, '~', R1], .7),
+    raw3: hands(HIGH, .9),
+    raw5: bass('a b a h', sine.range(550, 900).slow(8), 1),
+    raw6: five(900, .45),
+    raw7: { ...three(1800, .4), enter: 8 },
+    raw4: voice(16, 16),
+    fx: { riser: 2, level: .5 * M },
+  }),
+
+  // 0:59 the machine takes the tune, the refrain calls it every four bars
+  section('gears', 16, { role: 'develop', progression: 'i i bVI bII',
+    drums: { ...run, exit: 1 },
+    raw:  bell(.9),
+    raw2: balafon([Q1, A1, Q2, A2, Q1, A1, Q3, A3], .85),
+    raw3: hands(HIGH, 1),
+    raw5: { ...bass('a b e h', saw.range(650, 1500).slow(16), 1), exit: 1 },
+    raw6: five(saw.range(900, 2600).slow(16), .55),
+    raw7: three(2600, .5),
+    raw8: { ...press([Q1, A1, Q2, A2, Q1, A1, Q3, A3], .5), enter: 8, exit: 1 },
+    raw9: anvil('<[x ~ ~ ~] ~ [~ ~ ~ x] ~>', .9),
+    raw4: voice(32, 16),
+    fx: { impact: true, level: .5 * M },
+  }),
+
+  // 1:29 the kick stops: the congregation over the furnace, the bell alone still counting
+  section('vigil', 8, { role: 'release', progression: 'i bII bVI bII',
+    raw:  bell(.6),
+    raw2: choir('Cm Db Ab Db Cm Db Ab Bbm', .85),
+    raw3: { ...hands(HIGH, .7), enter: 4 },
+    raw5: furnace(.8),
+    raw6: { ...five(saw.range(300, 2200).slow(8), .5), ...FREE, enter: 4 },
+    raw7: anvil('<[x ~ ~ ~] ~ ~ ~>', .8),
+    raw4: voice(48, 8),
+    fx: { riser: 4, level: .6 * M },
+  }),
+
+  // 1:43 the litany: a line every three bars over a machine that turns in fours, and more strokes under each one
+  section('litany', 16, { role: 'develop', progression: 'i i i bII',
+    drums: { ...run, exit: 1 },
+    raw:  bell(.85),
+    raw3: hands(BUSY, .95),
+    raw5: { ...bass('a b c d', saw.range(600, 1500).slow(16), 1), exit: 1 },
+    raw6: five(saw.range(800, 2400).slow(16), .5),
+    raw7: { ...three(2400, .45), enter: 4 },
+    raw8: { ...logs(.8), enter: 6 },
+    raw9: { ...steam(undefined, .5), enter: 8 },
+    raw2: balafon(['~', '~', R2, '~', '~', R1], .7),
+    raw10: anvil('<~ ~ [~ ~ ~ x]>', 1),
+    raw4: voice(56, 16),
+    fx: { impact: true, riser: 4, level: .55 * M },
+  }),
+
+  // 2:13 everything, and every pattern at its fullest: the refrain on every other bar, the balafon and the congregation answering
+  section('frenzy', 16, { role: 'climax', progression: 'i bII i bII',
+    drums: mad,
+    raw:  bell(1.1),
+    raw2: balafon([Q3, A1, Q2, A3, Q3, A1, Q3, A3], .85),
+    raw3: hands(BUSY, 1.15),
+    raw5: bass('c d c d', saw.range(1200, 2600).slow(16), 1.1, RIP),
+    raw6: five(3000, .6),
+    raw8: press([Q3, A1, Q2, A3, Q3, A1, Q3, A3], .65),
+    raw9: steam('x ~ x x ~ x x ~ x ~ x x ~ x x x', .55),
+    raw10: anvil('<[x ~ ~ ~] [~ ~ ~ x] [x ~ ~ ~] [~ x ~ x]>', 1.1),
+    raw11: choir('Cm Db Cm Db', .6, 3200),
+    raw4: voice(72, 16),
+    fx: { impact: true, level: .6 * M },
+  }),
+
+  // 2:42 the machine is switched off a part at a time; the bell was there first and goes last
+  section('embers', 8, { role: 'release', progression: 'i@8',
+    raw:  bell(.75),
+    raw3: { ...hands(HIGH, .8), exit: 3 },
+    raw5: { ...bass('a a', saw.range(700, 250).slow(8), .8), ...FREE, exit: 4 },
+    raw2: balafon(['~', R2, '~', '~', '~', R2, '~', '~'], .7),
+    raw6: furnace(.6),
+    raw4: voice(88, 8),
+  }),
+])

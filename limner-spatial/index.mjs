@@ -1,0 +1,11 @@
+export { PEOPLE, DEFAULTS, personOf } from './person.mjs';
+export { rigOf, BONES } from './rig.mjs';
+export { partsOf, meshPart, packMesh, repaint, sculpt } from './sculpt.mjs';
+export { HAIRS, HATS } from './hair.mjs';
+export { CUTS, wornBy } from './wear.mjs';
+export { PROPS } from './props.mjs';
+export { REST, FACES, faceOf, poseOf, walk, restOf } from './pose.mjs';
+export { createRenderer, SETS, PAINTS } from './gl.mjs';
+export { createBench, sharesOf } from './bench.mjs';
+export { KINDS, BODIES, folk, asBody } from './folk.mjs';
+export { STANCES, stanceOf, idle } from './stances.mjs';
