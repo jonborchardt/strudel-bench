@@ -13,7 +13,7 @@ export const DEFAULTS = {
   mouth: { width: 1, full: 1, tusks: 0 },
   hands: { bony: 0 },
   uneven: { eye: 0, lid: 0, cheek: 0, ear: 0, mouth: 0, jaw: 0, shoulder: 0, arm: 0, spine: 0 }, // left against right: above 0 it is the side at +x that is higher, longer or wider open
-  hair: { style: 'swept', color: '#7c3b22', volume: 1, length: undefined, part: 5, fringe: 0, wave: 0 }, // hair.mjs HAIRS
+  hair: { style: 'swept', color: '#7c3b22', volume: 1, length: undefined, part: 5, fringe: 0, wave: 0, line: 0, recede: 0, sides: 1, lock: 0, curl: 0, curlSize: 1, stray: 0, gray: 0, ribbon: false, ribbonColor: '#7d1d22' }, // hair.mjs HAIRS; from `line` on they go on any of them
   beard: { style: 'full', length: 1, color: null, moustache: true, stubble: 0 }, // full | moustache | none
   hat: { style: 'none', color: '#3b3f7a', trim: '#2a2a2d' }, // hair.mjs HATS
   glasses: { style: 'none', color: '#1a1a1c' },

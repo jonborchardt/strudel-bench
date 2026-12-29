@@ -2,7 +2,7 @@
 // 36 tall. Each part is { name, f, bounds, cell, color, mat, weights }, placed on the body by the rig.
 import { cone, ell, box, un, sub, both, sm, mix, smin, smax, placed, comb, flow, frontOf, sideOf, rng, hex, hypot } from './solids.mjs';
 import { side } from './rig.mjs';
-import { HAIRS, HATS, hairOf, hatOf, glassesOf } from './hair.mjs';
+import { HAIRS, HATS, hairOf, dressed, hatOf, glassesOf } from './hair.mjs';
 const { sin, cos, abs, max, min } = Math;
 const lerp3 = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
 
@@ -88,6 +88,7 @@ export function headParts(p, rig, only = null) {
     const m = un(1.5, ...sp); out.push({ name: 'hair', f: (x, y, z) => { let d = m(x, y, z); if (abs(d) < 2) d += comb(Math.atan2(y - 5, z + 3), 13, 0.5); return d; }, bounds: [-8, -12, -34, 8, 34 * hh, 26], cell: 0.42, color: HC, mat: 2, bone: 'head' }); }
   if (!HAIRS.includes(p.hair.style) || !HATS.includes(p.hat.style)) throw new Error(`no such hair or hat: ${p.hair.style}, ${p.hat.style}`);
   const dims = { saddle: N.root > 0 || bw > 1 ? frontOf(skinF, 0, 0.8) + 0.3 : 0, fw, hh, nb, r, ears: earHole, EX, face: skinF, plain, side0, frontOf }, H = hairOf(p.hair.style, dims, p.hair); if (H) out.push({ name: 'hair', cell: 0.44, color: HC, mat: 2, bone: 'head', ...H });
+  { const i = out.findIndex((q, j) => j >= face2 && q.name === 'hair'); if (i >= 0) { out.splice(i, 1, ...dressed(out[i], p.hair, dims, skull)); } }
   // ---- a hat
   { const cone = p.hat.style === 'cone', { line, parts } = cone ? { line: 10.5 * hh + 0.5, parts: [] } : hatOf(p.hat.style, dims, p.hat.color, p.hat.trim), lean = cone ? 0.05 : 0.16; if (line !== null) { for (let i = out.length - 1; i >= face2; i--) { const g = out[i].f; if (line < -90) out.splice(i, 1); else if (out[i].name === 'hair') out[i] = { ...out[i], f: (x, y, z) => { const t = y - lean * (z + 3) - line; return smax(smax(g(x, y, z), t, 0.8), (hypot(x / (16.4 * fw), (z + 3) / 18.2) - 1) * 16.4 * fw - 0.9 - 0.8 * max(0, -t), 1.5); } }; /* under a hat hair starts at the band and only then stands out */ else out.splice(i, 1); } out.push(...parts); }
     if (p.hat.style === 'hood') for (const q of out) if (q.name === 'beard') { const g = q.f; q.f = (x, y, z) => smax(g(x, y, z), abs(x) - 12 * fw - 9 * sm(-9, -20, y), 1.5); } }

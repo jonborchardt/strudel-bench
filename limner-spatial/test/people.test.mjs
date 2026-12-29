@@ -37,6 +37,6 @@ test('a bare chest with a bust always has a tank top over it, and no skin comes 
   }
 });
 test('no hair comes out through the top of a hat', () => {
-  for (const hair of HAIRS) for (const hat of HATS) { if (hat === 'none') continue; const { rig, parts } = partsOf(personOf({ hair: { style: hair, volume: 1.4 }, hat: { style: hat } }), 'head'), { HD, K } = rig, h = parts.find((q) => q.name === 'hair'); if (!h) continue; for (let y = 17; y < 44; y += 1.5) for (let a = 0; a < 6.28; a += 0.4) for (const r of [6, 12, 18, 24]) assert.ok(h.f(HD[0] + K * r * Math.cos(a), HD[1] + K * y, HD[2] + K * (r * Math.sin(a) - 3)) > 0, `${hair} under ${hat} at ${y}`); }
+  for (const hair of HAIRS) for (const hat of HATS) { if (hat === 'none') continue; const { rig, parts } = partsOf(personOf({ hair: { style: hair, volume: 1.4, stray: 1 }, hat: { style: hat } }), 'head'), { HD, K } = rig, h = parts.find((q) => q.name === 'hair'); if (!h) continue; for (let y = 17; y < 44; y += 1.5) for (let a = 0; a < 6.28; a += 0.4) for (const r of [6, 12, 18, 24]) assert.ok(h.f(HD[0] + K * r * Math.cos(a), HD[1] + K * y, HD[2] + K * (r * Math.sin(a) - 3)) > 0, `${hair} under ${hat} at ${y}`); }
 });
 test('the faintest bags under the eyes are faint, not a shelf across the face', () => { const wide = (bags) => measure(personOf({ ...folk(45, 'human'), eyes: { ...folk(45, 'human').eyes, bags } })).cheekWidth; for (const b of [0.01, 0.04, 0.08, 0.12, 0.2]) assert.ok(abs(wide(b) - wide(0)) < 1.5, `${b}: ${wide(b)} against ${wide(0)}`); });

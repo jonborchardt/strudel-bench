@@ -35,5 +35,5 @@ export function createBench({ size = Math.max(2, Math.min(8, (globalThis.navigat
 export function sharesOf(settings) {
   const { stance: _, age: _a, hands, outfit, prop, uneven: { shoulder, arm, spine, lid: _l, ...lop }, eyes: { iris: _i, pupil: _p, ...eyes }, ...p } = personOf(settings);
   return [['head', { ...p, uneven: lop, eyes, outfit: { trim: outfit.trim } }], ['body', { hands, uneven: { shoulder, arm, spine }, skin: p.skin, blush: p.blush, build: p.build, head: { jawLength: p.head.jawLength }, outfit }], ...(prop.style === 'none' ? [] : [['prop', { build: p.build, prop }]])]
-    .map(([which, s]) => ({ which, settings: s, key: which + JSON.stringify(s), shape: which + JSON.stringify(s, (k, v) => (['lid', 'color', 'stubble', 'tie', 'roll', 'chain', 'metal'].includes(k) || (typeof v === 'string' && v[0] === '#') ? 0 : v)) }));
+    .map(([which, s]) => ({ which, settings: s, key: which + JSON.stringify(s), shape: which + JSON.stringify(s, (k, v) => (['lid', 'color', 'ribbonColor', 'gray', 'stubble', 'tie', 'roll', 'chain', 'metal'].includes(k) || (typeof v === 'string' && v[0] === '#') ? 0 : v)) }));
 }
