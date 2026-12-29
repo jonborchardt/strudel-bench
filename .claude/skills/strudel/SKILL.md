@@ -128,8 +128,8 @@ record's tempo map, cutting, placing clips on the grid, harmony read from the vo
 transcripts. They are licensed for use and check-in here. Reach for it last, for a gap the built-in sounds cannot fill.
 When the user names another artist or record, ask the store before searching the web: `packer sources artist=<name>`
 lists what it can fetch (`packer fetch <id> --only <song>`) and on what terms, and `packer tempo source=<id>` gives each
-song's tempo and meter. Read the row's `use` first: `open` and `granted` clips may be committed here under the row's
-terms, `personal` clips are never committed, deployed or played in a published render. An artist under
+song's tempo and meter. Read the row's `use` first: `pack ok` clips may be committed here under the row's
+terms; `video ok` clips are never committed or deployed, but a finished noncommercial video that credits the artist is fine. An artist under
 `nothing_to_fetch` has been looked for and has nothing official; say so and stop.
 Atmosphere first (Ghosts drones, held strings, echo and delay textures under written parts: `songs/black-ice.strudel`).
 A voice rarely: a breath or a wordless "ah" as an instrument every 8-16 bars, always with other parts under it,
