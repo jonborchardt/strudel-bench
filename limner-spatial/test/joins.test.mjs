@@ -18,3 +18,9 @@ test('a pointed ear is covered by a hood', () => {
     assert.ok(far > 18, 'there is an ear'); assert.ok(hat(...at) < 0, `point ${point}: its tip is out of the hood`);
   }
 });
+
+test('bare shoulders end inside their own bounds', () => {
+  for (const build of [{ neck: 7, neckR: 14 }, { neck: 15 }, { neck: 20, neckR: 5 }, { neck: 6, neckR: 16, head: 1.2 }]) for (const [style, name] of [['bare', 'skintorso'], ['hides', 'body']]) {
+    const { f, bounds: B } = partsOf(personOf({ build, outfit: { style } })).parts.find((q) => q.name === name); for (let x = -18; x <= 18; x += 1) for (let z = -18; z <= 22; z += 1) assert.ok(f(x, B[4], z) > 0, `${style} ${JSON.stringify(build)}: cut off at the top`);
+  }
+});
