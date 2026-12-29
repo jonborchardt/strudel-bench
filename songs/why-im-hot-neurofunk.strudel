@@ -5,30 +5,31 @@
 // TIME. The record is a constant 80. Drum and bass does not live at 160, so the voice was tightened to 85, in time only: its
 // pitch is untouched. A bar of the record is then two bars here, every line keeps its own place, and where the drums drop to
 // half time the snare falls once a bar, on the rapper's own backbeat.
+// WORDS. The record's hook and the title line are from another song (MIMS, "This Is Why I'm Hot"), so neither is here: the hook
+// clips are not played, and a1 and a5 are cut in two round the line.
 //
 // PITCH. The rap circles Bb and B: over Eb that is the fifth and the flat sixth rubbing on it. The bass answers with the other
 // two sore spots, E and A, the flat second and the tritone. There is no chord progression and nothing resolves.
 //
-// FORM. The voice gets space, the machine gets the drops: prowl / STRIKE / stalk / bite / MUTATE / devour.
+// FORM. The voice gets space, the machine gets the drops: prowl / STRIKE / stalk / MUTATE / devour.
 
 const M = .63;                   // the master
 const BAR = 240 / 170, RB = 2 * BAR, DT = BAR * 3 / 16;
 const dry = (p) => p, slap = (p) => p.delay(.2).delaytime(DT).delayfeedback(.35);
-// the hook with a wrecked radio behind each ear
+// the last verse with a wrecked radio behind each ear
 const radio = (p) => stack(p, p.hpf(900).lpf(2800).late(.03).pan(.1).velocity(.3), p.hpf(900).lpf(2800).late(.055).pan(.9).velocity(.3));
-const HOOK = [['hnf_hook1', 50.4804], ['hnf_hook2', 61.7627], ['hnf_hook3', 67.4157]];
-// [clip, its start on the 85 bpm vocal in seconds, record bars moved, gain, treatment]: the vocal in the record's order without
-// its closing advert for the acapella, a drop let in between the two verses, and the hook a second time
-const V = [['hnf_a1', 2.2329, 6, 1, slap], ['hnf_a2', 8.2197, 6], ['hnf_a3', 13.841, 6], ['hnf_a4', 19.379, 6], ['hnf_a5', 25.1652, 6],
+// [clip, its start on the 85 bpm vocal in seconds, record bars moved, gain, treatment]: the two verses in the record's
+// order, a drop let in between them, and the first verse's lines again at the end
+const V = [['hnf_a1_1', 2.2329, 6, 1, slap], ['hnf_a1_2', 6.4918, 6], ['hnf_a2', 8.2197, 6], ['hnf_a3', 13.841, 6], ['hnf_a4', 19.379, 6], ['hnf_a5_1', 25.1652, 6, 1, slap], ['hnf_a5_2', 28.9585, 6],
   ['hnf_b1', 30.8565, 14], ['hnf_b2', 36.3369, 14], ['hnf_b3', 39.519, 14], ['hnf_b4', 44.7102, 14],
-  ...HOOK.map(([n, t]) => [n, t, 14, 1.05, radio]), ...HOOK.map(([n, t]) => [n, t, 30, 1.26, radio])]
+  ...[['hnf_a2', 8.2197], ['hnf_a3', 13.841], ['hnf_a4', 19.379], ['hnf_a5_1', 25.1652], ['hnf_a5_2', 28.9585]].map(([n, t]) => [n, t, 37, 1.26, radio])]
   .map(([n, t, k, g = 1, fx = dry]) => [n, t + k * RB, g, fx]);
 const voice = (s0, bars) => ({ level: .9 * M, space: .12, width: .3, position: .02,
   pattern: stack(silence, ...V.filter(([, t]) => t >= s0 * BAR && t < (s0 + bars) * BAR)
     .map(([n, t, g, fx]) => fx(s(n).hpf(110).gain(g)).slow(bars).late(t / BAR - s0))) });
-// one syllable of the hook used as a drum, into a drop
+// one syllable of the rap used as a drum, into a drop
 const chop = (at, level = .7) => ({ level: level * M, space: .2, position: -.2,
-  pattern: s('hnf_hook2').begin(.008).end(.03).struct(at).hpf(350).speed(saw.range(1, 1.5)).pan('.2 .8').gain(.9) });
+  pattern: s('hnf_a2').begin(.009).end(.031).struct(at).hpf(350).speed(saw.range(1, 1.5)).pan('.2 .8').gain(.9) });
 
 const B = (xs) => '<' + xs.join(' ') + '>';
 
@@ -155,23 +156,7 @@ song({ cps: 170 / 240, key: 'Eb:phrygian', seed: 170, visual: { world: 'tableau'
     fx: { riser: 2, level: .4 * M },
   }),
 
-  // 1:30 the hook: the two-step runs, and the bass bites in the holes
-  section('bite', 16, { role: 'develop', progression: 'i@16',
-    drums: steps,
-    raw:  sub('a e a b a e d f a e a b a e d t', 1.05),
-    raw2: reese('aR eG aR bG aR eG dR fW aR eG aR bG aR eG dR tG', sine.range(400, 2200).slow(1.37), .7),
-    raw3: growl('aR eG aR bG aR eG dR fW aR eG aR bG aR eG dR tG', .9, .6),
-    raw5: crack(undefined, .8),
-    raw6: wire('aR eG aR bG aR eG dR fW aR eG aR bG aR eG dR tG', .55),
-    raw7: slice('<~ ~ ~ ~ ~ ~ ~ [~ ~ x*3 x*6]>', .75),
-    raw8: stab('<~ [~ ~ ~ ~ ~ ~ x ~]>', .5),
-    raw9: ride(.45),
-    raw10: crash(undefined, .65),
-    raw4: voice(64, 16),
-    fx: { impact: true, level: .5 * M },
-  }),
-
-  // 1:53 MUTATE: no voice. The same riff eaten from the inside: half time without warning, threes, a dead stop, then twice as many teeth
+  // 1:30 MUTATE: no voice. The same riff eaten from the inside: half time without warning, threes, a dead stop, then twice as many teeth
   section('mutate', 16, { role: 'develop', progression: 'i@16',
     drums: { ...wreck, exit: 1, template: {
       bd: [...Array(4).fill('x..x......x.....'), 'x...............', 'x.........x..x..', 'x...............', '................', ...Array(7).fill('x.x....x..x..x..'), 'x...............'].join('|'),
@@ -189,11 +174,11 @@ song({ cps: 170 / 240, key: 'Eb:phrygian', seed: 170, visual: { world: 'tableau'
     raw9: { ...ride(.5), enter: 8, exit: 1 },
     raw10: crash('<x ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~>', .75),
     raw11: chop('<~ ~ ~ ~ ~ ~ ~ [~ ~ x*4 x*8] ~ ~ ~ ~ ~ ~ ~ ~>', .7),
-    raw4: voice(80, 16),
+    raw4: voice(64, 16),
     fx: { impact: true, level: .5 * M },
   }),
 
-  // 2:16 the hook with every mouth open at once
+  // 1:53 the rap again, with every mouth open at once
   section('devour', 16, { role: 'climax', progression: 'i@16',
     drums: { ...wreck, level: .92 * M },
     raw:  sub('a c a e a c d f a c a e b c e t', 1.15),
@@ -204,11 +189,11 @@ song({ cps: 170 / 240, key: 'Eb:phrygian', seed: 170, visual: { world: 'tableau'
     raw8: stab('<[~ ~ ~ x ~ ~ ~ ~] [~ ~ ~ ~ ~ ~ x ~]>', .65, 3600),
     raw9: ride(.65),
     raw10: crash('<x ~ ~ ~>', .75),
-    raw4: voice(96, 16),
+    raw4: voice(80, 16),
     fx: { impact: true, level: .6 * M },
   }),
 
-  // 2:38 one bar of it, cut off in the middle of a bite
+  // 2:16 one bar of it, cut off in the middle of a bite
   section('gone', 2, { role: 'release', progression: 'i@2',
     raw:  sub('c z', 1),
     raw2: { ...growl('cG -', 1, .85), duck: undefined, duckDepth: undefined, duckAttack: undefined },

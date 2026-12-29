@@ -46,17 +46,36 @@
           "why": "no voice: the tune and the echo close it"
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "ask": "remove the MIMS verse from all three; the voice pack is not distributed; a credited video later",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "voice",
+          "why": "the hook and every title line are gone: they are the MIMS song, not the band's own verses. The two verse clips that carried the title line are cut round it; no clip is slowed or repitched"
+        },
+        {
+          "section": "sun",
+          "why": "the old hook section, now instrumental and moved between the two verses"
+        },
+        {
+          "section": "fever",
+          "layer": "voice",
+          "why": "verse one comes back here, moved by whole bars of the record, so the climax still has the voice"
+        }
+      ]
     }
   ],
   "youtube": {
     "url": "",
     "title": "Die Antwoord - Dis Iz Why I'm Hot (Psychedelic Desert Dub Remix) — sub bass, darbuka and sitar",
-    "description": "A remix of Die Antwoord's \"Dis Iz Why I'm Hot\" as psychedelic desert dub: 2 minutes 36 in B flat hijaz at 80 BPM, the record's own tempo, with a deep sine bass, darbuka and frame drum, a detuned sitar and a shawm under the vocal.\n\nThe only thing taken from the record is its voice, in order, unstretched and at its own pitch. Everything under it is new. The rap sits on B flat and the B right beside it, which are the first two notes of the hijaz scale, so the song is written in that scale and nothing leaves it. The bass goes quiet where the voice is busy, and the sitar only speaks when the voice breathes. The echo is a dotted eighth, the step the rap leans on. After the hook the band falls away to bass and hands, a shawm takes a long solo, and scraps of the hook drift past in the delay.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nVocals: Die Antwoord, from the acapella of \"Dis Iz Why I'm Hot\" (2012) that the band gave away on their own site for remixes. Their track is itself a version of \"This Is Why I'm Hot\" by MIMS. This remix is unofficial and noncommercial.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-why-im-hot-desert-dub/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Mirage — the sitar states the tune\n0:25 Caravan — verse one, bass and hands\n0:49 Oasis — verse two, the second voice\n1:13 Sun — the hook, the kick on every beat\n1:37 Hallucination — the dub and the shawm solo\n2:01 Fever — the hook with all of it\n2:25 Gone — the echo carries it off\n\nEvery song here is a text file. This one is songs/why-im-hot-desert-dub.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe hand drums, gong and drum machine hits come from the public Strudel packs and the sitar and shawm from a General MIDI soundfont, each under its own license: https://strudel.cc/learn/samples/",
+    "description": "A remix of Die Antwoord's \"Dis Iz Why I'm Hot\" as psychedelic desert dub: 2 minutes 36 in B flat hijaz at 80 BPM, the record's own tempo, with a deep sine bass, darbuka and frame drum, a detuned sitar and a shawm under the vocal.\n\nThe only thing taken from the record is the band's own verses, unstretched and at their own pitch. Everything under it is new. The rap sits on B flat and the B right beside it, which are the first two notes of the hijaz scale, so the song is written in that scale and nothing leaves it. The bass goes quiet where the voice is busy, and the sitar only speaks when the voice breathes. The echo is a dotted eighth, the step the rap leans on. After the second verse the band falls away to bass and hands, a shawm takes a long solo, and scraps of the voice drift past in the delay.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nVocals: Die Antwoord, from the acapella of \"Dis Iz Why I'm Hot\" (2012) that the band gave away on their own site for remixes. Their track is itself a version of \"This Is Why I'm Hot\" by MIMS. This remix is unofficial and noncommercial.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-why-im-hot-desert-dub/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Mirage — the sitar states the tune\n0:25 Caravan — verse one, bass and hands\n0:49 Sun — no voice, the kick on every beat\n1:13 Oasis — verse two, the second voice\n1:37 Hallucination — the dub and the shawm solo\n2:01 Fever — verse one again with all of it\n2:25 Gone — the echo carries it off\n\nEvery song here is a text file. This one is songs/why-im-hot-desert-dub.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe hand drums, gong and drum machine hits come from the public Strudel packs and the sitar and shawm from a General MIDI soundfont, each under its own license: https://strudel.cc/learn/samples/",
     "tags": [
       "die antwoord",
       "die antwoord remix",
       "dis iz why im hot",
-      "this is why im hot",
       "remix",
       "desert dub",
       "psychedelic dub",

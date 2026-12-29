@@ -4,6 +4,8 @@
 //
 // TIME. 80 is the record's own tempo and the acapella starts on a bar line, so a bar of the record is a bar here and each clip
 // keeps its place in it. The echo is a dotted eighth, the step the rap itself leans on.
+// WORDS. The record's hook and the title line are from another song (MIMS, "This Is Why I'm Hot"), so neither is here: the hook
+// clips are not played, and a1 and a5 are cut in two round the line.
 //
 // PITCH. The rap sits on Bb and the B beside it: the first two notes of the hijaz scale (Bb B D Eb F Gb Ab). The second voice
 // holds Ab and Gb, the scale's top. The bass and every tune use those seven notes and no others.
@@ -11,22 +13,20 @@
 const M = .7;                    // the master
 const BAR = 3, DT = BAR * 3 / 16;
 const trail = (p) => p.delay(.16).delaytime(DT).delayfeedback(.45);
-const HOOK = [['hot_hook1', 53.6249], ['hot_hook2', 65.6163], ['hot_hook3', 71.6187]];
-// [clip, its start on the acapella in seconds, record bars moved, gain, treatment]: the vocal in the record's order without its
-// closing advert for the acapella, and the hook a second time
-const V = [['hot_a1', 2.3712, 6, 1, trail], ['hot_a2', 8.7362, 6], ['hot_a3', 14.6836, 6], ['hot_a4', 20.5836, 6], ['hot_a5', 26.7129, 6],
-  ['hot_b1', 32.7745, 6], ['hot_b2', 38.5961, 6], ['hot_b3', 41.9811, 6], ['hot_b4', 47.4941, 6],
-  ...HOOK.map(([n, t]) => [n, t, 6, 1.05, trail]),
-  ...HOOK.map(([n, t]) => [n, t, 22, 1.15, trail])]
+// [clip, its start on the acapella in seconds, record bars moved, gain, treatment]: the two verses in the record's order, the band
+// let in between them, and the first verse's lines again at the end
+const V = [['hot_a1_1', 2.3712, 6, 1, trail], ['hot_a1_2', 6.891, 6], ['hot_a2', 8.7362, 6], ['hot_a3', 14.6836, 6], ['hot_a4', 20.5836, 6], ['hot_a5_1', 26.7129, 6, 1, trail], ['hot_a5_2', 30.7577, 6],
+  ['hot_b1', 32.7745, 14], ['hot_b2', 38.5961, 14], ['hot_b3', 41.9811, 14], ['hot_b4', 47.4941, 14],
+  ...[['hot_a2', 8.7362], ['hot_a3', 14.6836], ['hot_a4', 20.5836], ['hot_a5_1', 26.7129], ['hot_a5_2', 30.7577]].map(([n, t]) => [n, t, 37, 1.12, trail])]
   .map(([n, t, k, g = 1, fx = trail]) => [n, t + k * BAR, g, fx]);
 // a clip carries its own gain and treatment: most lines start a breath before the bar line, inside the section before theirs
 const voice = (s0, bars) => ({ level: .95 * M, space: .22, width: .3, position: .02,
   pattern: stack(silence, ...V.filter(([, t]) => t >= s0 * BAR && t < (s0 + bars) * BAR)
     .map(([n, t, g, fx]) => fx(s(n).hpf(110).gain(g)).slow(bars).late(t / BAR - s0))) });
 
-// the dub's ghosts: the first beat of a hook line, thrown into the echo from far away and never answered
+// the dub's ghosts: the first words of the song, thrown into the echo from far away and never answered
 const ghost = (at, level = .8) => ({ level: level * M, space: .7, width: .6, position: -.3,
-  pattern: s('hot_hook2').begin(.004).end(.125).struct(at).hpf(500).lpf(1900).delay(.75).delaytime(DT).delayfeedback(.68).gain(.8) });
+  pattern: s('hot_a1_1').begin(.02).end(.22).struct(at).hpf(500).lpf(1900).delay(.75).delaytime(DT).delayfeedback(.68).gain(.8) });
 
 const B = (xs) => '<' + xs.join(' ') + '>';
 const loop = (xs, n) => Array.from({ length: n }, (_, i) => xs[i % xs.length]);
@@ -113,7 +113,20 @@ song({ cps: 80 / 240, key: 'Bb:phrygian', seed: 80, visual: { world: 'tableau', 
     raw4: voice(8, 8),
   }),
 
-  // 0:48 verse B, the other voice: the skank and the heat; the hands thin out, the bass leaves whole beats empty
+  // 0:48 no voice: the kick steps on every beat, the bass climbs, the sitar has the tune and the shawm cries over its ends
+  section('sun', 8, { role: 'develop', progression: 'bVI IM iv IM bVI IM bVIIm bIIM',
+    raw:  bass([H1, H2, H3, D2], 1.05),
+    raw2: sitar([S1, S2, S3, S4], .85),
+    raw3: hands(1),
+    drums: steppers(.55),
+    raw6: rim('~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~', .75, .3),
+    raw7: skank(HCH, .75, 2100),
+    raw8: shaker(.6),
+    raw9: shawm(['~', '~', '~', CRY1, '~', '~', '~', CRY2], .6),
+    raw4: voice(16, 8),
+  }),
+
+  // 1:12 verse B, the other voice: the skank and the heat; the hands thin out, the bass leaves whole beats empty
   section('oasis', 8, { role: 'develop', progression: 'bVIIm bVIIm bVI bVI IM bIIM iv IM',
     raw:  bass(['[ab1@4 ~ ~ ~ ~ ab1@2 ~ b1@3 ~ ~]', '[ab1@4 ~ ~ eb2@2 ~ ~ d2@2 b1@2 ~ ~]', '[gb2@4 ~ ~ ~ ~ gb2@2 ~ f2@3 ~ ~]', '[gb2@3 ~ f2 ~ eb2@2 ~ ~ d2@2 ~ b1 ~ ~]', D1, '[b1@3 ~ ~ ~ b1 ~ eb2@2 d2 ~ b1@2 ~ ~]', D4, D2], 1),
     raw2: sitar(['~', C3, '~', '~', '~', C1, '~', C2], .6),
@@ -122,23 +135,10 @@ song({ cps: 80 / 240, key: 'Bb:phrygian', seed: 80, visual: { world: 'tableau', 
     raw6: rim('~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ x ~', .7, .5),
     raw7: skank(WCH, .65),
     raw8: heat(.4),
-    raw4: voice(16, 8),
-  }),
-
-  // 1:12 the hook: the kick steps on every beat, the bass climbs, the shawm cries over the ends of the lines
-  section('sun', 8, { role: 'develop', progression: 'bVI IM iv IM bVI IM bVIIm bIIM',
-    raw:  bass([H1, H2, H3, D2], 1.05),
-    raw2: sitar([S1, C1, S3, C2], .5),
-    raw3: hands(1),
-    drums: steppers(.55),
-    raw6: rim('~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~', .75, .3),
-    raw7: skank(HCH, .75, 2100),
-    raw8: shaker(.6),
-    raw9: shawm(['~', '~', '~', CRY1, '~', '~', '~', CRY2], .45),
     raw4: voice(24, 8),
   }),
 
-  // 1:36 the dub: everything drops but the bass and the hands; ghosts of the hook in the echo, then the shawm loses its mind;
+  // 1:36 the dub: everything drops but the bass and the hands; ghosts of the voice in the echo, then the shawm loses its mind;
   // the drums leave the last bar to the voice's way back in
   section('hallucination', 8, { role: 'release', progression: 'IM@4 iv IM bIIM IM',
     raw:  bass([D1, D3, D1, D4], 1.05),
@@ -153,7 +153,7 @@ song({ cps: 80 / 240, key: 'Bb:phrygian', seed: 80, visual: { world: 'tableau', 
     raw4: voice(32, 8),
   }),
 
-  // 2:00 the hook again with all of it: steppers, sitar and shawm in octaves, the bass at its busiest
+  // 2:00 the rap again with all of it: steppers, sitar and shawm in octaves, the bass at its busiest
   section('fever', 8, { role: 'climax', progression: 'bVI IM iv IM bVI IM bVIIm bIIM',
     raw:  bass([H1, H2, H3, H2], 1.1),
     raw2: sitar([S3, S2, S3, S4, S3, S2, S1, S4], .75),

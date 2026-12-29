@@ -33,17 +33,36 @@
           "why": "first render had the drums over everything: basses driven harder and opened, reese cut below 230 Hz for the sub, kit down 1.5 dB"
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "ask": "remove the MIMS verse from all three; the voice pack is not distributed; a credited video later",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "voice",
+          "why": "the hook and every title line are gone: they are the MIMS song, not the band's own verses. The two verse clips that carried the title line are cut round it; no clip is slowed or repitched"
+        },
+        {
+          "section": "bite",
+          "why": "removed: it was the hook and nothing else, so the song is 16 bars shorter"
+        },
+        {
+          "section": "devour",
+          "layer": "voice",
+          "why": "verse one comes back here, moved by whole bars of the record, so the climax still has the voice"
+        }
+      ]
     }
   ],
   "youtube": {
     "url": "",
     "title": "Die Antwoord - Dis Iz Why I'm Hot (Dark Neurofunk Remix) — mutating reese bass at 170",
-    "description": "A remix of Die Antwoord's \"Dis Iz Why I'm Hot\" as dark neurofunk drum and bass: 2 minutes 41 in E flat phrygian at 170 BPM, with a reese bass that never keeps the same face for two bars, broken two-step drums, a distorted sub and sour stabs under the vocal.\n\nThe only thing taken from the record is its voice, in order and at its own pitch. It was recorded at 80, so it is tightened by 6 percent, in time only, to sit on the beat at half of 170. Everything under it is new. The voice gets the space: half-time drums, a sub, and a bass that only turns its head at the ends of the lines. Then the voice stops and the machine gets the drop. Three basses pass one riff between them, a reese, a growl and a wire, and the drums fall into half time, into threes and into silence without warning. The rap sits on B flat and B; the bass answers with E and A, the other two sore notes over an E flat. Nothing resolves.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nVocals: Die Antwoord, from the acapella of \"Dis Iz Why I'm Hot\" (2012) that the band gave away on their own site for remixes. Their track is itself a version of \"This Is Why I'm Hot\" by MIMS. This remix is unofficial and noncommercial.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-why-im-hot-neurofunk/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Lurk — the reese opens one eye\n0:24 Prowl — verse one in half time\n0:46 Strike — the first drop\n1:09 Stalk — verse two, a sub and a snare\n1:31 Bite — the hook\n1:54 Mutate — the second drop comes apart\n2:17 Devour — the hook with everything on\n2:39 Gone\n\nEvery song here is a text file. This one is songs/why-im-hot-neurofunk.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe kit is mot4i's garden (re-amped one-shots, https://github.com/mot4i/garden); the SP-12, 909 and HR-16 hits come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
+    "description": "A remix of Die Antwoord's \"Dis Iz Why I'm Hot\" as dark neurofunk drum and bass: 2 minutes 18 in E flat phrygian at 170 BPM, with a reese bass that never keeps the same face for two bars, broken two-step drums, a distorted sub and sour stabs under the vocal.\n\nThe only thing taken from the record is the band's own verses, at their own pitch. It was recorded at 80, so it is tightened by 6 percent, in time only, to sit on the beat at half of 170. Everything under it is new. The voice gets the space: half-time drums, a sub, and a bass that only turns its head at the ends of the lines. Then the voice stops and the machine gets the drop. Three basses pass one riff between them, a reese, a growl and a wire, and the drums fall into half time, into threes and into silence without warning. The rap sits on B flat and B; the bass answers with E and A, the other two sore notes over an E flat. Nothing resolves.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nVocals: Die Antwoord, from the acapella of \"Dis Iz Why I'm Hot\" (2012) that the band gave away on their own site for remixes. Their track is itself a version of \"This Is Why I'm Hot\" by MIMS. This remix is unofficial and noncommercial.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-why-im-hot-neurofunk/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Lurk — the reese opens one eye\n0:24 Prowl — verse one in half time\n0:46 Strike — the first drop\n1:09 Stalk — verse two, a sub and a snare\n1:31 Mutate — the second drop comes apart\n1:54 Devour — verse one again with everything on\n2:17 Gone\n\nEvery song here is a text file. This one is songs/why-im-hot-neurofunk.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe kit is mot4i's garden (re-amped one-shots, https://github.com/mot4i/garden); the SP-12, 909 and HR-16 hits come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
     "tags": [
       "die antwoord",
       "die antwoord remix",
       "dis iz why im hot",
-      "this is why im hot",
       "remix",
       "neurofunk",
       "drum and bass",
