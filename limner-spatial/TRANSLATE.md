@@ -14,6 +14,10 @@ Read the whole text. Then sort every phrase in it:
 - **expression or posture**: what the face and the body are doing,
 - **opinion**: what somebody would think of them ("charismatic", "unremarkable").
 
+Then ask of each what it **requires** and what it leaves **open**. "A buttoned coat to the knee" requires a coat, its length and its
+buttons; its colour is open. What is required must be in the figure, or in `near` or `no`. What is open stays as it is, unless
+the figure cannot be drawn without it: then choose the quiet thing.
+
 ## The order
 
 1. **Age, frame, muscle, fat, and which body, first and once**, from every phrase about them taken together. "Elderly, thin,
@@ -23,15 +27,26 @@ Read the whole text. Then sort every phrase in it:
 2. **Height**, if the text gives one: `build.legs`, `build.trunk` and `build.neck` between ordinary people, `build.scale` where they do not
    reach. A plain adult stands 177 cm. A child or an old person has a height of their own already: measure, then correct.
 3. **The head**: its outline before its features. Then the eyes, the nose, the mouth, the ears.
-4. **Hair, beard, clothes**, then what is worn and held.
-5. **The face and the stance** they have.
+4. **Hair and beard**: the cut first, then how much of it there is (`density`), how thick a lock (`thick`), how it lies (`bend`, `mess`, `stray`). The
+   hair on the lip, the cheeks, the chin and in front of the ears are asked for apart.
+5. **Clothes, from the body out.** First the `outfit.style` whose cut is nearest: what sort of thing it is, how long, how it hangs. Then only what the text
+   names that this cut does not have already: sleeves, cuffs, collar, front, hem, what is on the legs. If no cut is the thing the text requires, take the nearest,
+   put it in `near` and say what is different. A garment of another kind (a dress for a coat, a robe for armour) is not near: that is a `no`.
+6. What is **worn and held**.
+7. **The face and the stance** they have.
 
 ## Rules
 
 - What is permanent goes in `head`, `eyes`, `nose`, `mouth`, `build` and the like. What passes goes in `pose`. A heavy eyelid is `eyes`, a tired look
   is `pose`; deep lines are `head`, a frown is `pose`.
 - Use only what the text says. If you think you know who it may be, that is not in the text: add nothing for it.
-- What the text leaves out stays plain. Do not fill it in.
+- What the text leaves out stays plain. Do not fill it in, and do not use a setting because there is one. A figure with
+  twenty settings that each answer a phrase is better than one with forty.
+- **Settings add up.** Little `fat` already hollows the cheeks and thins the neck; `age` already folds, stoops and grays. Look at what those make before you ask for `head.hollow`,
+  `head.folds` or `build.stoop` as well, and then ask for the rest of the way and no more. Two settings that do the same thing to the same place should not both be near the end.
+- **Old is not tired, and tired is not sad.** Years are `age`. Tiredness is `eyes.shade`, `eyes.bags` and the open eye; sadness and temper are the face in `pose`. Give each only
+  if the text does.
+- Before you settle a shape, think of the whole head from the front **and** from the side: a long nose on a short face, a small chin under wide cheeks, eyes too close for the width.
 - A phrase no setting can say goes in `no`, with why. Do not put something that looks a bit like it in its place.
 - What a setting only comes close to goes in `near`, with how it is only close.
 - An opinion is met by a face or a stance if one plainly says it; otherwise it goes in `no`.
@@ -65,6 +80,6 @@ Put the text into the object as `"text"` and run
 
     node limner-spatial/scripts/verify.mjs answer.json --draw some/folder
 
-It says what cannot be used, which claims hold, and draws the face and the whole figure. Look at the pictures beside **the text only**, phrase by phrase:
-is it there, is it as strong as the word, does anything stand out that nobody asked for? Then revise once. A claim that fails because no setting reaches
+It says what cannot be used, which claims hold, whether something in the figure is broken (`LOOK`), and draws the face, the profile and the whole figure. Look at the pictures beside **the text only**, phrase by phrase:
+is it there, is it as strong as the word, does anything stand out that nobody asked for, does anything look broken or put on by mistake? Then revise once: take away before you add. A claim that fails because no setting reaches
 it is left in and left failing: say so in `near`, and do not lower the claim to make it pass.
