@@ -9,4 +9,5 @@ export { createRenderer, SETS, PAINTS } from './gl.mjs';
 export { createBench, sharesOf } from './bench.mjs';
 export { KINDS, BODIES, folk, asBody } from './folk.mjs';
 export { aged } from './age.mjs';
+export { shaped } from './shape.mjs';
 export { STANCES, stanceOf, idle } from './stances.mjs';

@@ -11,9 +11,9 @@ export function wornBy({ skin, outfit: o }) {
   return (n) => (/^skin/.test(n) ? hex(skin) : c[n] === undefined ? [1, 1, 1] : c[n]);
 }
 export function wear(cut, k) {
-  const { b, rig, D, Y, inv, nk, trunkOf, armOf, ended, follow, add, AX, tank } = k, { shoulderY: SY, hipY, UA, FA } = rig, sx = (b.chest + 3) / 30.5, W = '#ffffff', deep = max(b.belly, b.chestDepth + b.bust - 2), G = {};
+  const { b, rig, D, Y, inv, nk, trunkOf, armOf, fore, ended, follow, add, AX, tank } = k, { shoulderY: SY, hipY, UA, FA } = rig, sx = (b.chest + 3) / 30.5, W = '#ffffff', deep = max(b.belly, b.chestDepth + b.bust - 2) + 0.09 * b.chest * b.pecs, G = {};
   const spine = (x, y) => { const c = sm(hipY, hipY + rig.T * 0.55, y); return [['chest', c], ['pelvis', 1 - c]]; }, up = (x, y) => { const h = sm(SY + 8, SY + 16, y) * 0.5; return [['chest', 1 - h], ['neck', h]]; };
-  const box3 = (lo, hi, g) => { const X = AX(g); return [-X, lo, -max(b.hipDepth, b.chestDepth) - g - 12, X, hi, deep + g + 14]; }, wide = (lo, hi, g) => { const X = max(b.shoulders + 5, b.hips, b.waist, b.chest) + g; return [-X, lo, -max(b.hipDepth, b.chestDepth) - g - 10, X, hi, deep + g + 12]; };
+  const box3 = (lo, hi, g) => { const X = AX(g); return [-X, lo, -max(b.hipDepth, b.chestDepth) - g - 12, X, hi, deep + g + 14]; }, wide = (lo, hi, g) => { const X = max(b.shoulders + 5, b.hips, b.waist, b.chest) + 0.1 * b.chest * b.lats + 0.14 * b.waist * b.sides + g; return [-X, lo, -max(b.hipDepth, b.chestDepth) - g - 10, X, hi, deep + g + 12]; };
   const fold = (x, y, z, s) => 0.35 * s * sin(y * 0.55 + abs(x) * 0.35 + z * 0.1) * sin(x * 0.2 + z * 0.23 + 1); // cloth is never quite smooth
   /** An open-fronted coat: `vee(v)` half the opening at height v (written on the first man), sleeves, a collar. */
   const coat = ({ g, hem, a, d: dd, sleeve, vee, lapel = 0, quilt = 0, rib = 0, collar = 5, pockets = 0, mat = 7 }) => {
@@ -30,7 +30,7 @@ export function wear(cut, k) {
   const ring = (R, y0, h, r) => (x, y, z) => { const q = hypot(x, z + 0.8); return hypot(max(0, abs(q - R) - 0.2), max(0, abs(y - y0 - (z > 0 ? -z * 0.12 : 0)) - h)) - r; };
   const roll = () => add('roll', (x, y, z) => hypot(hypot(x, z + 0.8) - nk - 1.4, (y - SY - 11) * 0.5) - 2.7 - 0.16 * sin(atan2(x, z) * 30), [-nk - 6, SY + 3, -nk - 7, nk + 6, SY + 19, nk + 6], 0.42, W, 6, up);
   const chain = (at) => { const e = []; for (let i = -9; i <= 9; i++) { const u = i / 9, x = u * (nk + 3), y = SY + 6 - (1 - u * u) * 17; e.push(ell(x, y, at(x, y) + 0.5, 1.05, 1.05, 0.9)); } add('chain', un(0.15, ...e), [-nk - 5, SY - 13, 0, nk + 5, SY + 9, deep + 12], 0.27, W, 6, 'chest'); };
-  const trousers = (g = -1, top = 87) => { const tr = trunkOf(g, hipY - 9, b.hips - 2, b.hipDepth - 1.5); k.hips = tr.f(0, hipY - 9, Y(top)); };
+  const trousers = (g = -1, top = 87) => { const tr = trunkOf(g, hipY - 9, b.hips - 2, b.hipDepth - 1.5); k.hips = tr.f(0, hipY - 9, Y(top), 9); /* the seat goes on round into the thighs */ };
 
   if (cut === 'suit') {
     const vee = (v) => max(0, (v - 101) * 0.31) * sx + max(0, 92 - v) * 0.22, tr = coat({ g: 2.2, hem: 70, a: 3.6, d: 3, sleeve: 2.2, vee, lapel: 8.5, collar: 3.4, pockets: 85 }), at = shirt(tr, -2, 78); trousers();
@@ -48,7 +48,7 @@ export function wear(cut, k) {
   }
   if (cut === 'sweater') { const tr = trunkOf(1.6, Y(80), b.hips + 1.6, b.hipDepth + 1.4), trunk = tr.f(), sl = both((s) => ended(armOf(s, 1.7), s, 0.8)); add('main', (x, y, z) => { let d = trunk(x, y, z); if (abs(d) < 4) d += fold(x, y, z, 0.9) + 0.9 * (1 - sm(84, 85, inv(y))); return smin(d, min(sl[0](x, y, z), sl[1](x, y, z)), 3); }, box3(Y(80) - 3, SY + 16, 2), 0.55, W, 7, follow(sl, trunk)); add('mainroll', (x, y, z) => hypot(hypot(x, z + 0.8) - nk - 1.4, (y - SY - 11) * 0.5) - 2.7 - 0.16 * sin(atan2(x, z) * 30), [-nk - 6, SY + 3, -nk - 7, nk + 6, SY + 19, nk + 6], 0.42, W, 6, up); trousers(); }
   if (cut === 'tee' || cut === 'bare') {
-    const arms = both((s) => { const S = rig.shoulder(s), d = D[s]; return ended(un(2.2, armOf(s, 0), cone(along(S, d, UA * 0.4), along(S, d, UA * 0.75), b.armR * 1.04, b.armR * 0.96), cone(along(rig.elbow(s), d, 3), along(rig.elbow(s), d, FA * 0.4), b.armR * 0.92, b.armR * 0.78)), s, 2); });
+    const arms = both((s) => { const S = rig.shoulder(s), d = D[s]; return ended(un(2.2, armOf(s, 0), cone(along(S, d, UA * 0.4), along(S, d, UA * 0.75), b.armR * 1.04, b.armR * 0.96), cone(along(rig.elbow(s), d, 3), along(rig.elbow(s), d, FA * 0.4), b.armR * 0.92 * fore(0), b.armR * 0.78 * fore(0.4))), s, 2); });
     if (cut === 'tee') {
       const tr = trunkOf(2, Y(76), b.hips + 2.6, b.hipDepth + 2.4), trunk = tr.f(), sl = both((s) => { const S = rig.shoulder(s), d = D[s], f = armOf(s, 2.6); return (x, y, z) => smax(f(x, y, z), (x - S[0]) * d[0] + (y - S[1]) * d[1] - UA * 0.78, 0.7); });
       add('main', (x, y, z) => { let d = trunk(x, y, z); if (abs(d) < 4) d += fold(x, y, z, 1.1); d = smin(d, min(sl[0](x, y, z), sl[1](x, y, z)), 3); return smax(d, -(hypot(x, z + 0.8, max(0, SY + 7 - y) * 1.4) - nk - 1), 0.6); }, box3(Y(76) - 3, SY + 15, 3), 0.55, W, 7, follow(sl, trunk));

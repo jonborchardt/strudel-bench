@@ -18,7 +18,7 @@ export const restOf = (person, over = {}) => ({ ...structuredClone(REST), ...str
 /** The pose's face as the renderer bends it (gl.mjs `flex`): how far the jaw is down, lips pushed out (below 0: drawn wide), pressed, the upper lip lifted; the two corners up or down; the two brows. */
 export const faceOf = (q) => new Float32Array([q.jaw * 18, q.pucker ?? 0, q.press ?? 0, q.upper ?? 0, q.smile - (q.skew ?? 0) * 0.8, q.smile + (q.skew ?? 0) * 0.8, q.brow[0], q.brow[1]]);
 export function poseOf(rig, q) {
-  const m = {}, { K, inHead: H } = rig; m.world = T([0, 0, 0]); const root = chain(T([q.x, 0, q.z]), Ry(q.yaw)), size = rig.shoulderY / 133;
+  const m = {}, { K, inHead: H } = rig; m.world = T([0, 0, 0]); const G = rig.scale, root = chain(T([q.x / G, 0, q.z / G]), Ry(q.yaw)), size = rig.shoulderY / 133;
   m.pelvis = chain(root, T([q.sway * size, q.drop * size, 0]), about([0, rig.pelvisY, 0], Ry(q.hipTwist), Rz(q.hipRoll))); m.chest = mul(m.pelvis, about([0, rig.spineY, 0], Ry(q.twist), Rz(q.lean), Rx(q.bow + 0.36 * rig.stoop)));
   m.neck = mul(m.chest, about([0, rig.neckY, -2], Ry(q.headYaw * 0.35), Rx(q.headPitch * 0.4 - 0.16 * rig.stoop), Rz(q.headRoll * 0.4))); m.head = mul(m.neck, about([0, rig.headY, 0], Ry(q.headYaw * 0.65), Rx(q.headPitch * 0.6 - 0.14 * rig.stoop), Rz(q.headRoll * 0.6)));
   for (const s of [-1, 1]) { const k = side(s), i = s < 0 ? 0 : 1, e = H(rig.eye(s)), open = q.open[i] * rig.lidded * (1 - q.blink);
@@ -26,18 +26,18 @@ export function poseOf(rig, q) {
     const S = rig.shoulder(s), [U, F] = armTo(q.reach?.[i], S, s, m.chest, rig) ?? [q.arm, q.fore].map((a) => nrm(a[i].map((v, n) => (n ? v : v * s)))), E = along(S, U, rig.UA), W = along(E, F, rig.FA), A = ARM(s); m['arm' + k] = chain(m.chest, T(S), turn(A, U), T(neg(S))); m['fore' + k] = chain(m.chest, T(E), turn(A, F), T(neg(rig.elbow(s)))); m['hand' + k] = chain(m.chest, T(W), turn(A, nrm(F.map((v, n) => v + (q.wrist?.[i]?.[n] ?? 0) * (n ? 1 : s)))), T(neg(rig.wrist(s))));
     const h0 = rig.hip(s), k0 = rig.knee(s), a0 = rig.ankle(s), l1 = hypot(...less(k0, h0)), l2 = hypot(...less(a0, k0)), hip = apply(m.pelvis, h0), ft = q.foot[i], an = apply(root, [a0[0] + (ft.x ?? 0) * s, a0[1] + ft.y, a0[2] + ft.z]), dv = less(an, hip), reach = l1 + l2 - 0.15, D = min(reach, hypot(...dv)), d = nrm(dv), Q = along(hip, d, D), fwd = [sin(q.yaw), 0, cos(q.yaw)], a = (l1 * l1 - l2 * l2 + D * D) / (2 * D), bend = sqrt(max(0, l1 * l1 - a * a)), kn = along(along(hip, d, a), nrm(less(fwd, d.map((v) => v * dot(fwd, d)))), bend), R = Ry(q.yaw), loc = (v) => apply(Ry(-q.yaw), v);
     m['thigh' + k] = chain(T(kn), R, turn(nrm(less(k0, h0)), nrm(loc(less(kn, hip)))), T(neg(k0))); m['shin' + k] = chain(T(kn), R, turn(nrm(less(a0, k0)), nrm(loc(less(Q, kn)))), T(neg(k0))); m['foot' + k] = chain(T(Q), R, Rx(ft.p), Ry(s * 0.16), T(neg(a0))); }
-  return BONES.flatMap((n) => m[n]);
+  return BONES.flatMap((n) => (G === 1 || n === 'world' ? m[n] : m[n].map((v, i) => (i % 4 < 3 ? v * G : v)))); // larger or smaller about the floor, last of all
 }
 
 /** An arm that has somewhere to be: `reach` = { at: [x, y, z] in the room, or `on`: 'chest' for a place on this body as it was sculpted, elbow?: which way it bends (x outward), k?: how far there (0 the shoulder's own side, 1 all the way) }. */
 function armTo(r, S, s, chest, rig) {
-  if (!r) return null; let p = r.at; if (r.on !== 'chest') { const d = less(p, [chest[12], chest[13], chest[14]]); p = [0, 1, 2].map((c) => chest[c * 4] * d[0] + chest[c * 4 + 1] * d[1] + chest[c * 4 + 2] * d[2]); } // a rotation's inverse is its transpose
+  if (!r) return null; let p = r.at; if (r.on !== 'chest') { const d = less(p.map((v) => v / rig.scale), [chest[12], chest[13], chest[14]]); p = [0, 1, 2].map((c) => chest[c * 4] * d[0] + chest[c * 4 + 1] * d[1] + chest[c * 4 + 2] * d[2]); } // a rotation's inverse is its transpose
   const d = less(p, S), L = hypot(...d) || 1, D = min(rig.UA + rig.FA - 0.2, max(L, 6)), u = d.map((v) => v / L), a = (rig.UA ** 2 - rig.FA ** 2 + D * D) / (2 * D), h = sqrt(max(0, rig.UA ** 2 - a * a)), e = r.elbow ?? [0.8, -0.8, -0.35], w = [e[0] * s, e[1], e[2]], pole = nrm(less(w, u.map((v) => v * dot(w, u)))), E = u.map((v, i) => v * a + pole[i] * h);
   return [nrm(E), nrm(less(u.map((v) => v * D), E))];
 }
-/** `n` steps along where `q.yaw` points, ending at q.x, q.z: laid over `q` at t seconds. Each foot moves only while it is in the air. */
+/** `n` steps along where `q.yaw` points, ending at q.x, q.z: laid over `q` at t seconds. Each foot moves only while it is in the air. `length` is in the walker's own centimetres, before `scale`. */
 export function walk(rig, q, t, { n = 7, step = 0.62, length = 0.5 * rig.hipY } = {}) {
   const plant = (i, v) => { let z = 0, y = 0, p = 0; for (let k = i; k < n; k += 2) { const w = clamp((v - k * step) / (step * 0.92)); if (w <= 0) break; if (w < 1) { y = 0.107 * rig.hipY * sin(PI * w) ** 1.2; p = 0.5 * sin(PI * clamp(w * 1.6)) * (w < 0.62 ? 1 : 0) - 0.32 * sm(0.6, 0.85, w) * (1 - sm(0.93, 1, w)); } z = mix(z, min(k + 1, n - 1) * length, sm(0, 1, w)); } return { z, y, p }; };
-  let s = 0; for (let k = -3; k <= 3; k++) s += (plant(0, t + k * 0.1).z + plant(1, t + k * 0.1).z) / 14; const end = n * step, go = 1 - sm(end - 0.5, end + 0.3, t), ph = t / step * PI, back = (n - 1) * length - s, sw = go * cos(ph);
+  let s = 0; for (let k = -3; k <= 3; k++) s += (plant(0, t + k * 0.1).z + plant(1, t + k * 0.1).z) / 14; const end = n * step, go = 1 - sm(end - 0.5, end + 0.3, t), ph = t / step * PI, back = ((n - 1) * length - s) * rig.scale, sw = go * cos(ph);
   return { ...q, x: q.x - sin(q.yaw) * back, z: q.z - cos(q.yaw) * back, foot: [0, 1].map((i) => { const f = plant(i, t); return { x: q.foot[i].x * (1 - go), y: f.y, z: f.z - s, p: f.p }; }), sway: q.sway * (1 - go) + 2.6 * go * sin(ph), drop: q.drop - go * (1.2 + 1.6 * cos(2 * ph)), hipTwist: q.hipTwist - 0.10 * sw, twist: q.twist + 0.17 * sw, hipRoll: q.hipRoll + go * 0.035 * sin(ph), lean: q.lean - go * 0.05 * sin(ph), bow: q.bow + go * 0.05, arm: q.arm.map((a, i) => [a[0], a[1], a[2] - 0.42 * (i ? 1 : -1) * sw]), fore: q.fore.map((a, i) => [a[0], a[1], a[2] - 0.5 * (i ? 1 : -1) * sw + go * 0.12]) };
 }
