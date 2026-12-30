@@ -15,7 +15,7 @@ export function holding(p, rig) {
   if (style === 'flower') return { reach: [null, { on: 'chest', at: [b.shoulders * 0.55, y - 12, z + 21] }] };
   if (style === 'book') { const q = bookOf(p, rig); return to(q.s, { on: 'chest', at: [q.x + q.s * (q.w * 0.45 + 9 * k), q.y - q.h * 0.55, q.z + 3 + 1.6 * k], elbow: [1, -0.6, -0.1] }); }
   const s = g.s, out = max(b.shoulders + 0.16 * R, b.hips + 9);
-  const hat = p.hat, brim = hat.brim ?? { brim: 15, bucket: 8.5, tall: 7.5 }[hat.style], past = /^(brim|bucket|tall)$/.test(hat.style) && (length ?? y + 40) > y + 8 ? 16.6 * p.head.width * (1 + brim / 17.4) * b.head + 4.5 + 3.7 * k : 0; // a staff as tall as the hat goes past its brim
+  const hat = p.hat, brim = hat.brim ?? { brim: 15, bucket: 8.5, tall: 7.5, cone: 0 }[hat.style], past = /^(brim|bucket|tall|cone)$/.test(hat.style) && (length ?? y + 40) > y + 8 ? (hat.style === 'cone' ? 17.6 * p.head.width + (brim ? brim + 2 : 15) : 16.6 * p.head.width * (1 + brim / 17.4)) * b.head + 4.5 + 3.7 * k : 0; // a staff as tall as the hat goes past its brim
   const bear = (o, lean) => ({ ...o, lean: s * lean }); /* the body answers: over a stick, away from a weight */ if (style === 'staff') return to(s, { on: 'feet', at: [s * max(out, past), y - 0.42 * R, 0.42 * R] });
   if (style === 'cane') return bear(to(s, { on: 'feet', at: [s * out, length == null ? y - 0.86 * R : max(y - 0.94 * R, min(y - 0.3 * R, length - 3 * k)), 0.2 * R] }), -0.035);
   if (style === 'crutch') return bear(to(s, { on: 'feet', at: [s * (max(b.chest * (1 + 0.1 * b.lats) + 3.5, b.shoulders - 1) + 3.7 * k), y - 0.8 * R, 1], elbow: [1, -0.3, -0.35] }), -0.03);

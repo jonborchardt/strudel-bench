@@ -7,12 +7,14 @@ const face = (g, x, y, z) => ({ on: 'chest', at: g.inHead([x, y, z]) });
 
 /** A hand in a pocket: the wrist where the cloth is, by the hip, the fingers inside it. */
 const pocket = (g, b, s) => ({ on: 'chest', at: [s * (b.hips * 0.97 + 0.5 * g.pad + 1), g.hipY + 5, b.hipDepth * 0.16], elbow: [0.6, -0.2, -0.9] }), IN = [-0.42, -0.34, -0.1], SHUT = [0.7, 0.7];
+/** A hand on a hip: where the arm falls by itself, or on the outside of a body wider than that. */
+const onHip = (g, b, s) => { const S = g.shoulder(s), own = Math.abs(S[0]) + 0.72 * g.UA - 0.62 * g.FA, x = 0.85 * b.waist * (1 + 0.05 * b.sides) + 0.25 * b.hips + 0.5 * g.pad + 2; return x > own + 1 ? { on: 'chest', at: [s * x, S[1] - 0.66 * g.UA - 0.74 * g.FA, 3], elbow: [1, -0.1, -0.5] } : null; };
 
 export const STANCES = {
   plain: () => ({}),
   contrapposto: (g, b) => ({ sway: 3.2, hipRoll: 0.07, lean: -0.08, headRoll: 0.05, ...arms(HANG, POCKET), reach: [null, pocket(g, b, 1)], wrist: [[0, 0, 0], IN], curl: [0, SHUT[1]], ...feet([0], [4, 5]) }),
-  'hands on hips': () => ({ ...arms(HIP, HIP), ...feet([3], [3]), headPitch: -0.05 }),
-  swagger: (g, b) => ({ ...arms(HIP, POCKET), reach: [null, pocket(g, b, 1)], wrist: [[0, 0, 0], IN], curl: [0, SHUT[1]], sway: 3, hipRoll: 0.08, lean: -0.11, headRoll: 0.09, headPitch: -0.07, ...feet([2], [6, 4]) }),
+  'hands on hips': (g, b) => ({ ...arms(HIP, HIP), reach: [onHip(g, b, -1), onHip(g, b, 1)], ...feet([3], [3]), headPitch: -0.05 }),
+  swagger: (g, b) => ({ ...arms(HIP, POCKET), reach: [onHip(g, b, -1), pocket(g, b, 1)], wrist: [[0, 0, 0], IN], curl: [0, SHUT[1]], sway: 3, hipRoll: 0.08, lean: -0.11, headRoll: 0.09, headPitch: -0.07, ...feet([2], [6, 4]) }),
   'hands in pockets': (g, b) => ({ ...arms(POCKET, POCKET), reach: [pocket(g, b, -1), pocket(g, b, 1)], wrist: [IN, IN], curl: SHUT, headPitch: 0.05, sway: 1.2, hipRoll: 0.03, lean: -0.03, ...feet([1], [3, 3]) }),
   'arms folded': (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, b.chest * 0.34, -26, front(g, b) + 4, [1, -0.5, 0.1]), on(g, -b.chest * 0.3, -22, front(g, b) + 7, [1, -0.5, 0.1])], wrist: [[0, 0.05, -0.75], [0, 0.1, -0.8]], curl: [0.35, 0.35], bow: -0.03, headPitch: 0.06 }),
   thinking: (g, b) => ({ ...arms(HANG, HANG), reach: [on(g, b.chest * 0.2, -27, front(g, b) + 6), face(g, 3, -23, 15)], wrist: [[0, 0.05, -0.75], [0, 0, 0]], curl: [0.35, 0], headPitch: 0.12, headRoll: 0.08, gaze: [0.2, 0.15] }),
