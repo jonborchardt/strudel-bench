@@ -125,7 +125,7 @@ const scrape = (line, gain = .4) => ({ level: 1.2, space: .85, width: .6, positi
 const breath = (gain = .08) => ({ level: 1.2, space: .7, width: .8,
   pattern: s('pink').attack(1.5).release(1.5).hpf(500).lpf(sine.range(700, 2600).slow(7)).gain(gain) });
 
-song({ cps: 61 / 240, key: 'Eb:minor', seed: 61, visual: { world: 'permafrost-spatial', composition: 'single' }, saturate: .1, packs: ['discipline-voice', 'rooms'],
+song({ cps: 61 / 240, key: 'Eb:minor', seed: 61, visual: { world: 'wonderland', composition: 'single' }, saturate: .1, packs: ['discipline-voice', 'rooms'],
        room: { ir: 'hall', size: 3.2, damping: 4200 } }, [
 
   // 0:00 the piano alone with its theme; a minor second of glass behind it
