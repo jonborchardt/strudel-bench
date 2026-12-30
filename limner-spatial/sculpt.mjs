@@ -5,13 +5,24 @@ import { headParts } from './head.mjs';
 import { bodyParts } from './body.mjs';
 import { propParts } from './props.mjs';
 import { rigOf, BONES } from './rig.mjs';
-import { clamp, hypot } from './solids.mjs';
+import { clamp, hypot, sm } from './solids.mjs';
 import { sweep } from './locks.mjs';
 export const STRIDE = 16;
 const { abs, min, max, ceil } = Math, ID = Object.fromEntries(BONES.map((n, i) => [n, i]));
 
+/** What follows the chest, shared out to the bones that came later. Between hips and ribs, what chest and pelvis hold in common is the spine's; out at the top of the chest it is the collarbone's. `poseOf` gives the spine the mean of those two and a collarbone at rest the chest's own matrix, so sharing out moves nobody: only a shoulder that lifts, or a dance, does. */
+export function spread(weights, x, y, rig) {
+  let c = 0, p = 0; const o = []; for (const [n, k] of weights) if (n === 'chest') c += k; else if (n === 'pelvis') p += k; else if (k > 1e-4) o.push([n, k]); if (!c || o.length > 1) return weights; // a vertex has room for three: by the elbow both halves of the arm come first
+  const S = rig.shoulder(1)[0], k = min(c, p), j = sm(0.25, 0.85, abs(x) / S) * sm(rig.shoulderY - 0.45 * rig.T, rig.shoulderY - 0.1 * rig.T, y); c -= k;
+  o.push(['chest', c * (1 - j)], ['spine', 2 * k], ['pelvis', p - k], [x < 0 ? 'clavL' : 'clavR', c * j]); return o;
+}
+/** The three bones a point follows most, as a vertex has them. */
+function bonesOf(part, x, y, z) { const w = part.weights ? part.weights(x, y, z).filter(([, k]) => k > 1e-4) : [[part.bone, 1]], v = w.length > 3 ? w.sort((a, b) => b[1] - a[1]).slice(0, 3) : w, t = v.reduce((a, [, k]) => a + k, 0), W = [0, 0, 0, 0, 0, 0]; v.forEach(([q, k], j) => { W[j] = ID[q]; W[j + 3] = k / t; }); return W; }
 /** `which`: all of them, or only the 'head', the 'hat' (with the hair under it) the 'body' or the 'prop'. */
-export function partsOf(person, which = null) { const rig = rigOf(person); return { rig, parts: which === 'prop' ? propParts(person, rig) : [...(which === 'body' ? [] : headParts(person, rig, which)), ...(which && which !== 'body' ? [] : bodyParts(person, rig)), ...(which || !person.prop || !rig.holds ? [] : propParts(person, rig))] }; }
+export function partsOf(person, which = null) {
+  const rig = rigOf(person), worn = (q) => { const { bone, weights, ...o } = q; return weights || bone === 'chest' ? { ...o, weights: weights ? (x, y, z) => spread(weights(x, y, z), x, y, rig) : (x, y) => spread([['chest', 1]], x, y, rig) } : q; }; // every layer of cloth and what is under it at once, or one would move without the other; not what is held, which is stiff
+  return { rig, parts: which === 'prop' ? propParts(person, rig) : [...[...(which === 'body' ? [] : headParts(person, rig, which)), ...(which && which !== 'body' ? [] : bodyParts(person, rig))].map(worn), ...(which || !person.prop || !rig.holds ? [] : propParts(person, rig))] };
+}
 /** Leaves out the bits under five centimetres that hang on to nothing: what was cut away left them. Then only the quads of this layer: `row` has each one's. */
 function crumbs(P, I, row, from, to) {
   const up = new Int32Array(P.length / 3).map((_, i) => i), root = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }; for (let t = 0; t < I.length; t += 3) { const r = root(I[t]); up[root(I[t + 1])] = r; up[root(I[t + 2])] = r; }
@@ -42,13 +53,13 @@ export function meshPart(part, parts, coarse = 1, slice = null) {
   for (let i = 0; i < N; i++) { let [x, y, z] = [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]], n = [own(x + h, y, z) - own(x - h, y, z), own(x, y + h, z) - own(x, y - h, z), own(x, y, z + h) - own(x, y, z - h)], l = hypot(...n) || 1; { const d = clamp(f(x, y, z), -h * 0.5, h * 0.5) / l; x -= n[0] * d; y -= n[1] * d; z -= n[2] * d; } // onto the surface along the grid's own slope, then the true normal from four corners
     { const p = f(x + e, y - e, z - e), q = f(x - e, y - e, z + e), r = f(x - e, y + e, z - e), t = f(x + e, y + e, z + e); n = [p - q - r + t, -p - q + r + t, -p + q - r + t]; l = hypot(...n) || 1; n = n.map((v) => v / l); }
     let o = 0; if (near) for (const [t, w] of [[0.9, 0.5], [2.4, 0.3], [5.5, 0.2]]) { const a = x + n[0] * t, c = y + n[1] * t, g = z + n[2] * t; let d = min(t, own(a, c, g)); for (const [q, B] of near) if (d > 0 && a > B[0] && a < B[3] && c > B[1] && c < B[4] && g > B[2] && g < B[5]) d = min(d, q(a, c, g)); o += w * clamp(1 - d / t); }
-    const W = [0, 0, 0, 0, 0, 0]; (part.weights ? part.weights(x, y, z) : [[part.bone, 1]]).slice(0, 3).forEach(([q, k], j) => { W[j] = ID[q]; W[j + 3] = k; }); V.set([x, y, z, ...n, 1 - o, ...(part.paint ? part.paint(x, y, z) : part.color), ...W], i * STRIDE); }
+    const W = bonesOf(part, x, y, z); V.set([x, y, z, ...n, 1 - o, ...(part.paint ? part.paint(x, y, z) : part.color), ...W], i * STRIDE); }
   return { name: part.name, mat: part.mat, at: part.at ?? null, cut: !!part.cut, V, I: new Uint32Array(I) };
 }
 /** Single locks are swept as they are, a share of them to each slice. */
 function sweptPart(part, parts, coarse, slice) {
   const { V: Q, I } = sweep(slice ? part.locks.filter((_, i) => i % slice[1] === slice[0]) : part.locks, part.mid, coarse), V = new Float32Array(Q.length * STRIDE), near = coarse > 3 ? [] : [...parts.filter((o) => o !== part && !o.locks && /^(hair|skin|hat|band|beard)$/.test(o.name)).map((o) => [o.f, o.bounds]), [part.f, part.bounds]];
-  Q.forEach(({ p: [x, y, z], n }, i) => { let o = 0; for (const [t, w] of [[0.9, 0.5], [2.4, 0.3]]) { const a = x + n[0] * t, c = y + n[1] * t, g = z + n[2] * t; let d = t; for (const [q, B] of near) if (d > 0 && a > B[0] && a < B[3] && c > B[1] && c < B[4] && g > B[2] && g < B[5]) d = Math.min(d, q(a, c, g)); o += w * clamp(1 - d / t); } const W = [0, 0, 0, 0, 0, 0]; (part.weights ? part.weights(x, y, z) : [[part.bone, 1]]).slice(0, 3).forEach(([q, k], j) => { W[j] = ID[q]; W[j + 3] = k; }); V.set([x, y, z, ...n, 1 - o, ...(part.paint ? part.paint(x, y, z) : part.color), ...W], i * STRIDE); });
+  Q.forEach(({ p: [x, y, z], n }, i) => { let o = 0; for (const [t, w] of [[0.9, 0.5], [2.4, 0.3]]) { const a = x + n[0] * t, c = y + n[1] * t, g = z + n[2] * t; let d = t; for (const [q, B] of near) if (d > 0 && a > B[0] && a < B[3] && c > B[1] && c < B[4] && g > B[2] && g < B[5]) d = Math.min(d, q(a, c, g)); o += w * clamp(1 - d / t); } const W = bonesOf(part, x, y, z); V.set([x, y, z, ...n, 1 - o, ...(part.paint ? part.paint(x, y, z) : part.color), ...W], i * STRIDE); });
   return { name: part.name, mat: part.mat, at: null, cut: false, V, I: new Uint32Array(I) };
 }
 /** A mesh as the card takes it: 24 bytes a vertex (position in 1/100 cm and the crevice as 16-bit; normal, colour, bones and weights as bytes). */
