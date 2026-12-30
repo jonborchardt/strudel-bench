@@ -42,7 +42,10 @@ export function faceSolid(p, rig, skull) {
     { a: 0.74, y: -7.9, s: [5.4, 4.8, 6], d: 2.3 * h.plump }, { a: 0.8, y: my - 3.6, s: [4, 3.1, 5], d: 1.9 * h.jowl }, { a: 0.62, y: my - 1.2, s: [2.6, 3, 4], d: -0.35 * h.jowl },
     { a: 1.32, y: -11.4 * jl - 1.2 * h.jawAngle, s: [5, 3.8, 5.5], d: (h.jawAngle > 0 ? 2.3 : 1.7) * h.jawAngle + 0.5 * sq + 0.3 },
     { x: 0, y: my + 0.6, s: [5.6 * mix(1, p.mouth.width, 0.6), 4, 4.5], d: 1.15 + 1.4 * h.muzzle }, { x: 0, y: my - 2.9, s: [4, 1.1, 4], d: -0.55 }, { x: 0, y: -17.9 * jl, s: [3.6 * h.chin * h.chinWidth, 2.5, 4], d: 0.9 * h.chin }, { x: 0, y: -18.2 * jl, s: [0.7, 1.7, 3], d: -0.9 * h.cleft },
-    { x: 0, y: low - 0.6, s: [7.5, 2.6, 6], d: 0 },
+    // flesh that has come down: a pad over the corner of the mouth, one beside the chin and one on the edge of the jaw, and a hollow above each where it was
+    { x: 5.6 * fw, y: my + 3.9, s: [2.5, 3, 4], d: 1.1 * h.sag, tilt: 0.35 }, { x: 4.6 * mix(1, p.mouth.width, 0.6), y: my - 3.1, s: [1.8, 2.4, 4], d: 0.8 * h.sag }, { a: 0.76, y: -13.6 * jl, s: [4.4, 3.4 * jl, 6], d: 1.45 * h.sag * mix(1, jw, 0.6) }, { a: 0.5, y: -17 * jl, s: [2, 2.2, 4], d: -0.9 * h.sag }, { x: EX + 1.6, y: -6.3, s: [3.4, 1.6, 4], d: -0.5 * h.sag }, { a: 0.95, y: -9.2 * jl, s: [4, 2.8, 5], d: -0.45 * h.sag },
+    // a mouth with little behind it: it falls in, and the chin and the nose stand out past it
+    { x: 0, y: my + 0.4, s: [5.2 * mix(1, p.mouth.width, 0.6), 2.7, 4.5], d: -2.3 * h.sunken }, { x: 0, y: -17.6 * jl, s: [3.4, 2.2, 4], d: 0.7 * h.sunken },
   ]);
   if (h.underchin) { const u = h.underchin, y = low + 0.4 - 0.9 * u, g = f; f = (x, yy, z) => { const k = 3.2, a = g(x, yy, z), b = (hypot(x / (8.6 * mix(1, jw, 0.6) * mix(0.45, 1, min(1, 1.4 * u))), (yy - y - 0.2 * (6 - z)) / (2.2 + 1.5 * u), (z - 5.2) / (6.4 + 0.8 * u)) - 1) * (2.2 + 1.5 * u), q = max(k - abs(a - b), 0) / k; return min(a, b) - q * q * k * 0.25; }; } // what hangs between the chin and the neck
   // the sockets: a hollow the ball sits in, deepest beside the nose

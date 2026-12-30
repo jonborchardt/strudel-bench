@@ -7,9 +7,9 @@ const STRIDE = 16, { max, min, abs, hypot, sin, cos } = Math;
 /** The parts that must be one piece; what is not here (laces, teeth, beads, mended cloth) may be many. */
 const ONE = /^(skin|hair|beard|hat|main|coat|gown|tunic|trousers|torso|skintorso|vest|apron|tank)$/;
 /** How sharply the side of the face caves in: the radius against its neighbours a centimetre round, worst case, over cheek and jaw. */
-export function crease({ rig: { HD, K, my }, parts }) {
+export function crease({ rig: { HD, K, my }, parts }, long = 1) { // `long`: the jaw's length. Under its edge is the throat and no cheek
   const skin = parts.find((q) => q.name === 'skin').f, r = (a, y) => frontOf((x, _, z) => skin(HD[0] + K * (z * sin(a) + x * cos(a)), HD[1] + K * y, HD[2] + K * (z * cos(a) - x * sin(a))) / K, 0, 0, 26); let worst = 0, where = null;
-  for (const s of [-1, 1]) for (let a = 0.72; a < 1.2; a += 0.09) for (let y = my - 1.5; y < -4.5; y += 0.5) { const m = r(s * a, y), d = max(r(s * a, y - 1) + r(s * a, y + 1) - 2 * m, r(s * (a - 0.075), y) + r(s * (a + 0.075), y) - 2 * m); if (d > worst) { worst = d; where = [+(s * a).toFixed(2), +y.toFixed(1)]; } }
+  for (const s of [-1, 1]) for (let a = 0.72; a < 1.2; a += 0.09) for (let y = max(my - 1.5, 1.2 - 16.8 * long); y < -4.5; y += 0.5) { const m = r(s * a, y), d = max(r(s * a, y - 1) + r(s * a, y + 1) - 2 * m, r(s * (a - 0.075), y) + r(s * (a + 0.075), y) - 2 * m); if (d > worst) { worst = d; where = [+(s * a).toFixed(2), +y.toFixed(1)]; } }
   return { worst, where };
 }
 /** What is wrong with one person, in words; nothing wrong is an empty list. */
@@ -24,7 +24,7 @@ export function check(settings, coarse = 5) {
     if (part.locks) { const from = parts.filter((q) => /^(hair|skin|beard)$/.test(q.name) && q !== part).map((q) => q.f), loose = /^stache/.test(part.name) ? 0 /* one lies on another */ : part.locks.filter(({ P: [[x, y, z]] }) => min(...from.map((f) => f(x, y, z))) > 0.8 * K).length; if (loose) say(`${loose} locks begin in the air`); }
     if (/^(boot|sole|skinfoot|peg)/.test(part.name)) for (let i = 0; i < n; i++) { const o = i * STRIDE; let y = 0; for (let j = 0; j < 3; j++) { const b = V[o + 10 + j] * 16, w = V[o + 13 + j]; if (w) y += w * (B[b + 1] * V[o] + B[b + 5] * V[o + 1] + B[b + 9] * V[o + 2] + B[b + 13]); } low = min(low, y); } }
   if (low < 90 && abs(low) > 1.6) bad.push(`feet: ${low.toFixed(1)} cm off the floor`);
-  const c = crease(made); if (c.worst > 1.25) bad.push(`face: a crease of ${c.worst.toFixed(2)} at ${c.where}`);
+  const c = crease(made, person.head.jawLength); if (c.worst > 1.25) bad.push(`face: a crease of ${c.worst.toFixed(2)} at ${c.where}`);
   return bad;
 }
 const NEAR = { beard: { style: 'none', moustache: false }, head: { width: 0.92, jaw: 0.92, boxy: false, lines: 0, cheek: 0.8, ridge: 0.8 }, build: { neck: 12, neckR: 6.4, shoulders: 20.5, chest: 19.5, waist: 17, hips: 17.5, belly: 12.5, chestDepth: 13, hipDepth: 14.5, stride: 9, thigh: 8.2, shin: 6, armR: 4.6, headForward: 3.5 }, outfit: { style: 'tee' } };
