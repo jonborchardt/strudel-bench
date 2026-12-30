@@ -9,7 +9,7 @@ export const DEFAULTS = {
   eyes: { spacing: 0.97, size: 1, white: '#f1e7d6', iris: '#548c85', irisSize: 1, pupil: 0.25, lid: null, lash: 0, bags: 1, depth: 0, tilt: 0, hood: 0, lidded: 1, shade: 0, wide: 1, almond: 0, peak: 0, inner: 0, outer: 0, lower: 0, crease: 0, socket: 0, lashes: 0, lashCurl: 0 },
   brows: { thick: 1, lift: 0, arch: 0, color: null, length: 1, tilt: 0, gap: 0 },
   nose: { length: 1, width: 1, tip: 1, out: 1, hook: 0, bend: 0.7, point: 0, angle: 0, bridge: 1, nostril: 1, root: 0 },
-  ears: { size: 1, point: 0, out: 1, hoops: 0 },
+  ears: { size: 1, point: 0, out: 1, hoops: 0, length: 1, width: 1, tilt: 0, rim: 1, fold: 1, lobe: 1, attached: 0, top: 0, peak: 0, peakBack: 0 }, // `point` draws it out sideways, `peak` brings its own top to a point where it stands
   mouth: { width: 1, full: 1, tusks: 0, gaps: 0, teeth: '#e6dcc6', cap: 0, capColor: '#c9973a', lower: 0, bow: 0 },
   mark: { scar: 0, scarX: 7, scarY: -4, scarLength: 9, scarTilt: 0.3, scarColor: '#d98a7c', wart: 0, wartX: 5, wartY: -7, freckles: 0, ruddy: 0, weather: 0, veins: 0, mottle: 0, flush: 1 }, // places are in the head's own centimetres: the eyes' line is 0
   hands: { bony: 0 },
