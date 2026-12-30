@@ -36,7 +36,26 @@ the figure cannot be drawn without it: then choose the quiet thing.
    put it in `near` and say what is different. A garment of another kind (a dress for a coat, a robe for armour) is not near: that is a `no`.
    A pattern that is neither stripes, checks nor dots but separate irregular drawings or letters is `graphic`. A sleeveless top with a low neck is a tee with no sleeve and some `scoop`.
 6. What is **worn and held**, and what is drawn on the skin: many small separate tattoos are the `tattoo` settings, one large formal design is `paint.marks`.
-7. **The face and the stance** they have.
+7. **The face, the stance and the bearing** they have. `pose.face` is a whole expression, `pose.stance` where the arms and feet are, `pose.bearing` how
+   they carry themselves in it (`pose.much` is how much of it: a third is a hint, 1 is plain to see). Each only if the text says something about it; "stands upright" is a bearing, "a soldier" is not.
+
+## The fine settings
+
+Many settings divide a thing finely: the lids (`eyes.wide`, `almond`, `peak`, `inner`, `outer`, `lower`, `crease`, `socket`), the ears, the hips and shoulders, six groups of single decorations.
+**That a setting is there is no reason to use it.** They are for a text that divides the thing as finely.
+
+- "Narrow eyes" is one setting. "Almond eyes that turn up at the outer corner" is two. A text that says only their colour asks for the colour.
+- Ears: how far they stand out, how long, how wide, how the lobe hangs and what the tip is like are all apart. "Big ears" is length and width; "ears that stick out" is neither.
+- A single mark in a named place (a scar through a brow, a birthmark on the neck, a star on a sleeve, a stripe round a hem) is a decoration: a shape, where it is, its size and colour.
+  Many scattered tattoos are the `tattoo` settings, freckles and weather the `mark` settings. Do not say one mark in two ways.
+- What `age` does, it does to the skin, the lids, the lobes and the back together. Ask for `head.sag`, `head.sunken`, `eyes.hood` or a frail bearing beside it only if the text says more than the years do.
+- Two settings that pull the same way at the same place add up to a caricature nobody asked for. Take the one the phrase is about.
+
+## What the words mean
+
+- **Literal or a likeness.** "A nose like a beak" is a hooked nose, not a beak; "a face carved out of oak" is hard and lined, not wood; "eyes like coals" are dark. Take what the likeness says of the shape, and only that.
+  "A wooden leg" and "a gold tooth" are what they say.
+- **A thing for a thing.** What cannot be made is not replaced by something else that can: no hat for a crown, no staff for a spear. That is a `no`, and it is a good answer.
 
 ## Rules
 
@@ -52,6 +71,7 @@ the figure cannot be drawn without it: then choose the quiet thing.
 - Before you settle a shape, think of the whole head from the front **and** from the side: a long nose on a short face, a small chin under wide cheeks, eyes too close for the width.
 - A phrase no setting can say goes in `no`, with why. Do not put something that looks a bit like it in its place.
 - What a setting only comes close to goes in `near`, with how it is only close.
+- **The figure is judged against the text by somebody who has only the text**: they count what is wrong as well as what is missing. A plain figure that has all the text says, and nothing it does not, is the best one.
 - An opinion is met by a face or a stance if one plainly says it; otherwise it goes in `no`.
 - **Text that corrects an earlier part of itself wins.** Where a later paragraph changes what an earlier one said, follow the later one and leave the earlier phrase out of `from`, `near` and `no`.
 - Lips are skin, a little redder and darker than the face they are in. Give them a colour of their own only if the text says painted; the same for eyelids, lashes and liner.
