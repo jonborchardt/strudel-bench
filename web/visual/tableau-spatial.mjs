@@ -87,14 +87,14 @@ const chestAt = (g, x, y, z) => ({ on: 'chest', at: [x, g.shoulderY + y, z] });
 function armsOf(sh, i, id, lay, g, b, held, bars) {
   const front = max(b.belly, b.chestDepth) + 6, r = hash(id + sh.at * 3.7 + i * 11, sh.ids[0] + 5), P = lay.props, both = (a) => ({ arm: [a.arm, a.arm], fore: [a.fore, a.fore], reach: [null, null] }), pair = (l, m) => ({ arm: [l.arm, m.arm], fore: [l.fore, m.fore], reach: [null, null] });
     if (sh.pose === 'handHeart' || P.includes('handHeartGesture')) return { ...both(HANG), reach: [chestAt(g, -3.5, -19, front + 7), chestAt(g, 3.5, -19, front + 7)] };
-  if (sh.pose === 'handsUp') return { arm: [[0.80, -0.42, 0.42], [0.80, -0.42, 0.42]], fore: [[0.10, 0.94, 0.34], [0.10, 0.94, 0.34]], reach: [null, null] };
+  if (sh.pose === 'handsUp') return { arm: [[0.80, -0.42, 0.42], [0.80, -0.42, 0.42]], fore: [[0.10, 0.94, 0.34], [0.10, 0.94, 0.34]], palm: [[0, 0, 1], [0, 0, 1]], reach: [null, null] };
   if (held === 'orb') return { ...both(HANG), reach: [chestAt(g, -5, -27, front + 13), chestAt(g, 5, -27, front + 13)] };
   if (sh.pose === 'ceremonialOffering') return { ...both(HANG), reach: [chestAt(g, -8, -29, front + 14), chestAt(g, 8, -29, front + 14)] };
   if (held) return { ...pair(r < 0.5 ? HIP : HANG, HANG), reach: [null, chestAt(g, b.shoulders * 0.55, -12, front + 15)] };
   if (sh.pose === STILL || sh.pose === 'handsAtSides') return both(HANG);
   if (sh.pose === 'swaggerLean') return pair(HIP, POCKET);
   if (LOUD.has(sh.phase) || r < 0.86 || b.belly > 20) return { ...gestureAt(id + i * 5, bars, LOUD.has(sh.phase), [-1, 1].map((d) => sh.layout.some((o, k) => k !== i && k < sh.ids.length && (o.dx - lay.dx) * d > 0))), reach: [null, null] };
-  return { ...both(HANG), reach: [{ ...chestAt(g, b.chest * 0.34, -26, front + 4), elbow: [1, -0.5, 0.1] }, { ...chestAt(g, -b.chest * 0.30, -22, front + 7), elbow: [1, -0.5, 0.1] }] }; // folded
+  return { ...both(HANG), reach: [{ ...chestAt(g, b.chest * 0.34, -26, front + 4), elbow: [1, -0.5, 0.1] }, { ...chestAt(g, -b.chest * 0.30, -22, front + 7), elbow: [1, -0.5, 0.1] }], palm: [[0, 0, -1], [0, 0, -1]] }; // folded
 }
 
 /** The state as people, a set and a camera, in plain numbers: { set, people: [{ id, build, look, q, x, z }], cam, fx, sculptures, lit }. null between shots. */
@@ -104,7 +104,7 @@ export function viewOf(s) {
   const people = sh.ids.map((id, i) => {
     const idn = s.cast[id], lay = sh.layout[i], st = alt[i] ?? sh.alts[0][i], look = lookOf(idn, st), { rig: g, person } = rigOfId(idn, SINGERS[idn.name] && look.cut), fi = sh.fx === 'split' ? 0 : i, dance = still ? 0.45 : 1, bars = barsIn(s, sh), m = shutIn(s, moodAt(id + fi * 3, bars + fi * 0.37, LOUD.has(sh.phase))), v = s.sung ? s.sing[s.singers.indexOf(idn.name)] ?? SHUT : s.sing[fi], hit = s.hit * (fi ? 0.7 : 1);
     const sw = sin(s.swayPhase - fi * 0.6) * lerp(0.3, 1, s.swayAmp) * (1 - 0.8 * s.dark) * dance, bob = s.bob * (fi === 0 ? 1 : 0.6) * dance, br = dance * sin(s.t * 1.1 + fi), z = D - D / lay.k - i * 9, big = 1 - z / D, side = hash(id, sh.at * 1.3 + 2) < 0.5 ? -1 : 1, hold = holds(sh, lay, look), arms = armsOf(sh, i, id, lay, g, person.build, hold, bars);
-    const q = restOf(person, { x: lay.dx * H * big + (sh.fx ? -lay.dx * H * big : 0), z, yaw: lay.turn * 0.42, arm: arms.arm, fore: arms.fore, reach: arms.reach }), at = lay.look ?? s.look;
+    const q = restOf(person, { x: lay.dx * H * big + (sh.fx ? -lay.dx * H * big : 0), z, yaw: lay.turn * 0.42, arm: arms.arm, fore: arms.fore, palm: arms.palm, reach: arms.reach }), at = lay.look ?? s.look;
     // the feet stay where they are put; the weight goes from one to the other over two bars, the chest and the head against it
     q.foot = [-1, 1].map((k) => ({ x: person.build.stride * (k === side ? 0.35 : 0.05), y: 0, z: k === side ? 5 : -2, p: 0 })); q.sway = side * -1.6 * dance + 1.7 * sw; q.hipRoll = side * -0.035 * dance + 0.022 * sw - 0.03 * lay.shoulder; q.lean = -lay.bodyTilt * 1.2 - 0.028 * sw + 0.05 * lay.shoulder; q.twist = lay.turn * 0.12 + 0.05 * sw + 0.10 * s.toss * hit * dance; q.drop = -2.2 - 1.1 * bob - 0.6 * abs(sw); q.bow = 0.02 + 0.012 * br + 0.025 * bob - 0.02 * hit * dance + (q.bow ?? 0);
     q.headYaw = lay.turn * 0.34 + (0.04 * sw + 0.04 * sin(s.t * 0.61 + fi * 2) + 0.05 * s.toss * hit) * dance; q.headPitch = 0.03 + lay.headY * 0.012 + 0.06 * bob + 0.015 * br - (0.02 * v.o + 0.015 * hit) * dance; q.headRoll = -lay.tilt * 0.9 - (0.018 * sw + 0.025 * sin(s.t * 0.83 + fi * 3) - 0.015 * s.toss * hit) * dance;
@@ -122,7 +122,7 @@ export function viewOf(s) {
   // a singer a head shorter than the next one would be lost behind them, costume and all: such a one stands in front
   if (!sh.fx) for (const p of people) if (SINGERS[p.idn.name]) for (const o of people) if (o.rig.height > p.rig.height + 15 && abs(o.q.x - p.q.x) < 60) p.q.z = max(p.q.z, o.q.z + 22);
   // an arm across to another figure: linked, the hand rests on their forearm; over, on their far shoulder
-  for (const p of people) { const o = p.lay.arm === null ? null : people[p.lay.arm]; if (!o || o === p) continue; const dir = Math.sign(o.q.x - p.q.x) || 1, k = dir > 0 ? 1 : 0, g = o.rig, b = o.build; p.q.reach = [null, null]; p.q.reach[k] = p.lay.over ? { at: [o.q.x + dir * b.shoulders * 0.72, g.shoulderY + 6, o.q.z + 5], elbow: [0.6, 0.5, -0.8] } : { at: [o.q.x - dir * (b.shoulders - 1), g.shoulderY - 25, o.q.z + b.chestDepth + 4], elbow: [0.5, -1, 0.2] }; }
+  for (const p of people) { const o = p.lay.arm === null ? null : people[p.lay.arm]; if (!o || o === p) continue; const dir = Math.sign(o.q.x - p.q.x) || 1, k = dir > 0 ? 1 : 0, g = o.rig, b = o.build; p.q.reach = [null, null]; p.q.palm = null; p.q.reach[k] = p.lay.over ? { at: [o.q.x + dir * b.shoulders * 0.72, g.shoulderY + 6, o.q.z + 5], elbow: [0.6, 0.5, -0.8] } : { at: [o.q.x - dir * (b.shoulders - 1), g.shoulderY - 25, o.q.z + b.chestDepth + 4], elbow: [0.5, -1, 0.2] }; }
   // level with the leads' eyes, or at a height all of them can share
   const eyes = people.map((p) => eyeOf(p)), tall = max(...eyes.map((e) => e[1])), mid = people.length > 1 ? (Math.min(...eyes.map((e) => e[1])) + tall) / 2 : eyes[0][1], y = s.sung && people.length > 1 && !sh.fx ? max(mid, tall + TOP - fr.ey * H / cs) : mid, alone = people.length === 1 && !sh.cam.x, cx = alone ? eyes[0][0] : 0, h = H / cs, dy = (fr.ey - 0.5) * h; // the drawn frame's eye line, as a height above its middle
   return { set: sh.set === 'void' ? (sh.band ? { [RED]: 'void-red', [WHITE]: 'void-white' }[sh.band.color] ?? 'void-gold' : 'void') : SETS[sh.set], people, cam: { eye: [cx + sh.cam.x * H, y + dy + H * 0.02, D], at: [cx + sh.cam.x * H, y + dy, 0], fov: 2 * atan(h / 2 / D), roll: -sh.cam.rot }, face: eyes, H: h, fx: sh.fx, sh, alt, lit: 1 - 0.75 * s.dark };
