@@ -28,6 +28,7 @@ test('the journey: whole, the same every time, faster where the song is loud, an
   assert.equal(p.stays[0].at, 0); assert.ok(Math.abs(p.stays.at(-1).until - p.total) < 1e-9);
   p.stays.forEach((s, i) => { assert.ok(KINDS.includes(s.kind)); assert.ok(s.sec >= 6, `${s.kind} for ${s.sec} s`); if (i) { assert.equal(s.at, p.stays[i - 1].until); assert.notEqual(s.kind, p.stays[i - 1].kind, 'a gate opens on somewhere else'); } });
   for (const s of score.sections) assert.ok(p.stays.some((x) => Math.abs(x.at - s.at) < 1e-9), 'a new section is gone into');
+  for (let n = 1; n < 40; n++) assert.ok(planOf({ ...score, seed: n }).stays.some((s) => s.kind === 'board'), `no chessboard for seed ${n}`);
   const mean = (i) => { const l = p.stays.filter((s) => s.i === i); return l.reduce((a, s) => a + s.sec, 0) / l.length; }; assert.ok(mean(0) > 1.3 * mean(2), `quiet ${mean(0)}, loud ${mean(2)}`);
   const open = (i) => p.stays.find((s) => s.i === i); assert.equal(open(2).kind, open(4).kind, 'the same parts, the same room'); assert.equal(open(2).seed, open(4).seed); assert.notEqual(open(2).visit, open(4).visit, 'and it has changed'); assert.ok(p.stays.at(-1).strange > p.stays[0].strange + .3, 'stranger as it goes');
 });
