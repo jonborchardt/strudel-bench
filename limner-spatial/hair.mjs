@@ -12,7 +12,8 @@ const ball = (P, more) => { const m = [0, 1, 2].map((j) => (min(...P.map((p) => 
 // where hair stops, going round from the middle of the forehead (0) over the temple, down the sideburn, up over the ear and down to the nape (pi): how high the edge is
 const EDGE = [[0, 12.7], [0.42, 13.1], [0.68, 12.2], [0.9, 8], [1.06, 3.2], [1.15, -1], [1.35, -2], [1.46, 1.2], [1.62, 4.6], [1.85, 3.6], [2.02, -2], [2.28, -7.6], [2.7, -9.2], [3.15, -8.8]];
 /** Where hair has gone, by `recede` (the temples, then the front, further and further back) and `crown` (a round patch where it turns): how far outside that a place is; null when it is nowhere. */
-export function gone({ recede: t = 0, crown: q = 0 }, fw, hh) {
+export function gone({ recede: t = 0, crown: q = 0, fringe = 0 }, fw, hh) {
+  t *= 1 - sm(0.3, 0.8, fringe) * sm(0.45, 0.25, t); // hair that is combed down over the brow covers a little that is lost at the temples
   if (!t && !q) return null;
   const k = sm(0.28, 1, t), foot = 5 * hh, bay = (e) => (x, y, z) => (y >= 15 * hh ? e(x, y, z) : max(e(x, 15 * hh, z), 0.74 * (foot - y - 0.9 * (z - 4)))) /* as wide below as in its middle, down along a slope to the front of the ear: a bay and never a hole */, T = 3 + 5.5 * t;
   return un(5, ...(t ? both((s) => un(2, bay(ell(s * (15.5 - 6 * t) * fw, 15 * hh, 13, (4 + 4.4 * t) * fw, (5 + 6.2 * t) * hh, 5 + 9 * t)), cone([s * (15.5 - 4 * t) * fw, 14 * hh, 13], [s * 13.5 * fw, 4, 17], T, T))) : []), ...(k > 0.02 ? [ell(0, (14 + 7 * k) * hh, 36 - 29 * k, 13.8 * fw, 16 * hh, 21)] : []), ...(q ? [ell(0, 21 * hh, -9, (3 + 8.5 * q) * fw, 9, 3 + 9 * q)] : []));

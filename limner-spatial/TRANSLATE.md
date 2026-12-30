@@ -27,12 +27,15 @@ the figure cannot be drawn without it: then choose the quiet thing.
 2. **Height**, if the text gives one: `build.legs`, `build.trunk` and `build.neck` between ordinary people, `build.scale` where they do not
    reach. A plain adult stands 177 cm. A child or an old person has a height of their own already: measure, then correct.
 3. **The head**: its outline before its features. Then the eyes, the nose, the mouth, the ears.
-4. **Hair and beard**: the cut first, then how much of it there is (`density`), how thick a lock (`thick`), how it lies (`bend`, `mess`, `stray`). The
-   hair on the lip, the cheeks, the chin and in front of the ears are asked for apart.
+4. **Hair and beard**: read all the text says of the hair before choosing, and picture the outline of it from the front, the side and behind. Then the cut whose
+   outline is nearest; then the top, the sides and the back each at its own length if the text tells them apart (`hair.top`, `hair.side`, `hair.back`: a mullet, an undercut and
+   a flat top are short cuts with these, not long hair); then the fringe, how much of it there is (`density`), how thick a lock (`thick`), how it lies (`bend`, `mess`, `stray`).
+   Uneven is not tangled: `mess` and `stray` are for hair nobody has combed. The hair on the lip, the cheeks, the chin and in front of the ears are asked for apart.
 5. **Clothes, from the body out.** First the `outfit.style` whose cut is nearest: what sort of thing it is, how long, how it hangs. Then only what the text
    names that this cut does not have already: sleeves, cuffs, collar, front, hem, what is on the legs. If no cut is the thing the text requires, take the nearest,
    put it in `near` and say what is different. A garment of another kind (a dress for a coat, a robe for armour) is not near: that is a `no`.
-6. What is **worn and held**.
+   A pattern that is neither stripes, checks nor dots but separate irregular drawings or letters is `graphic`. A sleeveless top with a low neck is a tee with no sleeve and some `scoop`.
+6. What is **worn and held**, and what is drawn on the skin: many small separate tattoos are the `tattoo` settings, one large formal design is `paint.marks`.
 7. **The face and the stance** they have.
 
 ## Rules
@@ -50,6 +53,9 @@ the figure cannot be drawn without it: then choose the quiet thing.
 - A phrase no setting can say goes in `no`, with why. Do not put something that looks a bit like it in its place.
 - What a setting only comes close to goes in `near`, with how it is only close.
 - An opinion is met by a face or a stance if one plainly says it; otherwise it goes in `no`.
+- **Text that corrects an earlier part of itself wins.** Where a later paragraph changes what an earlier one said, follow the later one and leave the earlier phrase out of `from`, `near` and `no`.
+- Lips are skin, a little redder and darker than the face they are in. Give them a colour of their own only if the text says painted; the same for eyelids, lashes and liner.
+- "Moderately", "somewhat", "slightly", "not enormous" are a short way from the middle, never near the end of a range. "Lean" and "thin" on an ordinary person leave a neck that can carry the head.
 - A strong word asks for a strong setting. "Enormous" is near the end of the range; "slightly" is a step from the middle.
   Compare with the table of measures: what one in ten has is "large", what nobody there has is "enormous".
 - Left and right in the settings are as you face the person. "His left leg" is the one on your right: `limbs.legR`.

@@ -33,7 +33,7 @@ vec3 makeup(vec3 c,vec3 h){ if(h.z<-1.) return c; float ax=abs(h.x),ex=uFace.x,m
   if(on(32)||on(64)){ float d=length(vec2(h.x/(w*.93),(h.y+1.5)/15.5)); c=mix(c,vec3(.95,.93,.90),(1.-cut(d-1.,.02))*step(3.,h.z)); }
   if(on(1)){ float s=h.y+5.5+(ax-ex)*.55; c=mix(c,c*vec3(.50,.40,.40),.75*smoothstep(1.2,-1.5,s)*smoothstep(-7.5,-3.,s)*smoothstep(ex*.75,ex*1.25,ax)); }
   if(on(2)) c=mix(c,K,.80*(1.-smoothstep(.45,1.15,length(e/vec2(5.6,4.4)))));
-  if(on(4)){ float t=e.x+1.; c=mix(c,K,(1.-cut(abs(h.y-.9-.25*max(t,0.))-max(0.,1.5-.13*max(t,0.)),.0))*step(-3.2,e.x)*(1.-cut(e.x-8.,.0))); }
+  if(on(4)){ float t=e.x+1.; c=mix(c,K,(1.-cut(abs(h.y-.9-.25*max(t,0.))-max(0.,1.05-.09*max(t,0.)),.0))*step(-3.2,e.x)*(1.-cut(e.x-8.,.0))); }
   if(on(8)){ float a=1.-cut(abs(e.x)-1.5,.0),b=1.-cut(abs(e.x)*1.4+abs(h.y+3.5)-4.,.0); c=mix(c,K,max(a*step(-9.5,h.y)*step(h.y,9.),b)); }
   if(on(16)){ c=mix(c,R,cut(h.x*.9+h.y*.42-1.2,.0)*step(-9.,h.y)*(1.-cut(h.y-10.,.0))); c=mix(c,K,(1.-cut(abs(h.x+ex)-.8,.0))*step(-8.,h.y)*step(h.y,7.)); }
   if(on(64)){ c=mix(c,R,1.-cut(length(vec2(ax-ex*1.25,h.y+6.8))-2.9,.0)); c=mix(c,vec3(.10,.20,.48),(1.-cut(abs(e.x)*.9+.15-max(0.,2.05-abs(h.y-.5)*.21),.0))); }
