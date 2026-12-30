@@ -12,3 +12,4 @@ export { aged } from './age.mjs';
 export { shaped } from './shape.mjs';
 export { SHAPES, PLACES, SPREADS, SLOTS, stampsOf } from './decor.mjs';
 export { STANCES, stanceOf, idle } from './stances.mjs';
+export { parseBvh, clipOf, CMU, DANCES, loadDance, danceOf } from './dance.mjs';
