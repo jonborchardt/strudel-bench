@@ -1,5 +1,5 @@
 // How clothes sit: on a wide body as on a thin one, with bands and hems where cloth has them.
-import { test } from 'node:test'; import assert from 'node:assert/strict'; import { personOf, partsOf, shaped, folk } from '../index.mjs';
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import { personOf, partsOf, shaped, folk, sharesOf } from '../index.mjs';
 const her = folk(3, 'human', 'feminine', 35), BODIES = { plain: {}, her, wide: shaped(her, { fat: 1 }), strong: shaped({}, { muscle: 1 }) }, on = (b, outfit) => partsOf(personOf({ ...BODIES[b], stance: {}, prop: { style: 'none' }, outfit: { style: 'tee', ...outfit } }), 'body'), part = (q, n) => q.parts.find((r) => r.name === n);
 /** How far out the surface is along +x (or +z) at a height. */
 const out = (f, y, z = 0, axis = 'x') => { for (let r = 60; r > 0; r -= 0.1) if (f(axis === 'x' ? r : 0, y, axis === 'x' ? z : r) < 0) return r; return 0; };
@@ -13,3 +13,5 @@ test('under an open coat the shirt closes at the throat and stays inside at the 
   const { rig, parts } = partsOf(personOf({ outfit: { style: 'sweater', front: 'open', collar: 'shirt', loose: 0.8, fold: 1.8 }, build: { shoulders: 20 } }), 'body'), under = parts.find((q) => q.name === 'under').f, main = parts.find((q) => q.name === 'main').f;
   for (const s of [-1, 1]) for (let x = 10; x < 24; x += 0.5) for (let y = rig.shoulderY; y < rig.shoulderY + 10; y += 0.5) for (let z = -8; z < 8; z += 0.5) assert.ok(under(s * x, y, z) > 0 || main(s * x, y, z) < 0, `${s * x}, ${y - rig.shoulderY}, ${z}`);
 });
+test('a body cut by itself is the body of the whole person, whatever is on the head', () => { for (const style of ['overcoat', 'suit', 'hoodie', 'gown']) for (const head of [{}, { hair: { style: 'long' } }, { hair: { style: 'locs' }, hat: { style: 'hood' } }, { hair: { style: 'braids' }, head: { jawLength: 1.3 } }]) { const p = personOf({ ...head, outfit: { style } }), whole = partsOf(p, 'body').parts, share = partsOf(personOf(sharesOf(p).find((s) => s.which === 'body').settings), 'body').parts; assert.deepEqual(share.map((q) => q.name), whole.map((q) => q.name));
+  whole.forEach((q, i) => { for (let y = 60; y < 150; y += 9) for (let x = -20; x <= 20; x += 5) for (const z of [-10, 0, 10]) assert.ok(Math.abs(q.f(x, y, z) - share[i].f(x, y, z)) < 1e-6, `${style} ${JSON.stringify(head)} ${q.name}`); }); } });
