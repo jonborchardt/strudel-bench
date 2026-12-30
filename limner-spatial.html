@@ -6,7 +6,7 @@
 <title>limner-spatial explorer</title>
 <link rel="icon" type="image/svg+xml" href="limner/brand/limner-favicon-black.svg">
 <link rel="icon" type="image/svg+xml" href="limner/brand/limner-favicon-white.svg" media="(prefers-color-scheme: dark)">
-<meta name="description" content="People sculpted in 3D from plain settings: every setting on a live slider with the person in the URL, stances, a walk, ten kinds of people, a seeded crowd, builds, expressions, clothes, parts, how the meshes are cut, and the whole reference.">
+<meta name="description" content="People sculpted in 3D from plain settings: every setting on a live slider with the person in the URL, stances, a walk, ten kinds of people, eight seeded casts of characters and crowds of your own, builds, expressions, clothes, parts, how the meshes are cut, and the whole reference.">
 <meta name="robots" content="noindex">
 <style>
   :root { --paper: #e7e4df; --card: #f3f1ec; --line: #cfcac1; --ink: #2e2c29; --dim: #7d7871; --mark: #b3202a; --brand: #000000; }
@@ -62,6 +62,10 @@
   .btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .btns button, .picks select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); background: #fff; border-radius: 3px; cursor: pointer; color: var(--ink); }
   .picks { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .crowds button, .picks input { font: inherit; padding: 4px 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 3px; }
+  .crowds button { cursor: pointer; }
+  .crowds button[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .picks [hidden] { display: none; }
   .ex > pre { max-width: none; }
   figure canvas, .stage canvas { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 3px; cursor: grab; touch-action: pan-y; }
   figure canvas:active, .stage canvas:active { cursor: grabbing; }
@@ -187,6 +191,7 @@ import { PLAIN, stateOf, linkOf, wordsOf } from './limner-spatial/described.mjs'
 import { ORDINARY } from './limner-spatial/ordinary.mjs';
 import { DESCRIBED, NAMES, MORE, MORE_NAMES } from './limner-spatial/described-final.mjs';
 import { BENCHMARKS } from './limner-spatial/benchmarks.mjs';
+import { CROWDS, crowdOf, lineUp } from './limner-spatial/crowds.mjs';
 import { asksFor } from './limner-spatial/translate.mjs';
 import { verify } from './limner-spatial/verify.mjs';
 import { GROUPS, ITEMS, WHO, OUTFITS, GLASSES, blank, params, valueOf, holding, keepHold, encode, decode } from './limner-spatial/schema.mjs';
@@ -302,13 +307,13 @@ function sitter(onLand = () => {}) {
 }
 
 // ---- tabs. The hash carries the tab, and for the editor the person after it: #editor/<hash>
-const TABS = [['editor', 'Editor', paintEditor], ['described', 'Described', paintDescribed], ['benchmarks', 'Benchmarks', paintBenchmarks], ['stances', 'Stances', paintStances], ['dance', 'Dance', paintDance], ['kinds', 'People', paintKinds], ['crowd', 'Crowd', paintCrowd], ['builds', 'Builds', paintBuilds], ['faces', 'Expressions', paintFaces], ['clothes', 'Clothes', paintClothes], ['parts', 'Parts', paintParts], ['sculpting', 'Sculpting', paintSculpting], ['reference', 'Reference', paintReference]];
+const TABS = [['editor', 'Editor', paintEditor], ['described', 'Described', paintDescribed], ['benchmarks', 'Benchmarks', paintBenchmarks], ['stances', 'Stances', paintStances], ['dance', 'Motion', paintDance], ['kinds', 'People', paintKinds], ['crowd', 'Crowd', paintCrowd], ['builds', 'Builds', paintBuilds], ['faces', 'Expressions', paintFaces], ['clothes', 'Clothes', paintClothes], ['parts', 'Parts', paintParts], ['sculpting', 'Sculpting', paintSculpting], ['reference', 'Reference', paintReference]];
 const painted = new Set(); let tab = 'editor';
 const parseHash = () => { const h = location.hash.slice(1), i = h.indexOf('/'); return i < 0 ? [h, ''] : [h.slice(0, i), h.slice(i + 1)]; };
 function open(id) {
   if (id !== tab) scrollTo(0, 0); tab = id; for (const [k] of TABS) { $('t-' + k).toggleAttribute('data-open', k === id); $('tab-' + k).setAttribute('aria-selected', String(k === id)); }
   if (!painted.has(id)) { painted.add(id); const s = $('t-' + id); TABS.find(([k]) => k === id)[2](s); const x = s.querySelector(':scope > .ex'); if (x) s.append(x); }
-  const want = id === 'editor' ? `editor/${encode(st)}` : id; if (location.hash.slice(1) !== want) history.replaceState(null, '', '#' + want);
+  const want = id === 'editor' ? `editor/${encode(st)}` : id === 'crowd' ? id + crowdAt : id; if (location.hash.slice(1) !== want) history.replaceState(null, '', '#' + want);
 }
 $('tabs').setAttribute('role', 'tablist'); for (const [id, label] of TABS) $('tabs').append(el('button', { id: 'tab-' + id, role: 'tab', onclick: () => open(id) }, label));
 
@@ -369,7 +374,7 @@ function paintEditor() {
 let showPhoto = () => {};
 addEventListener('dragover', (e) => { if (tab === 'editor') e.preventDefault(); }); addEventListener('drop', (e) => { if (tab !== 'editor') return; e.preventDefault(); showPhoto(e.dataTransfer.files[0]); });
 addEventListener('keydown', (e) => { if (tab !== 'editor' || e.target.matches('input, select, textarea') || !KINDS[st.who]) return; if (e.key === '[' || e.key === ']') { st = { ...st, seed: Math.max(0, st.seed + (e.key === ']' ? 1 : -1)) }; commit(); } });
-addEventListener('hashchange', () => { const [id, h] = parseHash(); if (id === 'editor' && h && h !== hash) { st = decode(h); hash = h; if (tab !== 'editor' || !painted.has('editor')) open('editor'); if (painted.has('editor')) refresh(); return; } if (TABS.some(([k]) => k === id) && id !== tab) open(id); });
+addEventListener('hashchange', () => { const [id, h] = parseHash(); if (id === 'editor' && h && h !== hash) { st = decode(h); hash = h; if (tab !== 'editor' || !painted.has('editor')) open('editor'); if (painted.has('editor')) refresh(); return; } if (id === 'crowd' && h && painted.has('crowd') && '/' + h !== crowdAt) showCrowd(h); if (TABS.some(([k]) => k === id) && id !== tab) open(id); });
 
 // ---- stances
 function paintStances(s) {
@@ -396,26 +401,33 @@ R.draw({ ...scene, people: [{ body, bones: new Float32Array(poseOf(body.rig, now
   playground(s, { ratio: 1.1, list: [['step', 'seconds a step', 0.35, 1.2, 0.6], ['length', 'stride', 10, 80, 42, 1], ['turn', 'direction', -1.6, 1.6, 0.6]], scene: (v, t, turn) => { const g = who.rig, w = walk(g, restOf(who.person, { yaw: v.turn + turn.yaw - 0.24 }), 4 * v.step + (t % (2 * v.step)), { n: 60, step: v.step, length: v.length * g.hipY / 84 }), e = who.entry({ ...w, x: 0, z: 0 }); return e && { set: 'curtain', people: [e], cam: bodyCam(Math.max(150, g.height) * 1.1, turn) }; } });
 }
 
-// ---- a dance out of an animation file, on anybody
+// ---- motion capture clips, on anybody
+const CLIP_KINDS = [['dance', 'Dances'], ['walk', 'Walks and runs'], ['sport', 'Sport'], ['act', 'Acting and mime'], ['idle', 'Waiting about']];
 async function paintDance(s) {
-  head(s, 'Dance', 'A Charleston, danced once by somebody in a motion capture studio and here by anybody. The turns of every joint are the performer’s and the lengths are the dancer’s own. The legs are worked out so that a foot on the floor stays on it, on short legs and long ones. The face is still theirs to pull.');
-  const wait = s.appendChild(el('p', { className: 'note' }, 'loading the dance…')); let clip; try { clip = await loadDance('charleston'); } catch (e) { wait.textContent = `The dance could not be loaded, so there is nothing to show here: ${e.message}`; return; } wait.remove();
-  let who, at = 0, last = null; const go = () => { who = someone(empty(picker.current()), 1.7, fresh('dance')); code(); }, picker = sitterPicker(go), dancing = (g, q, t, more) => ({ ...q, ...more, body: danceOf(g, clip, t) }), empty = (p) => ({ ...p, prop: { ...p.prop, style: 'none' } });
-  s.append(picker.node); const stage = s.appendChild(el('div'));
-  playground(stage, { w: 520, ratio: 1.1, list: [['motion', 'motion', ['play', 'hold'], 'play'], ['speed', 'speed', 0.25, 2, 1], ['moment', 'moment, on hold', 0, 1, 0.55], ['face', 'face', ['their own', ...Object.keys(FACES)], 'joy']], scene: (v, t, turn) => { at += Math.min(0.1, t - (last ?? t)) * v.speed; last = t; /* a phase of its own: another speed goes on from here */ const g = who.rig, q = idle({ ...restOf(who.person), ...(FACES[v.face] ?? {}) }, t), e = who.entry({ ...dancing(g, q, v.motion === 'hold' ? v.moment * clip.duration : at), yaw: turn.yaw }); return e && { set: 'curtain', people: [e], cam: bodyCam(Math.max(120, g.height) * 1.06, turn) }; } });
-  sub(s, 'the same moment on other bodies', 'Nobody’s bones are stretched to fit. Everyone here is at the same place in the loop, each on a floor of their own.');
+  head(s, 'Motion', `${Object.keys(DANCES).length} clips, each done once by somebody in a motion capture studio and here by anybody. The turns of every joint are the performer’s and the lengths are the wearer’s own. The legs are worked out so that a foot on the floor stays on it, on short legs and long ones. The face is still theirs to pull. How to use them in a page of your own is in <a href="https://github.com/jonborchardt/strudel-bench/blob/main/limner-spatial/ANIMATIONS.md">ANIMATIONS.md</a>.`);
+  const got = {}, need = (n) => { got[n] ??= { clip: null, error: null, ready: loadDance(n).then((c) => { got[n].clip = c; dirty(); }, (e) => { got[n].error = e.message; }) }; return got[n]; }; // a clip is fetched when it is first looked at
+  let who, name = 'charleston', at = 0, last = null; const clip = () => need(name).clip, empty = (p) => ({ ...p, prop: { ...p.prop, style: 'none' } }), moving = (g, q, t, c, more) => ({ ...q, ...more, ...(c ? { body: danceOf(g, c, t) } : {}) });
+  const go = () => { who = someone(empty(picker.current()), 1.7, fresh('dance')); code(); }, picker = sitterPicker(go), pick = el('select', {}, CLIP_KINDS.map(([k, label]) => `<optgroup label="${label}">${Object.entries(DANCES).filter(([, d]) => d.kind === k).map(([n, d]) => `<option value="${n}">${esc(d.title)}</option>`).join('')}</optgroup>`).join('')); pick.id = 'clip'; pick.setAttribute('aria-label', 'clip'); pick.value = name;
+  const choose = async (n) => { name = pick.value = n; at = 0; code(); await need(n).ready; if (name === n) code(); }; pick.onchange = () => choose(pick.value);
+  picker.node.prepend(el('span', { className: 'tags' }, 'clip:'), pick); s.append(picker.node); const stage = s.appendChild(el('div'));
+  const { note } = playground(stage, { w: 520, ratio: 1.1, list: [['motion', 'motion', ['play', 'hold'], 'play'], ['speed', 'speed', 0.25, 2, 1], ['moment', 'moment, on hold', 0, 1, 0.55], ['face', 'face', ['their own', ...Object.keys(FACES)], 'joy']], scene: (v, t, turn) => { at += Math.min(0.1, t - (last ?? t)) * v.speed; last = t; /* a phase of its own: another speed goes on from here */ const g = who.rig, c = clip(), q = idle({ ...restOf(who.person), ...(FACES[v.face] ?? {}) }, t), e = who.entry({ ...moving(g, q, v.motion === 'hold' ? v.moment * (c?.duration ?? 0) : at, c), yaw: turn.yaw }); return e && { set: 'curtain', people: [e], cam: bodyCam(Math.max(120, g.height) * 1.06, turn) }; } });
+  sub(s, 'in a page of your own'); const box = s.appendChild(el('div'));
+  const code = () => { const d = DANCES[name], c = got[name]?.clip, walks = d.kind === 'walk'; note.textContent = got[name]?.error ? `This clip could not be loaded: ${got[name].error}` : `${d.title}${c ? `, ${c.duration.toFixed(1)} seconds and round again` : ''}. ${d.by}.`; ex(box, `${imp(`folk, personOf, restOf, loadDance, danceOf, ${walks ? 'travelOf, ' : ''}idle, poseOf, faceOf, FACES`)}
+
+const person = personOf(${picker.call()}), clip = await loadDance('${name}');
+
+// every frame, at t seconds: the body is the clip's, the face the person's
+${walks ? `const [x, z] = travelOf(body.rig, clip, t);   // how far the walk has gone; leave it out to walk on the spot
+const pose = { ...idle({ ...restOf(person), ...FACES.joy }, t), body: danceOf(body.rig, clip, t), x: x * body.rig.scale, z: z * body.rig.scale };` : 'const pose = { ...idle({ ...restOf(person), ...FACES.joy }, t), body: danceOf(body.rig, clip, t) };'}
+R.draw({ ...scene, people: [{ body, bones: new Float32Array(poseOf(body.rig, pose)), face: faceOf(pose) }] });`); };
+  sub(s, 'the same moment on other bodies', 'The clip picked above. Nobody’s bones are stretched to fit. Everyone here is at the same place in the loop, each on a floor of their own.');
   const cast = [['dwarf', folk(3, 'dwarf')], ['elf', folk(2, 'elf')], ['orc', folk(4, 'orc')], ['a child of seven', folk(5, 'human', 'feminine', 7)], ['very tall', { ...folk(6, 'human', 'masculine', 30), build: { ...folk(6, 'human', 'masculine', 30).build, legs: 1.2, arms: 1.12 } }], ['eighty-four', folk(8, 'human', 'masculine', 84)], ['a heavy one', shaped(personOf(folk(9, 'human', 'feminine', 40)), { fat: 0.8 })], ['halfling', folk(4, 'halfling')]];
-  row(s, cast.map(([label, p]) => { const w = someone(empty(p), 2.2); return { label, who: w, pose: (q, t, g) => dancing(g, q, t, FACES.joy), cam: w.rig.height * 1.1 }; }), { w: 170, ratio: 1.5 });
-  sub(s, 'another file', 'Any BVH file will do if its first frame is a T-pose facing z. <code>parseBvh(text)</code> reads it. <code>clipOf(bvh, { map, from, to })</code> makes a loop of a piece of it, where <code>map</code> says what the file calls each of our joints and <code>CMU</code> is that map for this one. <code>danceOf(rig, clip, t)</code> puts a moment of it on a body. An FBX or glTF file has to be made into a BVH first, which Blender does. Long skirts and coats follow the legs as cloth does here, roughly: a high kick can show through a coat.');
-  s.append(el('p', { className: 'note' }, `${esc(DANCES.charleston.by)}. The data used in this project was obtained from <a href="http://mocap.cs.cmu.edu">mocap.cs.cmu.edu</a>. The database was created with funding from NSF EIA-0196217. The file is Bruce Hahne’s conversion to BVH.`));
-  const code = () => ex(s, `${imp('folk, personOf, restOf, loadDance, danceOf, idle, poseOf, faceOf, FACES')}
-
-const person = personOf(${picker.call()}), clip = await loadDance('charleston');   // ${clip.duration.toFixed(1)} seconds, and round again
-
-// every frame, at t seconds: the body is the dance's, the face the person's
-const pose = { ...idle({ ...restOf(person), ...FACES.joy }, t), body: danceOf(body.rig, clip, t) };
-R.draw({ ...scene, people: [{ body, bones: new Float32Array(poseOf(body.rig, pose)), face: faceOf(pose) }] });`);
-  go();
+  row(s, cast.map(([label, p]) => { const w = someone(empty(p), 2.2); return { label, who: w, pose: (q, t, g) => moving(g, q, t, clip(), FACES.joy), cam: w.rig.height * 1.1 }; }), { w: 170, ratio: 1.5 });
+  go(); choose(name);
+  for (const [k, label] of CLIP_KINDS) { const names = Object.keys(DANCES).filter((n) => DANCES[n].kind === k); sub(s, label.toLowerCase(), k === 'walk' ? 'Here everybody walks on the spot; <code>travelOf</code> says how far they would have gone.' : '');
+    const r = row(s, names.map((n) => ({ label: DANCES[n].title, sub: n, get who() { return who; }, pose: (q, t, g) => moving(g, q, t, need(n).clip), get cam() { return who.rig.height * 1.15; } })), { w: 130, ratio: 1.3 }); [...r.children].forEach((f, i) => { const b = el('button', {}, 'pick'); b.setAttribute('aria-label', `pick ${DANCES[names[i]].title}`); b.onclick = () => { choose(names[i]); s.scrollIntoView(); }; f.querySelector('figcaption').append(b); }); }
+  sub(s, 'a file of your own', 'Any BVH file will do if its first frame is a T-pose facing z. <code>parseBvh(text)</code> reads it. <code>clipOf(bvh, { map, from, to, blend, stay })</code> makes a loop of a piece of it, where <code>map</code> says what the file calls each of our joints, <code>CMU</code> is that map for these, and <code>stay</code> keeps a walker on the spot. An FBX or glTF file has to be made into a BVH first, which Blender does. Long skirts and coats follow the legs as cloth does here, roughly: a high kick can show through a coat.');
+  s.append(el('p', { className: 'note' }, 'The clips are from the CMU Graphics Lab Motion Capture Database, in Bruce Hahne’s conversion to BVH, cut to a loop at 30 frames a second. The data used in this project was obtained from <a href="http://mocap.cs.cmu.edu">mocap.cs.cmu.edu</a>. The database was created with funding from NSF EIA-0196217. CMU lets the data be used in anything, sold or not, but not be sold as data.'));
 }
 
 // ---- people who are nobody, to judge the sculpting by: the sheets as they were last drawn, and the words behind them
@@ -488,20 +500,49 @@ PEOPLE;                        // ${Object.keys(PEOPLE).join(', ')}: four writte
   row(four, Object.keys(PEOPLE).map((n) => ({ label: n, who: someone(PEOPLE[n], 2), cam: 205 })), { w: 176, ratio: 1.5 });
 }
 
-// ---- a crowd
+// ---- a crowd: eight written casts, and one made of whatever the picks say
+const slug = (n) => n.normalize('NFD').toLowerCase().replace(/[^a-z ]/g, '').replace(/ +/g, '-'); let crowdAt = '', showCrowd = null;
 function paintCrowd(s) {
-  head(s, 'A seeded crowd', 'Eight people in one picture, from one number. They are one <code>draw</code> with eight entries: they share the light, the floor and each other’s shadows.');
-  const picks = el('div', { className: 'picks' }), kind = el('select', {}, ['everybody', ...Object.keys(KINDS)].map((k) => `<option>${k}</option>`).join('')), set = el('select', {}, Object.keys(SETS).map((k) => `<option>${k}</option>`).join('')); kind.setAttribute('aria-label', 'kind'); set.setAttribute('aria-label', 'set'); set.value = 'curtain'; let sd = 11, gang = []; const stage = el('div', { className: 'stage' }), cv = el('canvas', { width: 1920, height: 900 }); cv.style.width = '960px'; stage.append(cv); const names = Object.keys(KINDS), stances = ['contrapposto', 'hands on hips', 'arms folded', 'plain', 'swagger', 'hand on heart', 'thinking', 'plain'], faces = Object.keys(FACES);
-  const go = () => { const sig = fresh('crowd'); gang = Array.from({ length: 8 }, (_, i) => { const k = kind.value === 'everybody' ? names[(sd * 3 + i * 7) % names.length] : kind.value; return someone(folk(sd * 100 + i, k), 2.4, sig); }); dirty(); ex(s, `${imp('folk, personOf, sculpt, restOf, stanceOf, poseOf, faceOf')}
+  head(s, `Crowds (${Object.keys(CROWDS).length} written, any number of others)`, 'A whole cast from one short list and one number. The list says who is needed: a kind, an age, a trade, what they all wear. The seed gives everything else, so the same seed is always the same twelve people, and another seed is the same company recast. Every one of them is an ordinary person of the editor, and opens there.');
+  const names = Object.keys(KINDS), CUSTOM = 'Custom crowd', stances = ['contrapposto', 'hands on hips', 'arms folded', 'plain', 'swagger', 'hand on heart', 'thinking', 'plain'], faces = Object.keys(FACES), tabs = el('div', { className: 'picks crowds' }), about = el('p', { className: 'note' }), picks = el('div', { className: 'picks' }), stage = el('div', { className: 'stage' }), cv = el('canvas', { width: 1920, height: 900 }), out = el('div');
+  const pick = (label, list) => { const p = el('select', {}, list.map((k) => `<option>${k}</option>`).join('')); p.setAttribute('aria-label', label); return p; }, kind = pick('kind', ['everybody', ...names]), set = pick('set', Object.keys(SETS)), num = el('input', { type: 'number', min: 0, max: 9999, step: 1 }), first = el('button', {}, ''), turn = spin(); set.value = 'curtain'; cv.style.width = '960px'; stage.append(cv); num.setAttribute('aria-label', 'seed');
+  let name = '', own = 11, sd = 11, gang = [], line = null; const made = () => name === CUSTOM, seeded = (v) => { sd = Number.isInteger(v) ? clamp(v, 0, 9999) : sd; if (made()) own = sd; go(); };
+  function go() {
+    const sig = fresh('crowd'), c = CROWDS[name]; wipe(out); num.value = sd; kind.hidden = set.hidden = !made(); first.hidden = made() || sd === c.seed; if (c) first.textContent = `back to seed ${c.seed}`; for (const b of tabs.children) b.setAttribute('aria-pressed', String(b.dataset.name === name));
+    crowdAt = `/${slug(name)}${made() ? '' : `/${sd}`}`; history.replaceState(null, '', '#crowd' + crowdAt); cv.setAttribute('aria-label', name); dirty();
+    if (made()) {
+      about.textContent = 'Eight people of one kind, or of every kind there is, with nothing said about them but that.'; line = null;
+      gang = Array.from({ length: 8 }, (_, i) => { const w = someone(folk(sd * 100 + i, kind.value === 'everybody' ? names[(sd * 3 + i * 7) % names.length] : kind.value), 2.4, sig); return { w, pose: keepHold({ ...restOf(w.person), ...holding(w.person, w.rig), ...stanceOf(stances[(i + sd) % 8], w.rig, w.person.build), ...FACES[faces[(i * 5 + sd) % faces.length]] }, w.person, w.rig), spot: { x: (i - 3.5) * 58, z: i % 2 ? -62 : 0, yaw: -(i - 3.5) * 0.06 } }; });
+      return ex(s, `${imp('folk, personOf, sculpt, restOf, stanceOf, poseOf, faceOf')}
 
 const crowd = Array.from({ length: 8 }, (_, i) => R.load(sculpt(personOf(folk(${sd} * 100 + i${kind.value === 'everybody' ? ', kinds[i]' : `, '${kind.value}'`})), 2.4)));
 R.draw({ set: '${set.value}', width: 1920, height: 900, cam, people: crowd.map((body, i) => {
   const pose = { ...restOf(body.person, { x: (i - 3.5) * 58, z: i % 2 ? -60 : 0 }), ...stanceOf('contrapposto', body.rig, body.person.build) };
   return { body, bones: new Float32Array(poseOf(body.rig, pose)), face: faceOf(pose) };
-}) });`); };
-  picks.append(kind, set, el('button', { onclick: () => { sd++; go(); } }, 'next seed')); kind.onchange = go; set.onchange = () => { go(); dirty(); }; s.append(picks, stage);
-  const turn = spin(); turn.yaw = 0; cell(cv, { turn, moves: () => true, scene: (t) => { const people = gang.map((w, i) => { const q = keepHold({ ...restOf(w.person), ...holding(w.person, w.rig), ...stanceOf(stances[(i + sd) % 8], w.rig, w.person.build), ...FACES[faces[(i * 5 + sd) % faces.length]] }, w.person, w.rig); return w.entry(idle({ ...q, x: (i - 3.5) * 58, z: i % 2 ? -62 : 0, yaw: -(i - 3.5) * 0.06 + turn.yaw }, t, i + 1)); }).filter(Boolean); return { set: set.value, people, cam: { eye: [0, 112 + 860 * Math.sin(turn.tilt), 860], at: [0, 98, -20], fov: 0.34 } }; } });
-  go();
+}) });`);
+    }
+    about.textContent = c.about; const cast = crowdOf(name, sd), ps = cast.map(({ state }) => params(state)); line = lineUp(ps, c.front); gang = ps.map((p, i) => ({ w: someone(p.person, 2.4, sig), pose: p.pose, more: { paint: p.paint, marks: p.marks }, spot: line.spots[i] }));
+    sub(out, 'who they are', 'Each of them opens in the editor, where anything about them can be changed.');
+    const r = row(out, gang.map(({ w, pose, more }, i) => ({ label: cast[i].role, sub: `${cast[i].kind}, ${cast[i].state.ov.age}`, who: w, cam: (g, q, turn) => headCam(g, q, turn, { cone: 13, tall: 9 }[w.person.hat.style] ?? (w.person.hair.style === 'bun' ? 7 : 0)), pose: () => pose, more: () => more })), { w: 148, moves: false }); [...r.children].forEach((f, i) => f.lastChild.append(el('a', { href: `#editor/${encode(cast[i].state)}`, ariaLabel: `open ${cast[i].role} in the editor` }, 'open')));
+    ex(s, `${imp('CROWDS, crowdOf, lineUp', LIB + '/crowds.mjs')}
+${imp('params, encode', LIB + '/schema.mjs')}
+${imp('sculpt, poseOf, faceOf')}
+
+const name = ${JSON.stringify(name)}, cast = crowdOf(name, ${sd});      // [{ role, kind, state }]; leave the seed out for the cast's own, ${c.seed}
+const people = cast.map(({ state }) => params(state)), line = lineUp(people, CROWDS[name].front);
+location.hash = 'editor/' + encode(cast[0].state);             // ${cast[0].role}, in the editor
+
+R.draw({ set: CROWDS[name].set, width: 1920, height: 900, cam: line.cam(), people: people.map(({ person, rig, pose, paint, marks }, i) => {
+  const at = line.spots[i], q = { ...pose, x: at.x, z: at.z, yaw: pose.yaw + at.yaw };
+  return { body: R.load(sculpt(person, 2.4)), bones: new Float32Array(poseOf(rig, q)), face: faceOf(q), paint, marks };
+}) });`);
+  }
+  const show = (n, seed) => { name = n; sd = seed ?? CROWDS[n]?.seed ?? own; turn.yaw = 0; turn.tilt = 0.06; go(); };
+  for (const n of [...Object.keys(CROWDS), CUSTOM]) { const b = el('button', { onclick: () => show(n) }, n); b.dataset.name = n; tabs.append(b); }
+  kind.onchange = go; set.onchange = go; num.onchange = () => seeded(num.valueAsNumber); first.onclick = () => seeded(CROWDS[name].seed); const seed = el('label', {}, 'seed '); seed.append(num); picks.append(kind, set, seed, el('button', { onclick: () => seeded(sd + 1) }, 'next seed'), first); s.append(tabs, about, picks, stage, out);
+  cell(cv, { turn, moves: () => true, scene: (t) => ({ set: made() ? set.value : CROWDS[name].set, cam: line ? line.cam(turn.tilt) : { eye: [0, 112 + 860 * Math.sin(turn.tilt), 860], at: [0, 98, -20], fov: 0.34 }, people: gang.map(({ w, pose, more, spot }, i) => w.entry(idle({ ...pose, x: spot.x, z: spot.z, yaw: (pose.yaw ?? 0) + spot.yaw + turn.yaw }, t, i + 1), more)).filter(Boolean) }) });
+  showCrowd = (h) => { const [, a, b] = h.match(/^([a-z-]*)(?:\/(\d{1,4}))?$/) ?? [], n = [...Object.keys(CROWDS), CUSTOM].find((k) => slug(k) === a) ?? Object.keys(CROWDS)[0]; show(n, b === undefined ? undefined : +b); };
+  const [id, h] = parseHash(); showCrowd(id === 'crowd' ? h : '');
 }
 
 // ---- builds
@@ -632,7 +673,7 @@ requestAnimationFrame(function frame(ms) {
   });
   requestAnimationFrame(frame);
 });`);
-  sub(s, 'what it exports'); s.insertAdjacentHTML('beforeend', table(['name', 'what it does'], [['personOf(settings)', 'The settings laid over the defaults; an unknown one throws.'], ['folk(seed, kind, body, years)', 'The settings of a person nobody wrote down. <code>KINDS</code> lists the kinds; <code>body</code> is feminine, masculine or left to the seed, and so is the age.'], ['asBody(settings, body)', 'The same person with the other body: face, build and bust; colouring and clothes stay theirs.'], ['aged(settings, years)', 'The same person younger or older, 3 to 95; 30 changes nothing.'], ['shaped(settings, { frame, muscle, fat })', 'The same person built otherwise, each −1 to 1; the face follows the fat.'], ['PEOPLE', 'Four written out: ' + Object.keys(PEOPLE).join(', ') + '.'], ['rigOf(person)', 'The joints: shoulder(s), elbow(s), hip(s) and so on with s −1 or 1, HD the middle of the eyes, K the head’s scale, height.'], ['partsOf(person, which)', 'The solids; <code>which</code> is head, hat, body, prop or nothing for all.'], ['meshPart(part, parts, coarse, slice)', 'One solid cut into triangles; <code>slice</code> [k, n] for one layer of it.'], ['packMesh(mesh)', '24 bytes a vertex.'], ['repaint(mesh, part)', 'The same mesh in the colours the part has now.'], ['sculpt(person, coarse)', 'All of it, on this thread: { person, rig, meshes }.'], ['createBench({ size })', '<code>cut(settings, which, coarse, { rank, slow, signal })</code> on workers, <code>close()</code>.'], ['sharesOf(settings)', 'Head, body and prop apart, with a key each to share or keep them by.'], ['restOf(person, over)', 'How they stand when asked for nothing.'], ['stanceOf(name, rig, build)', 'A named stance’s numbers. <code>STANCES</code> lists them.'], ['FACES', 'Named expressions, each part of a pose.'], ['idle(pose, t, id)', 'Breath, weight, a glance, a blink.'], ['walk(rig, pose, t, { n, step, length })', 'n steps ending where the pose stands.'], ['poseOf(rig, pose)', 'One matrix a bone, ' + BONES.length + ' of them. <code>body</code> in the pose, from <code>danceOf</code>, takes the place of its trunk, arms and legs.'], ['parseBvh(text)', 'A BVH animation file: its joints, frames and numbers, or an error that says what is wrong with it.'], ['clipOf(bvh, { map, from, to, blend })', 'A piece of it as a loop, facing z over the origin: { duration, at(t) }.'], ['loadDance(name)', 'A promise of one that comes with the package (<code>DANCES</code>).'], ['danceOf(rig, clip, t)', 'That moment on this body: the <code>body</code> of a pose.'], ['holding(person, rig)', 'The part of a pose that holds what is in the hand.'], ['keepHold(pose, person, rig)', 'A pose with that hand still on it, whatever the stance wanted it for.'], ['faceOf(pose)', 'The eight numbers the face bends by.'], ['wornBy(person)', 'Name of a part → its colour.'], ['createRenderer(canvas)', '<code>load</code>, <code>unload</code>, <code>draw</code>, <code>lost</code>.']].map(([a, b]) => [`<code>${esc(a)}</code>`, b])));
+  sub(s, 'what it exports'); s.insertAdjacentHTML('beforeend', table(['name', 'what it does'], [['personOf(settings)', 'The settings laid over the defaults; an unknown one throws.'], ['folk(seed, kind, body, years)', 'The settings of a person nobody wrote down. <code>KINDS</code> lists the kinds; <code>body</code> is feminine, masculine or left to the seed, and so is the age.'], ['asBody(settings, body)', 'The same person with the other body: face, build and bust; colouring and clothes stay theirs.'], ['aged(settings, years)', 'The same person younger or older, 3 to 95; 30 changes nothing.'], ['shaped(settings, { frame, muscle, fat })', 'The same person built otherwise, each −1 to 1; the face follows the fat.'], ['PEOPLE', 'Four written out: ' + Object.keys(PEOPLE).join(', ') + '.'], ['rigOf(person)', 'The joints: shoulder(s), elbow(s), hip(s) and so on with s −1 or 1, HD the middle of the eyes, K the head’s scale, height.'], ['partsOf(person, which)', 'The solids; <code>which</code> is head, hat, body, prop or nothing for all.'], ['meshPart(part, parts, coarse, slice)', 'One solid cut into triangles; <code>slice</code> [k, n] for one layer of it.'], ['packMesh(mesh)', '24 bytes a vertex.'], ['repaint(mesh, part)', 'The same mesh in the colours the part has now.'], ['sculpt(person, coarse)', 'All of it, on this thread: { person, rig, meshes }.'], ['createBench({ size })', '<code>cut(settings, which, coarse, { rank, slow, signal })</code> on workers, <code>close()</code>.'], ['sharesOf(settings)', 'Head, body and prop apart, with a key each to share or keep them by.'], ['restOf(person, over)', 'How they stand when asked for nothing.'], ['stanceOf(name, rig, build)', 'A named stance’s numbers. <code>STANCES</code> lists them.'], ['FACES', 'Named expressions, each part of a pose.'], ['idle(pose, t, id)', 'Breath, weight, a glance, a blink.'], ['walk(rig, pose, t, { n, step, length })', 'n steps ending where the pose stands.'], ['poseOf(rig, pose)', 'One matrix a bone, ' + BONES.length + ' of them. <code>body</code> in the pose, from <code>danceOf</code>, takes the place of its trunk, arms and legs.'], ['parseBvh(text)', 'A BVH animation file: its joints, frames and numbers, or an error that says what is wrong with it.'], ['clipOf(bvh, { map, from, to, blend, stay })', 'A piece of it as a loop, facing z over the origin: { duration, at(t) }. <code>stay</code> keeps a walker on the spot.'], ['travelOf(rig, clip, t)', 'How far such a walk would have gone by then, [x, z].'], ['loadDance(name)', 'A promise of one that comes with the package (<code>DANCES</code>).'], ['danceOf(rig, clip, t)', 'That moment on this body: the <code>body</code> of a pose.'], ['holding(person, rig)', 'The part of a pose that holds what is in the hand.'], ['keepHold(pose, person, rig)', 'A pose with that hand still on it, whatever the stance wanted it for.'], ['faceOf(pose)', 'The eight numbers the face bends by.'], ['wornBy(person)', 'Name of a part → its colour.'], ['createRenderer(canvas)', '<code>load</code>, <code>unload</code>, <code>draw</code>, <code>lost</code>.']].map(([a, b]) => [`<code>${esc(a)}</code>`, b])));
   sub(s, 'what draw takes'); s.insertAdjacentHTML('beforeend', table(['key', 'what it is'], [['set', Object.keys(SETS).join(', ')], ['width, height', 'Pixels; the canvas is resized to them.'], ['cam', '{ eye, at, fov, roll? }; fov is the height’s angle.'], ['mirror', 'false leaves the floor’s reflection out.'], ['people[].body', 'From <code>load</code>.'], ['people[].bones', 'A Float32Array of <code>poseOf</code>.'], ['people[].face', '<code>faceOf(pose)</code>; without it, the face as sculpted.'], ['people[].dress', '[{ parts, tint? }] in place of the body’s own parts.'], ['people[].paint', 'A sum of <code>PAINTS</code>: ' + Object.keys(PAINTS).join(', ') + '.'], ['people[].marks', '1 draws ink on a bare chest.'], ['people[].iris', '[r, g, b] in place of the person’s.']].map(([a, b]) => [`<code>${esc(a)}</code>`, b])));
   for (const g of GROUPS) { sub(s, g.name, esc(g.about) + (g.name === 'view' ? ' These belong to this page’s links, not to the package.' : g.cut ? ' Changing a number here is a new cut; a colour is only repainted.' : '')); s.insertAdjacentHTML('beforeend', table(['setting', 'default', 'range', 'what it does'], g.items.map((c) => [`<code>${esc(c.path)}</code>`, esc(show(get(c.path))), c.kind === 'num' ? `${+c.min.toFixed(2)} … ${+c.max.toFixed(2)}` : c.kind === 'pick' ? `<span style="white-space:normal">${c.options.map(esc).join(', ')}</span>` : c.kind === 'flag' ? 'true, false' : 'a colour' + (c.auto ? ' or null' : ''), esc(c.about)]))); }
 }

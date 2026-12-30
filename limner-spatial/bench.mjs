@@ -24,7 +24,7 @@ export function createBench({ size = Math.max(2, Math.min(8, (globalThis.navigat
     size,
     async cut(settings, which = null, coarse = 1, { rank = 0, slow = coarse < 3, signal } = {}) {
       const person = personOf(settings), { rig, parts } = partsOf(person, which), jobs = [];
-      parts.forEach((q, i) => { const c = /^(lid|lash|brow|lip|hoop|glasses|strings)/.test(q.name) ? Math.min(coarse, 2.6) : coarse, b = q.bounds, h = q.cell * c, /* what is thin falls through a rough grid: eyes without lids stare */ [x, y, z] = [0, 1, 2].map((a) => (b[a + 3] - b[a]) / h), weight = 2 * (x * y + y * z + z * x), n = Math.max(1, Math.min(size, Math.floor(y / 8), Math.round(weight / LAYER)));
+      parts.forEach((q, i) => { const c = /^(lid|lash|brow|lip|hoop|glasses|strings)/.test(q.name) ? Math.min(coarse, 2.6) : coarse < 4 && /^(hat|visor)$/.test(q.name) ? Math.min(coarse, 1.8) /* a brim too, once nobody is dragging */ : coarse, b = q.bounds, h = q.cell * c, /* what is thin falls through a rough grid: eyes without lids stare */ [x, y, z] = [0, 1, 2].map((a) => (b[a + 3] - b[a]) / h), weight = 2 * (x * y + y * z + z * x), n = Math.max(1, Math.min(size, Math.floor(y / 8), Math.round(weight / LAYER)));
         for (let k = 0; k < n; k++) jobs.push(new Promise((done, fail) => queue.push({ rank, slow, signal, weight: weight / n, done, fail, ask: { person, which, i, coarse: c, slice: n > 1 ? [k, n] : null } }))); });
       pump(); const meshes = await Promise.all(jobs); return signal?.aborted || meshes.includes(null) ? null : { rig, person, meshes: meshes.filter((m) => m.I.length) };
     },
