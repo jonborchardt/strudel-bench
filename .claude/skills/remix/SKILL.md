@@ -56,8 +56,8 @@ For a record other than The Slip, ask the store first (from `E:\github2\strudel-
 fetch <id> --only <song>` downloads them, and `python -m packer tempo source=<id>` gives the tempo and meter. Most of
 those releases ship no MIDI file; the store's own map (`packer/tempo/<id>/<song>.mid`) stands in for it, made from the
 tempo the release states in its readme, with no section markers. A song the store lists with no map has more than one
-tempo or meter and needs its grid worked out from the drum stem before a clip is placed. A `personal` row is not for a
-song that will be committed or published.
+tempo or meter and needs its grid worked out from the drum stem before a clip is placed. A `video ok` row means the
+voice pack stays on this machine (gitignored, `deploy: false`); the song file and a credited, noncommercial video are fine.
 
 ## 2. Choose the tempo so the voice stays on its grid
 

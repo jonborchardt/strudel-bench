@@ -1,0 +1,117 @@
+{
+  "prompt": "industrial EBM under the Dis Iz Why I'm Hot acapella: galloping distorted bass, 909, scrap metal, F phrygian at 160 (twice the record's 80)",
+  "made": "2026-12-28",
+  "requests": [
+    {
+      "date": "2026-12-28",
+      "ask": "three versions of Dis Iz Why I'm Hot: industrial EBM",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "cps",
+          "why": "asked for 130-140, written at 160: exactly twice the record's 80, so every syllable keeps its place without stretching or chopping; the snare falls once a bar, so the voice still feels 80"
+        },
+        {
+          "section": "song",
+          "layer": "key",
+          "why": "F phrygian: the rap circles Bb and B and the second voice holds Ab, Gb: the fourth, tritone, minor third and flat second over F"
+        },
+        {
+          "section": "machine",
+          "layer": "raw2",
+          "why": "the instrumental break is the riff at full height, so the song has a tune of its own with the voice muted"
+        },
+        {
+          "section": "overload",
+          "why": "the climax: guitars, bass and scrap up, 1.4 dB over the hook in rms"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ask": "remove the section where the voice advertises the acapella",
+      "changes": [
+        {
+          "section": "low",
+          "why": "cut: the advert was its only voice; the hook now runs into the machine on a riser"
+        },
+        {
+          "section": "off",
+          "why": "4 bars to 2: the gap was there for the advert's last words"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "ask": "remove the MIMS verse from all three; the voice pack is not distributed; a credited video later",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "voice",
+          "why": "the hook and every title line are gone: they are the MIMS song, not the band's own verses. The two verse clips that carried the title line are cut round it; no clip is slowed or repitched"
+        },
+        {
+          "section": "scrapyard",
+          "why": "the old hook section, now instrumental and moved between the two verses, with the riff in it"
+        },
+        {
+          "section": "overload",
+          "layer": "voice",
+          "why": "verse one comes back here, moved by whole bars of the record, so the climax still has the voice"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "ask": "too many words cut out, or space added mid-sentence? recheck; tableau-spatial by default",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "voice",
+          "why": "the cut round the title line in the first verse line also took the start of the next word; recut at the silence before it"
+        },
+        {
+          "section": "song",
+          "layer": "voice",
+          "why": "the two holes of about 2 seconds where the title line was are closed: the halves are moved together by two beats of the record, so about .4 s is left and every word keeps its beat"
+        },
+        {
+          "section": "song",
+          "layer": "visual",
+          "why": "the world is tableau-spatial"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "url": "",
+    "title": "Die Antwoord - Dis Iz Why I'm Hot (Industrial EBM Remix) — distorted bass, 909 and scrap metal",
+    "description": "A remix of Die Antwoord's \"Dis Iz Why I'm Hot\" as industrial EBM: 2 minutes 27 in F phrygian at 160 BPM, twice the record's own tempo, with a galloping distorted bass, a TR-909, distorted guitars, an anvil and a yard of scrap metal under the vocal.\n\nThe only thing taken from the record is the band's own verses, unstretched and at their own pitch. Everything under it is new. The record runs at 80, so at 160 the kick and the bass go at double the rapper's speed while one huge snare a bar stays on the voice's own backbeat. The rap sits on B flat and B, the second voice on A flat and G flat, and over an F those are all the ugly intervals, so the riff is made of them. In the middle the voice stops and the machine gets the room to itself; then the first verse comes back with everything switched on.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nVocals: Die Antwoord, from the acapella of \"Dis Iz Why I'm Hot\" (2012) that the band gave away on their own site for remixes. Their track is itself a version of \"This Is Why I'm Hot\" by MIMS. This remix is unofficial and noncommercial.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-why-im-hot-industrial-ebm/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Ignition — the bass, then the riff, then the kick\n0:25 Verse one — bass, kick and one snare\n0:49 Scrapyard — the guitars\n1:13 Verse two — the second voice over a stomp\n1:37 Machine — the riff alone\n2:01 Overload — verse one again with everything on\n2:25 Off\n\nEvery song here is a text file. This one is songs/why-im-hot-industrial-ebm.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe 909, Simmons and DMX hits and the anvil come from the public Strudel packs and the guitar from a General MIDI soundfont, each under its own license: https://strudel.cc/learn/samples/",
+    "tags": [
+      "die antwoord",
+      "die antwoord remix",
+      "dis iz why im hot",
+      "remix",
+      "industrial",
+      "ebm",
+      "industrial ebm",
+      "dark electro",
+      "zef",
+      "tr-909",
+      "distorted bass",
+      "F phrygian",
+      "160 bpm",
+      "generative music",
+      "live coding",
+      "strudel",
+      "tidalcycles",
+      "creative coding",
+      "music video"
+    ],
+    "hashtags": [
+      "#dieantwoord",
+      "#ebm",
+      "#livecoding"
+    ]
+  }
+}

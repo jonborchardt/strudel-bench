@@ -223,3 +223,11 @@ test('a plain pattern (no song) runs on the fallback score', async () => {
   assert.ok(p.state.plan.length === 1 && p.state.plan[0].length > 1, 'one planned section of 64 bars');
   p.draw(ctxStub(), 320, 180);
 });
+
+test('every figure it draws has whole curves: a face with no skew or press of its own is not a NaN in the path', async () => {
+  const g = await ready, score = composeVisual(song(g), {}), perf = createPerformance(tableau, score, { w: 16, h: 9 });
+  let curves = 0; const whole = (n) => (...a) => { curves++; assert.ok(a.length === n && a.every(Number.isFinite), `a curve of ${a}`); };
+  const own = { quadraticCurveTo: whole(4), bezierCurveTo: whole(6) }, ctx = new Proxy(ctxStub(), { get: (o, k) => own[k] ?? o[k] });
+  for (let t = 0; t < 8; t += 0.25) { perf.advance(t, t * score.cps); perf.draw(ctx, 640, 360); }
+  assert.ok(curves > 1000, `${curves} curves drawn`);
+});

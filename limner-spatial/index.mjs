@@ -1,0 +1,15 @@
+export { PEOPLE, DEFAULTS, personOf } from './person.mjs';
+export { rigOf, BONES } from './rig.mjs';
+export { partsOf, meshPart, spread, packMesh, repaint, sculpt } from './sculpt.mjs';
+export { HAIRS, HATS } from './hair.mjs';
+export { CUTS, wornBy } from './wear.mjs';
+export { PROPS, holding, keepHold } from './props.mjs';
+export { REST, FACES, BEARINGS, feel, bear, standing, faceOf, poseOf, walk, restOf } from './pose.mjs';
+export { createRenderer, SETS, PAINTS } from './gl.mjs';
+export { createBench, sharesOf } from './bench.mjs';
+export { KINDS, BODIES, folk, asBody } from './folk.mjs';
+export { aged } from './age.mjs';
+export { shaped } from './shape.mjs';
+export { SHAPES, PLACES, SPREADS, SLOTS, stampsOf } from './decor.mjs';
+export { STANCES, stanceOf, idle } from './stances.mjs';
+export { parseBvh, clipOf, CMU, DANCES, loadDance, danceOf, travelOf } from './dance.mjs';

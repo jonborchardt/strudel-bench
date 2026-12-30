@@ -1,0 +1,181 @@
+// Why I'm Hot (psychedelic desert dub): a sub bass, hand drums, a detuned sitar and a shawm, all of it falling into one long
+// echo, in Bb hijaz at 80, under the free acapella of Die Antwoord's "Dis Iz Why I'm Hot" (samples/user/why-im-hot-voice).
+// Nothing else from the record is used.
+//
+// TIME. 80 is the record's own tempo and the acapella starts on a bar line, so a bar of the record is a bar here and each clip
+// keeps its place in it. The echo is a dotted eighth, the step the rap itself leans on.
+// WORDS. The record's hook and the title line are from another song (MIMS, "This Is Why I'm Hot"), so neither is here: the hook
+// clips are not played, and a1 and a5 are cut in two round the line. The halves are moved together by two beats of the record
+// (the .5 in the table), so there is no hole where the line was and every word keeps its beat.
+//
+// PITCH. The rap sits on Bb and the B beside it: the first two notes of the hijaz scale (Bb B D Eb F Gb Ab). The second voice
+// holds Ab and Gb, the scale's top. The bass and every tune use those seven notes and no others.
+
+const M = .7;                    // the master
+const BAR = 3, DT = BAR * 3 / 16;
+const trail = (p) => p.delay(.16).delaytime(DT).delayfeedback(.45);
+// [clip, its start on the acapella in seconds, record bars moved, gain, treatment]: the two verses in the record's order, the band
+// let in between them, and the first verse's lines again at the end
+const V = [['hotvoc_a1_1', 2.3712, 6.5, 1, trail], ['hotvoc_a1_2', 6.75, 6], ['hotvoc_a2', 8.7362, 6], ['hotvoc_a3', 14.6836, 6], ['hotvoc_a4', 20.5836, 6], ['hotvoc_a5_1', 26.7129, 6, 1, trail], ['hotvoc_a5_2', 30.7577, 5.5],
+  ['hotvoc_b1', 32.7745, 14], ['hotvoc_b2', 38.5961, 14], ['hotvoc_b3', 41.9811, 14], ['hotvoc_b4', 47.4941, 14],
+  ...[['hotvoc_a2', 8.7362], ['hotvoc_a3', 14.6836], ['hotvoc_a4', 20.5836], ['hotvoc_a5_1', 26.7129], ['hotvoc_a5_2', 30.7577, 36.5]].map(([n, t, k = 37]) => [n, t, k, 1.12, trail])]
+  .map(([n, t, k, g = 1, fx = trail]) => [n, t + k * BAR, g, fx]);
+// a clip carries its own gain and treatment: most lines start a breath before the bar line, inside the section before theirs
+// compress writes a line's length in seconds for the stage, whose singers close their mouths by it; the clip still plays whole
+const voice = (s0, bars) => ({ level: .95 * M, space: .22, width: .3, position: .02,
+  pattern: stack(silence, ...V.filter(([, t]) => t >= s0 * BAR && t < (s0 + bars) * BAR)
+    .map(([n, t, g, fx]) => fx(s(n).hpf(110).gain(g)).compress(0, (/a5_2/.test(n) ? 2 : 6) / (bars * BAR)).slow(bars).late(t / BAR - s0))) });
+
+// the dub's ghosts: the first words of the song, thrown into the echo from far away and never answered
+const ghost = (at, level = .8) => ({ level: level * M, space: .7, width: .6, position: -.3,
+  pattern: s('hotvoc_a1_1').begin(.02).end(.22).struct(at).hpf(500).lpf(1900).delay(.75).delaytime(DT).delayfeedback(.68).gain(.8) });
+
+const B = (xs) => '<' + xs.join(' ') + '>';
+const loop = (xs, n) => Array.from({ length: n }, (_, i) => xs[i % xs.length]);
+
+// ---- the bass: written, slow, and quiet where the voice is busy; a sine with a little triangle for a small speaker ----
+const D1 = '[bb1@3 ~ ~ ~ bb1 ~ d2@2 eb2 ~ b1@2 ~ ~]', D2 = '[bb1@3 ~ ~ ~ ~ ~ f2@2 eb2 d2 b1@3 ~]';
+const D3 = '[bb1@3 ~ ~ bb1 ~ ~ ab1@2 ~ bb1 ~ b1 d2 ~]', D4 = '[eb2@3 ~ ~ ~ d2@2 ~ ~ b1@2 ~ ~ bb1 ~]';
+const H1 = '[gb2@3 ~ gb2 ~ f2@2 ~ ~ eb2 ~ d2@2 b1 ~]', H2 = '[bb1@3 ~ bb1 ~ ~ d2 ~ ~ eb2@2 f2@2 ab2 ~]', H3 = '[eb2@3 ~ eb2 ~ d2@2 ~ ~ b1@2 ~ ~ b1 d2]';
+const bass = (line, level = 1) => ({ level: level * M, space: 0, position: .02,
+  pattern: note(B(line)).s('sine, triangle').lpf(420).attack(.008).decay(.5).sustain(.75).release(.09).gain(.72) });
+
+// ---- the hand drums: a darbuka's low and high strokes over a frame drum; the figure turns over every four bars ----
+const LOW = '<[x ~ ~ ~ ~ ~ x ~ ~ ~ x ~ ~ ~ ~ ~] [x ~ ~ ~ ~ ~ x ~ ~ ~ ~ x ~ ~ ~ ~] [x ~ ~ ~ ~ ~ x ~ ~ ~ x ~ ~ ~ ~ ~] [x ~ ~ ~ ~ ~ x ~ x ~ ~ ~ x ~ ~ ~]>';
+const TEK = '<[~ ~ ~ x ~ ~ ~ ~ x ~ ~ ~ ~ x ~ x] [~ ~ ~ x ~ x ~ ~ x ~ ~ ~ ~ x x ~] [~ ~ ~ x ~ ~ ~ ~ x ~ ~ ~ ~ x ~ x] [~ ~ x x ~ x ~ ~ ~ ~ x x ~ x x x]>';
+const hands = (level = 1) => ({ level: level * M, space: .4, width: .5, position: -.28, humanize: { timingMs: 9, velocity: .14, correlation: 'phrase' },
+  pattern: stack(s('darbuka:2').struct(LOW).gain(.42), s('darbuka:6').struct(TEK).gain(1.15).pan(.62), s('framedrum:7').struct('x ~ ~ ~ ~ ~ ~ ~').gain(1)) });
+const shaker = (level = .5) => ({ level: level * M, space: .3, position: .36, humanize: { timingMs: 8, velocity: .15, correlation: 'bar' },
+  pattern: s('AkaiMPC60_hh').struct('x*16').velocity('.5 .2 .9 .3 .5 .2 .9 .4').lpf(6500).gain(.8) });
+// the kit under them, one drop: the kick waits for the third beat, the rim cracks with it and goes off into the echo
+const KIT = { density: .3, articulation: .6, space: .15, brightness: .4, fill: false, sounds: { sd: 'EmuSP12_rim:1' } };
+const drop = (level = .7) => ({ ...KIT, level: level * M, template: { bd: '........x.......|........x.......|........x.......|x.......x.....x.', sd: '........x.......' } });
+const steppers = (level = .7) => ({ ...KIT, level: level * M, template: { bd: 'x...x...x...x...', sd: '....x.......x...' } });
+const rim = (at = '~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~', level = .8, send = .4) => ({ level: level * M, space: .5, position: .12,
+  pattern: s('EmuSP12_rim:1').struct(at).hpf(300).gain(.6).delay(send).delaytime(DT).delayfeedback(.6) });
+
+// ---- the skank: a cheap organ on the offbeats, two of them, a quarter tone apart ----
+const CH = { Bb: '[bb3,d4,f4]', B: '[b3,eb4,gb4]', Ebm: '[bb3,eb4,gb4]', Gb: '[bb3,db4,gb4]', Abm: '[ab3,b3,eb4]' };
+const skank = (ch, level = .7, cut = 1700) => ({ level: level * M, space: .4, width: .4, position: .3,
+  pattern: note(B(ch.map((c) => CH[c]))).struct('~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~').s('square').decay(.09).sustain(0).release(.05).lpf(cut).lpq(2).hpf(250)
+    .gain(.55).jux((p) => p.add(note(.24))).delay(.22).delaytime(DT).delayfeedback(.5) });
+
+// ---- the sitar, twice, one of them sour: the song's tune, four bars, and the scraps of it that answer the voice ----
+const S1 = '[bb3@2 b3 d4@3 eb4 d4 b3@2 ~ bb3@3 ~ ~]', S2 = '[~ ~ f4@2 eb4 d4 eb4@2 d4 b3@2 d4 ~ ~ ~ ~]';
+const S3 = '[f4@2 gb4 f4@3 eb4 f4 ab4@2 ~ gb4@3 ~ ~]', S4 = '[~ ~ f4 eb4 d4@2 b3 d4 bb3@4 ~ ~ ~ ~]';
+const C1 = '[~@11 f4 eb4 d4 b3 ~]', C2 = '[~@10 bb3@2 b3 d4 ~ ~]', C3 = '[~@12 gb4 f4 eb4 d4]';
+const sitar = (line, level = .8) => ({ level: level * M, space: .55, width: .4, position: -.16, humanize: { timingMs: 14, velocity: .12, correlation: 'phrase' },
+  pattern: note(B(line)).s('gm_sitar').clip(1.6).release(.3).hpf(180).gain(1.5).jux((p) => p.add(note(-.22)))
+    .delay(.35).delaytime(DT).delayfeedback(.55) });
+
+// ---- the shawm: held, bent, drunk. Eight bars of solo, one long climb to the Ab and a fall ----
+const SOLO = ['[bb4@6 ~ ~ b4 bb4@5 ~ ~]', '[~ ~ d5@2 eb5@2 d5 b4 bb4@6 ~ ~]', '[f5@5 eb5 d5 eb5 f5@4 ~ gb5 f5 ~]', '[eb5@2 d5 eb5 d5 b4 ~ d5@7 ~ ~]',
+  '[ab5@6 gb5 f5 gb5@2 f5 eb5 f5@4]', '[gb5 f5 eb5 d5 eb5@2 d5 b4 d5@4 ~ b4@2 d5]', '[f5@3 ab5 gb5 f5 eb5 f5 eb5 d5 b4 d5 eb5 d5 b4 ~]', '[bb4@10 ~@6]'];
+const CRY1 = '[~@8 f5@3 eb5 d5@4]', CRY2 = '[~@8 ab5@3 gb5 f5@4]';
+const shawm = (line, level = .7, cut = 3200) => ({ level: level * M, space: .7, width: .3, position: .22, humanize: { timingMs: 18, velocity: .1, correlation: 'phrase' },
+  pattern: note(B(line)).s('gm_shanai').attack(.05).release(.25).vib(5).vibmod(.18).lpf(cut).gain(1.7).delay(.35).delaytime(DT).delayfeedback(.55) });
+
+// ---- the heat: Bb and F, each doubled a hair sharp, the filter breathing; and wind ----
+const heat = (level = .6, cut = sine.range(260, 1100).slow(8)) => ({ level: level * M, space: .7, width: .7, position: -.1,
+  pattern: note('[46, 46.13, 53, 58.09]').s('sawtooth').attack(.6).release(1).lpf(cut).lpq(6).gain(.17) });
+const wind = (level = .5) => ({ level: level * M, space: .7, width: .8, position: .1,
+  pattern: s('pink').slow(2).clip(1.1).attack(1.2).release(1.4).lpf(sine.range(500, 2400).slow(6)).lpq(5).hpf(350).gain(.16) });
+// a tone that slides off the map: the siren every dub plate has
+const siren = (at, level = .4) => ({ level: level * M, space: .6, position: .35,
+  pattern: note(at).s('sine').penv(12).pattack(.3).pdecay(.5).vib(7).vibmod(1.2).attack(.02).decay(.5).sustain(.2).release(.2).gain(.4)
+    .delay(.7).delaytime(DT).delayfeedback(.7) });
+const gong = (at, level = .8) => ({ level: level * M, space: .7, position: -.2, pattern: s('gong:3').struct(at).lpf(2200).gain(.5) });
+
+const VCH = loop(['Bb', 'Bb', 'B', 'Bb'], 8), WCH = ['Abm', 'Abm', 'Gb', 'Gb', 'Bb', 'B', 'Ebm', 'Bb'], HCH = ['Gb', 'Bb', 'Ebm', 'Bb', 'Gb', 'Bb', 'Abm', 'B'];
+
+song({ cps: 80 / 240, key: 'Bb:phrygian', seed: 80, visual: { world: 'tableau-spatial', composition: 'single' }, saturate: .22, kit: 'AkaiMPC60',
+       packs: ['why-im-hot-voice', 'rooms'], room: { ir: 'cave', size: 3, damping: 4200 } }, [
+
+  // 0:00 the sitar states the tune over the heat; the bass and the hands walk in under its second bar
+  section('mirage', 8, { role: 'establish', progression: 'IM@8',
+    raw:  heat(.7),
+    raw2: sitar([S1, S2, S3, S4, S1, S2, C2, '~'], .9),
+    raw3: { ...bass([D1, D2], .95), enter: 1 },
+    raw5: { ...hands(.95), enter: 2 },
+    raw6: { ...rim(undefined, .7), enter: 3 },
+    raw7: gong('<x ~ ~ ~ ~ ~ ~ ~>', .8),
+    drums: { ...drop(.6), enter: 4 },
+    raw4: voice(0, 8),
+  }),
+
+  // 0:24 verse A: voice, bass, hands and air. The sitar speaks only as he breathes
+  section('caravan', 8, { role: 'develop', progression: 'IM IM bIIM IM IM IM bIIM IM',
+    raw:  bass([D1, D2, D3, D2], 1),
+    raw2: sitar(['~', C1, '~', C2, '~', C1, '~', C3], .65),
+    raw3: hands(.8),
+    drums: drop(.6),
+    raw6: rim(undefined, .7),
+    raw7: skank(VCH, .5, 1300),
+    raw8: wind(.4),
+    raw4: voice(8, 8),
+  }),
+
+  // 0:48 no voice: the kick steps on every beat, the bass climbs, the sitar has the tune and the shawm cries over its ends
+  section('sun', 8, { role: 'develop', progression: 'bVI IM iv IM bVI IM bVIIm bIIM',
+    raw:  bass([H1, H2, H3, D2], 1.05),
+    raw2: sitar([S1, S2, S3, S4], .85),
+    raw3: hands(1),
+    drums: steppers(.55),
+    raw6: rim('~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~', .75, .3),
+    raw7: skank(HCH, .75, 2100),
+    raw8: shaker(.6),
+    raw9: shawm(['~', '~', '~', CRY1, '~', '~', '~', CRY2], .6),
+    raw4: voice(16, 8),
+  }),
+
+  // 1:12 verse B, the other voice: the skank and the heat; the hands thin out, the bass leaves whole beats empty
+  section('oasis', 8, { role: 'develop', progression: 'bVIIm bVIIm bVI bVI IM bIIM iv IM',
+    raw:  bass(['[ab1@4 ~ ~ ~ ~ ab1@2 ~ b1@3 ~ ~]', '[ab1@4 ~ ~ eb2@2 ~ ~ d2@2 b1@2 ~ ~]', '[gb2@4 ~ ~ ~ ~ gb2@2 ~ f2@3 ~ ~]', '[gb2@3 ~ f2 ~ eb2@2 ~ ~ d2@2 ~ b1 ~ ~]', D1, '[b1@3 ~ ~ ~ b1 ~ eb2@2 d2 ~ b1@2 ~ ~]', D4, D2], 1),
+    raw2: sitar(['~', C3, '~', '~', '~', C1, '~', C2], .6),
+    raw3: hands(.65),
+    drums: drop(.6),
+    raw6: rim('~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ x ~', .7, .5),
+    raw7: skank(WCH, .65),
+    raw8: heat(.4),
+    raw4: voice(24, 8),
+  }),
+
+  // 1:36 the dub: everything drops but the bass and the hands; ghosts of the voice in the echo, then the shawm loses its mind;
+  // the drums leave the last bar to the voice's way back in
+  section('hallucination', 8, { role: 'release', progression: 'IM@4 iv IM bIIM IM',
+    raw:  bass([D1, D3, D1, D4], 1.05),
+    raw2: shawm(SOLO, .8),
+    raw3: { ...hands(.95), enter: 1, exit: 1 },
+    drums: { ...drop(.62), enter: 2, exit: 1 },
+    raw6: rim('<[~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~] [~ ~ ~ x ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~]>', .85, .75),
+    raw7: ghost('<[x ~ ~ ~] ~ [~ ~ x ~] ~>', .9),
+    raw8: siren('<[bb4 ~ ~ ~] ~ ~ [~ ~ f4 ~]>', 1.1),
+    raw9: heat(.6),
+    raw10: gong('<x ~ ~ ~ ~ ~ ~ ~>', .7),
+    raw4: voice(32, 8),
+  }),
+
+  // 2:00 the rap again with all of it: steppers, sitar and shawm in octaves, the bass at its busiest
+  section('fever', 8, { role: 'climax', progression: 'bVI IM iv IM bVI IM bVIIm bIIM',
+    raw:  bass([H1, H2, H3, H2], 1.1),
+    raw2: sitar([S3, S2, S3, S4, S3, S2, S1, S4], .75),
+    raw3: hands(1.1),
+    drums: steppers(.62),
+    raw6: rim('~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ x x ~ ~ ~', .85, .4),
+    raw7: skank(HCH, .9, 2600),
+    raw8: shaker(.75),
+    raw9: shawm([S3, '~', '~', CRY1, S3, '~', '~', CRY2].map((x) => x.replace(/([a-g]b?)4/g, '$15')), .6, 4200),
+    raw10: heat(.45),
+    raw11: gong('<x ~ ~ ~ ~ ~ ~ ~>', .8),
+    raw4: voice(40, 8),
+  }),
+
+  // 2:24 the bass, one more turn of the tune, and the echo carrying it off
+  section('gone', 4, { role: 'release', progression: 'IM@4',
+    raw:  { ...bass(['[bb1@6 ~@10]', '[~@16]', '[bb1@4 ~ ~ ~ ~ d2 eb2 d2 b1@2 ~ ~ ~]', '[bb1@8 ~@8]'], 1) },
+    raw2: heat(.6, saw.range(900, 220).slow(4)),
+    raw3: { ...hands(.6), exit: 2 },
+    raw5: sitar(['~', '~', S1, '~'], .8),
+    raw6: rim('<[~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~] ~>', .6, .8),
+  }),
+])

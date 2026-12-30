@@ -42,10 +42,10 @@ for (const s of songs.filter((s) => !hidden.includes(s) && declared[s].length)) 
 fs.rmSync(OUT, { recursive: true, force: true });
 const copy = (rel, to = rel) => fs.cpSync(path.join(ROOT, rel), path.join(OUT, to), { recursive: true });
 const PAGES = ['index.html', 'examples.html', 'about.html', 'legal.html', 'listen.html']; // the sitemap; 404.html ships too but is not a destination
-for (const p of [...PAGES, '404.html', 'portrait.html', 'limner.html']) copy(p); // portrait.html and limner.html ship but stay out of the sitemap: noindex, tools, not destinations
+for (const p of [...PAGES, '404.html', 'portrait.html', 'limner.html', 'limner-spatial.html']) copy(p); // portrait.html, limner.html and limner-spatial.html ship but stay out of the sitemap: noindex, tools, not destinations
 copy('web');
-// limner as npm would publish it (its package.json `files`), so not its suite, its CLIs or its sheets
-for (const f of [...JSON.parse(fs.readFileSync(path.join(ROOT, 'limner/package.json'), 'utf8')).files, 'package.json']) copy('limner/' + f);
+// limner and limner-spatial as npm would publish them (package.json `files`), so not their suites, their CLIs or their sheets
+for (const p of ['limner', 'limner-spatial']) for (const f of [...JSON.parse(fs.readFileSync(path.join(ROOT, p, 'package.json'), 'utf8')).files, 'package.json']) copy(`${p}/${f}`);
 copy('lib');
 copy('songs');
 for (const s of hidden) for (const f of [s, s.replace(/\.strudel$/, '.notes.json')]) fs.rmSync(path.join(OUT, 'songs', f), { force: true });
