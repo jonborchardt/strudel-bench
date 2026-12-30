@@ -7,6 +7,6 @@
   "type": "module",
   "engines": { "node": ">=18" },
   "exports": { ".": "./index.mjs", "./schema.mjs": "./schema.mjs", "./measure.mjs": "./measure.mjs", "./translate.mjs": "./translate.mjs", "./verify.mjs": "./verify.mjs", "./package.json": "./package.json" },
-  "files": ["index.mjs", "solids.mjs", "locks.mjs", "person.mjs", "rig.mjs", "head.mjs", "face.mjs", "hair.mjs", "body.mjs", "wear.mjs", "tailor.mjs", "props.mjs", "sculpt.mjs", "pose.mjs", "gl.mjs", "folk.mjs", "age.mjs", "shape.mjs", "stances.mjs", "bench.mjs", "worker.mjs", "schema.mjs", "measure.mjs", "described.mjs", "described-v2.mjs", "described-v3.mjs", "described-more.mjs", "benchmarks.mjs", "ordinary.mjs", "ordinary-v3.mjs", "translate.mjs", "verify.mjs", "TRANSLATE.md", "benchmark", "README.md"],
+  "files": ["index.mjs", "solids.mjs", "locks.mjs", "person.mjs", "rig.mjs", "head.mjs", "face.mjs", "hair.mjs", "body.mjs", "wear.mjs", "tailor.mjs", "props.mjs", "sculpt.mjs", "pose.mjs", "gl.mjs", "ink.mjs", "folk.mjs", "age.mjs", "shape.mjs", "stances.mjs", "bench.mjs", "worker.mjs", "schema.mjs", "measure.mjs", "described.mjs", "described-v2.mjs", "described-v3.mjs", "described-more.mjs", "benchmarks.mjs", "ordinary.mjs", "ordinary-v3.mjs", "translate.mjs", "verify.mjs", "TRANSLATE.md", "benchmark", "README.md"],
   "scripts": { "test": "node --test \"test/*.test.mjs\"" }
 }

@@ -5,13 +5,13 @@ export const side = (s) => (s < 0 ? 'L' : 'R'), along = (P, d, l) => [P[0] + d[0
 export const ARM = (s) => [s * 0.643, -0.766, 0];
 const { min, max } = Math;
 /** What a heel comes to: nothing without a shoe. */
-export const heelOf = (o) => (o.shoe === 'bare' ? 0 : o.heel);
+export const heelOf = (o) => (o.shoe === 'bare' ? 0 : o.heel), soleOf = (o) => (o.shoe === 'bare' ? 0 : o.sole);
 /** The hand that holds, -1 or 1: the one asked for, or the other if that one is not there; 0 for nothing held, or nothing to hold it with. */
 export const handOf = (p) => { const { style } = p.prop, has = (s) => p.limbs['arm' + side(s)] === 'whole', s = style === 'flower' || p.prop.hand !== 'left' ? 1 : -1; return style === 'none' ? 0 : style === 'orb' ? (has(1) && has(-1) ? s : 0) : has(s) ? s : style !== 'flower' && has(-s) ? -s : 0; };
 /** The same if it has to close round the thing: a fist. */
 export const gripOf = (p) => (/^(staff|cane|crutch|bag)$/.test(p.prop.style) ? handOf(p) : 0);
 export function rigOf(p) {
-  const b = p.build, u = p.uneven, lift = 0.84 * heelOf(p.outfit), hipY = 84 * b.legs + 9 * (b.feet - 1) * 0.5 + lift, shoulderY = hipY + 49 * b.trunk, K = b.head, ankle = 9 * Math.min(1, b.feet) + lift, HD = [0, shoulderY + b.neck + 19 * K * Math.max(0.9, p.head.jawLength), b.headForward + 7 * b.stoop], kneeY = ankle + (hipY - ankle) * 0.493;
+  const b = p.build, u = p.uneven, lift = 0.84 * heelOf(p.outfit) + soleOf(p.outfit), hipY = 84 * b.legs + 9 * (b.feet - 1) * 0.5 + lift, shoulderY = hipY + 49 * b.trunk, K = b.head, ankle = 9 * Math.min(1, b.feet) + lift, HD = [0, shoulderY + b.neck + 19 * K * Math.max(0.9, p.head.jawLength), b.headForward + 7 * b.stoop], kneeY = ankle + (hipY - ankle) * 0.493;
   const S = (s) => [s * (b.shoulders - 1.2 * b.rolled), shoulderY - (b.slope > 0 ? 3.8 : 2.6) * b.slope + s * u.shoulder / 2, -1 + 5 * b.rolled], UA = 26 * b.arms, FA = 24 * b.arms, armK = (s) => 1 + s * u.arm, E = (s) => along(S(s), ARM(s), UA * armK(s)), EX = 6.4 * p.eyes.spacing, my0 = -12.9 * p.head.jawLength, my = Math.min(my0, Math.max(my0 - 2.2, -0.7 - 5.4 * p.nose.length - 3.4 * p.nose.tip * (1 - p.nose.point) - 1.6 * p.nose.point + 0.8 * min(0, p.nose.angle))); // a nose that hangs over the mouth moves it down a little
   const sq = p.head.boxy ? 0.7 : 0, jaw = (11.7 + sq) * p.head.jaw, chinW = (7.6 + 2.2 * (sq ? 1 : 0)) * p.head.jaw * (0.55 + 0.45 * p.head.chin), mouthW = chinW + (jaw - chinW) * 0.76; // half the jaw, the chin and what is between them, which face.mjs is built on
   const s = gripOf(p), w = s && along(E(s), ARM(s), FA * armK(s)), l = 10.8 * b.hands, n = 3.7 * b.hands;
