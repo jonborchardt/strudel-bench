@@ -1,5 +1,5 @@
 // What the site stands on: the settings list, the links, the seeded people, and cutting a part in layers.
-import { test } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { createHash } from 'node:crypto';
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { createHash } from 'node:crypto';
 import { DEFAULTS, KINDS, folk, personOf, partsOf, meshPart, packMesh, repaint, poseOf, sharesOf, STANCES, wornBy } from '../index.mjs';
 import { DESCRIBED, NAMES, PLAIN, stateOf, linkOf, wordsOf } from '../described.mjs'; import { ITEMS, WHO, params, valueOf, encode, decode, OUTFITS } from '../schema.mjs';
 
@@ -36,4 +36,9 @@ test('a described person is only settings there are, each asked for by words in 
     for (const [w, why] of [...d.near, ...d.no]) assert.ok(why, `${n}: "${w}" says why not`);
     const p = params(st), at = d.near.some(([w]) => w.includes('tall')) ? 1e3 : 3; if (d.tall) assert.ok(Math.abs(p.rig.height - d.tall) <= at, `${n}: ${p.rig.height} cm for ${d.tall}`); assert.ok(poseOf(p.rig, p.pose).every(Number.isFinite));
   });
+});
+test('the page\'s own scripts parse', () => { // one apostrophe in a paragraph takes the whole page down
+  const html = fs.readFileSync(new URL('../../limner-spatial.html', import.meta.url), 'utf8'), scripts = [...html.matchAll(/<script type="module"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).filter((s) => s.trim()); assert.ok(scripts.length);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'limner-page-'));
+  try { scripts.forEach((s, i) => { const f = path.join(dir, `${i}.mjs`); fs.writeFileSync(f, s); const r = spawnSync(process.execPath, ['--check', f], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
