@@ -23,12 +23,12 @@ const GATES = { shaft: ['door', 'keyhole', 'clock', 'cup'], hall: ['door', 'keyh
 const sounding = (s) => Object.keys(s.parts).filter((k) => s.parts[k].onsets > 0).sort();
 
 /** { total, cps, stays, turns }, times in song cycles. A stay: { at, until, sec (seconds), i (section), kind, visit, seed, gate, loud, dread, strange, drop, inv, hour, law }. */
-export function planOf(score, chess = 0) {
+export function planOf(score, chess = -1) {
   const seed = score.seed ?? 1, H = (...n) => hash(n.reduce((a, x, i) => a + x * (i + 1) * 17.31, (seed % 9973) * 3.7)), cps = score.cps || 0.5;
   const src = score.sections.length ? score.sections : Array.from({ length: VIRTUAL }, (_, i) => ({ at: i * 8, until: i * 8 + 8, bars: 8, energy: 0.25 + 0.65 * H(i, 91), role: null, parts: {}, form: `${i % 6}` }));
   const total = score.total || VIRTUAL * 8, p = score.palette ?? {}, dark = clamp(0.5 + { warm: -0.2, pale: -0.3, cool: 0.1, dim: 0.35 }[p.temperature ?? 'cool'] + 0.5 * (0.5 - (p.luminance ?? 0.5)) + 0.2 * ((p.edge ?? 0.5) - 0.5));
   const own = Object.fromEntries(KINDS.map((k, i) => [k, hash(seed * 0.731 + i * 5.77)])); // a song has its own part of wonderland: some rooms it keeps coming to, some it never finds
-  own.board = 0.35 + 0.65 * own.board + 0.4 * chess; // but the chessboard is in every song: see the end
+  own.board = 0.35 + 0.65 * own.board; // but the chessboard is in every song: see the end
   const stays = [], forms = new Map(), used = {}, visits = {}; let level = src[0]?.energy ?? 0.5;
   src.forEach((s, i) => {
     const e = s.energy, loud = s.role === 'climax' ? Math.max(0.85, e) : e, calm = s.role === 'release' || s.role === 'establish', secs = (s.until - s.at) / cps, form = s.form && !s.parts ? s.form : sounding(s).join() || `${i % 6}`;
@@ -41,13 +41,15 @@ export function planOf(score, chess = 0) {
     cuts.forEach((b, k) => {
       const at = s.at + ((s.until - s.at) * b) / s.bars, until = k + 1 < cuts.length ? s.at + ((s.until - s.at) * cuts[k + 1]) / s.bars : s.until, deep = clamp((at + until) / 2 / total), o = stays.length, prev = stays.at(-1), strange = clamp(0.08 + 0.72 * deep ** 0.9 + 0.3 * loud * deep + 0.14 * (H(o, 5) - 0.5)), dread = clamp(0.55 * dark + 0.45 * H(o, 6) * (0.6 + 0.6 * strange));
       const q = { loud, dread, strange, jump: k ? 0 : jump, kick: has('impulse'), mel: has('line', 'counter'), pad: has('field'), voice: has('grain') };
-      let kind = known?.[k]; if (!kind || kind === prev?.kind) { let m = -99; for (const K of KINDS) { if (K === prev?.kind) continue; const v = SUITS[K](q) + 1.5 * own[K] + 0.7 * H(o, K.length * 7 + KINDS.indexOf(K), 9) - 0.2 * (used[K] ?? 0) - (stays.at(-2)?.kind === K ? 0.5 : 0); if (v > m) { m = v; kind = K; } } }
+      let kind = o === chess ? 'board' : known?.[k]; if (!kind || kind === prev?.kind) { let m = -99; for (const K of KINDS) { if (K === prev?.kind) continue; const v = SUITS[K](q) + 1.5 * own[K] + 0.7 * H(o, K.length * 7 + KINDS.indexOf(K), 9) - 0.2 * (used[K] ?? 0) - (stays.at(-2)?.kind === K ? 0.5 : 0); if (v > m) { m = v; kind = K; } } }
       if (!known) { if (!forms.has(form)) forms.set(form, []); forms.get(form)[k] = kind; }
       used[kind] = (used[kind] ?? 0) + 1; const visit = (visits[kind] = (visits[kind] ?? -1) + 1), g = GATES[kind];
       stays.push({ at, until, sec: (until - at) / cps, i, kind, visit, seed: Math.floor(hash(KINDS.indexOf(kind) * 3.1 + (seed % 997)) * 1e6), loud, dread, strange, drop: !k && drop, inv: visit > 0 && H(o, 11) < 0.25 + 0.4 * strange, hour: Math.floor(H(o, 12) * 1e4), law: H(o, 13), gate: g[Math.floor(H(KINDS.indexOf(kind), visit % 2, 14) * g.length)], calm });
     });
   });
-  if (chess < 8 && stays.length > 2 && !stays.some((s) => s.kind === 'board')) return planOf(score, chess + 1); // laid out again, leaning to the board a little more, until it is come to
+  // the chessboard is come to in the first minute, or nobody who stops early ever sees it: if the song did not go there itself, it is laid out again with one of its early stays (not the opening one, if there is another) on the board
+  const early = stays.filter((s) => s.at / cps < 60).length;
+  if (chess < 0 && stays.length > 1 && !stays.slice(0, early).some((s) => s.kind === 'board')) return planOf(score, early > 1 ? 1 + Math.floor(H(31) * (early - 1)) : 0);
   if (!stays.length) stays.push({ at: 0, until: total, sec: total / cps, i: 0, kind: 'wood', visit: 0, seed: 1, loud: 0.4, dread: 0.4, strange: 0.3, drop: false, inv: false, hour: 1, law: 0.4, gate: 'door', calm: true });
   for (let i = 0; i < stays.length; i++) if (stays[i + 1]?.kind === 'shaft' && !['shaft', 'hall', 'stairs'].includes(stays[i].kind) && H(i, 15) < 0.7) stays[i].gate = 'hole'; // one falls down a hole
   // ---- when gravity turns: on the phrase, in the loud part of the journey more; and in a quiet room it comes slowly to rest

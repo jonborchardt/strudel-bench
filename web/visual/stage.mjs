@@ -18,6 +18,7 @@ import train from './train.mjs';
 import parlor from './parlor.mjs';
 import outrun from './outrun.mjs';
 import cabaret from './cabaret.mjs';
+import cabaretSpatial from './cabaret-spatial.mjs';
 import dish from './dish.mjs';
 import faces from './faces.mjs';
 import facesSpatial from './faces-spatial.mjs';
@@ -51,7 +52,7 @@ import monolith from './monolith.mjs';
 import caldera from './caldera.mjs';
 import wonderland from './wonderland.mjs';
 
-export const WORLDS = { tunnel, ink, sediment, signal, swarm, orrery, loom, growth, rave, combo, train, parlor, outrun, cabaret, dish, faces, tableau, undead, coder, coder2, family, familywheel, wallpaper, caseboard, crawl, kookoo, accretion, permafrost, boxing, fireworks, marbles, kitchen, kaiju, ducks, monolith, caldera, wonderland, 'permafrost-spatial': permafrostSpatial, 'accretion-spatial': accretionSpatial, 'tunnel-spatial': tunnelSpatial, 'kaiju-spatial': kaijuSpatial, 'fireworks-spatial': fireworksSpatial, 'tableau-spatial': tableauSpatial, 'boxing-spatial': boxingSpatial, 'undead-spatial': undeadSpatial, 'faces-spatial': facesSpatial };
+export const WORLDS = { tunnel, ink, sediment, signal, swarm, orrery, loom, growth, rave, combo, train, parlor, outrun, cabaret, dish, faces, tableau, undead, coder, coder2, family, familywheel, wallpaper, caseboard, crawl, kookoo, accretion, permafrost, boxing, fireworks, marbles, kitchen, kaiju, ducks, monolith, caldera, wonderland, 'permafrost-spatial': permafrostSpatial, 'accretion-spatial': accretionSpatial, 'tunnel-spatial': tunnelSpatial, 'kaiju-spatial': kaijuSpatial, 'fireworks-spatial': fireworksSpatial, 'tableau-spatial': tableauSpatial, 'boxing-spatial': boxingSpatial, 'undead-spatial': undeadSpatial, 'faces-spatial': facesSpatial, 'cabaret-spatial': cabaretSpatial };
 export { PRESETS };
 /** What the score plays: its world, bare (tunnel when it names one that is not built), or the director when it composes two or more worlds. The bare path is exactly the stage before the director existed. */
 export const worldOf = (score, opts = {}) => {
