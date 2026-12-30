@@ -1,7 +1,7 @@
 // The sculptor's shop: turns the cast's settings into meshes on worker threads while the song plays, a rough one of
 // everything first (in the order the film needs them) and then the finished ones, and keeps them in the browser
 // (IndexedDB) so the next visit starts finished. The key is the sculptor's own source, so a change to it cuts again.
-const LEVEL = { head: [3, 1.35], hat: [3, 1.35], body: [3.2, 1.6], prop: [2, 1] }, FILES = ['solids', 'locks', 'person', 'rig', 'head', 'hair', 'body', 'wear', 'tailor', 'pose', 'props', 'sculpt'];
+const LEVEL = { head: [3, 1.35], hat: [3, 1.35], body: [3.2, 1.6], prop: [2, 1] }, FILES = ['solids', 'locks', 'person', 'rig', 'face', 'head', 'hair', 'body', 'wear', 'tailor', 'pose', 'props', 'sculpt'];
 export const canSculpt = () => typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined' && typeof fetch !== 'undefined';
 
 const db = () => new Promise((ok) => { try { const r = indexedDB.open('limner-spatial', 1); r.onupgradeneeded = () => r.result.createObjectStore('meshes'); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ok(null); } catch { ok(null); } });

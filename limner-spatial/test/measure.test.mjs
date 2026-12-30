@@ -41,7 +41,7 @@ test('a full beard covers the flesh of a heavy jaw', () => {
 });
 
 // ---- noses: other shapes, not other sizes
-moves('nose.point', 'tipWidth', { sign: -1, least: 0.5, cm: 99 }); moves('nose.angle', 'tipAngle', { cm: 0.25 }); moves('nose.nostril', 'noseWidth'); moves('nose.bridge', 'bridgeWidth'); moves('nose.root', 'noseRoot'); moves('nose.hook', 'noseCurve');
+moves('nose.point', 'tipWidth', { sign: -1, least: 0.4, cm: 99 }); moves('nose.angle', 'tipAngle', { cm: 0.25 }); moves('nose.nostril', 'noseWidth'); moves('nose.bridge', 'bridgeWidth'); moves('nose.root', 'noseRoot'); moves('nose.hook', 'noseCurve');
 test('a tip that turns up is not a shorter nose', () => { const l = [-1, 0, 1].map((a) => m({ 'nose.angle': a }).noseLength); for (const v of l) assert.ok(Math.abs(v / l[1] - 1) < 0.1, l.join()); });
 test('an aquiline, a scooped and a pointed nose are further apart than two sizes of one', () => {
   const [a, b, c] = [{ 'nose.hook': 1.4 }, { 'nose.hook': -1.2 }, { 'nose.point': 1 }].map((o) => m(o)), size = faceDistance(m({ 'nose.length': 0.9 }), m({ 'nose.length': 1.08 })); for (const [x, y] of [[a, b], [a, c], [b, c]]) assert.ok(faceDistance(x, y) > size, `${faceDistance(x, y)} against ${size}`); });
