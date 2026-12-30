@@ -3,15 +3,17 @@
 // needs being on the sculptor's list, and the flat picture where there is no WebGL. The look is judged from renders.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { ready } from './_scope.mjs';
 import flat from '../web/visual/tableau.mjs';
-import spatial, { viewOf, itemsOf } from '../web/visual/tableau-spatial.mjs';
-import { wearOf, personOfIdentity, BUILDS } from '../web/visual/tableau-spatial/cast.mjs';
+import spatial, { viewOf, itemsOf, statueOf } from '../web/visual/tableau-spatial.mjs';
+import { wearOf, personOfIdentity, BUILDS, SINGERS, WARDROBE, buildOf } from '../web/visual/tableau-spatial/cast.mjs';
 import { personOf, partsOf, rigOf, poseOf, restOf, BONES, CUTS, HATS, HAIRS, PROPS } from '../web/visual/limner-spatial.mjs';
 import { ARCHETYPE_NAMES } from '../web/visual/limner.mjs';
-import { moodAt, mouths, sing } from '../web/visual/tableau-spatial/acting.mjs';
+import { moodAt, mouths, sing, lipsAt } from '../web/visual/tableau-spatial/acting.mjs';
 import { createPerformance } from '../web/visual/host.mjs';
-import { composeVisual, onsetsOf } from '../lib/visual.mjs';
+import { composeVisual, onsetsOf, sungOf } from '../lib/visual.mjs';
+import SUNG from '../lib/sung.json' with { type: 'json' };
 
 const song = (g, seed = 3) => g.song({ cps: .5, key: 'C:minor', seed, visual: 'tableau-spatial' }, [
   g.section('intro', 8, { role: 'establish', pad: { space: .8 }, drums: { density: .3 }, fx: { riser: 1 } }),
@@ -52,6 +54,8 @@ test('every one of the cast has settings the sculptor knows', async () => {
   assert.throws(() => personOf({ hair: { styel: 'bob' } })); for (const style of PROPS.slice(1)) assert.ok(partsOf(personOf({ prop: { style } }), 'prop').parts.length);
 });
 
+test('the singers are as tall as they are', () => { for (const [n, cm] of [['yolandi', 156], ['ninja', 187]]) assert.ok(Math.abs(rigOf(personOf(SINGERS[n].person)).height - cm) < 1, n); });
+
 test('a hand sent somewhere it can reach gets there', () => {
   const p = personOf({}), rig = rigOf(p), at = [22, rig.shoulderY - 20, 32], m = poseOf(rig, restOf(p, { reach: [null, { at }] })), k = 16 * BONES.indexOf('handR'), w = rig.wrist(1);
   const got = [0, 1, 2].map((r) => m[k + r] * w[0] + m[k + 4 + r] * w[1] + m[k + 8 + r] * w[2] + m[k + 12 + r]); assert.ok(Math.hypot(...got.map((v, i) => v - at[i])) < 1.5, got.join());
@@ -66,4 +70,44 @@ test('a note opens the mouth and lets it close; the lead sings alone until the s
 
 test('a face changes its mind every two bars, and not by a hair', () => {
   for (const loud of [true, false]) for (let id = 0; id < 24; id++) for (let bar = 2; bar < 10; bar++) { const a = moodAt(id, bar * 2 + 1.9, loud), b = moodAt(id, bar * 2 + 3.9, loud), far = Math.abs(a.smile - b.smile) + Math.abs(a.tilt - b.tilt) + Math.abs(a.eyes - b.eyes) + Math.abs(a.brow[0] - b.brow[0]) / 3; assert.ok(far > 0.18, `${id} at ${bar}: ${far}`); assert.ok(!bad(a)); }
+});
+
+test('a song that plays its singers\' voices is sung by them alone: each to their own voice, in clothes made for them, and with half the film left to everybody else', async () => {
+  await ready; const { transpiler } = await import('@strudel/transpiler'), { evaluate } = await import('@strudel/core');
+  for (const file of ['why-im-hot-desert-dub', 'why-im-hot-industrial-ebm']) {
+    const { pattern } = await evaluate(fs.readFileSync(new URL(`../songs/${file}.strudel`, import.meta.url), 'utf8'), transpiler), ir = pattern.strudel, score = composeVisual(ir, { onsets: onsetsOf(ir, 2) }); assert.ok(score.sung.length > 10);
+    const heard = { ninja: 0, yolandi: 0 }, seen = { ninja: 0, yolandi: 0 }, moved = { ninja: 0, yolandi: 0 }; let others = 0, theirs = 0, all = 0, run = 0; const company = new Set();
+    const p = createPerformance(spatial, score); for (let t = 0; t < score.total / score.cps; t += 0.2) { p.advance(t, t * score.cps); const s = p.state, v = viewOf(s), lips = lipsAt(score.sung, score.cps, t * score.cps); if (!v) continue;
+        if (!v.fx) for (const p of v.people) if (p.idn.name === 'yolandi') for (const o of v.people) if (o.idn.name === 'ninja' && Math.abs(o.q.x - p.q.x) < 60) assert.ok(p.q.z > o.q.z, `hidden behind him at ${t}`);
+        if (v.people.length) { all++; if (v.people.some((q) => SINGERS[q.idn.name])) { theirs++; run += 0.2; assert.ok(run < 16, `${file}: only them for ${run} s at ${t}`); } else run = 0; for (const q of v.people) if (!SINGERS[q.idn.name]) company.add(q.idn.name); }
+      for (const n of Object.keys(lips)) if (lips[n] > 0.5) { heard[n]++; if (v.people.some((q) => q.idn.name === n)) seen[n]++; }
+      for (const q of v.people) if (SINGERS[q.idn.name]) { assert.equal(q.look.hat, null); assert.equal(q.look.build, q.idn.name); if (q.q.jaw > 0.1) moved[q.idn.name]++; } else { others++; assert.equal(q.q.jaw, 0, `${q.idn.name} sings at ${t}`); } }
+    assert.deepEqual(p.state.cast.filter((c) => SINGERS[c.name]).length, 2); assert.ok(others > 50); assert.ok(theirs / all > 0.35 && theirs / all < 0.6, `${file}: theirs ${theirs / all}`); assert.ok(company.size >= 15, `${file}: ${company.size} others`);
+    for (const n of ['ninja', 'yolandi']) { assert.ok(heard[n] > 20, `${file}: ${n} heard ${heard[n]}`); assert.ok(seen[n] / heard[n] > 0.35, `${file}: ${n} seen ${seen[n]} of ${heard[n]}`); assert.ok(moved[n] > 8, `${n} ${moved[n]}`); }
+    const items = itemsOf(p.state), keys = new Set(items.map((i) => i.key)); for (const n of ['ninja', 'yolandi']) assert.ok(keys.has(`head:${n}`) && keys.has(`body:${n}:${Object.keys(WARDROBE[n])[0]}`)); assert.ok(!keys.has('body:yolandi:own'), 'she is never in plain clothes');
+    const s = p.state, worn = (n) => s.plan.flat().filter((sh) => sh.ids.some((id) => s.cast[id].name === n)).map((sh) => sh.alts.map((a) => wearOf(s.cast[s.leads[s.singers.indexOf(n)]], a[sh.ids.findIndex((id) => s.cast[id].name === n)]).cut).slice(0, sh.fx === 'grid' ? 1 : undefined)), hers = worn('yolandi');
+    for (const cuts of hers) assert.equal(new Set(cuts).size, 1, 'a snare does not change her clothes, a cut does'); hers.forEach(([c], i) => assert.ok(!i || c !== hers[i - 1][0], `${file}: ${c} in two of her shots running`)); assert.ok(new Set(hers.flat()).size >= Math.min(hers.length, Object.keys(WARDROBE.yolandi).length)); assert.deepEqual([...new Set(worn('ninja').flat())], ['own']);
+    for (const it of items) if (it.key.startsWith('body:yolandi:')) assert.ok(partsOf(personOf(it.person), 'body').parts.length > 5 && it.person.outfit.sole === SINGERS.yolandi.person.outfit.sole, `${it.key}: on the same soles, or her head would float`);
+  }
+  const her = lipsAt([{ at: 0, clip: 'hotvoc_b1', begin: 0, end: 1, speed: 1 }], 0.5, 0.5), him = lipsAt([{ at: 0, clip: 'hotvoc_a2', begin: 0, end: 1, speed: 1 }], 0.5, 0.5); assert.deepEqual([Object.keys(her), Object.keys(him)], [['yolandi'], ['ninja']]);
+});
+
+const CLIP = 'hotvoc_b1', singing = (g, at = 0, layer = null) => { const v = layer ?? { raw: { pattern: g.s(CLIP).slow(2).late(at) } }; return g.song({ cps: 0.5, key: 'C:minor', seed: 3, visual: 'tableau-spatial', packs: ['why-im-hot-voice'] }, [g.section('a', 8, { drums: { density: .5 }, ...v }), g.section('b', 8, { role: 'climax', drums: { density: .8 }, melody: { notes: '0 2 4 7' } })]).strudel; }, scored = (ir) => composeVisual(ir, { onsets: onsetsOf(ir, 2) });
+
+test('the lips keep to a voice at whatever speed it is played, and stop where it is cut off', async () => {
+  const g = await ready, track = SUNG.packs['why-im-hot-voice'].clips[CLIP].length / SUNG.fps;
+  const natural = sungOf(singing(g, 0, { raw: { pattern: g.s(CLIP).slow(4).speed(1 / track).unit('c') } }))[0]; assert.ok(Math.abs(natural.speed - 1) < 1e-9, `${natural.speed}`);
+  const cut = sungOf(singing(g, 0, { raw: { pattern: g.s(CLIP).slow(4).clip(0.25) } })); assert.equal(cut[0].until, 1); assert.ok(Object.keys(lipsAt(cut.slice(0, 1), 0.5, 0.9)).length); assert.deepEqual(lipsAt(cut.slice(0, 1), 0.5, 1.1), {});
+});
+
+test('an edit while it plays reaches the singers, and one that moves nothing does not cut the film', async () => {
+  const g = await ready, one = scored(singing(g)), two = scored(singing(g, 0.5)), p = createPerformance(spatial, one); for (let t = 0; t < 3; t += 0.1) p.advance(t, t / 2); const plan = p.state.plan, shot = p.state.shotIx;
+  p.setScore(scored(singing(g))); assert.equal(p.state.plan, plan); assert.equal(p.state.shotIx, shot);
+  p.setScore(two); assert.deepEqual(p.state.sung, two.sung); assert.deepEqual(p.state.plan, createPerformance(spatial, two).state.plan); p.advance(3.1, 1.55); assert.ok(viewOf(p.state)); assert.deepEqual(JSON.parse(JSON.stringify(p.state)), p.state);
+});
+
+test('a statue is one of the company in a robe of their own size, and it is on the sculptor\'s list', async () => {
+  await ready; const { transpiler } = await import('@strudel/transpiler'), { evaluate } = await import('@strudel/core'), { pattern } = await evaluate(fs.readFileSync(new URL('../songs/why-im-hot-industrial-ebm.strudel', import.meta.url), 'utf8'), transpiler), score = scored(pattern.strudel); let n = 0;
+  for (const sc of [score, { ...score, sung: undefined }]) { const s = createPerformance(spatial, sc).state, keys = new Set(itemsOf(s).map((i) => i.key)); for (const sh of s.plan.flat()) sh.sculptures.forEach((_, i) => { const st = statueOf(s, sh, i); n++; assert.ok(!SINGERS[st.idn.name]); assert.equal(st.look.cut, 'robe'); assert.equal(st.look.build, buildOf(st.idn)); assert.ok(keys.has(`body:${st.look.build}:robe`) && keys.has('head:' + st.idn.name)); }); }
+  assert.ok(n > 3, `${n} statues`);
 });

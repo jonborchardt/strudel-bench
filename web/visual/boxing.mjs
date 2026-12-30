@@ -67,13 +67,14 @@ function hit(s, from, to, life = 1) {
 }
 const bulb = (s, x, row) => { s.bulbs.push({ x, row, life: 1 }); if (s.bulbs.length > 16) s.bulbs.shift(); };
 
+/** What the fight reads off the score: who hits (each part's slot), the sections sat out on the stools (never the last: that round is fought to its end) and the knockout's bar. */
+const rounds = ({ cast = {}, sections = [] }) => { const top = Math.max(0.01, ...sections.map((x) => x.energy)); return { slotOf: Object.fromEntries(Object.entries(cast).map(([n, c]) => [n, c.slot])), rest: sections.map((x, i) => i < sections.length - 1 && x.energy < 0.35 * top), lastBar: (sections.at(-1)?.bars ?? Infinity) - 1 }; };
+
 export default {
   name: 'boxing',
 
   init(score, rng) {
-    const sections = score.sections ?? [], top = Math.max(0.01, ...sections.map((x) => x.energy));
-    const s = { pal: paletteOf(score, rng), slotOf: Object.fromEntries(Object.entries(score.cast ?? {}).map(([n, c]) => [n, c.slot])), seedN: score.seed ?? 1,
-      rest: sections.map((x, i) => i < sections.length - 1 && x.energy < 0.35 * top), lastBar: (sections.at(-1)?.bars ?? Infinity) - 1, // the sections sat out on the stools (never the last: that round is fought to its end); the knockout's bar
+    const s = { pal: paletteOf(score, rng), ...rounds(score), seedN: score.seed ?? 1,
       t: 0, section: -1, c: 0, cTo: 0, walk: 1, steps: 0, sit: 1, clinch: 0, wind: 0, ko: 0, fall: 0, win: 0,
       sway: 0, swayTo: 1, surge: 0, glow: 0, bell: 0, energy: 0.5, lo: 127, hi: 0, stars: [], bulbs: [], crowd: [] };
     seed(s, rng);
@@ -82,6 +83,9 @@ export default {
     s.crowd = [...ROWS, 0].map((_, r) => { const out = []; for (let x = -0.03 - 0.02 * rand(s); x < 1.82; x += 0.045 + 0.012 * r + 0.014 * rand(s)) out.push({ x, tall: 0.8 + 0.4 * rand(s), ph: rand(s) * 6.28 }); return out; }); // x in canvas heights; the sixth row is the front one, this side of the ring
     return s;
   },
+
+  /** An edit while it plays: the same fight, over the rounds as they are now. */
+  rescore(s, score) { Object.assign(s, rounds(score)); },
 
   step(s, dt, events, clock) {
     s.t += dt;

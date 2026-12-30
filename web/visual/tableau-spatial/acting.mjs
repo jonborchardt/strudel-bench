@@ -2,23 +2,32 @@
 // something else every two bars. Moods and gestures are functions of the bar alone, so a seek agrees with a play; only
 // the mouths and the snare's jolt are kept in the state.
 import { clamp, lerp, ease, decay } from '../kit.mjs';
+import SUNG from '../../../lib/sung.json' with { type: 'json' };
 const { floor, sin, abs } = Math, hash = (a, b) => { const x = sin(a * 269.5 + b * 183.3) * 43758.5453; return x - floor(x); }, soft = (t) => { const x = clamp(t); return x * x * (3 - 2 * x); };
 
 // ---- singing. A vowel is how far the jaw drops and whether the lips push out (above 0) or draw wide (below)
 export const VOWELS = [{ o: 1, p: 0 }, { o: 0.6, p: -0.9 }, { o: 0.78, p: 0.85 }, { o: 0.9, p: -0.4 }, { o: 0.4, p: 1 }];
 const RANK = { voice: 4, line: 3, counter: 2, ground: 1, field: 0 }, REST = 1.6; // whose notes the mouths take: the highest that has sounded in the last REST seconds
 export const mouths = () => ({ sing: [0, 1, 2].map(() => ({ o: 0, p: 0, to: 0, tp: 0, until: -1, flap: 0 })), syllable: 0, voiceRank: -1, voiceAt: -9, hit: 0, toss: 1 });
-export function sing(s, dt, events) {
+const CLIPS = Object.fromEntries(Object.values(SUNG.packs).flatMap(({ low, high, clips }) => Object.entries(clips).map(([n, track]) => [n, { low, high, track }])));
+/** How wide each singer's mouth is at a song cycle, 0..1 by name, read off the clips the score says are playing (lib/sung.json). A function of the score alone, so a seek agrees with a play. */
+export function lipsAt(sung, cps, cycle) {
+  const out = {}; for (const e of sung) { if (e.at > cycle) break; if (cycle >= e.until) continue; const c = CLIPS[e.clip]; if (!c) continue; const k = floor(e.begin * c.track.length + ((cycle - e.at) / cps) * e.speed * SUNG.fps); if (k >= e.end * c.track.length) continue; const n = c.track.charCodeAt(k) - 48, her = n > 9, who = her ? c.high : c.low; out[who] = Math.max(out[who] ?? 0, (her ? n - 49 : n) / 9); } return out;
+}
+/** `cycle` is where the song is. With singers of its own (`s.sung`) their mouths follow their voices and nobody else's moves: s.sing[i] is s.singers[i]'s. */
+export function sing(s, dt, events, cycle = 0) {
   s.hit = decay(s.hit, 7, dt);
   for (const e of events) {
     const slot = s.slotOf?.[e.layer] ?? { drums: 'impulse', bass: 'ground', melody: 'line', pad: 'field' }[e.kind] ?? 'grain';
     if (slot === 'impulse' && e.role === 'impact') { s.hit = 1; s.toss = -s.toss; }
+    if (s.sung) continue;
     const voice = /voi?[cx]|vocal|speech|sing|choir|say/i.test(e.sound ?? ''), rank = voice ? RANK.voice : e.note === null || e.note === undefined ? undefined : RANK[slot]; if (rank === undefined || (rank < s.voiceRank && s.t - s.voiceAt < REST)) continue;
     if (s.t === s.voiceAt && rank === s.voiceRank && !voice) continue; // a chord is one syllable
     s.voiceRank = rank; s.voiceAt = s.t; s.syllable++; const V = VOWELS[floor(hash(s.syllable, (e.note ?? 0) + 1) * VOWELS.length)], loud = lerp(0.62, 1, s.energy) * lerp(0.7, 1, clamp(e.gain * e.velocity));
     for (let i = 0; i < 3; i++) { if (i && !(s.energy > 0.55 || rank === RANK.counter)) continue; // the others join in when the song is up
       const m = s.sing[i]; m.o *= 0.3; m.to = V.o * loud * (i ? 0.85 : 1); m.tp = V.p; m.flap = voice ? 1 : 0; m.until = s.t + clamp(e.dur * 0.9, 0.13, voice ? 8 : 1.4); }
   }
+  if (s.sung) { const lips = lipsAt(s.sung, s.cps, cycle); s.sing.forEach((m, i) => { const o = lips[s.singers[i]] ?? 0; m.o = ease(m.o, o, 30, dt); m.p = ease(m.p, o > 0.1 ? VOWELS[floor(hash(floor((cycle / s.cps) * 5.5), i + 1) * VOWELS.length)].p : 0, 16, dt); }); return; }
   s.sing.forEach((m, i) => { const on = s.t < m.until, talk = m.flap ? 0.25 + 0.75 * abs(sin(s.t * 11 + i) * sin(s.t * 6.1 + 1)) : 1; m.o = ease(m.o, on ? m.to * talk : 0, on ? 26 : 11, dt); m.p = ease(m.p, on ? m.tp * (m.flap ? sin(s.t * 7.3) : 1) : 0, on ? 20 : 7, dt); });
 }
 
