@@ -21,3 +21,8 @@ test('lashes come out from under a hood, never through it', () => {
     assert.ok(all > 40, `${all} places looked at`); assert.ok(through / all < 0.12, `${JSON.stringify(e)}: ${through} of ${all}`);
   }
 });
+test('with no bags the cheek runs up into the lower lid; with them there is a line between the two', () => {
+  /** How far the skin lies inside the ball the lower lid is part of, a little below the lid, at its widest. */
+  const step = (e) => { const p = personOf({ eyes: e }), { rig, parts } = partsOf(p, 'head'), f = parts.find((q) => q.name === 'skin').f, [x, y, z] = rig.eye(1), R = rig.ER + 0.63; return Math.max(...[0.6, 0.7, 0.8].map((a) => f(...[x, y - R * Math.sin(a), z + R * Math.cos(a)].map((v, i) => rig.HD[i] + v * rig.K)))) / rig.K; };
+  assert.ok(step({ bags: 0 }) < 0.15, `${step({ bags: 0 })}`); assert.ok(step({ bags: 1 }) > 0.5, `${step({ bags: 1 })}`); assert.ok(step({ bags: 0.5 }) < step({ bags: 1 }) && step({ bags: 0.5 }) > step({ bags: 0 })); for (const e of [{ size: 1.3, bags: 0 }, { depth: 1, bags: 0 }]) assert.ok(step(e) < 0.3, JSON.stringify(e) + step(e));
+});

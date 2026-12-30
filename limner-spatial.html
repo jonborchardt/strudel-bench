@@ -181,7 +181,7 @@
 </main>
 
 <script type="module">
-import { PEOPLE, DEFAULTS, personOf, rigOf, partsOf, repaint, createBench, sharesOf, KINDS, BODIES, folk, asBody, BONES, STANCES, stanceOf, idle, HAIRS, HATS, PROPS, FACES, REST, faceOf, poseOf, restOf, walk, createRenderer, SETS, PAINTS } from './limner-spatial/index.mjs';
+import { PEOPLE, DEFAULTS, personOf, rigOf, partsOf, repaint, createBench, sharesOf, KINDS, BODIES, folk, asBody, BONES, STANCES, stanceOf, idle, HAIRS, HATS, PROPS, FACES, REST, BEARINGS, bear, faceOf, poseOf, restOf, walk, createRenderer, SETS, PAINTS } from './limner-spatial/index.mjs';
 import { DESCRIBED, NAMES, PLAIN, stateOf, linkOf, wordsOf, says } from './limner-spatial/described.mjs';
 import { DESCRIBED2 } from './limner-spatial/described-v2.mjs';
 import { DESCRIBED3 } from './limner-spatial/described-v3.mjs';
@@ -382,6 +382,8 @@ function paintStances(s) {
   function go() {
     wipe(body); who = someone(picker.current(), 2.2, fresh('stances')); const tall = Math.max(who.rig.height, 120) * 1.12;
     row(body, Object.keys(STANCES).map((name) => ({ label: name, who, cam: tall, pose: (q, t, g) => ({ ...q, ...stanceOf(name, g, who.person.build) }) })), { w: 150, ratio: 1.55 });
+    sub(body, 'bearings', `One stance and ${Object.keys(BEARINGS).length - 1} ways of carrying it: weight, hips, spine, shoulders, neck and hands, as this body and this age would. <code>bear(pose, person, name, much)</code> works on any stance, and a hand already holding something stays where it is.`);
+    row(body, Object.keys(BEARINGS).map((name) => ({ label: name, who, cam: tall, pose: (q) => bear(q, who.person, name) })), { w: 150, ratio: 1.55 });
     ex(s, `${imp('folk, personOf, restOf, stanceOf, idle, poseOf, faceOf')}
 
 const person = personOf(${picker.call()});

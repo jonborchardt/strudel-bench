@@ -51,5 +51,7 @@ export function faceSolid(p, rig, skull) {
   // the sockets: a hollow the ball sits in, deepest beside the nose
   const eyeZ = rig.eye(1)[2]; f = mounds(f, [{ x: EX - 2.6 * es, y: 0.9, s: [1.7, 2.1, 3.4], d: -0.9 }, { x: EX + 0.3, y: -3.5 * es, s: [3.4 * es, 1.1, 3], d: 0.62 * min(1.6, p.eyes.bags) }, { x: EX - 0.2, y: -5.1 * es, s: [3.4 * es, 1.1, 3], d: -0.3 * min(1.6, p.eyes.bags) }]);
   { const g = f, A = 4.1 * es, B = 2.95 * es, C = 3.9, z0 = eyeZ + 4.3; f = (x, y, z) => { const v = g(x, y, z); if (v > 6 || v < -7 || y > 6 || y < -6) return v; const X = (abs(x) - EX) / A, Y = (y + 0.05) / B, q = (z - z0) / C, k0 = hypot(X, Y, q), k1 = hypot(X / A, Y / B, q / C) || 1e-9; return smax(v, -k0 * (k0 - 1) / k1, 1.8); }; }
+  // under the eye the cheek runs up into the lid. Only bags, once there are some, leave a line between them: the lid is part of a ball and would stand off the cheek on everybody
+  const even = 1 - min(1, p.eyes.bags); if (even > 0) { const g = f, R = rig.ER + 0.58, E = [rig.eye(-1), rig.eye(1)], k = 3.4 * even; f = (x, y, z) => { const v = g(x, y, z), c = E[x < 0 ? 0 : 1]; if (v > 5 || v < -6 || y > c[1] || y < c[1] - R - 4) return v; const b = smax(hypot(x - c[0], y - c[1], z - c[2]) - R + 0.45 * (1 - even), y - c[1] + 0.5 * rig.ER, 0.8), q = max(k - abs(v - b), 0) / k; return min(v, b) - q * q * k * 0.25; }; }
   return { face: f, low };
 }
