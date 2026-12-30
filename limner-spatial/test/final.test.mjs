@@ -1,4 +1,4 @@
-// What version 5 had lost and the final version put right, each held where it went wrong.
+// Faults that came in with a refinement and were put right for everybody, each held where it went wrong.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { personOf, rigOf, partsOf, poseOf, restOf, FACES, BONES } from '../index.mjs';
 const lid = (eyes, q) => { const p = personOf({ eyes }), M = poseOf(rigOf(p), { ...restOf(p), ...FACES.neutral, headPitch: 0, bow: 0, ...q }), i = BONES.indexOf('lidUR') * 16; return Math.atan2(M[i + 6], M[i + 5]); };
 test('wide lids and a wide open eye do not add up to a fright; surprise still opens further, and wide lids still count', () => { const open = (n) => ({ open: [n, n] }), at = (k, n) => lid({ lidded: k }, open(n)); assert.ok(Math.abs(at(1.3, 1.1) - at(1, 1.1)) < 1e-6); assert.ok(at(1.4, 0.9) === at(1.2, 0.9) || Math.abs(at(1.4, 0.9) - at(1, 1)) < 1e-6); assert.ok(at(1, 1.25) < at(1, 1) - 0.1); assert.ok(at(1.3, 0.6) < at(1, 0.6) - 0.1); });

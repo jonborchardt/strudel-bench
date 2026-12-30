@@ -1,4 +1,4 @@
-// What version 4 added to the body and what is worn on it: each new setting does the one thing it says.
+// The body and what is worn on it: each setting does the one thing it says.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { personOf, folk, aged, rigOf, partsOf, meshPart, sharesOf } from '../index.mjs'; import { STRIDE } from '../sculpt.mjs'; import { ITEMS, params } from '../schema.mjs'; import { atlas, MARKS, ACROSS } from '../ink.mjs';
 const PLAIN = { body: 'masculine', hair: { style: 'buzz' }, beard: { style: 'none' }, build: { neck: 12, neckR: 6.4, shoulders: 20.5, chest: 19.5, waist: 17, hips: 17.5, belly: 12.5, chestDepth: 13, hipDepth: 14.5, stride: 9, thigh: 8.2, shin: 6, armR: 4.6, headForward: 3.5 } };

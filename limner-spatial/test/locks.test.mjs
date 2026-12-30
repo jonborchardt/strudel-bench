@@ -1,4 +1,4 @@
-// Hair in version 5: locks of uneven width, curls that are the hair, tufts of thin hair, and light in it.
+// Hair: locks of uneven width, curls that are the hair, tufts of thin hair, and light in it.
 import test from 'node:test'; import assert from 'node:assert/strict'; import { partsOf, personOf } from '../index.mjs'; import { strand, hypot } from '../solids.mjs'; import { grow, coil, sweep } from '../locks.mjs';
 const head = (hair, more = {}) => partsOf(personOf({ head: { boxy: false }, hair, ...more }), 'head'), part = ({ parts }, n) => parts.find((q) => q.name === n);
 test('the locks of a head of hair meet behind, are not all of one width, and run into each other', () => {

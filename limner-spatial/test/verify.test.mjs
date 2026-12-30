@@ -1,6 +1,6 @@
 // A translation can be checked: what it asks for is a setting there is, and what it claims is measured.
 import { test } from 'node:test'; import assert from 'node:assert/strict';
-import { verify } from '../verify.mjs'; import { settle, faults, PLAIN2 } from '../translate.mjs'; import { DESCRIBED, stateOf, linkOf } from '../described.mjs'; import { decode, params, ITEMS } from '../schema.mjs'; import { measure } from '../measure.mjs';
+import { verify } from '../verify.mjs'; import { settle, faults, PLAIN2 } from '../translate.mjs'; import { stateOf, linkOf } from '../described.mjs'; import { DESCRIBED } from '../described-final.mjs'; import { decode, params, ITEMS } from '../schema.mjs'; import { measure } from '../measure.mjs';
 const E = (o) => ({ text: 'A tall old woman with a cane, thin as a rail.', from: [], near: [], no: [], want: [], ...o });
 
 test('a claim that holds and one that does not are told apart', () => {
@@ -22,7 +22,7 @@ test('what is wrong with a translation is said', () => {
   const bad = (o) => faults(E(o)).join('\n'); assert.match(bad({ from: [['huge', {}]] }), /not in the text/); assert.match(bad({ from: [['tall', { 'build.leg': 1 }]] }), /no such setting/); assert.match(bad({ from: [['tall', { 'build.legs': 9 }]] }), /is not from/); assert.match(bad({ from: [['tall', { age: 200 }]] }), /age 200/); assert.match(bad({ from: [['tall', { 'build.legs': 1 }], ['thin', { 'build.legs': 1.1 }]] }), /already asked/); assert.match(bad({ no: [['tall']] }), /say why/); assert.match(bad({ want: null }), /"want"/); assert.match(bad({ from: [['tall', { 'prop.style': 'gun' }]] }), /not one of/);
 });
 test('the plain person is awake and is made of settings there are', () => { assert.deepEqual(Object.keys(PLAIN2).filter((k) => !ITEMS[k]), []); assert.ok(params(stateOf(settle(E({})))).pose.open.every((v) => v > 0.8)); });
-test('of the first sixteen, the heights their texts give hold, but for the one no setting reaches', () => {
-  const words = { 1: 'over six feet tall', 2: 'five feet four inches tall', 5: 'approximately eight feet tall', 11: 'approximately eleven feet tall', 14: 'approximately five feet tall', 15: 'approximately six feet four inches tall' };
-  assert.deepEqual(Object.entries(words).filter(([n, w]) => { const d = DESCRIBED[n - 1]; return !verify({ ...d, want: [[w, 'height', '~', d.tall]] })[0].ok; }).map(([n]) => n), ['11']);
+test('of the first sixteen, the heights their texts give all hold', () => {
+  const tall = { 1: ['over six feet tall', 188], 2: ['five feet four inches tall', 163], 5: ['approximately eight feet tall', 244], 11: ['approximately eleven feet tall', 335], 14: ['approximately five feet tall', 152], 15: ['approximately six feet four inches tall', 193] };
+  assert.deepEqual(Object.entries(tall).filter(([n, [w, cm]]) => !verify({ ...DESCRIBED[n - 1], want: [[w, 'height', '~', cm]] })[0].ok).map(([n]) => n), []);
 });

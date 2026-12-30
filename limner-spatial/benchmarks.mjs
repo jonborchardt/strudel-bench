@@ -1,6 +1,6 @@
 // Invented people to judge the sculpting by, not the dressing up: in each set one thing differs and the rest is held the same.
-// The texts and their settings were written before version 4 by a model told nothing but the settings' names; they are not to be
-// tuned to make a sheet look better. `scripts/benchmark.mjs <set>` draws one, `benchmark/diagnostic-*` keeps them as they were.
+// The texts and their settings were written once by a model told nothing but the settings' names; they are not to be
+// tuned to make a sheet look better. `scripts/benchmark.mjs <set>` draws one, `benchmark/diagnostic-final/` keeps them as they were last drawn.
 import { settle } from './translate.mjs';
 import { stateOf } from './described.mjs';
 import { params } from './schema.mjs';

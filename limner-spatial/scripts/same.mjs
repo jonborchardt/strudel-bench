@@ -3,7 +3,7 @@
 // for this machine only (another's floats may differ in the last place). Exit 1 names whoever changed, and in which part.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { fileURLToPath } from 'node:url'; import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { PEOPLE, KINDS, BODIES, folk, personOf, partsOf, meshPart, packMesh, poseOf, restOf, walk, wornBy } from '../index.mjs';
-import { DESCRIBED, stateOf } from '../described.mjs'; import { params } from '../schema.mjs';
+import { DESCRIBED } from '../described-final.mjs'; import { stateOf } from '../described.mjs'; import { params } from '../schema.mjs';
 const all = [...DESCRIBED.map((d, i) => [`described ${i + 1}`, () => params(stateOf(d))]), ...Object.keys(PEOPLE).map((n) => [n, () => ({ person: personOf(PEOPLE[n]) })]), ...Object.keys(KINDS).flatMap((k) => BODIES.flatMap((b) => [1, 2, 3].map((s) => [`${k} ${b} ${s}`, () => ({ person: personOf(folk(s, k, b)) })])))];
 const hash = (...v) => v.reduce((h, x) => h.update(x), createHash('sha256')).digest('hex').slice(0, 16), nums = (o) => JSON.stringify(o, (k, v) => (typeof v === 'number' ? Math.round(v * 1e5) + 0 : v));
 if (!isMainThread) parentPort.on('message', (i) => { const { person, pose } = all[i][1](), { rig, parts } = partsOf(person), out = {}, worn = wornBy(person), q = pose ?? restOf(person);
