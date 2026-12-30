@@ -184,6 +184,7 @@ import { PEOPLE, DEFAULTS, personOf, rigOf, partsOf, repaint, createBench, share
 import { DESCRIBED, NAMES, PLAIN, stateOf, linkOf, wordsOf, says } from './limner-spatial/described.mjs';
 import { DESCRIBED2 } from './limner-spatial/described-v2.mjs';
 import { DESCRIBED3 } from './limner-spatial/described-v3.mjs';
+import { MORE, MORE3, MORE_NAMES } from './limner-spatial/described-more.mjs';
 import { ORDINARY } from './limner-spatial/ordinary.mjs';
 import { ORDINARY3 } from './limner-spatial/ordinary-v3.mjs';
 import { asksFor } from './limner-spatial/translate.mjs';
@@ -428,6 +429,8 @@ function paintDescribed(s) {
   ORDINARY3.forEach((d, i) => { const p = params(stateOf(d)), b = toldBox(s, `${i + 1}`, d, [['version 3 in the editor', linkOf(d)], was(2, 'ordinary', i)]); b.previousSibling.append(oldWords(2, ORDINARY[i])); row(b, figure(p).two('version 3, ', Math.round(p.rig.height)), { w: 200 }); b.append(keptRow(2, `o${i + 1}`, `invented person ${i + 1}`)); });
   head(s, 'A hundred faces', 'Seeds 1 to 100 with the same skin, no hair and the same shirt, since hair and clothes hide a poor range of faces. How far each is from whoever is most like them, measured over eighteen distances on the head where about 1 is two strangers: 1.28 in the middle of them, against 0.60 before the head had its newer settings.');
   row(s, Array.from({ length: 100 }, (_, i) => { const p = folk(i + 1, 'human'); return { label: String(i + 1), who: someone({ ...p, skin: '#d9a184', blush: '#b8544a', lips: '#a05048', build: { ...DEFAULTS.build, legs: 0.96, trunk: 0.96, head: 0.92, neck: 12, neckR: 6.4, shoulders: 20.5, chest: 19.5, waist: 17, hips: 17.5, belly: 12.5, chestDepth: 13, hipDepth: 14.5, armR: 4.6, headForward: 3.5 }, uneven: { ...p.uneven }, hands: {}, hair: { style: 'none', color: '#4a2c1c' }, brows: { ...p.brows, color: '#3a2a22' }, beard: { style: 'none', moustache: false, stubble: 0 }, hat: { style: 'none' }, glasses: { style: 'none' }, prop: { style: 'none' }, mark: {}, eyes: { ...p.eyes, lid: null, lash: 0, iris: '#5a5148' }, ears: { ...p.ears, hoops: 0 }, outfit: { style: 'tee', color: '#8c8a84', under: '#8c8a84' }, stance: {} }, 4), pose: (q) => ({ ...q, ...FACES.neutral, yaw: 0.1 }) }; }), { w: 92, moves: false });
+  head(s, `Two more (${MORE.length})`, 'Asked for by name after version 3, with longer texts written by somebody who knew who was meant. The model that translated each was given the text without its first line, which has the name, and was told nothing; it may have recognised them all the same. What these texts lean on most, the cut of the hair and the drawings on the skin, version 3 has no settings for, and the figures show it.');
+  MORE3.forEach((d, i) => { const p = params(stateOf(d)), b = toldBox(s, MORE_NAMES[i], d, [['version 3 in the editor', linkOf(d)]]); row(b, figure(p).two('version 3, ', Math.round(p.rig.height)), { w: 200 }); });
   if (!measuring) setTimeout(measureNext, 400);
   ex(s, `${imp('params, encode', LIB + '/schema.mjs')}
 
