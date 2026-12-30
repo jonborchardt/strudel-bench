@@ -15,3 +15,11 @@ test('a tank top covers a bust of any size on any frame', () => {
     let bare = 0; for (let a = 0; a < 12; a++) for (const k of [0, 0.5, 0.85]) { const x = X + r * k * Math.cos(a * Math.PI / 6), y = y0 + (5.8 + bust * 0.45) * k * Math.sin(a * Math.PI / 6); if (edge(tank, x, y, 60) < edge(skin, x, y, 60)) bare++; } assert.equal(bare, 0, `bust ${bust}, chest ${chest}, shoulders ${shoulders}`); } });
 test('another shoe is not another head', () => { const of = (shoe) => sharesOf({ outfit: { shoe, heel: 0 }, prop: { style: 'staff' } }).filter((s) => s.which !== 'body').map((s) => s.key); assert.deepEqual(of('boot'), of('shoe')); });
 test('a flat top is flat on a curly head too', () => { const top = (flat) => { const { parts, rig } = partsOf(personOf({ hair: { style: 'curly', flat } })), h = parts.find((q) => q.name === 'hair'), at = (x) => { for (let y = 60; y > 0; y -= 0.1) if (h.f(x + rig.HD[0], y + rig.HD[1], rig.HD[2] - 2) < 0) return y; }; return Math.max(...[-9, 0, 9].map(at)) - Math.min(...[-9, 0, 9].map(at)); }; assert.ok(top(1) < 1 && top(0) > 1.5, `${top(1)} ${top(0)}`); });
+
+test('a collar stands clear of the neck all the way round, or their edge is torn', () => {
+  for (const definition of [0, 1]) for (const neckR of [4.4, 6]) {
+    const { rig, parts } = partsOf(personOf({ hair: { style: 'none' }, build: { definition, neckR }, outfit: { style: 'tee' } })), top = rig.shoulderY + 11, cloth = parts.find((p) => p.name === 'main'), skin = parts.find((p) => p.name === 'skin');
+    const out = (f, a) => { let r = 18; while (r > 0 && f(r * Math.sin(a), top, r * Math.cos(a) - 1) > 0) r -= 0.1; return r; }; // from outside: cloth is a shell
+    for (const a of [0, 0.6, 1.2, 1.9, 2.6, 3.1]) assert.ok(out(cloth.f, a) - out(skin.f, a) > 1, `neck ${neckR}, definition ${definition}, at ${a}: ${(out(cloth.f, a) - out(skin.f, a)).toFixed(2)}`);
+  }
+});
