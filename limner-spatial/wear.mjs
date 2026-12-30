@@ -14,7 +14,7 @@ export function wornBy({ skin, outfit: o, worn }) {
 const ring = (R, y0, h, r) => (x, y, z) => { const q = hypot(x, z + 0.8); return hypot(max(0, abs(q - R) - 0.2), max(0, abs(y - y0 - (z > 0 ? -z * 0.12 : 0)) - h)) - r; }, CUT = { cut: true };
 /** A waistcoat inside a coat, `g` from the coat's own trunk, its opening from the height `v0` up. */
 export function vestOf({ b, Y, inv, ZF, rig, follow, add }, tr, g, v0) {
-  const { shoulderY: SY } = rig, sx = (b.chest + 3) / 30.5, f = tr.f(g, Y(82), SY + 9), bs = un(0, ...[v0 - 2, v0 - 8, v0 - 14, v0 - 20].map((v) => ell(0, Y(v), tr.front(0, Y(v)) + g + 0.2, 0.95, 0.95, 0.8))), X = max(b.shoulders + 4, b.hips, b.waist, b.chest * 1.1) + 9;
+  const { shoulderY: SY } = rig, sx = (b.chest + 3) / 30.5, f = tr.f(g, Y(82), SY + 5) /* no shoulders of its own to come through the coat's */, bs = un(0, ...[v0 - 2, v0 - 8, v0 - 14, v0 - 20].map((v) => ell(0, Y(v), tr.front(0, Y(v)) + g + 0.2, 0.95, 0.95, 0.8))), X = max(b.shoulders + 4, b.hips, b.waist, b.chest * 1.1) + 9;
   add('vest', (x, y, z) => { let d = f(x, y, z); if (z > 0 && abs(d) < 6) { const v = inv(y), ax = abs(x); if (d > -2 && d < 3) d += 0.4 * Math.exp(-(((x + 1.4) / 0.35) ** 2)); d = min(smax(d, max(max(0, v - v0) * 0.31 * sx + (v - v0) * 0.02, (85.6 - v) * 0.7) - ax, 0.5), bs(x, y, z)); } return d; }, [-X, Y(80), -max(b.hipDepth, b.chestDepth) - 12, X, SY + 12, ZF + 14], 0.45, '#ffffff', 7, follow(null, null), CUT);
 }
 /** An apron over whatever `tr` is the trunk of: a skirt to the height `low`, a bib, and what ties them on. */
@@ -49,7 +49,7 @@ export function wear(cut, k) {
   const tuck = (v) => mix(v + min(9, 1.5 * max(0, b.belly - b.hipDepth)), 91, max(0, -o.length)); // under a short coat the shirt is in the trousers
   const shirt = (tr, g, hem, more = 0) => { const f0 = tr.f(g, Y(hem), SY + (/^(scarf|kerchief)$/.test(o.neck) ? 3 : 11 + more)) /* under a scarf it ends below it */, f = o.neck === 'open' ? throat(tr, f0, g) : f0; add('under', (x, y, z) => { const d = f(x, y, z); return abs(d) < 3 ? d + fold(x, y, z, 0.6) : d; }, wide(Y(hem) - 3, SY + 15 + more, 2), 0.6, W, 6, follow(null, null)); return (x, y) => { const z = tr.front(x, y); return z + g; }; };
   const roll = () => add('roll', (x, y, z) => hypot(hypot(x, z + 0.8) - nk - 1.4, (y - SY - 11) * 0.5) - 2.7 - 0.16 * sin(atan2(x, z) * 30), [-nk - 6, SY + 3, -nk - 7, nk + 6, SY + 19, nk + 6], 0.42, W, 6, up);
-  const chain = (at) => { const e = []; for (let i = -21; i <= 21; i++) { const u = i / 21, x = u * (nk + 3), y = SY + 6 - (1 - u * u) * 17; e.push(ell(x, y, at(x, y) + 0.4, 0.68, 0.68, 0.6)); } add('chain', un(0.1, ...e), [-nk - 5, SY - 13, 0, nk + 5, SY + 9, deep + 12], 0.27, W, 6, 'chest'); };
+  const chain = (at) => { const e = []; for (let i = -34; i <= 34; i++) { const u = Math.sin(i / 34 * 1.5) /* even along the bend */, x = u * (nk + 3), y = SY + 6 - (1 - u * u) * 17; e.push(ell(x, y, at(x, y) + 0.4, 0.6, 0.6, 0.55)); } add('chain', un(0.1, ...e), [-nk - 5, SY - 13, 0, nk + 5, SY + 9, deep + 12], 0.27, W, 6, 'chest'); };
   const tucks = k.tucks = o.tuck && /^(tee|sweater)$/.test(cut);
   const trousers = (g = tucks ? (cut === 'tee' ? 2.6 : 2.2) : -1, top = tucks ? 94 : o.length < 0 && cut !== 'robe' ? 87 + 7 * -o.length : 87) => { const low = hipY - 1.5 * b.thigh, tr = trunkOf(g + slack, low, b.stride + b.thigh * 0.78 + g + slack, b.thigh * 1.08 + g + slack, 145, true); k.hips = tr.f(0, low, Y(top), 3); /* the seat goes on round into the thighs */ };
 

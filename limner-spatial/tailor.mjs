@@ -41,7 +41,7 @@ export function tailor(k, out, seen) {
 
   // ---- a low neck: a round piece out of the top of it, before and a little behind, and the chest that shows. Never lower than the top of the chest
   if (o.scoop && /^(tee|sweater)$/.test(o.style) && o.collar === 'own' && o.front === 'own') { drop(/^(ribbing|mainroll|chain)$/); const cur = main.f, cy = SY + 8, low = mix(SY + 1, Y(125.5), o.scoop), rx = mix(nk + 1.8, max(nk + 2.5, b.shoulders * 0.58), o.scoop), skin = k.drawn(k.nape(k.trunkOf(0, hipY - 6, b.hips - 1, b.hipDepth - 1).f())), hole = (x, y, z) => { const ry = cy - (z > 0 ? low : mix(SY + 3, SY - 3, o.scoop)); return max((1 - hypot(x / rx, min(0, y - cy) / ry)) * min(rx, ry), y - SY - 9); };
-    main.f = (x, y, z) => { const d = cur(x, y, z); return y < low - 4 || d > 3 ? d : smax(d, hole(x, y, z), 0.7); };
+    const wide = o.sleeve != null && o.sleeve < 0.15 ? b.shoulders - b.armR * mix(0.35, -1.5, o.sleeve / 0.15) - 0.4 : 1e3; /* the strap */ main.f = (x, y, z) => { const d = cur(x, y, z); return y < low - 4 || d > 3 ? d : smax(min(d, smax(smax(skin(x, y, z) - 0.7, abs(x) - wide, 0.5), max(y - SY - 9, low - 3 - y), 0.5)) /* over the shoulder it lies on the skin, however that is built */, hole(x, y, z), 0.7); };
     put('skinthroat', (x, y, z) => smax(skin(x, y, z), max(low - 5 - y, abs(x) - rx - 5), 0.5), [-rx - 7, low - 7, -max(b.chestDepth, nk) - 12, rx + 7, SY + b.neck + 8 * rig.K + nk + 2, ZF + 10], 0.45, 5, (x, y) => { const h = sm(SY + 8, SY + 16, y) * 0.5; return [['chest', 1 - h], ['neck', h]]; }); }
 
   // ---- round the neck
