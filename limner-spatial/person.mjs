@@ -1,5 +1,6 @@
 // A person is this object and nothing else. Most numbers are multiples of the first man sculpted (1 = as on him);
 // widths, radii and lengths marked cm are centimetres. `personOf` lays a partial one over the defaults.
+import { SLOTS, PLAIN } from './decor.mjs';
 export const DEFAULTS = {
   body: 'masculine', // or 'feminine': what `folk` and `asBody` shape the numbers below for; nothing is sculpted from the word
   age: 30, // the same: what `aged` made the numbers below of
@@ -23,6 +24,7 @@ export const DEFAULTS = {
   worn: { watch: false, necklace: 0, length: 1, pendant: 'none', fob: false, rings: 0, eyepatch: 'none', color: '#d9a93a', patchColor: '#1c1a1c' }, // rows of beads, and rings on so many fingers
   outfit: { style: 'overcoat', color: '#1f5a5c', under: '#e0a02c', trim: '#e8d9b8', legs: '#4b2a44', boots: '#2b2224', soles: '#c98a3c', tie: true, roll: false, chain: false, metal: false, vest: null, apron: null, neck: 'own', neckColor: '#8a2430', length: 0, loose: 0, puff: 0, pockets: undefined, pattern: 'none', patternColor: '#f0e6d0', patternSize: 1, heel: 0, shoe: 'boot', sleeve: undefined, cuff: 'own', collar: 'own', front: 'own', lapel: 1, scoop: 0, flare: 0, fold: 1, tuck: false, belt: null, bottom: 'trousers', leg: 1, wide: 0, socks: null, sock: 0.86, sole: 0, patternOn: 'main', worn: 0, polish: 0 }, // overcoat | gown | hides | tunic, or one of wear.mjs CUTS; the last four are for the CUTS that have them
   tattoo: { trunk: 0, arms: 0, legs: 0, size: 1, dark: 0.85, seed: 1, color: '#14181f' }, // many small drawings (ink.mjs), scattered over what skin the clothes leave bare
+  decor: Object.fromEntries(SLOTS.map((n) => [n, { ...PLAIN }])), // six decorations, each a shape somewhere on the skin or the cloth (decor.mjs)
   stance: {}, // laid over REST: how this one stands when nothing is asked
 };
 const merge = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b ?? {})) { if (!(k in a) && a !== DEFAULTS.stance) throw new Error(`no such setting: ${k}`); o[k] = v && a[k] && typeof v === 'object' && !Array.isArray(v) && k !== 'stance' ? merge(a[k], v) : v; } return o; };

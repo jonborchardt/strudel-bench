@@ -10,4 +10,5 @@ export { createBench, sharesOf } from './bench.mjs';
 export { KINDS, BODIES, folk, asBody } from './folk.mjs';
 export { aged } from './age.mjs';
 export { shaped } from './shape.mjs';
+export { SHAPES, PLACES, SPREADS, SLOTS, stampsOf } from './decor.mjs';
 export { STANCES, stanceOf, idle } from './stances.mjs';
