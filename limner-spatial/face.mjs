@@ -7,7 +7,8 @@ const { abs, max, min, sin, cos, sqrt, pow, exp } = Math;
 /** Mounds on (amount > 0) or hollows in f. Each: { a: how far round from the front, y, s: [x, y, z] how far it runs, d: how much }, both sides at once; `x` in place of `a` goes by the distance from the middle. */
 export function mounds(f, list) {
   const at = list.filter((q) => abs(q.d) > 0.01).map(({ a = 0, x, y, s, d, tilt = 0 }) => { let X = x, Z; if (x === undefined) { const r = frontOf((u, v, w) => f(w * sin(a) + u * cos(a), v, w * cos(a) - u * sin(a)), 0, y); X = r * sin(a); Z = r * cos(a); } else Z = frontOf(f, x, y); return [X, y, Z, 1 / s[0], 1 / s[1], 1 / s[2], d, tilt]; });
-  return (x, y, z) => { let v = f(x, y, z); if (v > 9 || v < -9) return v; const ax = abs(x); for (const [X, Y, Z, a, b, c, d, t] of at) { const dx = ax - X, p = dx * a, q = (y - Y - t * dx) * b, r = (z - Z) * c, e = p * p + q * q + r * r; if (e < 7) v -= d * (exp(-e) - 0.0009); } return v; };
+  const most = max(0, ...list.map((q) => q.d)); // from far off the surface may be this much nearer than f says, and what looks for it must not step past it
+  return (x, y, z) => { let v = f(x, y, z); if (v > 9) return v - most; if (v < -9) return v; const ax = abs(x); for (const [X, Y, Z, a, b, c, d, t] of at) { const dx = ax - X, p = dx * a, q = (y - Y - t * dx) * b, r = (z - Z) * c, e = p * p + q * q + r * r; if (e < 7) v -= d * (exp(-e) - 0.0009); } return v; };
 }
 /** A soft furrow along lines drawn on f: `lines` of points [x, y], each cut `deep` and `wide`, running out at both ends. */
 export function furrows(f, lines) {
@@ -17,7 +18,7 @@ export function furrows(f, lines) {
 }
 
 /** The face without its nose, lips and ears. `skull`: the head's own skull as it is bent; `my` the mouth's height. */
-export function faceSolid(p, rig, skull, { bearded }) {
+export function faceSolid(p, rig, skull) {
   const h = p.head, { my, EX } = rig, fw = h.width, jw = h.jaw, jl = h.jawLength, es = p.eyes.size, sq = h.boxy ? 1 : 0, co = h.cheekOut - 1, cz = 2.5 * (h.chin - 1), mid = 1.5 * h.midface;
   const W = (y) => sideOf(skull, y, -2.5), Z = (y) => frontOf(skull, 0, y), w0 = W(0), jaw = rig.jawW, cheek = mix(w0, max(jaw, 0.86 * w0), 0.34) + 0.2 + 1.6 * co;
   // from the brow down: half the width where it is widest, how far forward the middle is, where the widest place is, and how square the outline
@@ -40,7 +41,7 @@ export function faceSolid(p, rig, skull, { bearded }) {
     { a: 0.84, y: -10.4 * mix(1, jl, 0.7) + 0.5 * h.cheekY, s: [4.8, 3.6, 5.5], d: -0.35 - 2.2 * h.hollow * lean + 0.2 * sq }, { a: 1.12, y: -11.5 * jl, s: [4, 3.6, 5], d: -0.8 * h.hollow * lean },
     { a: 0.74, y: -7.9, s: [5.4, 4.8, 6], d: 2.3 * h.plump }, { a: 0.8, y: my - 3.6, s: [4, 3.1, 5], d: 1.9 * h.jowl }, { a: 0.62, y: my - 1.2, s: [2.6, 3, 4], d: -0.35 * h.jowl },
     { a: 1.32, y: -11.4 * jl - 1.2 * h.jawAngle, s: [5, 3.8, 5.5], d: (h.jawAngle > 0 ? 2.3 : 1.7) * h.jawAngle + 0.5 * sq + 0.3 },
-    ...(bearded ? [] : [{ x: 0, y: my + 0.6, s: [5.6 * mix(1, p.mouth.width, 0.6), 4, 4.5], d: 1.15 + (h.muzzle > 0 ? 2.6 : 1.4) * h.muzzle }]), { x: 0, y: my - 2.9, s: [4, 1.1, 4], d: -0.55 }, { x: 0, y: -17.9 * jl, s: [3.6 * h.chin * h.chinWidth, 2.5, 4], d: 0.9 * h.chin }, { x: 0, y: -18.2 * jl, s: [0.7, 1.7, 3], d: -0.9 * h.cleft },
+    { x: 0, y: my + 0.6, s: [5.6 * mix(1, p.mouth.width, 0.6), 4, 4.5], d: 1.15 + 1.4 * h.muzzle }, { x: 0, y: my - 2.9, s: [4, 1.1, 4], d: -0.55 }, { x: 0, y: -17.9 * jl, s: [3.6 * h.chin * h.chinWidth, 2.5, 4], d: 0.9 * h.chin }, { x: 0, y: -18.2 * jl, s: [0.7, 1.7, 3], d: -0.9 * h.cleft },
     { x: 0, y: low - 0.6, s: [7.5, 2.6, 6], d: 0 },
   ]);
   if (h.underchin) { const u = h.underchin, y = low + 0.4 - 0.9 * u, g = f; f = (x, yy, z) => { const k = 3.2, a = g(x, yy, z), b = (hypot(x / (8.6 * mix(1, jw, 0.6)), (yy - y - 0.2 * (6 - z)) / (2.2 + 1.5 * u), (z - 5.2) / (6.4 + 0.8 * u)) - 1) * (2.2 + 1.5 * u), q = max(k - abs(a - b), 0) / k; return min(a, b) - q * q * k * 0.25; }; } // what hangs between the chin and the neck

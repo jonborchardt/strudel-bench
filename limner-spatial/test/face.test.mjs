@@ -1,7 +1,7 @@
 // The face is one surface: whatever is asked of it together, it has no step in it, and its mouth fits on its front.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { personOf, rigOf, partsOf } from '../index.mjs'; import { faceSolid } from '../face.mjs'; import { ell, frontOf } from '../solids.mjs'; import { ITEMS } from '../schema.mjs';
-const surface = (head, more = {}) => { const p = personOf({ head: { width: 0.92, jaw: 0.92, boxy: false, ...head }, ...more }), h = p.head; return { p, rig: rigOf(p), f: faceSolid(p, rigOf(p), ell(0, 7 * h.height, -2.5, 15.2 * h.width, 14.5 * h.height, 17), { bearded: false }).face }; };
+const surface = (head, more = {}) => { const p = personOf({ head: { width: 0.92, jaw: 0.92, boxy: false, ...head }, ...more }), h = p.head; return { p, rig: rigOf(p), f: faceSolid(p, rigOf(p), ell(0, 7 * h.height, -2.5, 15.2 * h.width, 14.5 * h.height, 17)).face }; };
 /** How far the front goes in or out over a twentieth of a centimetre up, at the worst place away from the eyes. */
 const step = (f, my) => { let worst = 0; for (const x of [0, 1, 4, 8]) { let was = null; for (let y = my - 4; y < 13; y += 0.05) { if (y > -4.6 && y < 4.4 && x) { was = null; continue; } const z = frontOf(f, x, y); if (z < 6) { was = null; continue; } if (was !== null) worst = Math.max(worst, Math.abs(z - was)); was = z; } } return worst; };
 test('no setting of the skull or the flesh puts a step in the face', () => {

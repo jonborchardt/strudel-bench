@@ -23,7 +23,7 @@ export function solidOf(locks, k = 0) {
   const at = locks.map(({ P }) => { const m = [0, 1, 2].map((j) => (min(...P.map((p) => p[j])) + max(...P.map((p) => p[j]))) / 2); return [...m, max(...P.map((p) => hypot(p[0] - m[0], p[1] - m[1], p[2] - m[2]) + p[3]))]; });
   return (x, y, z) => { let d = 99; for (let i = 0; i < at.length; i++) { const [a, b, c, R] = at[i]; if (hypot(x - a, y - b, z - c) - R > d + k) continue; const { P } = locks[i]; for (let j = 1; j < P.length; j++) { const A = P[j - 1], B = P[j], u = B[0] - A[0], v = B[1] - A[1], w = B[2] - A[2], X = x - A[0], Y = y - A[1], Z = z - A[2], t = min(1, max(0, (X * u + Y * v + Z * w) / (u * u + v * v + w * w || 1e-9))), q = hypot(X - u * t, Y - v * t, Z - w * t) - (A[3] + (B[3] - A[3]) * t); d = k ? smin(d, q, k) : min(d, q); } } return d; };
 }
-export const boundsOf = (locks, more = 0.5) => { const all = locks.flatMap((q) => q.P); return [0, 1, 2, 3, 4, 5].map((i) => (i < 3 ? min(...all.map((p) => p[i] - p[3])) - more : max(...all.map((p) => p[i - 3] + p[3])) + more)); };
+export const boundsOf = (locks, more = 1) => { const all = locks.flatMap((q) => q.P); return [0, 1, 2, 3, 4, 5].map((i) => (i < 3 ? min(...all.map((p) => p[i] - p[3])) - more : max(...all.map((p) => p[i - 3] + p[3])) + more)); };
 /** [{ p, n }], and triangles between them: every lock a ribbon with a rounded section, its flat side on the head. `mid` is what the flat side turns to. */
 export function sweep(locks, mid, coarse = 1) {
   const V = [], I = [], sides = coarse > 3 ? 4 : coarse > 1.8 ? 5 : 7, cuts = coarse > 3 ? 1 : coarse > 1.8 ? 2 : 3;
