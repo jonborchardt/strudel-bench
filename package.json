@@ -33,6 +33,7 @@
     "measure": "node scripts/measure.mjs",
     "headless": "node scripts/headless.mjs",
     "world": "node scripts/world.mjs",
+    "youtube": "node scripts/youtube.mjs",
     "monolith": "node scripts/monolith.mjs",
     "trace": "node scripts/trace.mjs",
     "form": "node gen/form.mjs",

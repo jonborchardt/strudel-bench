@@ -20,11 +20,15 @@ samples/user/why-im-hot-neurofunk-voice/
 !.claude/skills/limner-harden/
 !.claude/skills/remix/
 !.claude/skills/world/
+!.claude/skills/youtube/
+!.claude/skills/youtube-check/
 /docs
 # drafts for the blog, with their renders and videos: they stay on this machine
 /blog-ideas/
 dist/
 renders/
+# finished videos, Shorts and upload text, one folder a song (npm run youtube)
+/youtube/
 limner/scripts/harden/sheets/
 *.bak
 

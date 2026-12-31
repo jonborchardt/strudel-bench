@@ -1,17 +1,16 @@
 // Video export: the world run offline, frame by frame, from the same score, stream and fixed step as the live stage,
 // never a recording of the page. streamOf reads every hap of the evaluated song as the live tap would deliver it;
-// renderFrames drives a performance at exactly `fps` (the song after a title lead, then a tail while the reverb
+// renderFrames drives a performance at exactly `fps` (the song from frame 0, no title card, then a tail while the reverb
 // rings) and hands each frame to an emitter; exportVideo is the WebCodecs pipeline (the page only): H.264 + AAC in
 // an MP4 when the browser encodes them, else VP9 + Opus in a WebM, muxed in memory, with the audio from the
-// existing offline render resampled to 48 kHz under the same lead. The frame loop and the stream run in Node
+// existing offline render resampled to 48 kHz. The frame loop and the stream run in Node
 // (tests); the codecs do not.
 import { eventOf, createPerformance } from './host.mjs';
 import { layerBase } from '../../lib/song.mjs';
 import { samplesOf } from '../../lib/visual.mjs';
-import { titleOf } from '../../lib/title.mjs'; // the title card's text: the song's name and its first comment line, shared with the song list
 
 export const FPS = 30, WIDTH = 1920, HEIGHT = 1080;
-export const LEAD = 1.5, TAIL = 3; // seconds of title before the song, seconds after it for the tail to ring
+export const TAIL = 3; // seconds after the song for the tail to ring
 const RATE = 48000; // Opus wants it; AAC takes it
 
 /** Every hap of every part of an evaluated song, tagged as the live tap tags it, at its audio time; a plain pattern or a wrapper around a song (textures outside it) is read whole by value, as live. `cycles` bounds a plain pattern. */
@@ -34,42 +33,29 @@ export function streamOf(pat, cycles = 8) {
 }
 
 
-export const frameCount = (seconds, { fps = FPS, lead = LEAD, tail = TAIL } = {}) => Math.ceil((lead + seconds + tail) * fps);
-
-/** The title over the first seconds: in over half a second, held through the lead and a little of the song, out over a second. */
-export function drawTitle(ctx, w, h, title, t, lead = LEAD) {
-  if (!title?.name) return;
-  const a = t < 0.5 ? t / 0.5 : t < lead + 1.2 ? 1 : t < lead + 2.4 ? 1 - (t - lead - 1.2) / 1.2 : 0;
-  if (a <= 0) return;
-  ctx.save();
-  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a;
-  ctx.fillStyle = 'rgba(0 0 0 / .5)'; ctx.fillRect(0, h * 0.37, w, h * 0.26);
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
-  ctx.shadowColor = 'rgba(0 0 0 / .6)'; ctx.shadowBlur = h * 0.01;
-  ctx.font = `600 ${Math.round(h * 0.085)}px system-ui, sans-serif`; ctx.fillText(title.name, w / 2, h * (title.line ? 0.47 : 0.5));
-  if (title.line) { ctx.font = `${Math.round(h * 0.032)}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(255 255 255 / .85)'; ctx.fillText(title.line, w / 2, h * 0.565, w * 0.9); }
-  ctx.restore();
-}
+export const frameCount = (seconds, { fps = FPS, tail = TAIL } = {}) => Math.ceil((seconds + tail) * fps);
 
 /**
- * The world offline: frame k is the time k / fps; the song starts after `lead` seconds and its clock holds on its
+ * The world offline: frame k is the time k / fps of the song, whose clock holds on its
  * last moment through the tail (never wrapping to a false boundary); the performance is advanced to the frame in
- * fixed steps with the events due, drawn, titled, and handed to `emit(k, time)`. `seconds` is the song's own length.
+ * fixed steps with the events due, drawn, and handed to `emit(k, time)`. `seconds` is the song's own length.
  * The same inputs give the same frames, live's world at live's step. Yields to the host every few frames so a badge
- * can paint. Resolves to { frames, perf }.
+ * can paint. `clip: { from, seconds }` (song seconds) emits only that stretch, with no tail: the world
+ * is still stepped from the song's first beat, undrawn, so the clip shows what the whole video shows there. A canvas
+ * taller than wide gives the world a 9:16 frame to compose for. Resolves to { frames, perf }.
  */
-export async function renderFrames({ world, score, stream, seconds, title, ctx, w, h, fps = FPS, lead = LEAD, tail = TAIL, emit = async () => {}, progress = () => {}, yieldEvery = 10 }) {
-  const perf = createPerformance(world, score, { w: 16, h: 9 });
+export async function renderFrames({ world, score, stream, seconds, ctx, w, h, fps = FPS, tail = TAIL, clip = null, emit = async () => {}, progress = () => {}, yieldEvery = 10 }) {
+  const perf = createPerformance(world, score, h > w ? { w: 9, h: 16 } : { w: 16, h: 9 });
   await world.prepare?.(); // a world that builds something off-thread (monolith's shaders) finishes before frame 0
-  for (const e of stream) perf.push({ ...e, t: e.t + lead });
-  const n = frameCount(seconds, { fps, lead, tail }), cps = score.cps, last = Math.max(0, seconds - 1e-6);
+  for (const e of stream) perf.push(e);
+  const first = clip ? Math.round(clip.from * fps) : 0, n = clip ? Math.round(clip.seconds * fps) : frameCount(seconds, { fps, tail }), cps = score.cps, last = Math.max(0, seconds - 1e-6);
   perf.advance(0, 0);
   try {
-    for (let k = 0; k < n; k++) {
-      const t = k / fps, song = Math.min(Math.max(0, t - lead), last);
+    for (let k = 0 - first; k < n; k++) {
+      const t = (first + k) / fps, song = Math.min(Math.max(0, t), last);
       perf.advance(t, song * cps);
+      if (k < 0) { if (k % 300 === 0) await new Promise((r) => setTimeout(r)); continue; } // before the clip: lived through, not drawn
       perf.draw(ctx, w, h);
-      drawTitle(ctx, w, h, title, t, lead);
       await emit(k, t);
       if (k % yieldEvery === 0) { progress(k, n); await new Promise((r) => setTimeout(r)); }
     }
@@ -105,6 +91,19 @@ async function at48k(buffer) {
   return ctx.startRendering();
 }
 
+/** `seconds` of a render from `from` on, its edges faded (the start only enough not to click): a clip's audio out of a render that began earlier, so what was already ringing is in it. */
+export function trimAudio(buffer, from, seconds, fadeOut = 0.5) {
+  const rate = buffer.sampleRate, n = Math.round(seconds * rate), at = Math.round(from * rate), a = Math.round(0.004 * rate), z = Math.round(fadeOut * rate);
+  const out = new AudioBuffer({ length: n, sampleRate: rate, numberOfChannels: buffer.numberOfChannels });
+  for (let c = 0; c < buffer.numberOfChannels; c++) {
+    const d = buffer.getChannelData(c).slice(at, at + n);
+    for (let i = 0; i < a; i++) d[i] *= i / a;
+    for (let i = Math.max(0, n - z); i < d.length; i++) d[i] *= (n - i) / z;
+    out.copyToChannel(d, c);
+  }
+  return out;
+}
+
 /**
  * Where the file goes: `{ kind: 'memory' }` (a Blob at the end; a long song at 1080p is several hundred MB and may
  * not fit a tab), `{ kind: 'file', handle }` (a FileSystemFileHandle from the save dialog: written as it is muxed),
@@ -124,9 +123,9 @@ async function muxTarget(mod, out, ext) {
 /**
  * The whole video: the frames from renderFrames through a VideoEncoder, the audio through an AudioEncoder, both into
  * one muxer writing to `out` (see muxTarget). `audio` is the offline render of the song (its tail included); `seconds`
- * the song's own length. Resolves to { blob (memory only), ext, frames, seconds, bytes }.
+ * the song's own length. With `clip` (see renderFrames) `audio` is the clip's own. Resolves to { blob (memory only), ext, frames, seconds, bytes }.
  */
-export async function exportVideo({ pick, audio, world, score, stream, title, seconds, out = { kind: 'memory' }, fps = FPS, width = WIDTH, height = HEIGHT, lead = LEAD, tail = TAIL, progress = () => {} }) {
+export async function exportVideo({ pick, audio, world, score, stream, seconds, out = { kind: 'memory' }, fps = FPS, width = WIDTH, height = HEIGHT, tail = TAIL, clip = null, progress = () => {} }) {
   pick ??= await pickCodecs(width, height, fps);
   const mod = await import(pick.ext === 'mp4' ? 'mp4-muxer' : 'webm-muxer');
   const sink = await muxTarget(mod, out, pick.ext);
@@ -137,18 +136,17 @@ export async function exportVideo({ pick, audio, world, score, stream, title, se
   venc.configure({ codec: pick.video, width, height, bitrate: 10_000_000, framerate: fps, ...(pick.avc ? { avc: pick.avc } : {}) });
   const aenc = new AudioEncoder({ output: (chunk, meta) => muxer.addAudioChunk(chunk, meta), error: (e) => { failed = e; } });
   aenc.configure({ codec: pick.audio, sampleRate: RATE, numberOfChannels: 2, bitrate: 192_000 });
-  // the audio first: the lead as silence, then the render in 100 ms pieces of planar float, straight from its channels
-  const pcm = await at48k(audio), L = pcm.getChannelData(0), R = pcm.getChannelData(1), piece = RATE / 10, leadFrames = Math.round(lead * RATE);
+  // the audio first: the render in 100 ms pieces of planar float, straight from its channels
+  const pcm = await at48k(audio), L = pcm.getChannelData(0), R = pcm.getChannelData(1), piece = RATE / 10;
   const feed = (n, data, frame) => { const ad = new AudioData({ format: 'f32-planar', sampleRate: RATE, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round((frame / RATE) * 1e6), data }); aenc.encode(ad); ad.close(); };
-  for (let i = 0; i < leadFrames; i += piece) { const n = Math.min(piece, leadFrames - i); feed(n, new Float32Array(2 * n), i); }
   for (let i = 0; i < pcm.length; i += piece) {
     const n = Math.min(piece, pcm.length - i), data = new Float32Array(2 * n);
     data.set(L.subarray(i, i + n), 0); data.set(R.subarray(i, i + n), n);
-    feed(n, data, leadFrames + i);
+    feed(n, data, i);
     if (aenc.encodeQueueSize > 50) await new Promise((r) => setTimeout(r, 4));
   }
   const canvas = new OffscreenCanvas(width, height), ctx = canvas.getContext('2d');
-  const { frames } = await renderFrames({ world, score, stream, seconds, title, ctx, w: width, h: height, fps, lead, tail, progress,
+  const { frames } = await renderFrames({ world, score, stream, seconds, ctx, w: width, h: height, fps, tail, clip, progress,
     emit: async (k) => {
       if (failed) throw failed;
       while (venc.encodeQueueSize > 8) await new Promise((r) => setTimeout(r, 4)); // let the encoder catch up before the queue balloons

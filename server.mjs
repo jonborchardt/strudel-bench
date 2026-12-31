@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pipeline } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { wavToMp3Async } from './scripts/mp3.mjs';
 import { DEF_KEYS } from './lib/packs.mjs';
@@ -10,6 +11,8 @@ const ROOT = import.meta.dirname;
 const SONGS = path.join(ROOT, 'songs');
 const RENDERS = path.join(ROOT, 'renders');
 const USER = path.join(ROOT, 'samples', 'user');
+const YOUTUBE = path.join(ROOT, 'youtube'); // the gitignored sets scripts/youtube.mjs makes, one folder a song; videos.html shows them
+const YOUTUBE_FILE = /\.(mp4|webm|png|jpg|webp|md)$/;
 const SONG_NAME = /^[\w.-]+\.strudel$/;
 const SONG_FILE = /^[\w.-]+\.(strudel|notes\.json)$/; // a song and its provenance metadata (why it sounds this way) live side by side
 // an imported sample: <pack>/<sound>.<audio ext>, or the pack's policy file; one folder deep, so the regex is the path check
@@ -19,6 +22,7 @@ const MIME = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8',
   '.css': 'text/css', '.svg': 'image/svg+xml', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.flac': 'audio/flac',
   '.aif': 'audio/aiff', '.aiff': 'audio/aiff', '.m4a': 'audio/mp4', '.webm': 'audio/webm', '.strudel': 'text/plain',
+  '.mp4': 'video/mp4', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.md': 'text/plain; charset=utf-8',
 };
 
 export const songList = () => fs.readdirSync(SONGS).filter((f) => SONG_NAME.test(f)).sort();
@@ -31,6 +35,15 @@ export const listedSongs = () => songList().flatMap((name) => {
   const src = fs.readFileSync(path.join(SONGS, name), 'utf8');
   return isUnlisted(src) ? [] : [{ name, date: songMeta(name).made, note: titleOf(name, src).line }];
 });
+/** What videos.html shows: every song with a folder in youtube/, newest song first, as { song, title, url, files: [{ name, at }] }, the names relative to the folder. */
+export const youtubeSets = (dir = YOUTUBE) => (fs.existsSync(dir) ? fs.readdirSync(dir) : [])
+  .filter((song) => fs.existsSync(path.join(SONGS, `${song}.strudel`)))
+  .map((song) => {
+    const { made = '', youtube: y = {} } = songMeta(`${song}.strudel`), at = path.join(dir, song);
+    const files = fs.readdirSync(at, { recursive: true }).filter((f) => YOUTUBE_FILE.test(f)).sort()
+      .map((f) => ({ name: f.replaceAll('\\', '/'), at: Math.round(fs.statSync(path.join(at, f)).mtimeMs) }));
+    return { song, made, title: y.title ?? '', url: y.url ?? '', files };
+  }).sort((a, b) => b.made.localeCompare(a.made) || a.song.localeCompare(b.song));
 const isAudio = (f) => AUDIO.has(path.extname(f).toLowerCase());
 
 /**
@@ -99,6 +112,21 @@ function serveStatic(res, urlPath) {
   }
   res.writeHead(200, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);
+}
+
+/** A file a media element can scrub: it asks for byte ranges, and answering one with the whole file makes the track "not seekable" in chrome. */
+function sendRanged(req, res, file) {
+  const size = fs.statSync(file).size, type = MIME[path.extname(file).toLowerCase()];
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+  if (!m || (!m[1] && !m[2])) {
+    res.writeHead(200, { 'content-type': type, 'content-length': size, 'accept-ranges': 'bytes' });
+    return pipeline(fs.createReadStream(file), res, () => {});
+  }
+  const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2])); // no start: the last n bytes
+  const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (!(start >= 0 && start <= end && end < size)) return send(res, 416, 'range outside the file');
+  res.writeHead(206, { 'content-type': type, 'content-length': end - start + 1, 'accept-ranges': 'bytes', 'content-range': `bytes ${start}-${end}/${size}` });
+  return pipeline(fs.createReadStream(file, { start, end }), res, () => {}); // not pipe: a browser that leaves half way would keep the file open, and windows then refuses to replace it
 }
 
 export function createServer() {
@@ -219,24 +247,19 @@ export function createServer() {
       return send(res, 200, path.relative(ROOT, out));
     }
 
-    // the mp3 behind a song on the listen page. An <audio> element scrubs by asking for a byte range, and answers a
-    // range with the whole file are what make a track "not seekable" in chrome, so serve 206 properly.
+    // the mp3 behind a song on the listen page
     if (p.startsWith('/renders/') && req.method === 'GET') {
       const name = decodeURIComponent(p.slice('/renders/'.length));
       if (!/^[\w.-]+\.(mp3|wav)$/.test(name)) return send(res, 400, 'bad render name');
       const file = path.join(RENDERS, name);
-      if (!fs.existsSync(file)) return send(res, 404, 'no such render');
-      const size = fs.statSync(file).size, type = MIME[path.extname(file).toLowerCase()];
-      const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
-      if (!m || (!m[1] && !m[2])) {
-        res.writeHead(200, { 'content-type': type, 'content-length': size, 'accept-ranges': 'bytes' });
-        return fs.createReadStream(file).pipe(res);
-      }
-      const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2])); // no start: the last n bytes
-      const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
-      if (!(start >= 0 && start <= end && end < size)) return send(res, 416, 'range outside the file');
-      res.writeHead(206, { 'content-type': type, 'content-length': end - start + 1, 'accept-ranges': 'bytes', 'content-range': `bytes ${start}-${end}/${size}` });
-      return fs.createReadStream(file, { start, end }).pipe(res);
+      return fs.existsSync(file) ? sendRanged(req, res, file) : send(res, 404, 'no such render');
+    }
+
+    if (p === '/youtube/index.json') return json(res, youtubeSets());
+    if (p.startsWith('/youtube/') && req.method === 'GET') {
+      const file = path.resolve(ROOT, '.' + decodeURIComponent(p));
+      if (!file.startsWith(YOUTUBE + path.sep) || !YOUTUBE_FILE.test(file) || !fs.existsSync(file)) return send(res, 404, 'no such file');
+      return sendRanged(req, res, file);
     }
 
     // the Compose page's sample import: the file lands in samples/user/<pack>/ where userPacks() scans it, so the map,
