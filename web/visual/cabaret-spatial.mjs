@@ -7,7 +7,7 @@
 //                 from the flies, one body with sixteen arms, wires, couples, walking frames; the finale at a climax and
 //                 the end. Everybody has a turn in front
 //   the beat      the steps; a kick        squashes the whole company into their knees, and the footlights jump
-//   a snare       every top hat leaves its head, turns over and comes down again; whoever is in front hops
+//   a snare       whoever is in front hops, and whoever is on a wire is yanked up by it
 //   the bass      a ring of light goes out through the arches of neon
 //   the lead      the follow-spot, and whoever it finds sings the note; a counter part has the other spot
 //   hats          the bulbs round the stage chase on by one
@@ -67,7 +67,7 @@ function dancer(s, sc, i) {
   const turn = floor(sc.b / s.beats / 2), faces = N.face ?? FACES, sung = front ? s.sung : 0; q = feel(q, bowing > 0.5 ? 'smile' : faces[floor(hash(turn * 1.3 + p.at + s.ix * 7, i + 2) * faces.length)], 0.9);
   if (sung > 0.03) { q.jaw = max(0.05, 0.36 * sung); q.pucker = 0.35 * sung; q.smile = 0.5; q.brow = [1.8 * sung, 1.8 * sung]; } q.blink = hash(floor(s.t * 5), i + 31) < 0.03 ? 1 : 0;
   // a kick takes the whole of them down and out, feet where they are; a snare lifts whoever is in front; a wire lifts anybody
-  const k = N.frames ? 0.5 * s.kick : s.kick, sx = 1 + 0.045 * k, sy = 1 - 0.075 * k, y = (m.y ?? 0) + (lead && !m.wire && !N.frames ? 24 * s.hop : 0);
+  const k = N.frames ? 0.5 * s.kick : s.kick, sx = 1 + 0.045 * k, sy = 1 - 0.075 * k, y = (m.y ?? 0) + (m.wire ? 34 * s.hop : lead && !N.frames ? 24 * s.hop : 0);
   let move = at(m.x * (1 - sx), y, m.z * (1 - sx), [sx, sy, sx]); if (m.pitch) move = mul(tip([m.x, y + who.rig.hipY * G, m.z], m.yaw, m.pitch), move);
   return { i, ...who, cane: who.cane && !N.frames && !m.wire && !m.lane, mark: m, q, move, ...extra };
 }
@@ -117,7 +117,7 @@ function thingsOf(s, v, people, veil) {
   put(P('tables', T.tables), undefined, [1, 1, 1]);
   const up = smooth(0.55, 0.85, s.energy) * (1 - s.dark); if (!over) for (let g = 0; g < T.GROUPS; g++) { const y = 6 * (0.4 + s.energy) * abs(sin(PI * (s.beatsIn / 2 + g / T.GROUPS))); put(P(`crowd${g}`, T.crowd(g, false)), at(0, y, 0)); if (up > 0.02) put(P(`arms${g}`, T.crowd(g, true)), at(0, y - 55 * (1 - up) + 5 * s.kick, 0)); }
   people.forEach((o, i) => { if (!o) return; const p = v.people[i], B = (n) => o.bones.subarray(16 * n, 16 * n + 16), { HD, K } = p.rig;
-    if (p.hat) { const m = mul(B(HEAD), at(0, HD[1] + 10.4 * K, HD[2] - 2.6 * K, 1.03 * K, 0)), fly = s.hop, turn = 2 * PI * smooth(0, 1, s.snapped), c = [m[12], m[13], m[14]]; out.push({ of: P(`hat${p.hat}`, T.hat(p.hat)), m: fly > 0.001 ? mul(tip([c[0], c[1] + 12 + 46 * fly, c[2]], 0, turn), mul(at(0, 46 * fly, 0), m)) : m }); }
+    if (p.hat) out.push({ of: P(`hat${p.hat}`, T.hat(p.hat)), m: mul(B(HEAD), at(0, HD[1] + 10.4 * K, HD[2] - 2.6 * K, 1.03 * K, 0)) });
     if (p.cane) out.push({ of: P('cane', T.cane), m: mul(B(HAND), fit(p.rig)) });
     if (p.frame) out.push({ of: P('frame', T.frame), m: p.frame });
     if (p.mark.wire) { const c = on(o.bones, PELVIS, [0, p.rig.hipY + 12, -8]); for (const d of [-9, 9]) out.push({ of: P('wire', T.wire), m: at(c[0] + d, c[1], c[2]), shadow: false }); } });
@@ -139,12 +139,12 @@ export default {
   /** An export waits for the whole company, finished, and for every clip, and is drawn at the best there is. */
   async prepare() { if (last) { await Promise.all([troupe.finish(itemsOf(last)), troupe.open([]) ? fetchClips() : null]); down = 0; } else troupe.quality.pin(); },
   release() { troupe.quality.unpin(); },
-  // plan: the programme; ix, local, beats, spb, beatsIn: where the song is in it; kick, hop (how high a snare has thrown things), snapped (how far
-  // over they have turned); rings, pops: when the last bass notes and showers of confetti were; chase: which bulbs; singer, sung: who has the spot
+  // plan: the programme; ix, local, beats, spb, beatsIn: where the song is in it; kick, hop (how high a snare
+  // has thrown them); rings, pops: when the last bass notes and showers of confetti were; chase: which bulbs; singer, sung: who has the spot
   // and how far their mouth is open; voice: the seconds a sampled voice still has; lamps: where the two spots stand, as [x, z]
   init(score, rng, size) {
     const s = flat.init(score, rng, size);
-    Object.assign(s, { seedN: abs(floor(score.seed ?? 0)) % 1000, ...laidOut(score), ix: 0, local: 0, beats: 4, spb: 0.5, beatsIn: 0, kick: 0, hop: 0, snapped: 1, struck: -9, rings: [], pops: [], chase: 0, singer: 0, sung: 0, voice: 0, lamps: [[0, 60], [0, 0]] });
+    Object.assign(s, { seedN: abs(floor(score.seed ?? 0)) % 1000, ...laidOut(score), ix: 0, local: 0, beats: 4, spb: 0.5, beatsIn: 0, kick: 0, hop: 0, struck: -9, rings: [], pops: [], chase: 0, singer: 0, sung: 0, voice: 0, lamps: [[0, 60], [0, 0]] });
     last = s; if (troupe.open(itemsOf(s))) { askClips(); if (Array.from({ length: CAST }, (_, i) => dancerOf(s.seedN, i)).filter((d) => troupe.has(d.key)).length < 0.6 * CAST) down = 1; } // another company: the curtain waits for them too
     return s;
   },
@@ -164,7 +164,7 @@ export default {
       else if (slot === 'grain' && e.note === null && e.dur > 0.6 * s.cps) { note = e; s.sung = 1; s.voice = e.dur / s.cps; } // a voice: whoever has the spot has it
       else if (slot === 'grain') s.chase = (s.chase + 1) % T.PHASES;
     }
-    const a = clamp((s.t - s.struck) / 0.42); s.snapped = a; s.hop = 4 * a * (1 - a);
+    const a = clamp((s.t - s.struck) / 0.42); s.hop = 4 * a * (1 - a);
     s.rings = s.rings.filter((t) => s.t - t < 1.2).slice(-4); s.pops = s.pops.filter((t) => s.t - t < 9).slice(-2);
     // the first spot goes to whoever stands nearest where the flat world sends its own; the second wanders as that one does
     const sc = sceneOf(s), n = sc.N.n, marks = Array.from({ length: n }, (_, i) => markOf(s, sc, i)), want = s.spots.map((q) => (q.x / s.aspect - 0.5) * 900);

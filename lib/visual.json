@@ -250,7 +250,7 @@
     },
     "cabaret-spatial": {
       "slots": { "impulse": 2, "ground": 1, "line": 1, "counter": 2, "field": 1, "transition": 1 },
-      "about": "Cabaret in true 3D: twelve pensioners in sequins on a proscenium stage, dancing real captured steps on the song's beat: a Charleston line, silly walks, a zoo, wires, walking frames. Every snare the top hats leave their heads."
+      "about": "Cabaret in true 3D: twelve pensioners in sequins on a proscenium stage, dancing real captured steps on the song's beat: a Charleston line, silly walks, a zoo, wires, walking frames. Every snare yanks whoever is on a wire."
     },
     "caldera": {
       "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 2, "transition": 1 },
