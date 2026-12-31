@@ -178,7 +178,7 @@
   "youtube": {
     "url": "https://www.youtube.com/watch?v=OJv1o9kZUpA",
     "title": "onboard — dark ambient industrial built around real Apollo 11 cockpit tape",
-    "description": "Dark ambient industrial scored around a real NASA recording: the Apollo 11 crew talking among themselves in flight. 4 minutes in B locrian at 120 BPM, for tape, mains hum, a pulsing synth bass, a sonar ping, FM metal and a glitching drum kit.\n\nThe crew talk, the signal drops out for two minutes, and then they are there again.\n\nFor the first minute and a half the tape runs in real time, every sentence whole and every pause the crew's own, while a machine assembles itself in the gaps. Then the voices stop, as they do on the recording, and there is only an open carrier. The ground keeps calling with nobody answering, and pieces of sentences already heard break through: single words, then half bars, then whole lines over the burn. The low pulse is the tape's own fault: a 60 Hz sine, the pitch of mains hum, beating against a B at 61.7 Hz. The parts run on cycles of three, five, seven and eleven sixteenths that never line up with the bar, until eight bars near the end, when they all lock. Then the music stops and the crew come back, over the only major chord in the song.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nChapters\n0:00 Acquisition — the channel opens: voices, hum, one ping\n0:33 Flight plan — the engine starts under them\n1:05 Wire — metal on its own seven, the harmony lifts\n1:37 Loss of signal — the voices stop, the calling starts\n2:09 Far side — the machine alone, half a sentence at a time\n2:41 Burn — the drums arrive, the ping turns into an alarm\n3:29 Lock — every cycle lands on the bar\n3:45 Reacquisition — it all stops, and they are there again\n\nThe voices are from NASA's Apollo 11 onboard audio highlights, a public domain work of the United States government. Credit: NASA. This track is not affiliated with or endorsed by NASA or any crew member.\nhttps://archive.org/details/NasaApollo11OnboardRecordings\nThe drums are tripjazz's Syntax Error kit from Freesound (CC0): https://freesound.org/people/tripjazz/\n\nEvery song here is a text file. This one is songs/onboard.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: a film about one black slab, ray-traced in the browser, its shots and cuts laid out from the song's own sections and rhythms.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc",
+    "description": "Dark ambient industrial scored around a real NASA recording: the Apollo 11 crew talking among themselves in flight. 4 minutes in B locrian at 120 BPM, for tape, mains hum, a pulsing synth bass, a sonar ping, FM metal and a glitching drum kit.\n\nThe crew talk, the signal drops out for two minutes, and then they are there again.\n\nFor the first minute and a half the tape runs in real time, every sentence whole and every pause the crew's own, while a machine assembles itself in the gaps. Then the voices stop, as they do on the recording, and there is only an open carrier. The ground keeps calling with nobody answering, and pieces of sentences already heard break through: single words, then half bars, then whole lines over the burn. The low pulse is the tape's own fault: a 60 Hz sine, the pitch of mains hum, beating against a B at 61.7 Hz. The parts run on cycles of three, five, seven and eleven sixteenths that never line up with the bar, until eight bars near the end, when they all lock. Then the music stops and the crew come back, over the only major chord in the song.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-onboard/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Acquisition — the channel opens: voices, hum, one ping\n0:33 Flight plan — the engine starts under them\n1:05 Wire — metal on its own seven, the harmony lifts\n1:37 Loss of signal — the voices stop, the calling starts\n2:09 Far side — the machine alone, half a sentence at a time\n2:41 Burn — the drums arrive, the ping turns into an alarm\n3:29 Lock — every cycle lands on the bar\n3:45 Reacquisition — it all stops, and they are there again\n\nThe voices are from NASA's Apollo 11 onboard audio highlights, a public domain work of the United States government. Credit: NASA. This track is not affiliated with or endorsed by NASA or any crew member.\nhttps://archive.org/details/NasaApollo11OnboardRecordings\nThe drums are tripjazz's Syntax Error kit from Freesound (CC0): https://freesound.org/people/tripjazz/\n\nEvery song here is a text file. This one is songs/onboard.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: a film about one black slab, ray-traced in the browser, its shots and cuts laid out from the song's own sections and rhythms.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc",
     "tags": [
       "dark ambient",
       "industrial",
@@ -205,6 +205,32 @@
       "#darkambient",
       "#apollo11",
       "#livecoding"
-    ]
+    ],
+    "thumb": {
+      "lines": [
+        "ONBOARD"
+      ],
+      "at": 233,
+      "crop": "150% 0% 50%",
+      "side": "left",
+      "made": {
+        "full": {
+          "worlds": [
+            "monolith"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        }
+      }
+    },
+    "published": "2026-12-27",
+    "made": {
+      "worlds": [
+        "monolith"
+      ],
+      "commit": "0bfa189190",
+      "on": "2026-12-27",
+      "guess": true
+    }
   }
 }

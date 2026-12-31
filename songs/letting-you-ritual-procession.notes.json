@@ -134,7 +134,7 @@
   "youtube": {
     "url": "https://www.youtube.com/watch?v=lvQv6mo_goM",
     "title": "Nine Inch Nails - Letting You (Ritual Orchestral) — taiko, low brass and organ under the vocal",
-    "description": "Nine Inch Nails' \"Letting You\" rebuilt as dark ritual orchestral music: 3 minutes 57 in B minor, 5/4 at 57 BPM (half the record's tempo), for taiko, concert bass drum, trombones, tuba, French horns, trumpets, strings and a pipe-organ pedal, under the original vocal.\n\nIt is a procession coming closer. At first the voice is only another drum: single shouts struck with the taiko and left to ring in the hall. Then whole lines are heard as if through a wall, and the wall is thinner at each chorus, until in the last one the voice is in the room with everyone. Only the vocal comes from the record, and it is never repitched or stretched; whole lines move only by whole bars, so each keeps its place against the beat. Everything under it is new: the drums count the five as 3+3+2+2, the harmony is B minor with its dark flattened second, and the horns rise where the voice falls.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-letting-you-ritual-procession/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Ground — one great blow, the organ's lowest B, horns calling in octaves\n0:22 Walk — the taiko starts; single shouts land with it from both sides of the hall\n0:43 Wall — the first lines, heard from far off; cellos count 3+3+2+2\n1:04 Wrath — the first chorus, horns carrying the tune\n1:25 Ash — the procession passes out of hearing, one shout left ringing\n1:41 Second walk — a shout on nearly every accent, the brass striking with them\n2:02 Second wall — nearer now; tuba and rolling timpani\n2:23 Second wrath — trumpets join the horns, the organ under them\n2:45 Square — drums and shouts face each other, almost alone\n2:55 Gate — the wall opens and the orchestra comes through\n3:16 Last wrath — the voice is in the room, the backing vocals behind it\n3:37 Ruin — one blow, the drums walking away, a bell\n\nThe vocal comes from the official multitrack of \"Letting You\" (The Slip, 2008), released by Nine Inch Nails under CC BY-NC-SA 3.0, and this track is shared under the same license: attribution to Nine Inch Nails, non-commercial, share-alike.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nhttps://www.nin.com/\n\nEvery song here is a text file. This one is songs/letting-you-ritual-procession.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: the hits in the music drive the animation.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe brass, strings, taiko and timpani are General MIDI soundfonts; the organ, concert bass drums, gongs, toms, cymbals and bells come from the public Strudel sample packs; the hall is a generated impulse response. https://strudel.cc/learn/samples/",
+    "description": "Nine Inch Nails' \"Letting You\" rebuilt as dark ritual orchestral music: 3 minutes 57 in B minor, 5/4 at 57 BPM (half the record's tempo), for taiko, concert bass drum, trombones, tuba, French horns, trumpets, strings and a pipe-organ pedal, under the original vocal.\n\nIt is a procession coming closer. At first the voice is only another drum: single shouts struck with the taiko and left to ring in the hall. Then whole lines are heard as if through a wall, and the wall is thinner at each chorus, until in the last one the voice is in the room with everyone. Only the vocal comes from the record, and it is never repitched or stretched; whole lines move only by whole bars, so each keeps its place against the beat. Everything under it is new: the drums count the five as 3+3+2+2, the harmony is B minor with its dark flattened second, and the horns rise where the voice falls.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-letting-you-ritual-procession/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Ground — one great blow, the organ's lowest B, horns calling in octaves\n0:22 Walk — the taiko starts; single shouts land with it from both sides of the hall\n0:43 Wall — the first lines, heard from far off; cellos count 3+3+2+2\n1:04 Wrath — the first chorus, horns carrying the tune\n1:25 Ash — the procession passes out of hearing, one shout left ringing\n1:41 Second walk — a shout on nearly every accent, the brass striking with them\n2:02 Second wall — nearer now; tuba and rolling timpani\n2:23 Second wrath — trumpets join the horns, the organ under them\n2:45 Square — drums and shouts face each other, almost alone\n2:55 Gate — the wall opens and the orchestra comes through\n3:16 Last wrath — the voice is in the room, the backing vocals behind it\n3:37 Ruin — one blow, the drums walking away, a bell\n\nThe vocal comes from the official multitrack of \"Letting You\" (The Slip, 2008), released by Nine Inch Nails under CC BY-NC-SA 3.0, and this track is shared under the same license: attribution to Nine Inch Nails, non-commercial, share-alike.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nhttps://www.nin.com/\n\nPlay and edit this song in your browser. Press play, drag a slider, change a note, hear it immediately. Nothing to install:\nhttps://jonborchardt.github.io/strudel-bench/#letting-you-ritual-procession.strudel\n\nEvery song here is a text file. This one is songs/letting-you-ritual-procession.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: the hits in the music drive the animation.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe reverb is recorded from real places: Jack Lyons Concert Hall, University of York (lp1), by Alexander Duffell. OpenAIR, University of York, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nThe brass, strings, taiko and timpani are General MIDI soundfonts; the organ, concert bass drums, gongs, toms, cymbals and bells come from the public Strudel sample packs. https://strudel.cc/learn/samples/",
     "tags": [
       "nine inch nails",
       "nin",
@@ -161,6 +161,85 @@
       "#nineinchnails",
       "#orchestral",
       "#livecoding"
-    ]
+    ],
+    "shorts": {
+      "first": "a",
+      "a": {
+        "title": "The volcano wakes up on the downbeat",
+        "description": "Nine Inch Nails' \"Letting You\", rebuilt for taiko, low brass and organ. Every drum you hear moves something you see.",
+        "bar": 37,
+        "bars": 4,
+        "made": {
+          "worlds": [
+            "caldera"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-30",
+          "guess": true
+        }
+      },
+      "b": {
+        "title": "Taiko, a volcano and that voice",
+        "description": "Nine Inch Nails' \"Letting You\" rebuilt for taiko, low brass and organ, over a jungle that will not sit still.",
+        "bar": 19,
+        "bars": 4,
+        "made": {
+          "worlds": [
+            "caldera"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31",
+          "guess": true
+        }
+      },
+      "credit": "Vocal: the official \"Letting You\" multitrack (The Slip, 2008), Nine Inch Nails, CC BY-NC-SA 3.0. This track is shared under the same licence.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nReverb: Jack Lyons Concert Hall, by Alexander Duffell, OpenAIR, University of York, CC BY 4.0"
+    },
+    "thumb": {
+      "lines": [
+        "LETTING",
+        "YOU"
+      ],
+      "at": 200.8,
+      "crop": "145% 0% 88%",
+      "side": "left",
+      "a": 0.1,
+      "b": 0.5,
+      "say": {
+        "a": "the volcano",
+        "b": "the lava"
+      },
+      "made": {
+        "full": {
+          "worlds": [
+            "caldera"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        },
+        "a": {
+          "worlds": [
+            "caldera"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        },
+        "b": {
+          "worlds": [
+            "caldera"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        }
+      }
+    },
+    "published": "2026-12-29",
+    "made": {
+      "worlds": [
+        "caldera"
+      ],
+      "commit": "62cb796f1c",
+      "on": "2026-12-29",
+      "guess": true
+    }
   }
 }

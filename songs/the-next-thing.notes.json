@@ -261,7 +261,7 @@
   "youtube": {
     "url": "https://www.youtube.com/watch?v=0DGnxWzNUmM",
     "title": "The Next Thing — experimental funk for brass band and four parents: tuba, trumpets, spoken word",
-    "description": "Experimental funk for a New Orleans brass band at 104 BPM in E minor: tuba, trombone, trumpets and a swung second-line kit, with marimba, pizzicato strings and distant French horns, under four parents giving a day's worth of instructions. For fans of Rebirth Brass Band, Dirty Dozen Brass Band and Steve Reich.\n4:55. Put on your shoes. Get in the car. Sit down. Pick it up. Good night. Get out of bed.\n\nThe song follows one day. Getting out of the house is patient and quick, the lines overlapping and shrinking to a word a beat: coat, backpack, water bottle. The refrain is built like a second line call: \"First we have to do this,\" said into the open, and the whole horn section shouts its rhythm back; \"This. Then that.\" interlocks between four voices. Coming home brings a new tuba line and an instruction repeated, exactly the same, after a long wait. Getting ready for something fun climbs to a B7 that never resolves. Dinner drops to half time, the trumpets answering \"Sit down\" and \"With soap\" as each gets harder. Cleaning up is the peak: a marimba cell that grows a note a bar while a second marimba drifts out of phase with it, the room filling faster than it is cleaned. Bedtime takes almost everything away for brushes, a soft tuba, piano and a muted trumpet lullaby, and ends on \"I love you.\" The finale brings the whole day back in counterpoint until it all cuts off mid word. Silence. \"Okay. Let's try this again.\" And the tuba starts the morning over.\n\nThe four parents are generated speech (Azure AI Speech), each read at its natural speed and pitch, calm in the morning and crosser by dinner; every line is its own clip placed on the beat, so the instructions play like an instrument. Underneath it all, French horns hold the chords far back in the room and a bowed contrabass holds the root.\n\nKit: tripjazz's Figure Drum Kits (CC0, Freesound). Tuba, trombone, trumpets, horns, marimba, strings and contrabass: General MIDI sounds from the Strudel soundfonts. Room: the live room of Genesis 6 Studio, impulse response by Daniel Johnston, OpenAIR, University of York (CC BY 4.0), shared by every instrument.\n\nChapters\n0:00 Intro — the tuba groove and the kit\n0:10 Getting out of the house — \"Save your game. Turn off the TV.\"\n0:56 Refrain — \"First we have to do this. Then we can do that.\"\n1:15 Coming home — \"Put away your shoes.\"\n1:52 Getting ready for something fun — \"Are you ready?\"\n2:19 Dinner — \"Sit down. Sit down. Sit down.\"\n2:56 Refrain — \"I already asked you.\"\n3:15 Cleaning up — \"Pick it up. Put it away.\"\n3:52 Bedtime — \"Good night. I love you.\"\n4:29 Finale — the whole day at once, then \"Okay. Let's try this again.\"\n\nPlay and edit this song in your browser at jonborchardt.github.io/strudel-bench — press play, drag a slider, change a note, hear it immediately. Nothing to install. \n\nEvery song here is a text file. This one is songs/the-next-thing.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and two worlds play at once, one breathing in over the other.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nSamples come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
+    "description": "Experimental funk for a New Orleans brass band at 104 BPM in E minor: tuba, trombone, trumpets and a swung second-line kit, with marimba, pizzicato strings and distant French horns, under four parents giving a day's worth of instructions. For fans of Rebirth Brass Band, Dirty Dozen Brass Band and Steve Reich.\n4:55. Put on your shoes. Get in the car. Sit down. Pick it up. Good night. Get out of bed.\n\nThe song follows one day. Getting out of the house is patient and quick, the lines overlapping and shrinking to a word a beat: coat, backpack, water bottle. The refrain is built like a second line call: \"First we have to do this,\" said into the open, and the whole horn section shouts its rhythm back; \"This. Then that.\" interlocks between four voices. Coming home brings a new tuba line and an instruction repeated, exactly the same, after a long wait. Getting ready for something fun climbs to a B7 that never resolves. Dinner drops to half time, the trumpets answering \"Sit down\" and \"With soap\" as each gets harder. Cleaning up is the peak: a marimba cell that grows a note a bar while a second marimba drifts out of phase with it, the room filling faster than it is cleaned. Bedtime takes almost everything away for brushes, a soft tuba, piano and a muted trumpet lullaby, and ends on \"I love you.\" The finale brings the whole day back in counterpoint until it all cuts off mid word. Silence. \"Okay. Let's try this again.\" And the tuba starts the morning over.\n\nThe four parents are generated speech (Azure AI Speech), each read at its natural speed and pitch, calm in the morning and crosser by dinner; every line is its own clip placed on the beat, so the instructions play like an instrument. Underneath it all, French horns hold the chords far back in the room and a bowed contrabass holds the root.\n\nKit: tripjazz's Figure Drum Kits (CC0, Freesound). Tuba, trombone, trumpets, horns, marimba, strings and contrabass: General MIDI sounds from the Strudel soundfonts. Room: the live room of Genesis 6 Studio, impulse response by Daniel Johnston, OpenAIR, University of York (CC BY 4.0), shared by every instrument.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-the-next-thing/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Intro — the tuba groove and the kit\n0:10 Getting out of the house — \"Save your game. Turn off the TV.\"\n0:56 Refrain — \"First we have to do this. Then we can do that.\"\n1:15 Coming home — \"Put away your shoes.\"\n1:52 Getting ready for something fun — \"Are you ready?\"\n2:19 Dinner — \"Sit down. Sit down. Sit down.\"\n2:56 Refrain — \"I already asked you.\"\n3:15 Cleaning up — \"Pick it up. Put it away.\"\n3:52 Bedtime — \"Good night. I love you.\"\n4:29 Finale — the whole day at once, then \"Okay. Let's try this again.\"\n\nPlay and edit this song in your browser. Press play, drag a slider, change a note, hear it immediately. Nothing to install:\nhttps://jonborchardt.github.io/strudel-bench/#the-next-thing.strudel\n\nEvery song here is a text file. This one is songs/the-next-thing.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and two worlds play at once, one breathing in over the other.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nSamples come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
     "tags": [
       "experimental funk",
       "brass band",
@@ -291,6 +291,34 @@
       "#brassband",
       "#experimentalfunk",
       "#livecoding"
-    ]
+    ],
+    "thumb": {
+      "lines": [
+        "THE NEXT",
+        "THING"
+      ],
+      "at": 212,
+      "crop": "120% 0% 50%",
+      "side": "left",
+      "made": {
+        "full": {
+          "worlds": [
+            "combo"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        }
+      }
+    },
+    "published": "2026-12-16",
+    "made": {
+      "worlds": [
+        "combo",
+        "tunnel"
+      ],
+      "commit": "75d326fc65",
+      "on": "2026-12-16",
+      "guess": true
+    }
   }
 }

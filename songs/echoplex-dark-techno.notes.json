@@ -187,7 +187,7 @@
   "youtube": {
     "url": "https://www.youtube.com/watch?v=DXPzIsGM6C4",
     "title": "Nine Inch Nails - Echoplex (Dark Techno) — a heavy guitar riff and low horns under the vocal",
-    "description": "Nine Inch Nails' \"Echoplex\" as dark melodic techno: 4 minutes 50 in D minor at the record's own 124 BPM, with a rolling sawtooth bass, a turning sixteenth-note sequence, low horns, distorted guitar and a hammered piano under the original vocal.\n\nEvery sung passage of the record's lead vocal stem plays here in order, with its backing vocals, at its own pitch and speed and on the record's own grid. The one change to the timing is a cut: eight bars come out of the long stretch with no singing. Everything under the voice is new, and the chords were read from what is sung. The verses hold an A and fall to F, so they sit in D minor. The choruses become a single C minor chord with its ninth, struck two or three times a bar and left to echo. The riff that opens the song comes back two octaves lower on guitar when the singer steps away, and the climax puts everything under the last sighs before the kick drops out.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-echoplex-dark-techno/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Glass — the sequence, the pad and the riff; the kick arrives halfway\n0:32 Inside — the first verse over the kick and the bass\n0:47 Walls — hats and low horns, the filter opening\n1:07 Echo — the first chorus: one dark C minor chord struck into a long echo\n1:22 Inside again — four bars of the riff, then the second verse\n1:53 Echo again — the second chorus, horns and a dirty bass under it\n2:24 Suspended — the floor goes: whispers over an open fifth\n2:40 Expanse — the riff two octaves down on guitar and saw\n2:55 Sigh — the voice comes back over the bare groove\n3:26 Lattice — the horns lean into every sigh\n3:42 Gather — the build, a piano hammered low\n3:57 Immense — the climax: a wall of guitar, piano and horns\n4:13 Beneath — the kick stops, a murmur over held chords\n4:28 Fading — the kick returns, the voice sinks, and home to D minor\n\nThe vocals come from the official multitrack of \"Echoplex\" (The Slip, 2008), released by Nine Inch Nails under CC BY-NC-SA 3.0, and this track is shared under the same license: attribution to Nine Inch Nails, non-commercial, share-alike.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nhttps://www.nin.com/\n\nEvery song here is a text file. This one is songs/echoplex-dark-techno.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, a flight down a tunnel of light.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe drum kit is a Roland JD-990 and the piano a Steinway, from the public Strudel packs, each under its own license; the horns and guitar are General MIDI soundfonts; the rim click is a CC0 recording from Freesound. The reverb is a real mine: \"Gill Heads Mine\" by Andrew Chadwick, from the OpenAIR library, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), shortened for this song. https://strudel.cc/learn/samples/",
+    "description": "Nine Inch Nails' \"Echoplex\" as dark melodic techno: 4 minutes 50 in D minor at the record's own 124 BPM, with a rolling sawtooth bass, a turning sixteenth-note sequence, low horns, distorted guitar and a hammered piano under the original vocal.\n\nEvery sung passage of the record's lead vocal stem plays here in order, with its backing vocals, at its own pitch and speed and on the record's own grid. The one change to the timing is a cut: eight bars come out of the long stretch with no singing. Everything under the voice is new, and the chords were read from what is sung. The verses hold an A and fall to F, so they sit in D minor. The choruses become a single C minor chord with its ninth, struck two or three times a bar and left to echo. The riff that opens the song comes back two octaves lower on guitar when the singer steps away, and the climax puts everything under the last sighs before the kick drops out.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-echoplex-dark-techno/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Glass — the sequence, the pad and the riff; the kick arrives halfway\n0:32 Inside — the first verse over the kick and the bass\n0:47 Walls — hats and low horns, the filter opening\n1:07 Echo — the first chorus: one dark C minor chord struck into a long echo\n1:22 Inside again — four bars of the riff, then the second verse\n1:53 Echo again — the second chorus, horns and a dirty bass under it\n2:24 Suspended — the floor goes: whispers over an open fifth\n2:40 Expanse — the riff two octaves down on guitar and saw\n2:55 Sigh — the voice comes back over the bare groove\n3:26 Lattice — the horns lean into every sigh\n3:42 Gather — the build, a piano hammered low\n3:57 Immense — the climax: a wall of guitar, piano and horns\n4:13 Beneath — the kick stops, a murmur over held chords\n4:28 Fading — the kick returns, the voice sinks, and home to D minor\n\nThe vocals come from the official multitrack of \"Echoplex\" (The Slip, 2008), released by Nine Inch Nails under CC BY-NC-SA 3.0, and this track is shared under the same license: attribution to Nine Inch Nails, non-commercial, share-alike.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nhttps://www.nin.com/\n\nPlay and edit this song in your browser. Press play, drag a slider, change a note, hear it immediately. Nothing to install:\nhttps://jonborchardt.github.io/strudel-bench/#echoplex-dark-techno.strudel\n\nEvery song here is a text file. This one is songs/echoplex-dark-techno.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, a flight down a tunnel of light.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe drum kit is a Roland JD-990 and the piano a Steinway, from the public Strudel packs, each under its own license; the horns and guitar are General MIDI soundfonts; the rim click is a CC0 recording from Freesound. The reverb is a real mine: \"Gill Heads Mine\" by Andrew Chadwick, from the OpenAIR library, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), shortened for this song. https://strudel.cc/learn/samples/",
     "tags": [
       "nine inch nails",
       "nin",
@@ -215,6 +215,85 @@
       "#nineinchnails",
       "#darktechno",
       "#livecoding"
-    ]
+    ],
+    "shorts": {
+      "first": "b",
+      "credit": "Vocal: the official \"Echoplex\" multitrack (The Slip, 2008), Nine Inch Nails, CC BY-NC-SA 3.0. This track is shared under the same licence.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nReverb: Gill Heads Mine, by Andrew Chadwick, OpenAIR, University of York, CC BY 4.0",
+      "a": {
+        "title": "One dark chord and the whole tunnel lights up",
+        "description": "The first chorus of Nine Inch Nails' \"Echoplex\", rebuilt as dark techno.",
+        "bar": 34,
+        "bars": 12,
+        "made": {
+          "worlds": [
+            "tunnel-spatial"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31",
+          "guess": true
+        }
+      },
+      "b": {
+        "title": "Keep your eyes on the far end",
+        "description": "Nine Inch Nails' \"Echoplex\" as dark techno: a heavy riff, low horns, and a tunnel that turns when the song does.",
+        "bar": 100,
+        "bars": 12,
+        "made": {
+          "worlds": [
+            "tunnel-spatial"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-30",
+          "guess": true
+        }
+      }
+    },
+    "thumb": {
+      "lines": [
+        "ECHO",
+        "PLEX"
+      ],
+      "at": 78.63,
+      "crop": "135% 0% 50%",
+      "side": "left",
+      "a": 5.8,
+      "b": 2,
+      "say": {
+        "a": "lights on",
+        "b": "the far end"
+      },
+      "made": {
+        "full": {
+          "worlds": [
+            "tunnel-spatial"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        },
+        "a": {
+          "worlds": [
+            "tunnel-spatial"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        },
+        "b": {
+          "worlds": [
+            "tunnel-spatial"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        }
+      }
+    },
+    "published": "2026-12-28",
+    "made": {
+      "worlds": [
+        "tunnel-spatial"
+      ],
+      "commit": "9202a6b399",
+      "on": "2026-12-28",
+      "guess": true
+    }
   }
 }
