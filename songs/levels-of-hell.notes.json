@@ -114,21 +114,23 @@
     ],
     "thumb": {
       "lines": [
-        "LEVELS",
+        "MORE THAN",
+        "TWO LEVELS",
         "OF HELL"
       ],
-      "at": 191,
-      "crop": "220% 30% 50%",
+      "at": 385,
+      "crop": "200% 7% 58%",
       "side": "left",
       "made": {
         "full": {
           "worlds": [
-            "orrery"
+            "sediment"
           ],
-          "commit": "c94d7a1c37",
+          "commit": "9d980d5c21",
           "on": "2026-12-31"
         }
-      }
+      },
+      "world": "sediment"
     },
     "published": "2026-11-12",
     "made": {
