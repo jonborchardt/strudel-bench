@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { ready } from './_scope.mjs';
 import { base, KICK, ctxStub, run, forbid } from './_visual.mjs';
 import world, { viewOf, cameraOf, through } from '../web/visual/wonderland.mjs';
-import { planOf, stayAt, rollAt, KINDS } from '../web/visual/wonderland/journey.mjs';
+import { planOf, stayAt, rollAt, walk, vec, KINDS } from '../web/visual/wonderland/journey.mjs';
 import { roomOf, RECORD } from '../web/visual/wonderland/rooms.mjs';
 import { meshes } from '../web/visual/wonderland/meshes.mjs';
 import { createPerformance, clockOf, fallbackScore, STEP } from '../web/visual/host.mjs';
@@ -75,8 +75,13 @@ test('the laws: what each sound changes', async () => {
 });
 
 test('gravity turns in a loud song on its phrases, not in a quiet one, and comes to rest', async () => {
-  const g = await ready, score = scoreOf(g); let n = 0; for (let seed = 1; seed < 40; seed++) { const p = planOf({ ...score, seed }); n += p.turns.length - 1; for (const t of p.turns.slice(1)) { const s = p.stays[stayAt(p, t.at)]; if (s.loud < .55) assert.ok(Math.abs(Math.sin(t.to / 2)) < 1e-6, 'upright again in a quiet room'); } for (let c = 0; c < p.total; c += .37) assert.ok(Number.isFinite(rollAt(p, c))); } assert.ok(n > 20, `${n} turns`);
+  const g = await ready, score = scoreOf(g); let n = 0; for (let seed = 1; seed < 40; seed++) { const p = planOf({ ...score, seed }); n += p.turns.length - 1; for (const t of p.turns.slice(1)) { const s = p.stays[stayAt(p, t.at)]; if (s.loud < .55) assert.ok(Math.abs(Math.sin(t.to / 2)) < 1e-6, 'upright again in a quiet room'); } for (let c = 0; c < p.total; c += .05) assert.ok(Math.abs(rollAt(p, c + .05) - rollAt(p, c)) / (.05 / p.cps) < .56, 'never faster than 32 degrees a second'); } assert.ok(n > 20, `${n} turns`);
   assert.equal(planOf({ ...score, sections: score.sections.map((s) => ({ ...s, energy: .2, role: 'develop' })) }).turns.length, 1);
+});
+
+test('up is never somewhere else all at once: not on the stairs, not over the edge of a hole', async () => {
+  const g = await ready, score = scoreOf(g), { dot, cross, unit, sub } = vec, dt = .1; for (let seed = 1; seed < 9; seed++) { const p = planOf({ ...score, seed }); p.stays.forEach((st, i) => { const room = roomOf(st, seed); let a = null; for (let t = dt; t < st.sec - dt; t += dt) {
+    const b = walk(room, st, p.stays[i - 1], p.stays[i + 1], st.at + t * p.cps); if (a) { const u = unit(sub(a.up, b.fwd.map((x) => x * dot(a.up, b.fwd)))), roll = Math.abs(Math.atan2(dot(cross(u, b.up), b.fwd), dot(u, b.up))) * 180 / Math.PI / dt; assert.ok(roll < 120, `${st.kind} by the ${st.gate}: ${roll.toFixed(0)} degrees a second`); } a = b; } }); }
 });
 
 test('a pattern with no song behind it still has a journey; an edit while playing keeps what sounded', async () => {
