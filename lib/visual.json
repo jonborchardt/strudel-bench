@@ -243,7 +243,7 @@
     },
     "boxing-spatial": {
       "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
-      "about": "Boxing in true 3D: the same fight between two sculpted boxers in a roped ring with the stand all the way round it. The glove is on its way before the kick or the snare it lands on, the sweat flies, the camera moves round the ring, and the last bar is the knockout."
+      "about": "Not a match. Men who have work in the morning, taking turns in cellars, stairwells, a boiler room and a car park at night, with the rest standing round them, close. One bulb on a wire, wet concrete, a bad copy of a film. The song cuts it: most beats are a step or a held breath, a few are a blow, and now and then something is there that was not."
     },
     "undead-spatial": {
       "slots": { "impulse": 2, "ground": 1, "line": 1, "counter": 2, "field": 1, "transition": 1 },

@@ -9,6 +9,8 @@ People sculpted in 3D from plain settings. A person is an object (`person.mjs` l
 
 A host can bring its own room: `set` is a name or `{ light, shade, back, alpha, fall, span, meshes }`, and `things: [{ of: R.prop(meshes), m, tint, glow, mist, shadow }]` are its own solids and lights, `m` a 4x4 and `glow`/`mist` how strongly a flat one is laid over the picture. A mesh is `{ V, I, mat }`, sixteen floats a vertex (`gl.mjs`); 22 is solid, 23 is light itself, 24 is air.
 
+A host can also light and print the whole picture itself: `createRenderer(canvas, look)` with `look = { glsl, start(gl, prog) }` keeps the skinning, the faces and everything drawn on skin and cloth, and hands over the rest (`gl.mjs`, above `createRenderer`; `web/visual/boxing-spatial/film.mjs` is one).
+
 Units are centimetres, y up, the face along z. Sets: curtain, studio, void, void-red, void-gold, void-white.
 
 - **Cut apart.** `partsOf(person, 'head' | 'hat' | 'body' | 'prop')` lists one share of the solids, `meshPart` + `packMesh` cut each, so a host with workers can split the work and let several people share a body. A `draw` entry's `dress: [{ parts, tint }]` then says what is worn: `tint(name)` gives a part its colour (`[r, g, b, metal?]`) or null to leave it off.

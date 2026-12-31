@@ -1,0 +1,58 @@
+// Who comes down here, as limner-spatial's settings. A seed gives the faces, the skins and the bones (folk); a part gives the
+// years, the build, the clothes and the temper. Nobody is an athlete: they have come from work, or from having none, in what one buys
+// without thinking about it. Whoever fights takes his shirt off first (`strippedOf`: the same head on another body).
+//   temper   how somebody watches and how they fight (acts.mjs TEMPERS): what they do with their hands, how close they
+//            come, whether they flinch
+//   fights   how good a pair they make: only these are ever in the middle, and always bare to the waist
+import { folk, shaped, personOf, rigOf } from '../limner-spatial.mjs';
+import { hash } from '../troupe.mjs';
+
+const { min } = Math, NONE = { style: 'none' }, bruise = (x, y, size, more = {}) => ({ shape: 'blotch', place: 'face', x, y, size, color: '#4a2538', alpha: 0.72, edge: 1, vary: 0.4, count: 3, spread: size * 0.35, ...more }), rib = (x, y, size) => ({ shape: 'blotch', place: 'trunk', x, y, size, color: '#523046', alpha: 0.6, edge: 1, count: 4, spread: size * 0.4, vary: 0.6 });
+const jeans = (c) => ({ legs: c, boots: '#8b887c', soles: '#a9a69a', shoe: 'shoe', belt: '#2b2019', worn: 0.8 }), track = (c) => ({ legs: c, boots: '#b3afa2', soles: '#b9b5a8', shoe: 'shoe', belt: c, worn: 0.6 }); // cheap trainers, whatever the trousers
+// [temper, fights, years, { frame, muscle, fat }, hair, outfit, the rest]
+const PARTS = [
+  // those who do the talking
+  ['provoker', 1, 34, { frame: -0.2, muscle: 0.45, fat: -0.75 }, { style: 'crop', color: '#cdbf95', top: 3.2, side: 0.5, mess: 0.8 }, { style: 'jacket', color: '#5c2c30', under: '#b9b5a6', trim: '#b9b5a6', front: 'zip', collar: 'stand', chain: true, loose: 0.4, ...track('#25272d') }, { beard: { style: 'moustache', moustache: true, stubble: 1, color: '#a08a5c' }, mark: { scar: 1, scarX: 5, scarY: 7, scarLength: 7, scarTilt: 0.7, ruddy: 0.3 }, mouth: { gaps: 0.6 }, tattoo: { trunk: 0.5, arms: 0.5, seed: 12 } }],
+  ['provoker', 1, 41, { frame: 0.3, muscle: 0.5, fat: -0.1 }, { style: 'crop', color: '#2a221d', top: 2.4 }, { style: 'puffer', color: '#25282a', under: '#6d6f70', trim: '#3a3d3f', front: 'zip', ...jeans('#4b5a6b') }, { beard: { style: 'full', length: 0.8, moustache: true, stubble: 1 }, mark: { weather: 0.6 }, nose: { bend: 1.5 } }],
+  // straight from work
+  ['office', 1, 36, { frame: 0, muscle: -0.2, fat: 0.1 }, { style: 'part', color: '#3a2c20', mess: 0.7, lock: 0.8 }, { style: 'tee', color: '#8496a3', under: '#8496a3', trim: '#8496a3', collar: 'shirt', sleeve: 0.42, tuck: true, loose: 0.4, legs: '#85775a', boots: '#3a2c22', soles: '#17130f', shoe: 'shoe', belt: '#2b2019', worn: 0.4 }, { decor: { one: bruise(0.42, 0.42, 7) }, worn: { watch: true, color: '#8d8a80' }, mark: { ruddy: 0.4 } }],
+  ['office', 0.3, 47, { frame: 0.1, muscle: -0.4, fat: 0.55 }, { style: 'part', color: '#6a5f54', mess: 0.6 }, { style: 'tee', color: '#a8b2ba', under: '#a8b2ba', trim: '#8f99a1', collar: 'shirt', front: 'buttons', sleeve: 1, cuff: 'shirt', tuck: true, loose: 0.6, legs: '#4c4e54', boots: '#1d1916', soles: '#17130f', shoe: 'shoe', belt: '#1c1713', worn: 0.4 }, { glasses: { style: 'rect' }, mark: { veins: 0.5, ruddy: 0.5 } }],
+  // lean ones
+  ['wiry', 1.3, 29, { frame: -0.35, muscle: 0.75, fat: -1 }, { style: 'buzz', color: '#241c17' }, { style: 'tee', color: '#3b3f46', under: '#3b3f46', pattern: 'graphic', loose: 0.9, tuck: true, worn: 0.8, ...track('#7b7d7f') }, { tattoo: { trunk: 0.35, arms: 0.7, size: 1.2, seed: 33 }, decor: { one: rib(0.7, 0.45, 13), two: bruise(-0.5, 0.45, 6) }, mark: { mottle: 0.5, scar: 0.8, scarX: -6, scarY: -10, scarLength: 6 } }],
+  ['wiry', 1.2, 38, { frame: -0.5, muscle: 0.55, fat: -1 }, { style: 'swept', color: '#54483a', mess: 1, stray: 0.8 }, { style: 'hoodie', color: '#77797b', under: '#a7a59b', trim: '#a7a59b', loose: 0.7, worn: 0.7, ...jeans('#465466') }, { beard: { style: 'none', moustache: false, stubble: 1 }, decor: { one: rib(-0.9, 0.5, 15), two: rib(2.6, 0.3, 14) }, mark: { weather: 0.7, veins: 0.4 }, head: { hollow: 1.1 } }],
+  // and the other kind
+  ['heavy', 1.2, 40, { frame: 0.9, muscle: 0.5, fat: 1 }, { style: 'buzz', color: '#2b221c' }, { style: 'tee', color: '#7d3a34', under: '#7d3a34', loose: 0.8, tuck: true, worn: 0.9, wide: 0.5, ...jeans('#565646') }, { beard: { style: 'goatee', moustache: true, stubble: 1 }, tattoo: { trunk: 0.2, arms: 0.4, size: 1.7, seed: 51 }, mark: { mottle: 0.6 }, build: { scale: 1.07 } }],
+  ['heavy', 0.3, 50, { frame: 1, muscle: 0.3, fat: 0.7 }, { style: 'crop', color: '#6b655c' }, { style: 'jacket', color: '#46523f', under: '#6f6d62', trim: '#2f362b', front: 'zip', collar: 'stand', loose: 0.8, ...jeans('#434f5e') }, { beard: { style: 'full', length: 1.3, moustache: true, color: '#7d766a' }, hat: { style: 'beanie', color: '#33382f', trim: '#2a2e27' }, build: { scale: 1.08 }, mark: { weather: 0.6 } }],
+  // the first time
+  ['nervous', 0.7, 21, { frame: -0.6, muscle: -0.7, fat: -0.6 }, { style: 'curly', color: '#3a2a1c' }, { style: 'hoodie', color: '#4e5d75', under: '#a7a59b', trim: '#a7a59b', loose: 1, ...jeans('#3b4654') }, { eyes: { size: 1.2 }, mark: { freckles: 0.4 } }],
+  ['nervous', 0.3, 25, { frame: -0.3, muscle: -0.6, fat: 0.15 }, { style: 'part', color: '#1c1716' }, { style: 'sweater', color: '#6b5a58', under: '#a9a594', trim: '#6b5a58', collar: 'crew', loose: 0.5, legs: '#7d7159', boots: '#8b887c', soles: '#a9a69a', shoe: 'shoe' }, { glasses: { style: 'round', color: '#2a2622' } }],
+  // every week for years
+  ['regular', 1.2, 45, { frame: 0.4, muscle: 0.55, fat: 0.2 }, { style: 'crop', color: '#37302a', gray: 0.3 }, { style: 'sweater', color: '#5b5f66', under: '#5b5f66', trim: '#4b4f56', collar: 'crew', loose: 0.7, worn: 0.9, ...track('#33363c') }, { beard: { style: 'none', moustache: false, stubble: 1 }, nose: { bend: 2, width: 1.25 }, decor: { one: bruise(0.5, 0.42, 9), two: bruise(-0.35, 0.8, 6) }, mark: { scar: 1, scarX: -7, scarY: 6, scarLength: 6, weather: 0.6, mottle: 0.5 }, tattoo: { arms: 0.5, seed: 70 } }],
+  ['regular', 1.1, 54, { frame: 0.5, muscle: 0.4, fat: 0.45 }, { style: 'crop', color: '#8d8a84' }, { style: 'jacket', color: '#2f3947', under: '#8d8a7e', trim: '#2f3947', front: 'zip', collar: 'shirt', loose: 0.6, worn: 0.8, ...jeans('#5a5648') }, { beard: { style: 'none', moustache: false, stubble: 1 }, decor: { one: rib(0.4, 0.35, 16), two: rib(-0.6, 0.6, 12), three: bruise(0.4, 0.4, 7) }, mark: { weather: 0.9, veins: 0.5, scar: 0.9, scarX: 8, scarY: -8 }, nose: { bend: -1.6 } }],
+  ['folded', 0.8, 39, { frame: 0.3, muscle: 0.1, fat: 0.35 }, { style: 'curly', color: '#1c1716' }, { style: 'tee', color: '#a4a294', under: '#a4a294', loose: 0.7, tuck: true, worn: 0.9, ...jeans('#46525f') }, { beard: { style: 'curtain', moustache: false, stubble: 1 }, tattoo: { arms: 0.9, size: 0.9, seed: 8 }, ears: { hoops: 1 } }],
+  ['folded', 0.3, 58, { frame: 0.2, muscle: -0.2, fat: 0.5 }, { style: 'crop', color: '#8d8a84' }, { style: 'jacket', color: '#3b4753', under: '#7f8a94', trim: '#9a9788', front: 'zip', collar: 'stand', loose: 0.5, ...jeans('#2f343c') }, { hat: { style: 'cap', color: '#2b333c', trim: '#1c2228' }, beard: { style: 'moustache', moustache: true, stubble: 0.7, color: '#a5a199' }, mark: { ruddy: 0.6 } }],
+  ['old', 0.3, 69, { frame: -0.2, muscle: -0.6, fat: -0.4 }, { style: 'wispy', color: '#c9c4b8' }, { style: 'jacket', color: '#6e6c55', under: '#8a8574', trim: '#55533f', front: 'zip', collar: 'stand', loose: 0.9, length: 0.3, legs: '#5a5548', boots: '#8b887c', soles: '#a9a69a', shoe: 'shoe', worn: 0.8 }, { hat: { style: 'bucket', color: '#4a4538', trim: '#38342a' }, mark: { weather: 0.9, veins: 0.6 } }],
+  ['shouter', 1, 27, { frame: 0.05, muscle: 0.4, fat: -0.5 }, { style: 'locs', color: '#1c1716' }, { style: 'tee', color: '#2f5a49', under: '#2f5a49', trim: '#b9b5a6', pattern: 'stripe', sleeve: 0.45, loose: 0.7, tuck: true, ...track('#22252a') }, { tattoo: { arms: 0.6, trunk: 0.3, seed: 90 }, beard: { style: 'goatee', moustache: true, stubble: 0.6 } }],
+  ['shouter', 1, 32, { frame: 0.5, muscle: 0.3, fat: 0.4 }, { style: 'ponytail', color: '#5a3a24' }, { style: 'puffer', color: '#3d4358', under: '#85857f', trim: '#2c3040', front: 'open', ...jeans('#39434f') }, { beard: { style: 'full', length: 0.9, moustache: true }, mark: { ruddy: 0.7 } }],
+  // the one who does not move. He is always somewhere at the back, and he is in the mirrors
+  ['still', 0, 43, { frame: -0.3, muscle: -0.3, fat: -0.9 }, { style: 'none', color: '#1c1716' }, { style: 'jacket', color: '#17181a', under: '#1c1d1f', trim: '#101112', front: 'zip', collar: 'stand', legs: '#18191b', boots: '#0f0f10', soles: '#0c0c0d', shoe: 'shoe' }, { skin: '#cfc0ae', head: { hollow: 1.3, height: 1.1 }, eyes: { bags: 1.3 }, brows: { thick: 0.3 }, build: { scale: 1.06 }, beard: { style: 'none', moustache: false, stubble: 0 }, mark: {} }],
+];
+export const CAST = PARTS.length, STILL = CAST - 1, SKINS = ['#dfb294', '#c78f6c', '#8f5d3e', '#e4bda3', '#6d4430', '#b87f58', '#d3a283', '#543425'];
+const memo = new Map(), over = (a, b) => (b ? { ...a, ...b } : a);
+/** Number `n` of whoever comes when a song has this seed: { key, person, rig, temper, fights, n }. */
+export function memberOf(seedN, n) {
+  const key = `below:${seedN}:${n}`; let r = memo.get(key);
+  if (!r) {
+    if (memo.size > 90) memo.clear();
+    const [temper, fights, years, shape, hair, outfit, more] = PARTS[n], h = (k) => hash(seedN * 3.7 + n * 11.3, k), p = shaped(folk(4100 + seedN * 23 + n * 7, 'human', 'masculine', years + Math.round((h(1) - 0.5) * 6)), shape), skin = more.skin ?? SKINS[Math.floor(h(2) * 3 + n * 3) % SKINS.length], blonde = /^#[c]/.test(hair.color) && /^#[5-8]/.test(skin);
+    const person = personOf({ ...p, skin, blush: skin > '#a' ? '#a04a40' : '#5a2c24', lips: skin > '#a' ? '#b98472' : skin > '#7' ? '#7d4d3c' : '#5d3a2f',
+      build: { ...p.build, head: 0.94 * p.build.head, hands: Math.min(1.05, p.build.hands), definition: Math.max(p.build.definition ?? 0, 0.5), ...more.build, scale: (more.build?.scale ?? 1) * (0.97 + 0.07 * h(3)) }, head: over(p.head, more.head), eyes: { ...p.eyes, size: 0.93 * p.eyes.size, bags: Math.max(0.8, p.eyes.bags ?? 0), white: '#d8cdb6', lid: null, ...(more.eyes ? { size: more.eyes.size ?? p.eyes.size, bags: more.eyes.bags ?? 0.6 } : {}) }, brows: over({ ...p.brows, thick: min(0.75, p.brows.thick ?? 0.75) }, more.brows), nose: over(p.nose, more.nose), mouth: { ...p.mouth, teeth: '#c9bd98', ...more.mouth }, ears: { ...p.ears, hoops: 0, ...more.ears },
+      hair: { ...p.hair, recede: 0, shine: 0.1, ...hair, ...(blonde ? { color: '#2a1f18' } : {}) }, beard: { ...p.beard, stubble: 0.5, style: 'none', moustache: false, ...more.beard }, outfit: { tie: false, worn: 0.6, ...outfit }, glasses: more.glasses ?? NONE, hat: more.hat ?? NONE, prop: NONE, worn: more.worn ?? {}, mark: { ...p.mark, wart: 0, ...more.mark }, tattoo: more.tattoo ?? {}, decor: more.decor ?? {}, stance: { ...p.stance, open: [0.7, 0.66] } });
+    memo.set(key, (r = { key, person, rig: rigOf(person), temper, fights, n }));
+  }
+  return r;
+}
+/** The same man with his shirt off, as he fights: his head is the one already cut. */
+export function strippedOf(seedN, n) {
+  const m = memberOf(seedN, n); if (!m.bare) { const o = m.person.outfit, person = personOf({ ...m.person, outfit: { style: 'bare', ...Object.fromEntries(['legs', 'boots', 'soles', 'shoe', 'belt', 'worn'].map((k) => [k, o[k]])), wide: 0.35, leg: 1 }, worn: {}, hands: { ...m.person.hands, fist: 1 } }); m.bare = { ...m, person, rig: rigOf(person), bodyKey: `${m.key}:bare` }; } return m.bare;
+}
