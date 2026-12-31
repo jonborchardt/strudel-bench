@@ -92,7 +92,7 @@ const brake = { level: .9, space: .45, position: .35, pattern: s('[~ brakedrum:3
 const kick = { level: 1, articulation: .65, weight: .6, brightness: .4, space: .3, template: { bd: 'x...x...x...x...' } };
 const kickClap = { ...kick, template: { bd: 'x...x...x...x...', cp: '............x...', oh: '..x...x...x...x.' } };
 
-song({ cps: 110 / 240, key: 'C:minor', seed: 113, saturate: .4, kit: 'RolandTR909', visual: { world: 'accretion-spatial', composition: 'single' },
+song({ cps: 110 / 240, key: 'C:minor', seed: 113, saturate: .4, kit: 'RolandTR909', visual: { world: 'accretion', composition: 'single' },
        packs: ['demon-seed-ferrous-remix-voice', 'rooms'],
        room: { ir: 'hall', size: 3.2, damping: 4500 } }, [
 

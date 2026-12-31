@@ -64,15 +64,15 @@ test('notesView merges source comments with the metadata file, per section in so
   }
 });
 
-test('youtubeView: the title, and the description ending in TAGS and HASHTAGS sections; null without a block', () => {
+test('youtubeView: the title, the description ending in the hashtags, the tags; null without a block', () => {
   assert.equal(youtubeView(), null);
   assert.equal(youtubeView({}), null);
   const v = youtubeView({ youtube: { url: '', title: 'T', description: 'a\n\nb', tags: ['x', 'y z'], hashtags: ['#p', '#q'] } });
   assert.equal(v.url, '');
-  assert.deepEqual(v.blocks.map((b) => b.name), ['title', 'description']);
+  assert.deepEqual(v.blocks.map((b) => b.name), ['title', 'description', 'tags']);
   assert.equal(v.blocks[0].text, 'T');
-  assert.equal(v.blocks[1].text, 'a\n\nb\n\nTAGS\nx, y z\n\nHASHTAGS\n#p #q');
-  assert.equal(youtubeView({ youtube: { title: 'T', description: 'd' } }).blocks[1].text, 'd'); // no lists: no empty sections either
+  assert.equal(v.blocks[1].text, 'a\n\nb\n\n#p #q'); assert.deepEqual(v.blocks[2], { name: 'tags', text: 'x, y z' });
+  assert.equal(youtubeView({ youtube: { title: 'T', description: 'd' } }).blocks[1].text, 'd'); // no lists: nothing added
 });
 
 test('scripts/note.mjs parses a change line and appends requests to the notes file', () => {

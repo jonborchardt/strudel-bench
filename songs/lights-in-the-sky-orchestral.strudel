@@ -68,7 +68,7 @@ const drum = (line, gain = 1) => ({ level: 1, space: .5, width: .5, position: .2
 
 const VERSE = ['Db', 'Bbm', 'F', 'Fm'];
 
-song({ cps: 55 / 240, key: 'F:minor', seed: 27, saturate: .1, visual: { world: 'permafrost-spatial', composition: 'single' },
+song({ cps: 55 / 240, key: 'F:minor', seed: 27, saturate: .1, visual: { world: 'permafrost', composition: 'single' },
        packs: ['lights-in-the-sky-orchestral-voice', 'rooms'],
        room: { ir: 'hall', size: 3.2, damping: 4500 } }, [
 

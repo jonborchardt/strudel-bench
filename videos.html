@@ -1,0 +1,165 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>strudel-bench · videos</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="web/brand/strudel-bench-favicon-light.svg">
+<link rel="icon" type="image/svg+xml" href="web/brand/strudel-bench-favicon-dark.svg" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="web/strudel.css">
+<style>
+  main { max-width: 110rem; grid-template-columns: 15rem minmax(0, 1fr); align-items: start; }
+  #songs { position: sticky; top: 4rem; max-height: calc(100vh - 5rem); overflow-y: auto; display: grid; gap: .25rem; }
+  #songs a { display: grid; gap: .25rem; padding: .4rem; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: .85rem; overflow-wrap: anywhere; }
+  #songs a:hover { background: #e9e9e6; }
+  #songs a[aria-current] { background: var(--accent); color: var(--accent-ink); }
+  #songs img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 4px; }
+  #show { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .shorts { display: flex; flex-wrap: wrap; gap: 1rem; align-items: start; margin-top: 1rem; }
+  figure { margin: 0; display: grid; gap: .3rem; width: min(100%, 17rem); }
+  figure.wide { width: min(100%, 60rem); }
+  figcaption { font-size: .85rem; overflow-wrap: anywhere; }
+  .screen { position: relative; aspect-ratio: 9/16; border-radius: 10px; overflow: hidden; background: #000; }
+  .wide .screen { aspect-ratio: 16/9; }
+  .screen > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .cover { padding: 0; background: none; } /* the thumbnail with its length, as youtube lists it, until it is clicked */
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover b { position: absolute; right: .5rem; bottom: .5rem; padding: 0 .3rem; border-radius: 4px; background: #000c; color: #fff; font-size: .8rem; }
+  #songs .home { padding: .75rem; background: var(--card); border: 1px solid var(--line); }
+  #songs .home[aria-current] { background: var(--accent); }
+  .plan { list-style: none; margin: 0; padding: 0; }
+  .plan li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: center; padding: .6rem 0; }
+  .plan li + li { border-top: 1px solid var(--line); }
+  .plan .thumb { display: grid; justify-content: center; }
+  .plan img { height: 5rem; max-width: 100%; border-radius: 6px; display: block; }
+  .late { display: inline-block; padding: 0 .5rem; border-radius: 9px; background: var(--err); color: #fff; font-size: .85rem; }
+  .plan .row { gap: 1rem; }
+  .plan .next ol { margin: .5rem 0 0; padding-left: 1.25rem; }
+  .plan .next li { display: list-item; padding: .1rem 0; border: 0; }
+  .plan ul { margin: .25rem 0 .5rem; padding-left: 1.25rem; }
+  .plan ul li { display: list-item; padding: .1rem 0; border: 0; }
+  .plan .next { grid-template-columns: auto 1fr; font-size: 1.15rem; }
+  .plan .next img { height: 16rem; }
+  .sheet { width: 100%; display: block; }
+  .field-text { margin-top: .75rem; }
+  details summary { font-weight: 600; font-size: 1rem; }
+  details + details { margin-top: 1rem; }
+</style>
+<nav class="top" id="nav"></nav>
+<main>
+  <nav id="songs" aria-label="songs"></nav>
+  <div id="show"></div>
+</main>
+<footer class="site" id="foot"></footer>
+<script type="module">
+  import { nav, footer } from './web/boot.mjs';
+  import { videosOf, sheetOf, planOf, issuesOf } from './web/videos.mjs';
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  $('nav').innerHTML = nav('Videos', { local: true });
+  $('foot').innerHTML = footer();
+  const sets = await (await fetch('youtube/index.json')).json();
+  const src = (s, f) => `youtube/${s.song}/${f.name.split('/').map(encodeURIComponent).join('/')}?v=${f.at}`; // a file made again is fetched again
+  const has = (s, name) => s.files.find((f) => f.name === name);
+  await Promise.all(sets.map(async (s) => { const md = has(s, 'upload.md'); s.sheet = md ? sheetOf(await (await fetch(src(s, md))).text()) : []; }));
+  const found = await fetch('youtube/issues.md', { cache: 'no-store' }), issues = found.ok ? issuesOf(await found.text()) : { videos: [] };
+  const plan = planOf(sets, new Date().toLocaleDateString('sv')); // sv writes yyyy-mm-dd, in this machine's time
+
+  const card = (title, ...kids) => el('section', { className: 'card' }, el('h2', { textContent: title }), ...kids);
+  const copier = (text, label = 'Copy') => { const b = el('button', { textContent: label, onclick: async () => { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } }); return b; };
+  const words = (label, text) => {
+    const copy = copier(text);
+    return el('div', { className: 'field-text' }, el('div', { className: 'row' }, el('strong', { textContent: label }), ...(label === 'settings' ? [] : [copy])), el('pre', { textContent: text }));
+  };
+  // a video behind its thumbnail; a click uncovers and plays it
+  const screen = (s, thumb, name, player, play) => {
+    const box = el('div', { className: 'screen' }, player);
+    if (!thumb) return box;
+    const length = el('b', { hidden: true }), cover = el('button', { className: 'cover', title: `play ${name}` }, el('img', { src: src(s, thumb), alt: `thumbnail of ${name}` }), length);
+    player.addEventListener('loadedmetadata', () => { const t = Math.round(player.duration); length.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; length.hidden = false; });
+    cover.onclick = () => { cover.remove(); play(); player.focus(); };
+    box.append(cover);
+    return box;
+  };
+
+  const idOf = (url) => /(?:[?&]v=|youtu\.be\/|\/shorts\/)([\w-]{11})/.exec(url)?.[1];
+  const edit = (url) => link(`https://studio.youtube.com/video/${idOf(url)}/edit`, 'Edit in Studio');
+  const long = (day) => new Date(`${day}T12:00`).toLocaleDateString(undefined, { dateStyle: 'long' });
+  const online = (url, day) => el('span', {}, link(url, 'On YouTube'), day ? ` · published ${long(day)}` : '', ...(idOf(url) ? [' · ', edit(url)] : []));
+  const HOUR = 9; // the time suggested, on this machine's clock: 9 am on the us west coast is noon on the east coast and early evening in europe
+  const clock = new Date(2000, 0, 1, HOUR).toLocaleTimeString(undefined, { timeStyle: 'short' }), days = (n) => `${n} day${n === 1 ? '' : 's'}`;
+  const when = ({ day, left, due, late }) => el('span', {}, el('strong', { textContent: left ? `Release ${long(day)} at ${clock}, in ${days(left)}` : new Date().getHours() < HOUR ? `Release today at ${clock}` : 'Release now' }),
+    ...(late ? [' ', el('span', { className: 'late', textContent: `Overdue by ${days(late)}, was due ${long(due)}` })] : []));
+  const link = (href, textContent) => el('a', { href, textContent, target: '_blank', rel: 'noopener' });
+
+  const add = () => link('https://www.youtube.com/upload', 'Add to YouTube');
+
+  // what the last check of the channel found, the most to fix first, each with the text that puts it right
+  function fixes() {
+    const n = issues.videos.length, every = n > 1 && issues.videos.every((v) => v.faults.some((f) => /^Category/.test(f))); // then it is said once, above the list
+    if (!issues.checked) return [];
+    const row = (v) => el('li', {}, el('a', { className: 'thumb', href: `https://www.youtube.com/watch?v=${v.id}`, target: '_blank', rel: 'noopener' }, el('img', { src: `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`, alt: '', loading: 'lazy' })),
+      el('div', {}, el('strong', { textContent: v.title }), el('ul', {}, ...v.faults.filter((f) => !every || !/^Category/.test(f)).map((f) => el('li', { textContent: f }))),
+        el('div', { className: 'row' }, edit(`https://youtu.be/${v.id}`), ...Object.entries(v.text).map(([k, t]) => copier(t, `Copy ${k === 'tags' ? 'tags' : `fixed ${k}`}`)), ...(v.faults.some((f) => /new thumbnail/.test(f)) ? [el('a', { href: `youtube/${v.song}/thumb-full.jpg`, download: `${v.song}-thumbnail.jpg`, textContent: 'Download thumbnail' })] : []))));
+    return [card(n ? `Fix on YouTube (${n})` : 'Nothing to fix on YouTube', el('p', { className: 'muted', textContent: `Checked ${issues.checked}. ${n ? 'For each: open it in Studio, paste the fixed text over the old, save. ' : ''}` }),
+      el('div', { className: 'row' }, copier('/youtube-check', 'Copy the command to check again'), el('span', { className: 'muted', textContent: 'Paste it to Claude after fixing, uploading or publishing a post: what is fixed goes away.' })),
+      ...(every ? [el('p', {}, 'Category is wrong on all of them, and can be fixed in one go: ', link('https://studio.youtube.com/channel/UCSZqqTUOaPRzs--HNDRTsBw/videos/upload', 'open your videos in Studio'), ', tick them all, then Edit, Category, Music.')] : []),
+      el('ol', { className: 'plan' }, ...issues.videos.map(row)))];
+  }
+
+  // everything still to go up, in order, the next one large
+  function homePage() {
+    const kind = (p) => (/full/.test(p.name) ? 'Full video' : p.name.replace(/^Day \d+: /, ''));
+    const page = (t) => el('a', { href: `#${t.song}`, textContent: 'Watch, and copy its text' });
+    const related = (t, s) => (/full/.test(t.part.name) || !s.url ? [] : [link(s.url, 'Its full video')]);
+    const steps = (t, s) => el('ol', {}, el('li', {}, page(t)), el('li', {}, add(), `, with its thumbnail${t.left || new Date().getHours() < HOUR ? `, scheduled for ${clock}` : ''}`),
+      ...related(t, s).map((a) => el('li', {}, link('https://studio.youtube.com', 'Open Studio'), ' and set the related video to ', a)),
+      el('li', {}, 'Give Claude the new YouTube link, which ticks it off here'));
+    const row = (t, first) => {
+      const s = sets.find((x) => x.song === t.song), name = /full/.test(t.part.name) ? 'full' : `short-${t.part.name.at(-1).toLowerCase()}`, thumb = has(s, `thumb-${name}.jpg`);
+      return el('li', { className: first ? 'next' : '' }, el('a', { className: 'thumb', href: `#${t.song}` }, ...(thumb ? [el('img', { src: src(s, thumb), alt: '' })] : [])),
+        el('div', {}, when(t), el('br'), el('a', { href: `#${t.song}`, textContent: t.part.text.title ?? t.song }), el('br'), `${kind(t.part)} · ${t.song}`,
+          first ? steps(t, s) : el('div', { className: 'row' }, page(t), add(), ...related(t, s)), t.part.file ? '' : 'Not ready: the video is not rendered yet'));
+    };
+    const links = el('div', { className: 'row' }, add(), link('https://studio.youtube.com', 'YouTube Studio'), link('https://www.youtube.com/@JonathanBorchardt/videos', 'Your videos'), link('https://www.youtube.com/@JonathanBorchardt/shorts', 'Your Shorts'));
+    const best = el('p', { className: 'muted' }, `Best time: ${clock}, noon on the US East Coast and early evening in Europe. Upload whenever suits you and pick Schedule under Visibility. It is a starting guess: once Studio has enough views, use `, link('https://studio.youtube.com', 'Analytics, Audience, When your viewers are on YouTube'), '.');
+    if (!plan.length) return [el('h1', { textContent: 'Home' }), links, el('p', { textContent: 'Everything is on YouTube.' }), ...fixes()];
+    return [el('h1', { textContent: 'Home' }), links, best, card('Next', el('ol', { className: 'plan' }, row(plan[0], true))), ...fixes(),
+      ...(plan.length > 1 ? [card(`Then, one a day (${plan.length - 1})`, el('ol', { className: 'plan' }, ...plan.slice(1).map((t) => row(t))))] : [])];
+  }
+
+  function songPage(s) {
+    const { sheet } = s;
+    const figures = videosOf(s.files).map((f) => {
+      const p = sheet.find((p) => p.file === f.name), name = f.name.replace(/\.\w+$/, ''), v = el('video', { src: src(s, f), controls: true, preload: 'metadata' });
+      return el('figure', { className: name === 'full' ? 'wide' : '' }, screen(s, f.thumb, name, v, () => v.play()),
+        el('figcaption', {}, el('strong', { textContent: p?.text.title ?? name }), el('br'), [name, p?.from].filter(Boolean).join(' · '), ...(p ? [el('br'), p.url ? online(p.url, p.published) : add(), ...(p.url ? [] : [el('br'), when(plan.find((t) => t.part === p))])] : [])));
+    });
+    const id = idOf(s.url);
+    if (id && !figures.some((f) => f.className)) {
+      const at = `https://www.youtube-nocookie.com/embed/${id}`, thumb = has(s, 'thumb-full.jpg'), frame = el('iframe', { title: s.title, allow: 'fullscreen; autoplay' });
+      if (!thumb) frame.src = at;
+      figures.unshift(el('figure', { className: 'wide' }, screen(s, thumb, 'full', frame, () => { frame.src = `${at}?autoplay=1`; }), el('figcaption', {}, el('strong', { textContent: s.title }), el('br'), 'full', el('br'), online(s.url, sheet.find((p) => p.url === s.url)?.published))));
+    }
+    const out = [el('h1', { textContent: s.song }), card('Videos', ...figures.filter((f) => f.className), el('div', { className: 'shorts' }, ...figures.filter((f) => !f.className)))];
+    const texts = sheet.filter((p) => Object.keys(p.text).length);
+    if (texts.length) out.push(card('Text to paste', ...texts.map((p) => el('details', { open: true }, el('summary', { textContent: p.name }), ...Object.entries(p.text).map(([k, t]) => words(k, t))))));
+    const c = has(s, 'candidates.png');
+    if (c) out.push(card('Moments to choose from', el('a', { href: src(s, c), target: '_blank' }, el('img', { className: 'sheet', src: src(s, c), alt: 'the moments, numbered; opens full size' }))));
+    return out;
+  }
+
+  const late = plan.filter((t) => t.late).length;
+  $('songs').append(el('a', { href: '#home', className: 'home' }, el('strong', { textContent: 'Home' }), plan.length ? `${plan.length} left to release${late ? `, ${late} overdue` : ''}` : 'all released', ...(issues.videos.length ? [el('span', { textContent: `${issues.videos.length} to fix on YouTube` })] : [])), ...sets.map((s) => {
+    const f = has(s, 'thumb-full.jpg');
+    return el('a', { href: `#${s.song}` }, ...(f ? [el('img', { src: src(s, f), alt: '' })] : []), s.song);
+  }));
+  function route() {
+    const s = sets.find((x) => `#${x.song}` === location.hash);
+    if (!sets.length) return $('show').replaceChildren(el('p', { textContent: 'No sets yet: npm run youtube -- songs/x.strudel find' }));
+    $('show').replaceChildren(...(s ? songPage(s) : homePage())); scrollTo(0, 0);
+    for (const a of $('songs').children) a.toggleAttribute('aria-current', a.hash === `#${s?.song ?? 'home'}`);
+  }
+  $('show').addEventListener('play', (e) => { for (const v of document.querySelectorAll('video')) if (v !== e.target) v.pause(); }, true);
+  onhashchange = route;
+  route();
+</script>

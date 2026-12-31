@@ -1,4 +1,4 @@
-// boxing-spatial, undead-spatial and faces-spatial (web/visual/troupe.mjs behind all three): each runs the flat world's own
+// undead-spatial and faces-spatial (web/visual/troupe.mjs behind both; boxing-spatial has a file of its own): each runs the flat world's own
 // state untouched, reads it into plain finite numbers without changing it, has everybody it shows on the sculptor's list, and
 // draws the flat picture where there is no WebGL (Node). Then what is each one's own.
 import { test } from 'node:test';
@@ -8,16 +8,15 @@ import { run, ctxStub, forbid } from './_visual.mjs';
 import { composeVisual } from '../lib/visual.mjs';
 import { createPerformance } from '../web/visual/host.mjs';
 import { WORLDS } from '../web/visual/stage.mjs';
-import * as boxing from '../web/visual/boxing-spatial.mjs';
 import * as undead from '../web/visual/undead-spatial.mjs';
 import * as faces from '../web/visual/faces-spatial.mjs';
-import { on, bonesOf, planted, stepFeet, untilNext } from '../web/visual/troupe.mjs';
+import { bonesOf, planted, stepFeet, untilNext } from '../web/visual/troupe.mjs';
 import { NAMES, corpseOf, leadOf, STEPS } from '../web/visual/undead-spatial/dead.mjs';
 import { ROUTINES } from '../web/visual/undead.mjs';
 import { CAST_MODULES } from 'limner';
-import { partsOf, BONES } from '../web/visual/limner-spatial.mjs';
+import { partsOf } from '../web/visual/limner-spatial.mjs';
 
-const ALL = { boxing, undead, faces };
+const ALL = { undead, faces };
 const song = (g, seed = 3) => g.song({ cps: 0.5, key: 'C:minor', seed }, [
   g.section('a', 3, { role: 'verse', drums: { density: 0.6 }, bass: { density: 0.4 }, melody: { density: 0.4 } }),
   g.section('b', 3, { role: 'climax', drums: { density: 0.9, aggression: 0.8 }, bass: { density: 0.8 }, melody: { density: 0.7 }, pad: {}, fx: { riser: 1 } }),
@@ -29,7 +28,7 @@ for (const [name, mod] of Object.entries(ALL)) test(`${name}-spatial: the flat w
   try {
     assert.equal(WORLDS[`${name}-spatial`], world);
     const flat = run(WORLDS[name], ir, 9).state, a = run(world, ir, 9).state, b = run(world, ir, 9).state;
-    assert.deepEqual(a, b, 'the same song, the same state'); for (const k of Object.keys(flat)) if (k !== 'figures' && k !== 'a' && k !== 'b') assert.deepEqual(a[k], flat[k], `${k} is the flat world's`);
+    assert.deepEqual(a, b, 'the same song, the same state'); for (const k of Object.keys(flat)) if (k !== 'figures') assert.deepEqual(a[k], flat[k], `${k} is the flat world's`);
     assert.deepEqual(JSON.parse(JSON.stringify({ ...a, end: 0, lens: 0 })), { ...a, end: 0, lens: 0 }, 'plain data');
     const listed = new Set(mod.itemsOf(a).map((i) => i.key));
     for (const t of [0.4, 2.1, 5, 6.2, 9, 11.9]) {
@@ -39,13 +38,6 @@ for (const [name, mod] of Object.entries(ALL)) test(`${name}-spatial: the flat w
     }
     const ctx = ctxStub(); world.draw(a, ctx, 320, 180); assert.ok(ctx.calls.fill > 5); assert.equal(ctx.calls.save, ctx.calls.restore);
   } finally { back.forEach((f) => f()); }
-});
-
-test('boxing-spatial: a predicted blow is on the other one on its beat, and a third of a second before it is not', async () => {
-  const g = await ready, ir = g.song({ cps: 0.5, seed: 4 }, [g.section('a', 6, { drums: { template: { bd: 'x...', sd: '....x...' }, density: 0.5 } })]).strudel, score = composeVisual(ir);
-  const gap = (t) => { const s = createPerformance(boxing.default, score, { w: 16, h: 9 }); s.advance(0, 0); for (let k = 1; k / 60 <= t; k++) s.advance(k / 60, k / 120); const st = s.state, [red, blue] = boxing.viewOf(st).people, n = BONES.indexOf(red.hand > 0 ? 'handR' : 'handL'), hand = on(bonesOf(red.rig, red.q), n, red.rig.wrist(red.hand > 0 ? 1 : -1)); return Math.hypot(hand[0] - blue.q.x, hand[2] - blue.q.z); };
-  const beat = 2 * boxing.default.init(score, () => 0.5, { w: 16, h: 9 }).kicks.find((c) => c > 1.2);
-  const near = gap(beat - 0.017), far = gap(beat - 0.3); assert.ok(near < 48 && far > near + 15, `${near.toFixed(1)} cm on the beat, ${far.toFixed(1)} before it`);
 });
 
 test('undead-spatial: limner\'s own cast by name, every one of them whole, and every step of every routine', () => {
@@ -68,9 +60,4 @@ test('undead-spatial: a cut while the music has dropped out takes the feet along
   for (let k = 0; k < 24 * 120; k++) { p.advance(k / 60, k / 120); const s = p.state; if (s.freeze <= 0.5) { was = `${s.section}:${s.shotIx}`; continue; } if (`${s.section}:${s.shotIx}` !== was) { was = `${s.section}:${s.shotIx}`; cuts++; }
     const v = undead.viewOf(s); for (const o of v.people) { const f = s.figures[o.i].feet, far = Math.min(...f.map((q) => Math.hypot(q.x - o.mark.x, q.z - o.mark.z))); assert.ok(far < 60, `${o.key} stands ${far.toFixed(0)} cm from the feet at ${(k / 60).toFixed(1)} s`); } }
   assert.ok(cuts > 0, 'a shot changed in the silence');
-});
-
-test('boxing-spatial: an edit while it plays moves the last round, its bar and who hits', async () => {
-  const g = await ready, make = (l) => composeVisual(g.song({ cps: 0.5, seed: 4 }, l).strudel), a = g.section('a', 4, { drums: { density: 0.6 } }), b = g.section('b', 8, { drums: { density: 0.8 }, drums2: { density: 0.8 } }), next = make([a, a, b]), p = createPerformance(boxing.default, make([a, a]), { w: 16, h: 9 }); p.advance(0, 0); p.setScore(next);
-  const want = boxing.default.init(next, () => 0.5, { w: 16, h: 9 }); for (const k of ['rest', 'lastBar', 'slotOf', 'kicks', 'snares', 'end']) assert.deepEqual(p.state[k], want[k], k);
 });

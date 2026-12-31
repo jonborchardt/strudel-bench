@@ -100,11 +100,9 @@ export function notesView(src, meta = {}) {
 }
 
 /**
- * The YouTube card's two copy-ready blocks from the metadata file's `youtube` entry: the title, and the description
- * ending in a TAGS line over the tags comma-separated and a HASHTAGS line over the hashtags, so one paste fills the
- * description box (YouTube reads the first three hashtags in it and shows them above the title). The JSON holds the
- * description as one string with \n in it, which is all JSON can hold; the card is where it reads as text. Null when
- * the song has none, so the card hides.
+ * The YouTube card's copy-ready blocks from the metadata file's `youtube` entry, one for each box of the upload form: the
+ * title, the description ending in the hashtags (YouTube shows the first three above the title) and the tags
+ * (a box of their own: a list of tags in a description is against YouTube's spam policy). Null when the song has none, so the card hides.
  */
 export function youtubeView(meta = {}) {
   const y = meta.youtube;
@@ -114,7 +112,8 @@ export function youtubeView(meta = {}) {
     url: y.url ?? '',
     blocks: [
       { name: 'title', text: y.title ?? '' },
-      { name: 'description', text: [y.description ?? '', tags && `TAGS\n${tags}`, hashtags && `HASHTAGS\n${hashtags}`].filter(Boolean).join('\n\n') },
+      { name: 'description', text: [y.description ?? '', hashtags].filter(Boolean).join('\n\n') },
+      ...(tags ? [{ name: 'tags', text: tags }] : []),
     ],
   };
 }

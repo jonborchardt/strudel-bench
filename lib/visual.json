@@ -44,6 +44,7 @@
       "tunnel-spatial": { "base": 0.2,  "drive": 0.5, "density": 0.3, "tempo": 0.4, "repetition": 0.3, "weight": 0.2 },
       "kaiju-spatial": { "base": -0.2, "aggression": 0.5, "weight": 0.5, "drive": 0.3, "sections": 0.3, "density": 0.3, "brightness": -0.2, "organicness": -0.2, "space": -0.2 },
       "fireworks-spatial": { "base": -0.2, "drive": 0.4, "brightness": 0.3, "melody": 0.3, "sections": 0.3, "density": 0.2, "organicness": -0.2, "space": 0.1 },
+      "growth-spatial": { "base": -0.2, "organicness": 0.5, "sections": 0.4, "pad": 0.3, "melody": 0.2, "tempo": -0.3, "aggression": -0.4, "brightness": 0.2 },
       "tableau-spatial": { "base": -0.2, "aggression": 0.4, "sections": 0.4, "drive": 0.3, "weight": 0.2, "repetition": 0.2, "organicness": -0.3, "space": -0.2 },
       "boxing-spatial": { "base": -0.3, "aggression": 0.5, "drive": 0.4, "weight": 0.3, "sections": 0.3, "density": 0.2, "space": -0.3, "organicness": -0.1 },
       "undead-spatial": { "base": -0.3, "aggression": 0.3, "drive": 0.3, "repetition": 0.3, "weight": 0.2, "sections": 0.2, "brightness": -0.2, "space": -0.2 },
@@ -232,13 +233,17 @@
       "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
       "about": "Fireworks in true 3D: the display hangs over a bay at night, every star falling on its own arc and shown again by the water; each shell climbs ahead of the kick it opens on, and the camera goes from the crowd on the bank to a boat, to the sky, to right underneath."
     },
+    "growth-spatial": {
+      "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
+      "about": "Growth in true 3D: one tree grown by the song, from a sprout in the grass at dusk to a whole crown in blossom at dawn. The crown lifts and opens on every kick and is shaken on every snare, the roots heave with the bass, and the camera climbs with it."
+    },
     "tableau-spatial": {
       "slots": { "impulse": 2, "ground": 1, "line": 1, "counter": 2, "field": 1, "transition": 1 },
       "about": "The fashion-editorial video in true 3D: the same twenty-four actors, sculpted, standing and dancing on three lit sets, cutting with the arrangement."
     },
     "boxing-spatial": {
       "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 1, "transition": 1 },
-      "about": "Boxing in true 3D: the same fight between two sculpted boxers in a roped ring with the stand all the way round it. The glove is on its way before the kick or the snare it lands on, the sweat flies, the camera moves round the ring, and the last bar is the knockout."
+      "about": "Not a match. Men who have work in the morning, taking turns in cellars, stairwells, a boiler room and a car park at night, with the rest standing round them, close. One bulb on a wire, wet concrete, a bad copy of a film. The song cuts it: most beats are a step or a held breath, a few are a blow, and now and then something is there that was not."
     },
     "undead-spatial": {
       "slots": { "impulse": 2, "ground": 1, "line": 1, "counter": 2, "field": 1, "transition": 1 },
@@ -250,7 +255,7 @@
     },
     "cabaret-spatial": {
       "slots": { "impulse": 2, "ground": 1, "line": 1, "counter": 2, "field": 1, "transition": 1 },
-      "about": "Cabaret in true 3D: twelve pensioners in sequins on a proscenium stage, dancing real captured steps on the song's beat: a Charleston line, silly walks, a zoo, wires, walking frames. Every snare the top hats leave their heads."
+      "about": "Cabaret in true 3D: twelve pensioners in sequins on a proscenium stage, dancing real captured steps on the song's beat: a Charleston line, silly walks, a zoo, wires, walking frames. Every snare yanks whoever is on a wire."
     },
     "caldera": {
       "slots": { "impulse": 2, "ground": 1, "line": 2, "counter": 2, "field": 2, "transition": 1 },

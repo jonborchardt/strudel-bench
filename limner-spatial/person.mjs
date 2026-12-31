@@ -13,7 +13,7 @@ export const DEFAULTS = {
   ears: { size: 1, point: 0, out: 1, hoops: 0, length: 1, width: 1, tilt: 0, rim: 1, fold: 1, lobe: 1, attached: 0, top: 0, peak: 0, peakBack: 0 }, // `point` draws it out sideways, `peak` brings its own top to a point where it stands
   mouth: { width: 1, full: 1, tusks: 0, gaps: 0, teeth: '#e6dcc6', cap: 0, capColor: '#c9973a', lower: 0, bow: 0 },
   mark: { scar: 0, scarX: 7, scarY: -4, scarLength: 9, scarTilt: 0.3, scarColor: '#d98a7c', wart: 0, wartX: 5, wartY: -7, freckles: 0, ruddy: 0, weather: 0, veins: 0, mottle: 0, flush: 1 }, // places are in the head's own centimetres: the eyes' line is 0
-  hands: { bony: 0 },
+  hands: { bony: 0, fist: 0 },
   uneven: { eye: 0, lid: 0, cheek: 0, ear: 0, mouth: 0, jaw: 0, shoulder: 0, arm: 0, spine: 0 }, // left against right: above 0 it is the side at +x that is higher, longer or wider open
   limbs: { legL: 'whole', legR: 'whole', armL: 'whole', armR: 'whole', color: '#6b4a2e' }, // a leg may be a peg from below the knee, an arm a hook from the wrist, and either 'none'
   hair: { style: 'swept', color: '#7c3b22', volume: 1, length: undefined, top: undefined, side: undefined, back: undefined, flat: 0, crown: 0, part: 5, fringe: 0, wave: 0, line: 0, recede: 0, sides: 1, lock: 0, curl: 0, curlSize: 1, stray: 0, density: 1, thick: 1, bend: 0.5, mess: 0, gray: 0, shine: 0, ribbon: false, ribbonColor: '#7d1d22' }, // hair.mjs HAIRS; from `line` on they go on any of them

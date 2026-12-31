@@ -1,4 +1,4 @@
-// What the worlds with sculpted people share (boxing-spatial, undead-spatial, faces-spatial): the renderer and the
+// What the worlds with sculpted people share (boxing-spatial, undead-spatial, faces-spatial, cabaret-spatial): the renderer and the
 // sculptor's shop behind one world, a builder for the solid things a set is made of, feet that stay where they are put,
 // and the hits a score says are coming. Who the people are, how they stand and where the camera is are each world's own.
 import { createQuality } from './glkit.mjs';
@@ -17,12 +17,12 @@ export const col = (c, k = 1) => [1, 3, 5].map((i) => (parseInt(c.slice(i, i + 2
 // ---- one world's people
 /** `items` are { key, person, which } as tableau-spatial's studio cuts them; a person is an item for the head and one for the body, so that heads come first. */
 export const itemsFor = (key, person) => [{ key: `${key}:head`, person, which: 'head' }, { key: `${key}:body`, person, which: 'body' }];
-export function createTroupe(name) {
+export function createTroupe(name, look = null) { // `look`: a light and a print of the world's own (limner-spatial/gl.mjs createRenderer)
   const quality = createQuality(name, { low: { lines: 480, mirror: false, fine: false }, medium: { lines: 720, mirror: true, fine: true }, high: { lines: 1080, mirror: true, fine: true }, ultra: { lines: 2160, mirror: true, fine: true } }, 'high');
   let R, canvas, studio; const ready = new Map(), props = new Map();
   const renderer = () => {
     if (R !== undefined && !R?.lost) return R;
-    try { if (!canSculpt()) R = null; else { canvas = new OffscreenCanvas(2, 2); ready.clear(); props.clear(); studio?.forget(); R = createRenderer(canvas); } } catch (e) { console.error(`[${name}] ${e.message}`); R = null; }
+    try { if (!canSculpt()) R = null; else { canvas = new OffscreenCanvas(2, 2); ready.clear(); props.clear(); studio?.forget(); R = createRenderer(canvas, look); } } catch (e) { console.error(`[${name}] ${e.message}`); R = null; }
     return R;
   };
   const shop = () => (studio ??= createStudio((item, level, { meshes }) => { const old = ready.get(item.key); if (old?.level > level || !R) return; const person = personOf(item.person); ready.set(item.key, { level, body: R.load({ person, rig: rigOf(person), meshes }) }); if (old) R.unload(old.body); }, (e) => console.error(`[${name}] sculpt: ${e.message}`)));
@@ -32,7 +32,7 @@ export function createTroupe(name) {
     open: (items, fine = false) => { if (!renderer() || studio?.broken) return false; shop().want(items, fine); return true; },
     async finish(items) { quality.pin(); if (renderer()) { shop().want(items, true); await studio.done(); } },
     /** Whether both halves of somebody are cut. */
-    has: (key) => ready.has(`${key}:head`) && ready.has(`${key}:body`),
+    has: (key, bodyKey = key) => ready.has(`${key}:head`) && ready.has(`${bodyKey}:body`),
     get left() { return studio?.left ?? 0; },
     /** Meshes of a set, sent to the card the first time they are asked for. */
     prop(key, make) { let p = props.get(key); if (!p) props.set(key, (p = R.prop(make()))); return p; },
@@ -40,12 +40,12 @@ export function createTroupe(name) {
     person(key, rig, q, { move = null, tint = null, shade = null, bodyKey = key, ...more } = {}) {
       const head = ready.get(`${key}:head`), body = ready.get(`${bodyKey}:body`); if (!head || !body) return null;
       const worn = (parts) => (!tint && !shade ? { parts } : { parts: parts.flatMap((p) => { let c = tint ? tint(p.name, p.tint) : p.tint; if (!c) return []; if (shade) c = c.map((v, i) => (i < 3 ? v * shade[i] : v)); return [{ ...p, tint: c }]; }) });
-      return { body: head.body, bones: bonesOf(rig, q, move), dress: [worn(head.body.parts), worn(body.body.parts)], face: faceOf(q), ...(shade ? { iris: head.body.iris.map((v, i) => v * shade[i]) } : {}), ...more };
+      return { body: head.body, bones: bonesOf(rig, q, move), dress: [worn(head.body.parts), worn(body.body.parts)], face: body.body.person.hands.fist ? faceOf(q).fill(0, 12, 14) : faceOf(q) /* hands cut as fists are not closed again */, ...(shade ? { iris: head.body.iris.map((v, i) => v * shade[i]) } : {}), ...more };
     },
     /** Draws a frame and lays it over the whole of `ctx`. */
     show(ctx, w, h, scene) {
       const q = quality.frame(h, globalThis.performance?.now() ?? 0), H = max(2, round(q.lines / 2) * 2), W = max(2, round((w * H) / h / 2) * 2);
-      R.draw({ ...scene, people: scene.people.filter(Boolean), mirror: q.mirror && scene.mirror !== false, width: W, height: H });
+      R.draw({ ...scene, people: scene.people.filter(Boolean), quality: q, mirror: q.mirror && scene.mirror !== false, width: W, height: H });
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(canvas, 0, 0, w, h);
     },
   };

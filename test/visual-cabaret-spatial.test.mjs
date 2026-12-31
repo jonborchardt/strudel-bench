@@ -70,7 +70,7 @@ test('the steps are on the beat: the hips of a dance are lower on it than betwee
   for (const name of ['jumping-jacks', 'wild-legs', 'animal-dance']) { const y = (b) => danceOf(rig, clips.get(name), secondOf(name, b, clips.get(name).duration / CLIPS[name][0])).pelvis[13], mean = (o) => Array.from({ length: 16 }, (_, b) => y(b + o)).reduce((a, v) => a + v, 0) / 16; assert.ok(mean(0) < mean(0.5), name); }
 });
 
-test('a kick takes them down, a snare throws the hats up and they land, a note finds a singer; a seek agrees with a play', async () => {
+test('a kick takes them down, a snare lifts whoever is in front and sets them down, a note finds a singer; a seek agrees with a play', async () => {
   const g = await ready; load(); const score = composeVisual(song(g)), clock = clockOf(score, 1), p = createPerformance(cabaret, score, { w: 16, h: 9 }), s = p.state;
   cabaret.step(s, STEP, [{ ...KICK }], clock); assert.ok(s.kick > 0.8); assert.ok(viewOf(s).people[1].move[5] < 0.95, 'down');
   cabaret.step(s, STEP, [{ ...base, layer: 'drums', kind: 'drums', voice: 'sd', role: 'impact' }], clock); let top = 0; for (let i = 0; i < 40; i++) { cabaret.step(s, STEP, [], clock); top = Math.max(top, s.hop); } assert.ok(top > 0.95); assert.equal(s.hop, 0);

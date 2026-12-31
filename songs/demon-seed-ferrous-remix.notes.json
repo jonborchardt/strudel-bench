@@ -26,12 +26,23 @@
           "why": "the held bass over the organ pedal; whole song peak .621, flood loudest at -13.3 dBFS"
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "ask": "the video on YouTube has the flat world: make that the default again, redo the Shorts and thumbnails",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "visual",
+          "why": "accretion-spatial>accretion: the picture of the video that was uploaded on 2026-12-19"
+        }
+      ]
     }
   ],
   "youtube": {
     "url": "https://www.youtube.com/watch?v=EGnH1KqwlPY",
     "title": "Nine Inch Nails - Demon Seed (Ferrous Remix) — hypnotic industrial techno, a 909 and a pipe organ",
-    "description": "A remix of Nine Inch Nails' \"Demon Seed\" as dark, hypnotic industrial techno: 3 minutes 40 in C minor at 110 BPM, the harmony moving at half that, under a four-on-the-floor TR-909 kick, a square-wave bass, a sawtooth sequence, a pipe-organ pedal, tubular bells, scraped brake drums and an anvil.\n\nThe only thing taken from the record is its lead vocal stem. It is cut into whole passages, each played once, unclipped, unstretched and at its own pitch, ending before the next begins, and placed by how hard it is sung rather than in the record's order: a whisper over the opening drone, the quiet start of the long chant over the first kick, its yelling end heard as if through a wall in the first chorus, a fragment far back in the breakdown, the opening couplet late in the second verse, one shout twice in the turn (once behind the wall, once driven to ruin), and the two climbing passages under the flood. The chords were written for a different voice and the vocal is not repitched to them, so where it rubs, it rubs. The dissonance the song saves is a Db against a held C organ pedal, first in the turn and again in the last chorus.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nChapters\n0:00 Dust — a C organ pedal, two bowed brake drums, a whisper\n0:27 Verse — the held bass and the sequence creep in, no kick\n0:45 Pulse — the kick arrives, metal ticks halfway\n1:20 Lights — the first chorus: rolling bass, the clap, the voice behind a wall\n1:54 Hollow — the floor goes: organ, held bass, the room\n2:12 Return — the second verse, a bowed vibraphone answering the voice\n2:47 Machine — the turn: Db against the C pedal, the shout twice\n3:04 Flood — everything, the bell on the downbeat\n3:22 Last — the wall runs on, stops, and leaves the organ holding the C\n\nThe vocal comes from the official multitrack of \"Demon Seed\" (The Slip, 2008), released by Nine Inch Nails under CC BY-NC-SA 3.0, and this track is shared under the same license: attribution to Nine Inch Nails, non-commercial, share-alike.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nhttps://www.nin.com/\n\nEvery song here is a text file. This one is songs/demon-seed-ferrous-remix.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and the world it plays in is chosen from the song's own musical features.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe 909 kit, the organ, the bells, the vibraphone and the brake drums come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
+    "description": "A remix of Nine Inch Nails' \"Demon Seed\" as dark, hypnotic industrial techno: 3 minutes 40 in C minor at 110 BPM, the harmony moving at half that, under a four-on-the-floor TR-909 kick, a square-wave bass, a sawtooth sequence, a pipe-organ pedal, tubular bells, scraped brake drums and an anvil.\n\nThe only thing taken from the record is its lead vocal stem. It is cut into whole passages, each played once, unclipped, unstretched and at its own pitch, ending before the next begins, and placed by how hard it is sung rather than in the record's order: a whisper over the opening drone, the quiet start of the long chant over the first kick, its yelling end heard as if through a wall in the first chorus, a fragment far back in the breakdown, the opening couplet late in the second verse, one shout twice in the turn (once behind the wall, once driven to ruin), and the two climbing passages under the flood. The chords were written for a different voice and the vocal is not repitched to them, so where it rubs, it rubs. The dissonance the song saves is a Db against a held C organ pedal, first in the turn and again in the last chorus.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-demon-seed-ferrous-remix/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Dust — a C organ pedal, two bowed brake drums, a whisper\n0:27 Verse — the held bass and the sequence creep in, no kick\n0:45 Pulse — the kick arrives, metal ticks halfway\n1:20 Lights — the first chorus: rolling bass, the clap, the voice behind a wall\n1:54 Hollow — the floor goes: organ, held bass, the room\n2:12 Return — the second verse, a bowed vibraphone answering the voice\n2:47 Machine — the turn: Db against the C pedal, the shout twice\n3:04 Flood — everything, the bell on the downbeat\n3:22 Last — the wall runs on, stops, and leaves the organ holding the C\n\nThe vocal comes from the official multitrack of \"Demon Seed\" (The Slip, 2008), released by Nine Inch Nails under CC BY-NC-SA 3.0, and this track is shared under the same license: attribution to Nine Inch Nails, non-commercial, share-alike.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nhttps://www.nin.com/\n\nPlay and edit this song in your browser. Press play, drag a slider, change a note, hear it immediately. Nothing to install:\nhttps://jonborchardt.github.io/strudel-bench/#demon-seed-ferrous-remix.strudel\n\nEvery song here is a text file. This one is songs/demon-seed-ferrous-remix.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and the world it plays in is chosen from the song's own musical features.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe reverb is recorded from real places: Jack Lyons Concert Hall, University of York, by Alexander Duffell. OpenAIR, University of York, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nThe 909 kit, the organ, the bells, the vibraphone and the brake drums come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
     "tags": [
       "nine inch nails",
       "nin remix",
@@ -58,6 +69,85 @@
       "#nineinchnails",
       "#industrialtechno",
       "#livecoding"
-    ]
+    ],
+    "shorts": {
+      "first": "b",
+      "credit": "Vocal: the official \"Demon Seed\" multitrack (The Slip, 2008), Nine Inch Nails, CC BY-NC-SA 3.0. This track is shared under the same licence.\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/\nReverb: Jack Lyons Concert Hall, by Alexander Duffell, OpenAIR, University of York, CC BY 4.0",
+      "a": {
+        "title": "Techno heavy enough to bend light",
+        "description": "The last chorus of Nine Inch Nails' \"Demon Seed\", rebuilt with a 909, a pipe organ and scraped metal.",
+        "bar": 84,
+        "bars": 12,
+        "made": {
+          "worlds": [
+            "accretion"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31",
+          "guess": true
+        }
+      },
+      "b": {
+        "title": "The kick lands and the star ignites",
+        "description": "Nine Inch Nails' \"Demon Seed\" as hypnotic industrial techno. The music drives everything you see.",
+        "bar": 36,
+        "bars": 12,
+        "made": {
+          "worlds": [
+            "accretion"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31",
+          "guess": true
+        }
+      }
+    },
+    "thumb": {
+      "lines": [
+        "DEMON",
+        "SEED"
+      ],
+      "at": 44.1,
+      "crop": "180% 16% 50%",
+      "side": "left",
+      "a": 22,
+      "b": 0.3,
+      "say": {
+        "a": "the white giant",
+        "b": "the star ignites"
+      },
+      "made": {
+        "full": {
+          "worlds": [
+            "accretion"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        },
+        "a": {
+          "worlds": [
+            "accretion"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        },
+        "b": {
+          "worlds": [
+            "accretion"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        }
+      }
+    },
+    "published": "2026-12-19",
+    "made": {
+      "worlds": [
+        "accretion"
+      ],
+      "commit": "29c614ef46",
+      "on": "2026-12-19",
+      "guess": true
+    }
   }
 }

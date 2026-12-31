@@ -102,7 +102,7 @@
     <summary><h2>Expanded Strudel</h2><small>generated &middot; read-only &middot; follows the source as you type</small><span class="grow"></span><small id="xerr" class="err"></small></summary>
     <pre id="expanded" class="gen" aria-live="polite"></pre>
   </details>
-  <!-- youtube: the metadata file's upload details as two copy-ready blocks (the title; the description ending in a TAGS section and a HASHTAGS section, so one paste fills the description box), each with a copy button; hidden when the song has none. Closed by default: it is for the upload, not the song. -->
+  <!-- youtube: the metadata file's upload details as copy-ready blocks, one for each box of the upload form (title, description, tags), each with a copy button; hidden when the song has none. Closed by default: it is for the upload, not the song. -->
   <details class="card pane" id="ytpane" hidden>
     <summary><h2>YouTube</h2><small>from the notes file &middot; copy each block into the upload form</small><span class="grow"></span><small id="yturl"></small></summary>
     <div id="ytblocks"></div>
@@ -180,8 +180,7 @@
   import { generate, moods } from './lib/form.mjs';
   import { mountStage, worldOf, WORLDS, PRESETS } from './web/visual/stage.mjs';
   import { fallbackScore } from './web/visual/host.mjs';
-  import { streamOf, exportVideo, pickCodecs, TAIL } from './web/visual/export.mjs';
-  import { titleOf } from './lib/title.mjs';
+  import { streamOf, exportVideo, pickCodecs, trimAudio, TAIL } from './web/visual/export.mjs';
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
   $('nav').innerHTML = nav('Compose');
@@ -774,14 +773,18 @@
   // the video: the audio from the offline render (with the tail), the world from the same score and stream the stage would play, frame by
   // frame at 30 fps through WebCodecs (web/visual/export.mjs); never a recording of the page. Shared by the button and the server's job.
   // `out`: where the file goes (see exportVideo): the save dialog's file, the server, or memory
-  async function makeVideo({ code, name, pick, out, progress }) {
+  // `clip`: { bar, bars } in song cycles, only that stretch; `size`: { width, height }, a Short's 1080x1920 (scripts/youtube.mjs)
+  async function makeVideo({ code, name, pick, out, progress, clip, size = {} }) {
     progress('checking codecs');
-    pick ??= await pickCodecs();
+    pick ??= await pickCodecs(size.width, size.height);
     const song = await evalCode(ready, code);
     if (!song) throw new Error('source does not evaluate (see the error under it)');
     const score = stageScore(song), stream = streamOf(song), seconds = (song.strudel ? song.strudel.total : 8) / (song.strudel?.meta.cps ?? 0.5);
-    const audio = await renderSong({ song, code, tail: TAIL, progress: (i, n) => progress(`audio ${Math.round((i / n) * 100)}%`) });
-    return exportVideo({ pick, audio, world: worldOf(score), score, stream, title: titleOf(name, code), seconds, out, progress: (k, n) => progress(`frames ${Math.round((k / n) * 100)}%`) });
+    const cps = song.strudel?.meta.cps ?? 0.5, pre = clip ? Math.min(clip.bar, Math.ceil(30 * cps)) : 0; // a clip's audio starts up to 30 s early: a long sample or a reverb that began before it is still sounding in it
+    const span = clip && { from: clip.bar / cps, seconds: clip.bars / cps };
+    let audio = await renderSong({ song, code, ...(clip ? { range: [clip.bar - pre, clip.bar + clip.bars] } : { tail: TAIL }), progress: (i, n) => progress(`audio ${Math.round((i / n) * 100)}%`) });
+    if (clip) audio = trimAudio(audio, pre / cps, span.seconds);
+    return exportVideo({ pick, audio, clip: span, ...size, world: worldOf(score), score, stream, seconds, out, progress: (k, n) => progress(`frames ${Math.round((k / n) * 100)}%`) });
   }
   $('video').onclick = () => exporting(async () => {
     if (playing || loading) await stop(); // the render replaces the audio context
@@ -1712,16 +1715,16 @@
   };
 
   // a render job from scripts/render.mjs (over SSE): the saved file, as wav into renders/, errors reported back
-  async function renderToServer({ song, cycles, section, layer, name, mp3, video }) {
+  async function renderToServer({ song, cycles, section, layer, name, mp3, video, clip, size }) {
     const fail = (message) => fetch('render-error', { method: 'POST', body: JSON.stringify({ name, message }) });
     status(`rendering ${name}…`);
     if (playing || loading) await stop(); // the render replaces the audio context
     try {
       const code = await (await fetch(`songs/${song}`)).text();
       if (video) { // scripts/video.mjs: the whole song as a video into renders/, streamed to the server in placed chunks as it is muxed
-        const pick = await pickCodecs(), file = `renders/${name}.${pick.ext}`;
+        const pick = await pickCodecs(size?.width, size?.height), file = `renders/${name}.${pick.ext}`;
         const write = async (bytes, at, first) => { const r = await fetch(`${file}?at=${at}${first ? '&new' : ''}`, { method: 'PUT', body: bytes }); if (!r.ok) throw new Error(`the server refused a chunk: ${await r.text()}`); };
-        const { seconds, bytes } = await makeVideo({ code, name: song, pick, out: { kind: 'stream', write }, progress: (s) => status(`video ${name}: ${s}`) });
+        const { seconds, bytes } = await makeVideo({ code, name: song, pick, clip, size, out: { kind: 'stream', write }, progress: (s) => status(`video ${name}: ${s}`) });
         const out = await (await fetch(`${file}?done`, { method: 'PUT' })).text(); // the job's waiter resolves here
         return status(`rendered ${out} (${seconds.toFixed(1)} s, ${(bytes / 1e6).toFixed(0)} MB)`);
       }
@@ -1736,12 +1739,12 @@
     }
   }
   /** Evaluate `code` and render it (or `cycles` of one `section` or `layer`) offline; resolves to an AudioBuffer. */
-  async function renderSong({ code, song, cycles, section, layer, progress, tail = 0 }) { // `song`: an already evaluated pattern (measure renders one section many ways from one evaluation); `tail`: seconds after the last cycle for the reverb to ring (the video)
+  async function renderSong({ code, song, cycles, section, layer, progress, tail = 0, range }) { // `range`: [from, to] in song cycles, in place of the whole song (a Short's stretch); `song`: an already evaluated pattern (measure renders one section many ways from one evaluation); `tail`: seconds after the last cycle for the reverb to ring (the video)
     await ready;
     song ??= await strudel.evaluate(code, false);
     if (!song) throw new Error('source does not evaluate (see the error under it)'); // evaluate logs syntax errors instead of throwing
     let pat = song;
-    let begin = 0, end = cycles ?? (song.strudel ? song.strudel.total : 8);
+    let [begin, end] = range ?? [0, cycles ?? (song.strudel ? song.strudel.total : 8)];
     // read cps off the song pattern before a layer selector replaces it with a sub-pattern that has no .strudel
     let cps = song.strudel?.meta.cps ?? 0.5;
     setSaturation(song.strudel?.meta.saturate ?? 0);

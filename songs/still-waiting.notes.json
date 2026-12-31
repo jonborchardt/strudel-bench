@@ -96,7 +96,7 @@
   "youtube": {
     "url": "https://www.youtube.com/watch?v=o5OH9DyERIY",
     "title": "still waiting — a tired recital in a lighthouse: piano, cello and two players humming the tune",
-    "description": "A slow chamber piece for piano and cello in A minor, 3/4 at 60 BPM: a quiet recital in the lamp room of a lighthouse, before morning. Sparse piano, a cello melody that keeps stopping on an unresolved E7, and two tired players humming the tune they know by heart. For fans of Satie, Arvo Pärt and Max Richter.\nInstrumental, 2:42. The piece waits for its own cadence for forty-five bars and gets it once.\n\nOne four-bar phrase carries it: A minor, D minor, A minor over E, then E7, where it stops and waits. The cello circles down E, D, C to a B that wants the A underneath it and does not get it. The players have played it too many times. The pianist hums the tune with the mouth shut, an octave under the cello; the cellist sings up into each cadence a third below the bow, and fills in the notes the cello leaves out when it starts, stops and comes in late. Half way, the cadence finally resolves, a beat late and to the wrong chord: F instead of home, the cello getting its A over it. Then one chord is left to die away and somebody hums the opening into the silence, and the tune comes back over a bass walking down A, G, F, E. Every waiting bar arrives a little later than it should, and the last ones later still. Then a bar longer on E than anyone wants, and A minor at last, together, with the lowest A of the piano under it for the first time.\n\nOutside is the sea, a slow swell every two bars drifting with the beam, and a bell buoy off the beat and in nobody's time. By the last phrase it is getting light, and the sea is what is left after the final note.\n\nThe piano is the Strudel piano pack, pedalled to each bar line; the cello and the humming are General MIDI soundfonts; the bell is a tubular bell from VCSL (CC0). The room is a recorded impulse response, St Andrew's Church by Damian T. Murphy, from the OpenAIR library (CC BY 4.0), cut short to a stone room.\n\nChapters\n0:00 Opening — the piano alone, the cello late with the first notes\n0:13 Phrase — the tune twice; an inner voice on the repeat; left on E7\n0:37 Restarts — the piano keeps starting again; the cello comes in late\n1:01 False ending — the cadence goes to F instead of home\n1:25 Decay — one chord dying away; someone hums the tune into the silence\n1:37 Lament — the tune over a bass walking down; it is getting light\n2:01 Reprise — a bar too long on E, then A minor together\n2:25 Morning — the sea and the bell\n\nPlay and edit this song in your browser at jonborchardt.github.io/strudel-bench — press play, drag a slider, change a note, hear it immediately. Nothing to install. \n\nEvery song here is a text file. This one is songs/still-waiting.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and the world it plays in is chosen from the song's own musical features.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nSamples come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
+    "description": "A slow chamber piece for piano and cello in A minor, 3/4 at 60 BPM: a quiet recital in the lamp room of a lighthouse, before morning. Sparse piano, a cello melody that keeps stopping on an unresolved E7, and two tired players humming the tune they know by heart. For fans of Satie, Arvo Pärt and Max Richter.\nInstrumental, 2:42. The piece waits for its own cadence for forty-five bars and gets it once.\n\nOne four-bar phrase carries it: A minor, D minor, A minor over E, then E7, where it stops and waits. The cello circles down E, D, C to a B that wants the A underneath it and does not get it. The players have played it too many times. The pianist hums the tune with the mouth shut, an octave under the cello; the cellist sings up into each cadence a third below the bow, and fills in the notes the cello leaves out when it starts, stops and comes in late. Half way, the cadence finally resolves, a beat late and to the wrong chord: F instead of home, the cello getting its A over it. Then one chord is left to die away and somebody hums the opening into the silence, and the tune comes back over a bass walking down A, G, F, E. Every waiting bar arrives a little later than it should, and the last ones later still. Then a bar longer on E than anyone wants, and A minor at last, together, with the lowest A of the piano under it for the first time.\n\nOutside is the sea, a slow swell every two bars drifting with the beam, and a bell buoy off the beat and in nobody's time. By the last phrase it is getting light, and the sea is what is left after the final note.\n\nThe piano is the Strudel piano pack, pedalled to each bar line; the cello and the humming are General MIDI soundfonts; the bell is a tubular bell from VCSL (CC0). The room is a recorded impulse response, St Andrew's Church by Damian T. Murphy, from the OpenAIR library (CC BY 4.0), cut short to a stone room.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-still-waiting/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Opening — the piano alone, the cello late with the first notes\n0:13 Phrase — the tune twice; an inner voice on the repeat; left on E7\n0:37 Restarts — the piano keeps starting again; the cello comes in late\n1:01 False ending — the cadence goes to F instead of home\n1:25 Decay — one chord dying away; someone hums the tune into the silence\n1:37 Lament — the tune over a bass walking down; it is getting light\n2:01 Reprise — a bar too long on E, then A minor together\n2:25 Morning — the sea and the bell\n\nPlay and edit this song in your browser. Press play, drag a slider, change a note, hear it immediately. Nothing to install:\nhttps://jonborchardt.github.io/strudel-bench/#still-waiting.strudel\n\nEvery song here is a text file. This one is songs/still-waiting.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and the world it plays in is chosen from the song's own musical features.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nSamples come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
     "tags": [
       "modern classical",
       "neoclassical",
@@ -126,6 +126,33 @@
       "#neoclassical",
       "#pianoandcello",
       "#livecoding"
-    ]
+    ],
+    "thumb": {
+      "lines": [
+        "STILL",
+        "WAITING"
+      ],
+      "at": 106,
+      "crop": "140% 0% 40%",
+      "side": "left",
+      "made": {
+        "full": {
+          "worlds": [
+            "kookoo"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        }
+      }
+    },
+    "published": "2026-12-09",
+    "made": {
+      "worlds": [
+        "kookoo"
+      ],
+      "commit": "5ff64e9908",
+      "on": "2026-12-09",
+      "guess": true
+    }
   }
 }

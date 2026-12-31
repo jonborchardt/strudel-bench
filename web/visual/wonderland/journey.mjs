@@ -8,6 +8,8 @@
 //   how far in we are                `strange`: how loosely the laws are held
 const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * clamp(t);
 export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const EVEN = 2; // seconds either side the look is evened out over
+const TURN = 6; // seconds gravity takes over a quarter turn
 const VIRTUAL = 40; // sections of eight bars for a pattern with no song behind it
 
 export const KINDS = ['shaft', 'hall', 'wood', 'tea', 'garden', 'board', 'cards', 'stairs', 'dark', 'glass'];
@@ -53,20 +55,21 @@ export function planOf(score, chess = -1) {
   if (!stays.length) stays.push({ at: 0, until: total, sec: total / cps, i: 0, kind: 'wood', visit: 0, seed: 1, loud: 0.4, dread: 0.4, strange: 0.3, drop: false, inv: false, hour: 1, law: 0.4, gate: 'door', calm: true });
   for (let i = 0; i < stays.length; i++) if (stays[i + 1]?.kind === 'shaft' && !['shaft', 'hall', 'stairs'].includes(stays[i].kind) && H(i, 15) < 0.7) stays[i].gate = 'hole'; // one falls down a hole
   // ---- when gravity turns: on the phrase, in the loud part of the journey more; and in a quiet room it comes slowly to rest
-  const turns = [{ at: -1, to: 0, dur: 1 }];
+  // Slowly, always (TURN seconds for a quarter): quick, it is not the room that turns over but the camera that falls. And never before the last turn is done
+  const turns = [{ at: -1, to: 0, dur: 1 }], turn = (at, to) => { const a = turns.at(-1); turns.push({ at: Math.max(at, a.at + a.dur), to, dur: TURN * Math.sqrt(Math.abs(to - a.to) / (Math.PI / 2)) * cps }); };
   stays.forEach((s, o) => {
     const now = turns.at(-1).to, upright = Math.round(now / (Math.PI * 2)) * Math.PI * 2, bars = src[s.i].bars, bar = (src[s.i].until - src[s.i].at) / bars;
-    if (s.loud < 0.55 || s.kind === 'shaft') { if (Math.abs(now - upright) > 0.1) turns.push({ at: s.at + bar, to: upright, dur: 3.5 * cps }); return; }
-    const each = bar / cps < 1.6 ? 8 : 4; for (let t = s.at + each * bar, k = 0; t < s.until - 2.2 * cps; t += each * bar, k++) if (H(o, k, 21) < 0.2 + 0.6 * s.strange * s.loud) turns.push({ at: t, to: turns.at(-1).to + (H(o, k, 22) < 0.5 ? -1 : 1) * (H(o, k, 23) < 0.25 * s.strange ? 1 : 0.5) * Math.PI, dur: lerp(1.4, 0.65, s.loud) * cps });
+    if (s.loud < 0.55 || s.kind === 'shaft') { if (Math.abs(now - upright) > 0.1) turn(s.at + bar, upright); return; }
+    const each = bar / cps < 1.6 ? 8 : 4; for (let t = s.at + each * bar, k = 0; t < s.until - 2.2 * cps; t += each * bar, k++) if (H(o, k, 21) < 0.2 + 0.6 * s.strange * s.loud && t >= turns.at(-1).at + turns.at(-1).dur) turn(t, turns.at(-1).to + (H(o, k, 22) < 0.5 ? -1 : 1) * (H(o, k, 23) < 0.25 * s.strange ? 1 : 0.5) * Math.PI);
   });
   return { total, cps, stays, turns };
 }
 
 export const stayAt = (plan, cyc) => { let lo = 0, hi = plan.stays.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (plan.stays[m].at <= cyc + 1e-9) lo = m; else hi = m - 1; } return lo; };
-/** Which way is down, as the camera's roll: it goes past and comes back, as a thing with weight does. */
+/** Which way is down, as the camera's roll. */
 export function rollAt(plan, cyc) {
   let i = plan.turns.length - 1; while (i > 0 && plan.turns[i].at > cyc) i--; const b = plan.turns[i], a = plan.turns[i - 1]; if (!a) return b.to;
-  const x = (cyc - b.at) / b.dur; return x >= 1.8 ? b.to : a.to + (b.to - a.to) * (smooth(0, 1, x) + 0.09 * Math.sin(Math.min(1.8, x) * 3.49 * 2) * smooth(0.5, 0.9, x) * smooth(1.8, 1, x));
+  return lerp(a.to, b.to, smooth(b.at, b.at + b.dur, cyc));
 }
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
@@ -74,11 +77,19 @@ export const vec = { sub, dot, cross, unit, plus: (a, b, k = 1) => [a[0] + b[0] 
 
 /** How fast a gate is gone through, in its own heights a second: the same on both sides of it. */
 export const paceOf = (a, b) => lerp(0.42, 1.05, ((a?.loud ?? b.loud) + (b?.loud ?? a.loud)) / 2);
-/** The camera on its way through a room at song cycle `cyc`: { eye, fwd, up, size (how big whoever is looking is; 1 is a person), s, p }. */
+/** The camera on its way through a room at song cycle `cyc`: the look and the up of the moments around this one, evened out, so that a way that turns a corner in space turns us over slowly. Closer to a gate fewer moments, in it none: both sides of it have to agree. */
 export function walk(room, stay, before, after, cyc) {
+  const now = walkRaw(room, stay, before, after, cyc), cps = (stay.until - stay.at) / Math.max(0.5, stay.sec), w = Math.min(EVEN * cps, cyc - stay.at, stay.until - cyc); if (!(w > 1e-3)) return now;
+  const f = [0, 0, 0], u = [0, 0, 0]; for (let k = -9; k <= 9; k++) { const a = k ? walkRaw(room, stay, before, after, cyc + (k / 10) * w) : now, g = 1 + Math.cos((k / 10) * Math.PI); for (let i = 0; i < 3; i++) { f[i] += g * a.fwd[i]; u[i] += g * a.up[i]; } }
+  const fwd = unit(f); return { ...now, fwd, up: unit(sub(u, fwd.map((x) => x * dot(u, fwd)))) };
+}
+/** Where the way itself has us: { eye, fwd, up, size (how big whoever is looking is; 1 is a person), s, p }. */
+function walkRaw(room, stay, before, after, cyc) {
   const T = Math.max(0.5, stay.sec), p = clamp((cyc - stay.at) / (stay.until - stay.at)), { path } = room, L = path.len, v0 = paceOf(before, stay) * room.enter.h * T, v1 = paceOf(stay, after) * room.gate.h * T;
   const s = (p ** 3 - 2 * p * p + p) * v0 + (3 * p * p - 2 * p ** 3) * L + (p ** 3 - p * p) * v1, F = path.at(s), size = lerp(room.size[0], room.size[1], s / L);
   const ahead = Math.min(4.5 * size, 0.85 * s + 1e-3), a = path.at(s + ahead), free = smooth(0, 3 * room.size[0], s), chord = unit(sub(a.p, F.p)); let fwd = unit(F.t.map((x, i) => x + (chord[i] - x) * free)); // in a gate we look straight along the way, or the two sides would not agree
   for (const l of room.looks) { const w = 0.72 * free * smooth(L, L - 3 * room.size[1], s) * smooth(l.s - l.w, l.s, s) * smooth(l.s + l.w, l.s, s); if (w > 0.001) { const d = unit(sub(l.p, F.p)); fwd = unit(fwd.map((x, i) => x * (1 - w) + d[i] * w)); } }
-  return { eye: F.p, fwd, up: unit(sub(F.u, fwd.map((x) => x * dot(F.u, fwd)))), axis: F.t, u: F.u, size, s, p };
+  // up is the way's own, turned as the look is turned from the way. Not what is left of it across the look: looking down a hole nothing is, and the picture flipped over in a frame
+  const lean = dot(F.u, fwd) / Math.max(0.05, 1 + dot(F.t, fwd)), up = unit(F.u.map((x, i) => x - lean * (F.t[i] + fwd[i])));
+  return { eye: F.p, fwd, up: unit(sub(up, fwd.map((x) => x * dot(up, fwd)))), axis: F.t, u: F.u, size, s, p };
 }

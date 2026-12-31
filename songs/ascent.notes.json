@@ -3,7 +3,7 @@
   "youtube": {
     "url": "https://www.youtube.com/watch?v=TqoLr-mZTEo",
     "title": "ascent — three notes from a cave to orbit, six eras, one pulse",
-    "description": "Six eras of music from one motif: the same three notes carried from a stone cave to orbit at a steady 108 BPM, as the instruments, harmony, room and density change around a pulse that never does.\n\nThe motif is 0 2 4. It grows a note or a leap per era, picks up a second phrase in the electric age, and in orbit the machine plays it upside down over an ocarina still whispering it the right way up. The climax is uneasy on purpose: phrygian, the flat second grinding against the tonic, a counting voice ticking off the bars. The rooms move with the eras, hall to plate to the small box of a capsule.\n\nWritten as text, rendered in the browser.\n\nChapters\n0:00 Stone — the cave\n0:35 Bronze\n1:11 Forge\n1:46 Electric\n2:22 Digital\n2:57 Orbit — the motif inverted\n\nPlay and edit this song in your browser at jonborchardt.github.io/strudel-bench — press play, drag a slider, change a note, hear it immediately. Nothing to install. \n\nEvery song here is a text file. This one is songs/ascent.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and the world it plays in is chosen from the song's own musical features.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nSamples come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
+    "description": "Six eras of music from one motif: the same three notes carried from a stone cave to orbit at a steady 108 BPM, as the instruments, harmony, room and density change around a pulse that never does.\n\nThe motif is 0 2 4. It grows a note or a leap per era, picks up a second phrase in the electric age, and in orbit the machine plays it upside down over an ocarina still whispering it the right way up. The climax is uneasy on purpose: phrygian, the flat second grinding against the tonic, a counting voice ticking off the bars. The rooms move with the eras, hall to plate to the small box of a capsule.\n\nWritten as text, rendered in the browser.\n\nRead about how this song was made:\nhttps://jonborchardt.github.io/blog/song-ascent/\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Stone — the cave\n0:35 Bronze\n1:11 Forge\n1:46 Electric\n2:22 Digital\n2:57 Orbit — the motif inverted\n\nPlay and edit this song in your browser. Press play, drag a slider, change a note, hear it immediately. Nothing to install:\nhttps://jonborchardt.github.io/strudel-bench/#ascent.strudel\n\nEvery song here is a text file. This one is songs/ascent.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, and the world it plays in is chosen from the song's own musical features.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nSamples come from the public Strudel packs, each under its own license: https://strudel.cc/learn/samples/",
     "tags": [
       "instrumental",
       "concept album",
@@ -29,7 +29,34 @@
       "#electronicmusic",
       "#livecoding",
       "#strudel"
-    ]
+    ],
+    "thumb": {
+      "lines": [
+        "ASCENT"
+      ],
+      "at": 201,
+      "crop": "150% 0% 55%",
+      "side": "left",
+      "made": {
+        "full": {
+          "worlds": [
+            "growth"
+          ],
+          "commit": "c94d7a1c37",
+          "on": "2026-12-31"
+        }
+      }
+    },
+    "published": "2026-09-20",
+    "made": {
+      "worlds": [
+        "growth",
+        "swarm"
+      ],
+      "commit": "6612396ae7",
+      "on": "2026-09-20",
+      "guess": true
+    }
   },
   "prompt": "the evolution of humans from monkeys to astronauts: six eras at one tempo, the instruments, motif, harmony and room evolving, an uneasy AI peak with the motif inverted",
   "requests": [
