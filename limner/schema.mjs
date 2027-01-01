@@ -49,8 +49,8 @@ export function setOv(ov, path, value) {
 }
 
 const FAMILIES_PLUS = ['any', ...FAMILY_NAMES];
-export const THEME_NAMES = ['none', ...Object.keys(CASTS).filter((n) => n !== 'editorial')]; // the themes the editor
-// offers (THEMES below says what each adds). 'editorial' is not among them: it is what 'none' already means, and
+export const CAST_NAMES = ['none', ...Object.keys(CASTS).filter((n) => n !== 'editorial')]; // the themes the editor
+// offers (CAST_MENUS below says what each adds). 'editorial' is not among them: it is what 'none' already means, and
 // offering it put the editorial stances on the pose menu twice and took openJacket off the jacket menu.
 /** The cast a theme draws its people from, else the editorial one: with a theme on, a random character is a random one
  *  of that cast, in its clothes and with its signature. A theme here IS a cast -- it used to read lib/visual.json to
@@ -146,7 +146,7 @@ export const GROUPS = [
   { name: 'base', items: [
     en('$family', FAMILIES_PLUS, { state: 'family' }),
     int('$seed', 0, 999999, { state: 'seed' }),
-    en('$theme', THEME_NAMES, { state: 'theme' }), // a theme widens the menus below with its own parts and adds its presets (groupsFor); none is the editorial editor
+    en('$theme', CAST_NAMES, { state: 'theme' }), // a theme widens the menus below with its own parts and adds its presets (groupsFor); none is the editorial editor
   ] },
   { name: 'head', items: [
     preset('shape', Object.keys(FACE_SHAPES), shapePreset),
@@ -249,7 +249,7 @@ function themeEntry(cast) {
 // One entry per cast. These were keyed by theme name while the editor still read a bound theme; it does not any more --
 // the only thing it wanted from one was the name of a stance pack, and a pack belongs to the cast that wears it. So the
 // key is the cast, which is also what the control writes, and `decode` keeps the old spellings opening (THEME_ALIAS).
-export const THEMES = Object.fromEntries(Object.keys(CASTS).map((name) => [name, themeEntry(CASTS[name])]));
+export const CAST_MENUS = Object.fromEntries(Object.keys(CASTS).map((name) => [name, themeEntry(CASTS[name])]));
 /** One control under a theme: the theme's own options added to its menu, then the theme's limits taken off it — the
  *  menu narrowed to what this cast may wear and a slider's range narrowed to what this race may be. A limit that would
  *  empty a menu is ignored, since a control with nothing in it is worse than one that offers too much. */
@@ -262,7 +262,7 @@ function themed(c, t) {
 }
 /** The groups a page builds its panel from: GROUPS, and with a theme on, its options added, its limits applied and its presets after the base group's. */
 export function groupsFor(st) {
-  const t = THEMES[themeName(st?.theme)]; if (!t) return GROUPS;
+  const t = CAST_MENUS[themeName(st?.theme)]; if (!t) return GROUPS;
   return GROUPS.map((g, i) => ({ ...g, items: [...g.items.map((c) => themed(c, t)), ...(i === 0 ? t.presets : [])] }));
 }
 export const controlsFor = (st) => groupsFor(st).flatMap((g) => g.items);
