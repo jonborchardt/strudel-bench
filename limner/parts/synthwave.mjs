@@ -12,8 +12,10 @@
 // two lights back as long slivers. The cast also reaches the eighties pack (`era:80s`). parts.html?pack=synthwave is the
 // sheet. The clipping to the figure's own shapes (the hair's and the beard's zones, the face outline) is the hologram
 // pack's trick (parts/hologram.mjs), shared through parts/pen.mjs: one pack does not reach into another.
-import { TOPS, JACKETS, MAKEUP, GLASSES, ACCESSORIES, PROPS, JACKET_EDGE, TRUNK, facePath, shade, mix, path, ellipse, rect, clip, UNCLIP, stroke, soft, eyeShape } from '../portrait.mjs';
-import { tagPack, f1, torso, SHOULDERS, keyOf, hairZones, beardZones } from './pen.mjs';
+import { definePart, PROPS, JACKET_EDGE, TRUNK, facePath, shade, mix, path, ellipse, rect, clip, UNCLIP, stroke, soft, eyeShape } from '../portrait.mjs';
+import { f1, torso, SHOULDERS, keyOf, hairZones, beardZones } from './pen.mjs';
+
+const TAGS = ['only:synthwave'];
 
 const MAGENTA = '#ff2fa8', CYAN = '#2fe6ff', SUN = '#ffb03a', GOLD = '#ffe14a', VIOLET = '#5a2a8a', NIGHT = '#1c0c34', CHROME = '#c9ccd6';
 const KEY = [[-1, MAGENTA], [1, CYAN]]; // [side, light]: the two lights of the one club
@@ -41,7 +43,7 @@ const offset = ([x0, y0], [x1, y1], d) => { const L = Math.hypot(x1 - x0, y1 - y
 const sideOf = (s, xTop, xBot, top = -50, bot = 760) => clip(`M ${f1(200 + s * xTop)} ${top} L ${200 + s * 300} ${top} L ${200 + s * 300} ${bot} L ${f1(200 + s * xBot)} ${bot} Z`);
 /** A rim that follows a shape's own edge: the outline stroked inside a clip to the shape, wide and faint, then narrow and hot. */
 const rim = (d, c, k = 1) => [path(d, stroke(c, 30 * k, 0.26)), path(d, stroke(c, 12 * k, 0.42)), path(d, stroke(mix(c, '#ffffff', 0.55), 3.5 * k, 0.7))];
-MAKEUP.neonKey = {
+definePart('makeup', 'neonKey', { tags: TAGS, draw: {
   back: () => KEY.flatMap(([s, c]) => [...soft(200 + s * 236, 250, 120, 300, c, 0.32), ...soft(200 + s * 222, 250, 40, 220, mix(c, '#ffffff', 0.4), 0.24)]), // the two sources, just off the frame: the only glow there is
   neck: (p) => { const h = neckX(p), d = `M ${200 - h - 18} 236 L ${200 + h + 18} 236 L ${200 + h + 22} 450 L ${200 - h - 22} 450 Z`; return [clip(d), ...soft(200, 300, h + 12, 64, NIGHT, 0.3),
     ...KEY.flatMap(([s, c]) => soft(200 + s * (h + 4), 300, h * 0.55, 62, c, 0.5)), UNCLIP]; }, // the side of the column facing each light, falling off toward the throat; soft and gone by the collar, because a neckline (an off-shoulder top) shows the neck slot through it and a hard-ended band read as a broken neck
@@ -61,7 +63,7 @@ MAKEUP.neonKey = {
   front: (p) => KEY.flatMap(([s, c]) => { if (armed(p, s)) return []; const a = ARM(s); return [
     path(offset(a.s, a.e, 14), stroke(c, 24, 0.3, 'butt')), path(offset(a.s, a.e, 24), stroke(mix(c, '#ffffff', 0.45), 4, 0.6, 'butt')), // the outside of the upper arm
     path(offset(a.e, a.w, 12), stroke(c, 22, 0.28, 'butt')), path(offset(a.e, a.w, 21), stroke(mix(c, '#ffffff', 0.45), 4, 0.55, 'butt'))]; }),
-};
+} });
 
 // --- the shades: a sunset over a grid, which is the song in their heads, not the room ---
 /** The scene in one lens: sky in bands, a striped sun sitting on the horizon at `hy`, a magenta grid running into it. Thin lines are filled slivers, not strokes, so the frames' shadow on the face (drawn from the strokes) stays the frames'. */
@@ -74,44 +76,44 @@ const scene = (d, x0, x1, hy, y1, sx, sr) => { const w = x1 - x0; return [clip(d
   path(`M ${x0 + w * 0.12} ${hy - 30} L ${x0 + w * 0.3} ${hy - 30} L ${x0 + w * 0.08} ${y1 + 4} L ${x0 - w * 0.1} ${y1 + 4} Z`, { fill: '#ffffff', op: 0.16 }), // the glare across the glass
   UNCLIP]; };
 /** Mirrored shades: two lenses, each with the sunset in it, a hard frame, and the frame's outer corner catching its side's light. */
-GLASSES.mirrorShades = (c) => [-1, 1].flatMap((s) => { const x = 200 + s * 34, lens = `M ${x - 25} 183 L ${x + 25} 183 Q ${x + 27} 207 ${x + 13} 213 L ${x - 13} 213 Q ${x - 27} 207 ${x - 25} 183 Z`; return [
+definePart('glasses', 'mirrorShades', { tags: TAGS, draw: (c) => [-1, 1].flatMap((s) => { const x = 200 + s * 34, lens = `M ${x - 25} 183 L ${x + 25} 183 Q ${x + 27} 207 ${x + 13} 213 L ${x - 13} 213 Q ${x - 27} 207 ${x - 25} 183 Z`; return [
   ...scene(lens, x - 26, x + 26, 199, 213, x - s * 5, 8), path(lens, stroke(c, 2.6)),
-  path(`M ${x + s * 4} 182 L ${x + s * 25} 183 Q ${x + s * 27} 200 ${x + s * 22} 208`, stroke(s < 0 ? MAGENTA : CYAN, 1.4, 0.9))]; }).concat([path('M 190 189 Q 200 185 210 189', stroke(c, 3))]);
+  path(`M ${x + s * 4} 182 L ${x + s * 25} 183 Q ${x + s * 27} 200 ${x + s * 22} 208`, stroke(s < 0 ? MAGENTA : CYAN, 1.4, 0.9))]; }).concat([path('M 190 189 Q 200 185 210 189', stroke(c, 3))]) });
 /** A wrap visor: one lens from temple to temple, one sun in the middle of it. */
 const VISOR = 'M 136 182 C 170 176, 230 176, 264 182 C 266 194, 262 204, 252 210 C 232 216, 214 212, 200 204 C 186 212, 168 216, 148 210 C 138 204, 134 194, 136 182 Z';
-GLASSES.wrapVisor = (c) => [...scene(VISOR, 136, 264, 197, 214, 200, 13), path(VISOR, stroke(c, 2.4)), path('M 136 182 C 170 176, 230 176, 264 182', stroke(c, 4)),
-  path('M 138 186 C 150 181, 170 179, 186 179', stroke(MAGENTA, 1.4, 0.9)), path('M 262 186 C 250 181, 230 179, 214 179', stroke(CYAN, 1.4, 0.9))];
+definePart('glasses', 'wrapVisor', { tags: TAGS, draw: (c) => [...scene(VISOR, 136, 264, 197, 214, 200, 13), path(VISOR, stroke(c, 2.4)), path('M 136 182 C 170 176, 230 176, 264 182', stroke(c, 4)),
+  path('M 138 186 C 150 181, 170 179, 186 179', stroke(MAGENTA, 1.4, 0.9)), path('M 262 186 C 250 181, 230 179, 214 179', stroke(CYAN, 1.4, 0.9))] });
 
 // --- paint ---
 /** Neon liner: a flick along each upper lid out past the corner, glowing (the liner is a light of its own). */
-MAKEUP.neonLiner = { face: (p) => [-1, 1].flatMap((s) => { const E = eyeShape(p, s), k = E.k, wx = E.xo + s * 12 * k, wy = E.yo - 7 * k, d = `M ${E.cx - s * E.w * 0.4} ${E.y - E.th * 0.85} Q ${E.px + s * E.w * 0.6} ${E.y - E.th - 1} ${wx} ${wy}`; return [ // on each eye's own lid (eyeShape), out of its own corner
-  ...soft(E.xo + s * 4 * k, E.yo - 5 * k, 14 * k, 6 * k, MAGENTA, 0.4), path(d, stroke(MAGENTA, 2.6, 0.95)), path(d, stroke('#ffd0ee', 0.9, 0.9))]; }) };
+definePart('makeup', 'neonLiner', { tags: TAGS, draw: { face: (p) => [-1, 1].flatMap((s) => { const E = eyeShape(p, s), k = E.k, wx = E.xo + s * 12 * k, wy = E.yo - 7 * k, d = `M ${E.cx - s * E.w * 0.4} ${E.y - E.th * 0.85} Q ${E.px + s * E.w * 0.6} ${E.y - E.th - 1} ${wx} ${wy}`; return [ // on each eye's own lid (eyeShape), out of its own corner
+  ...soft(E.xo + s * 4 * k, E.yo - 5 * k, 14 * k, 6 * k, MAGENTA, 0.4), path(d, stroke(MAGENTA, 2.6, 0.95)), path(d, stroke('#ffd0ee', 0.9, 0.9))]; }) } });
 /** A holographic lid: the colour shifting across it, cyan at the inner corner through violet to magenta at the outer,
  *  and glitter over the lid and up onto the cheekbone, placed by the face's own numbers so one face sparkles the same way every time. */
-MAKEUP.holoGlitter = { fit: 'eyes',
+definePart('makeup', 'holoGlitter', { tags: TAGS, draw: { fit: 'eyes',
   skin: () => [-1, 1].flatMap((s) => { const X = (d) => 200 + s * d; return [
     path(`M ${X(19)} 191 C ${X(22)} 178, ${X(42)} 172, ${X(54)} 182 C ${X(44)} 183, ${X(30)} 186, ${X(19)} 191 Z`, { fill: CYAN, op: 0.55 }),
     path(`M ${X(28)} 186 C ${X(32)} 176, ${X(44)} 173, ${X(54)} 182 C ${X(46)} 182, ${X(36)} 184, ${X(28)} 186 Z`, { fill: '#9a5cff', op: 0.6 }),
     path(`M ${X(38)} 183.5 C ${X(42)} 176, ${X(50)} 176, ${X(55)} 182 C ${X(50)} 182, ${X(44)} 182.5, ${X(38)} 183.5 Z`, { fill: MAGENTA, op: 0.7 })]; }),
-  face: (p) => { const k = keyOf(p); return Array.from({ length: 22 }, (_, i) => { const s = i % 2 ? 1 : -1, j = (k * 17 + i * 37) % 100, x = 200 + s * (22 + (j % 34)), y = 176 + ((k * 7 + i * 23) % 14) + (i % 5 === 0 ? 30 + (j % 12) : 0), r = 0.6 + (i % 3) * 0.35; return ellipse(x, y, r, r, { fill: ['#ffffff', CYAN, '#ffc0ec'][i % 3], op: 0.95 }); }); } };
+  face: (p) => { const k = keyOf(p); return Array.from({ length: 22 }, (_, i) => { const s = i % 2 ? 1 : -1, j = (k * 17 + i * 37) % 100, x = 200 + s * (22 + (j % 34)), y = 176 + ((k * 7 + i * 23) % 14) + (i % 5 === 0 ? 30 + (j % 12) : 0), r = 0.6 + (i % 3) * 0.35; return ellipse(x, y, r, r, { fill: ['#ffffff', CYAN, '#ffc0ec'][i % 3], op: 0.95 }); }); } } });
 
 // --- jewellery ---
 /** Chrome drops: a long triangle off each lobe, its outer face lit by the light on that side and its inner face dark. */
-ACCESSORIES.chromeDrops = { at: 'ear', ops: (p) => { const dy = p.eyes.y - 196; return KEY.flatMap(([s, c]) => { const x = 200 + s * 81, y = 230 + dy; return [
+definePart('accessories', 'chromeDrops', { tags: TAGS, draw: { at: 'ear', ops: (p) => { const dy = p.eyes.y - 196; return KEY.flatMap(([s, c]) => { const x = 200 + s * 81, y = 230 + dy; return [
   ellipse(x, y, 2.2, 2.2, { fill: CHROME }), path(`M ${x} ${y + 2} L ${x + s * 7} ${y + 30} L ${x - s * 5} ${y + 30} Z`, { fill: '#3a3446' }),
-  path(`M ${x} ${y + 2} L ${x + s * 7} ${y + 30} L ${x + s * 1} ${y + 30} Z`, { fill: c }), path(`M ${x} ${y + 4} L ${x + s * 5} ${y + 26}`, stroke('#ffffff', 1, 0.9))]; }); } };
+  path(`M ${x} ${y + 2} L ${x + s * 7} ${y + 30} L ${x + s * 1} ${y + 30} Z`, { fill: c }), path(`M ${x} ${y + 4} L ${x + s * 5} ${y + 26}`, stroke('#ffffff', 1, 0.9))]; }); } } });
 
 // --- cloth ---
 /** A mesh top: the body's colour under a grid of fine lines. */
-TOPS.neonMesh = (p) => { const c = p.top.color, line = shade(c, 0.45); return [torso(SHOULDERS, c),
-  ...Array.from({ length: 14 }, (_, i) => path(`M ${60 + i * 22} 346 L ${20 + i * 22} 700`, stroke(line, 1.2, 0.55))), ...Array.from({ length: 14 }, (_, i) => path(`M ${60 + i * 22} 346 L ${100 + i * 22} 700`, stroke(line, 1.2, 0.55)))]; };
+definePart('top', 'neonMesh', { tags: TAGS, draw: (p) => { const c = p.top.color, line = shade(c, 0.45); return [torso(SHOULDERS, c),
+  ...Array.from({ length: 14 }, (_, i) => path(`M ${60 + i * 22} 346 L ${20 + i * 22} 700`, stroke(line, 1.2, 0.55))), ...Array.from({ length: 14 }, (_, i) => path(`M ${60 + i * 22} 346 L ${100 + i * 22} 700`, stroke(line, 1.2, 0.55)))]; } });
 /** A padded jacket with big shoulders, worn open, neon piping down its front edges (the piping is lit, so it glows). */
-JACKETS.neonPaddedJacket = (p) => { const c = p.jacket.color, glow = p.jacket.accent ?? CYAN; return [
+definePart('jacket', 'neonPaddedJacket', { tags: TAGS, draw: (p) => { const c = p.jacket.color, glow = p.jacket.accent ?? CYAN; return [
   path('M 40 700 L 38 440 C 44 376, 104 350, 168 350 L 174 700 Z', { fill: c }), path('M 360 700 L 362 440 C 356 376, 296 350, 232 350 L 226 700 Z', { fill: c }),
   ...[-1, 1].map((s) => path(`M ${200 + s * 32} 354 C ${200 + s * 100} 340, ${200 + s * 156} 360, ${200 + s * 162} 420`, stroke(shade(c, 1.3), 10, 0.5))), // the padded shoulders
-  ...[-1, 1].flatMap((s) => [path(`M ${200 + s * 32} 352 L ${200 + s * 26} 700`, stroke(glow, 9, 0.22)), path(`M ${200 + s * 32} 352 L ${200 + s * 26} 700`, stroke(glow, 2.6, 1)), path(`M ${200 + s * 32} 352 L ${200 + s * 26} 700`, stroke('#ffffff', 0.9, 0.8))])]; };
+  ...[-1, 1].flatMap((s) => [path(`M ${200 + s * 32} 352 L ${200 + s * 26} 700`, stroke(glow, 9, 0.22)), path(`M ${200 + s * 32} 352 L ${200 + s * 26} 700`, stroke(glow, 2.6, 1)), path(`M ${200 + s * 32} 352 L ${200 + s * 26} 700`, stroke('#ffffff', 0.9, 0.8))])]; } });
 /** Black vinyl, worn open with wide lapels: the gloss throws each light back as long slivers down the panel nearer it, and a white line where the vinyl turns. */
-JACKETS.vinylJacket = (p) => { const c = p.jacket.color; return [
+definePart('jacket', 'vinylJacket', { tags: TAGS, edge: JACKET_EDGE.openJacket, draw: (p) => { const c = p.jacket.color; return [
   path('M 66 480 C 76 400, 108 372, 158 352 L 174 480 L 170 700 L 56 700 Z', { fill: c }), path('M 334 480 C 324 400, 292 372, 242 352 L 226 480 L 230 700 L 344 700 Z', { fill: c }),
   ...[-1, 1].map((s) => path(`M ${200 - s * 42} 352 L ${200 - s * 22} 410 L ${200 - s * 58} 452 L ${200 - s * 78} 372 Z`, { fill: shade(c, 0.6) })), // the lapels
   ...KEY.flatMap(([s, col]) => [
@@ -119,9 +121,7 @@ JACKETS.vinylJacket = (p) => { const c = p.jacket.color; return [
     path(`M ${200 + s * 46} 470 C ${200 + s * 44} 540, ${200 + s * 41} 610, ${200 + s * 41} 700`, stroke(mix(col, '#ffffff', 0.6), 1.4, 0.9)),
     path(`M ${200 + s * 74} 378 L ${200 + s * 60} 448 L ${200 + s * 54} 446 Z`, { fill: col, op: 0.55 }),
     path(`M ${200 + s * 62} 380 L ${200 + s * 76} 446`, stroke(mix(col, '#ffffff', 0.4), 2, 0.8))]), // the lapel's edge catching it
-  ...[-1, 1].map((s) => path(`M ${200 + s * 40} 356 L ${200 + s * 27} 480 L ${200 + s * 30} 700`, stroke('#ffffff', 1.2, 0.35)))]; };
-JACKET_EDGE.vinylJacket = JACKET_EDGE.openJacket;
+  ...[-1, 1].map((s) => path(`M ${200 + s * 40} 356 L ${200 + s * 27} 480 L ${200 + s * 30} 700`, stroke('#ffffff', 1.2, 0.35)))]; } });
 
-/** The pack's own names, by kind: what its sheet shows and what is tagged. */
+/** The pack's own names, by kind: what its sheet shows. */
 export const SYNTHWAVE = { glasses: ['mirrorShades', 'wrapVisor'], makeup: ['neonKey', 'neonLiner', 'holoGlitter'], accessories: ['chromeDrops'], tops: ['neonMesh'], jackets: ['neonPaddedJacket', 'vinylJacket'] };
-tagPack(SYNTHWAVE, 'only:synthwave');

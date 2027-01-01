@@ -22,7 +22,7 @@ precedent, and the four duplicated lines are cheaper than the dependency.
 | `portrait.mjs` | the figure. One 154 KB leaf that imports nothing: every part, the drawing, `portraitOps`, `toSvg`, `drawOn`, the registries, `definePart` and `tag`/`parts`. |
 | `people.mjs` | who a person is. The generators (`characterFrom`, `identityFrom`), `dress`, families, costumes, expressions, `ANATOMY`, `buildOf`. |
 | `casts/<name>.mjs` | one people: pools as tag queries, a `build`, archetypes, a signature merged over every member. |
-| `parts/<name>.mjs` | drawable parts, registered **by name** into `portrait.mjs`'s registries and **tagged**. |
+| `parts/<name>.mjs` | drawable parts, each registered **by name** and **tagged** through one `definePart` call. `parts/pen.mjs` is not a pack: the drawing helpers the packs share. |
 | `registry.mjs` | `CASTS`, `PACKS`, `CAST_MODULES`. Importing it registers every part. |
 | `stances.mjs` | named single-body stances. One body only — see below. |
 | `schema.mjs` | the editor's spec: every parameter with the control that fits it, the presets, the hash codec. Not an entry: it is in `files`, so it ships and a path import finds it, but it is out of `exports`, so `limner/schema.mjs` is refused and its shape is not a promise. |
@@ -87,6 +87,14 @@ wardrobe this way without a zombie's rot reaching an editorial face, and `parts/
 `only:`) is the proof — six casts reach it, and `humans` is dressed out of it alone, with no pack of its own.
 
 Iterating `REGISTRIES[kind]` or a `*_STYLES` list to pick a part breaks the quarantine silently. Don't.
+
+**A pack registers each part through `definePart(kind, name, { draw, tags, ...side-table values })`**: the drawing, its
+tags and its side tables (a hat's `crownY`, a neckline, a jacket's `edge`, the four hair tables) in one call, and a name
+its kind already has throws. [THEMES.md](THEMES.md) has each kind's `draw` and keys; `parts/dwarf.mjs` is the worked
+example. The order of the calls is the order `parts()` returns, so it decides who a seed invents: do not reorder them.
+**A file under `parts/` never writes a registry, a registered part's properties, a side table or `PART_TAGS` itself, and
+never calls `tag`** (reading them is fine): `test/packs.test.mjs` scans every file there and fails, naming file and line.
+What rides on a drawing (`fit`, `lift`, `arms`, a top's `sleeve`) stays on the value given as `draw`.
 
 **Anatomy is never a part.** A pack may only register things that are *worn* or *drawn on*. A nose is not a part, so a
 dragonborn's muzzle is a portrait dial (`nose.muzzle`) that the cast pins, exactly as the elf ear is (`ears.pointed`).

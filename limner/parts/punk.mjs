@@ -8,8 +8,10 @@
 // studded dog collar, a padlock on a chain, a bullet belt slung across the chest. Ear and nose hardware that rides with
 // the ear's own swing on a turned head and with this face's own nose. Heavy liner, smudged. No words, no logos.
 // parts.html?pack=punk is the sheet.
-import { TOPS, JACKETS, HAIR, ACCESSORIES, MAKEUP, MARKS, NOSES, EAR_TURN, CHIN_Y, facePath, shade, mix, soft, mapXY, scaleAbout, path, ellipse, line, clip, UNCLIP, stroke, eyeShape } from '../portrait.mjs';
-import { tagPack, torso, f1, poly, fp, sideOf, own, taper } from './pen.mjs';
+import { definePart, NOSES, EAR_TURN, CHIN_Y, facePath, shade, mix, soft, mapXY, scaleAbout, path, ellipse, line, clip, UNCLIP, stroke, eyeShape } from '../portrait.mjs';
+import { torso, f1, poly, fp, sideOf, own, taper } from './pen.mjs';
+
+const TAGS = ['only:punk'];
 
 const at = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const D = Math.PI / 180;
@@ -67,32 +69,32 @@ const LIBERTY = [
   ...[20, 46, 70].flatMap((e) => [-1, 1].map((s) => ({ th: 130 * s, e, ed: e + 8, L: 64, hw: 11 }))), { th: 180, e: 52, ed: 58, L: 70, hw: 11 },
 ];
 /** Liberty spikes: the whole head gelled into a crown of long cones, the sides above the ears shaved to stubble. */
-HAIR.libertySpikes = {
+definePart('hair', 'libertySpikes', { tags: TAGS, draw: {
   back: (p) => crest(p, LIBERTY).filter((s) => s.z < BEHIND).flatMap((s) => s.ops),
   front: (p) => { const root = rootOf(p.hairColor);
     return [...stubble(p), path('M 138 146 C 136 108, 163 91, 200 89 C 237 91, 264 108, 262 146 C 246 132, 226 125, 200 125 C 174 125, 154 132, 138 146 Z', fp(root)), // the gathered roots the spikes stand out of
       ...crest(p, LIBERTY).filter((s) => s.z >= BEHIND).flatMap((s) => s.ops)]; },
-};
+} });
 const FIN = Array.from({ length: 9 }, (_, i) => { const e = 40 + i * 12.5; return { th: 0, e, ed: 90 + (e - 90) * 0.5, lat: [0.16, -0.12, 0.06, -0.18, 0.1, -0.06, 0.18, -0.14, 0.04][i], L: 62 + 34 * Math.sin(e * D), hw: 14 }; }); // the tips splay a little either side of the blade, so it is a row of points and not one needle seen end on // front to back over the crown, leaning forward at the brow and back at the nape
 /** A tall mohawk fin: one blade of gelled hair from the brow to the nape, its edge a row of spikes, the sides shaved; seen edge on it is a tall narrow blade, and as the head turns its side swings into view. */
-HAIR.mohawkFin = {
+definePart('hair', 'mohawkFin', { tags: TAGS, draw: {
   back: (p) => crest(p, FIN, false).filter((s) => s.z < BEHIND).flatMap((s) => s.ops),
   front: (p) => { const c = p.hairColor, sp = crest(p, FIN, false), turn = p.pose?.turn ?? 0, sd = sideOf(p);
     const front = sp.filter((s) => s.z >= BEHIND);
     const sheet = poly([...front.map((s) => s.r), ...[...front].reverse().map((s) => at(s.r, s.t, 0.55))]), face = turn === 0 ? shade(c, 0.85) : Math.sign(-turn) === sd ? shade(c, 1.05) : shade(c, 0.66); // the fin's flat side: the one turned to the light lit
     const base = front.length ? `M ${front.map((s) => `${f1(s.r[0])} ${f1(s.r[1])}`).join(' L ')}` : '';
     return [...stubble(p, 0.34), path(sheet, fp(face)), ...front.flatMap((s) => s.ops), ...(base ? [path(base, stroke(rootOf(c), 20, 0.22)), path(base, stroke(rootOf(c), 10, 0.55))] : [])]; }, // the roots: one fade along the whole blade's base, where spike by spike it stepped like a stack of boxes
-};
+} });
 /** A crop dyed over a shaved head, and spotted: a short bleached pile hugging the skull, rosettes dyed on it in broken dark rings, the roots dark at the hairline. */
-HAIR.leopardCrop = (p) => {
+definePart('hair', 'leopardCrop', { tags: TAGS, draw: (p) => {
   const c = p.hairColor, root = rootOf(c), rnd = own(p, 9), sd = sideOf(p);
   const spots = [[200, 119], [176, 122], [224, 122], [156, 131], [244, 131], [140, 150], [260, 150], [134, 162], [266, 162]].map(([x, y]) => [x + (rnd() - 0.5) * 6, y + (rnd() - 0.5) * 4, 3.6 + rnd() * 1.8]);
   const rosette = ([x, y, r]) => [ellipse(f1(x), f1(y), f1(r * 0.75), f1(r * 0.55), fp(mix(c, '#8a5a24', 0.6), 0.8)), ...[0, 1, 2, 3].map((i) => { const a = i * 1.57 + rnd() * 0.7, bx = x + Math.cos(a) * r, by = y + Math.sin(a) * r * 0.75; return ellipse(f1(bx), f1(by), f1(r * (0.32 + rnd() * 0.2)), f1(r * (0.24 + rnd() * 0.14)), fp('#24160e', 0.88)); })]; // a rosette: a tawny centre in a broken ring of dark blots
   const crop = 'M 127 170 C 127 136, 152 112, 200 108 C 248 112, 273 136, 273 170 C 256 146, 232 131, 200 130 C 168 131, 144 146, 127 170 Z';
   return [path(crop, fp(c)), clip(crop), ...soft(200, 162, 84, 34, root, 0.6), ...spots.flatMap(rosette), ...soft(200 + sd * 30, 114, 30, 9, '#ffffff', 0.22), UNCLIP]; // the pile follows the skull a little proud of it, so its grain stays on the head
-};
+} });
 /** A chelsea: shaved to stubble but for a fringe hacked straight across the brow and two long locks before the ears, bleached over roots grown dark. */
-HAIR.chelsea = (p) => {
+definePart('hair', 'chelsea', { tags: TAGS, draw: (p) => {
   const c = p.hairColor, root = rootOf(c), dx = 6 * (p.pose?.turn ?? 0), X = (x) => f1(x + dx), lit = shade(c, 1.12), sd = sideOf(p);
   const fringe = `M ${X(146)} 134 C ${X(160)} 111, ${X(240)} 111, ${X(254)} 134 L ${X(254)} 150 L ${X(246)} 143 L ${X(239)} 160 L ${X(230)} 146 L ${X(222)} 164 L ${X(213)} 148 L ${X(204)} 167 L ${X(195)} 149 L ${X(186)} 163 L ${X(178)} 146 L ${X(169)} 159 L ${X(161)} 142 L ${X(153)} 155 L ${X(146)} 146 Z`;
   const x0 = (s, v) => f1(200 + s * (v - 200));
@@ -102,7 +104,7 @@ HAIR.chelsea = (p) => {
     path(band(-1, 4), fp(root, 0.85)), path(band(4, 9), fp(root, 0.45)), path(band(9, 15), fp(root, 0.18)), // the dark regrowth along the crown, fading into the bleach
     ...[160, 176, 192, 208, 224, 240].map((x, i) => path(`M ${X(x)} 128 Q ${X(x + 2)} 142 ${X(x - 1 + (i % 2) * 3)} ${150 + (i % 3) * 5}`, stroke(shade(c, 0.55), 1.3, 0.55))), // hacked, not combed
     path(`M ${X(200 + sd * 44)} 136 Q ${X(200 + sd * 22)} 128 ${X(200)} 131`, stroke(lit, 3.4, 0.5))];
-};
+} });
 
 // --- the jacket ---------------------------------------------------------------------------------------------------
 const LAPEL = [[164, 350], [126, 366], [142, 380], [116, 402], [196, 452]]; // the viewer's left: collar at the neck, collar tip, notch, lapel point, where the lapel rolls into the front edge
@@ -123,7 +125,7 @@ const safetyPin = (x0, y0, x1, y1, sd) => { const l = Math.hypot(x1 - x0, y1 - y
     ellipse(x1, y1, 2.4, 2.4, { fill: 'none', stroke: STEEL, sw: 1.2 }), path(`M ${f1(x0 - nx * 1.4)} ${f1(y0 - ny * 1.4)} L ${f1(x0 + nx * 1.4)} ${f1(y0 + ny * 1.4)} L ${f1(x0 + (x0 - x1) / l * 4)} ${f1(y0 + (y0 - y1) / l * 4)} Z`, fp(STEEL)), ellipse(x0 + sd, y0 - 1, 0.8, 0.8, fp('#ffffff', 0.9))]; }; // two wires, the coil at one end and the clasp at the other
 const PATCHES = ['checks', 'bolt', 'tartan'];
 /** A studded perfecto worn open: wide lapels with a notch, epaulettes, pyramid studs down the lapels and along the shoulders, the leather's hard highlights, a patch, a pin badge, a safety pin, the zip pulls. */
-JACKETS.studdedLeather = (p) => {
+definePart('jacket', 'studdedLeather', { tags: TAGS, draw: (p) => {
   const c = p.jacket.color, sd = sideOf(p), rnd = own(p, 3), face = mix(c, '#ffffff', 0.07), hi = (s) => (s === sd ? 0.3 : 0.1);
   const lapels = [LAPEL, flip(LAPEL)], panels = ['M 56 480 C 68 388, 118 357, 160 347 L 164 350 C 176 398, 190 436, 204 468 L 230 700 L 56 700 Z', 'M 344 480 C 332 388, 282 357, 240 347 L 236 350 C 224 398, 212 436, 204 468 L 230 700 L 344 700 Z'];
   const kinds = [PATCHES[Math.floor(rnd() * 3)], rnd() < 0.5];
@@ -142,7 +144,7 @@ JACKETS.studdedLeather = (p) => {
     path('M 132 476 L 172 459', stroke('#000', 2.4, 0.55)), path('M 132 475 L 172 458', stroke(STEEL, 0.8, 0.6)), path(poly([[170, 457], [176, 454], [180, 463], [174, 466]]), fp(STEEL)), // the chest pocket's zip
     path(poly([[200, 462], [208, 462], [209, 476], [199, 476]]), fp(STEEL)), path('M 201 464 L 202 474', stroke(STEEL_HI, 1, 0.8)), // the main zip's pull
   ];
-};
+} });
 /** The leather's hard highlights where the front shows between the arms and under the lapels: the chest rounding away beside the lapel point, and the creases the zip pulls across the front; bright on the lit side, dull on the other. */
 const taperStreaks = (s, sd) => { const k = s === sd ? 1.6 : 0.5, X = (x) => 200 + s * x;
   return [path(taper([[X(82), 404], [X(74), 432], [X(72), 470]], 4.5, 0.2), fp('#ffffff', 0.2 * k)),
@@ -150,7 +152,7 @@ const taperStreaks = (s, sd) => { const k = s === sd ? 1.6 : 0.5, X = (x) => 200
 
 // --- tops ---------------------------------------------------------------------------------------------------------
 /** A band tee: the collar cut off (a raw scoop the neck shows through), a print with no words cracked by the wash, and rips the skin shows through, each with a shadowed edge, a curled lip and threads across it. */
-TOPS.rippedBandTee = (p) => {
+definePart('top', 'rippedBandTee', { tags: TAGS, draw: (p) => {
   const c = p.top.color, ink = p.top.accent ?? '#e8e2d6', rnd = own(p, 11), dark = shade(c, 0.5), lip = mix(c, '#ffffff', 0.25);
   const body = torso('M 66 480 C 80 388, 126 358, 162 348 L 176 350 C 182 374, 218 374, 224 350 L 238 348 C 274 358, 320 388, 334 480 Z', c);
   const print = [Array.from({ length: 11 }, (_, i) => { const a = (i / 11) * Math.PI * 2 + 0.2, r = i % 2 ? 7 + rnd() * 12 : 16 + rnd() * 32; return [200 + Math.cos(a) * r * 1.1, 424 + Math.sin(a) * r]; }), // a burst of shards, every point its own length
@@ -163,9 +165,9 @@ TOPS.rippedBandTee = (p) => {
       ...[0.3, 0.62].map((u) => line(f1(x - w + 2 * w * u), f1(y - h + 0.5), f1(x - w + 2 * w * u + 2), f1(y + h - 0.5), stroke(lip, 0.7, 0.7)))]; }; // threads left across
   return [body, path(poly(print), fp(ink, 0.92)), ...cracks, ...picks.flatMap(rip),
     path('M 176 350 C 182 374, 218 374, 224 350', stroke(dark, 3, 0.7)), ...Array.from({ length: 9 }, (_, i) => { const x = 180 + i * 5, y = 352 + Math.sin((i / 8) * Math.PI) * 16; return line(x, f1(y), f1(x + (rnd() - 0.5) * 2), f1(y + 2 + rnd() * 2.5), stroke(lip, 0.8, 0.6)); })]; // the raw edge, frayed
-};
+} });
 /** A tartan shirt, open at the throat: dark bands crossing at the setts, thin lines of the accent between, a collar and a placket. */
-TOPS.tartanShirt = (p) => {
+definePart('top', 'tartanShirt', { tags: TAGS, draw: (p) => {
   const c = p.top.color, a = p.top.accent ?? '#e0c040', band = mix(c, '#141826', 0.7), dark = shade(c, 0.5);
   const body = torso('M 66 480 C 80 388, 126 358, 162 348 L 172 350 L 200 392 L 228 350 L 238 348 C 274 358, 320 388, 334 480 Z', c);
   const xs = [42, 90, 138, 186, 234, 282, 330], ys = [366, 414, 462];
@@ -177,7 +179,7 @@ TOPS.tartanShirt = (p) => {
     path('M 172 350 L 200 392 L 180 398 L 158 360 Z', fp(c)), path('M 228 350 L 200 392 L 220 398 L 242 360 Z', fp(c)), // the collar's points lie open
     path('M 172 350 L 200 392 L 180 398 L 158 360 Z', fp(band, 0.3)), path('M 228 350 L 200 392 L 220 398 L 242 360 Z', fp(band, 0.3)),
     path('M 180 398 L 158 360', stroke('#000', 3, 0.3)), path('M 220 398 L 242 360', stroke('#000', 3, 0.3))];
-};
+} });
 
 // --- ears and nose ------------------------------------------------------------------------------------------------
 /** Hardware on an ear rides with that ear: its size about the ear's centre, the swing a turned head gives it (the far one tucked behind the head and foreshortened, the near one out a little; portrait.mjs's `ears`, whose constants are copied here), the face's eye line. */
@@ -185,36 +187,36 @@ const onEar = (p, side, ops) => { const cx = side < 0 ? 122 : 278, k = p.ears?.s
   const squash = turn ? (far ? 1 - 0.55 * a : 1 + 0.2 * a) : 1, dx = turn ? (far ? -side * EAR_TURN * a : side * 3 * a) : 0, dy = (p.eyes?.y ?? 196) - 196;
   return mapXY(ops, (x) => { const s = scaleAbout(cx, k)(x); return piv + (s - piv) * squash + dx; }, (y) => scaleAbout(212, k)(y) + dy); };
 /** A safety pin through the left lobe, hanging; a ring at the top of the same ear's rim. */
-ACCESSORIES.safetyPinEar = { at: 'ear', ops: (p) => onEar(p, -1, [...safetyPin(117, 236, 119, 258, sideOf(p)), ...ring(112, 200, 3.4, sideOf(p), 1.3)]) };
+definePart('accessories', 'safetyPinEar', { tags: TAGS, draw: { at: 'ear', ops: (p) => onEar(p, -1, [...safetyPin(117, 236, 119, 258, sideOf(p)), ...ring(112, 200, 3.4, sideOf(p), 1.3)]) } });
 /** Three rings up the right ear's helix and a stud in the lobe. */
-ACCESSORIES.helixRings = { at: 'ear', ops: (p) => onEar(p, 1, [...[[290, 206], [292, 216], [291, 226]].flatMap(([x, y]) => ring(x, y, 3.6, sideOf(p), 1.3)), ...dome(281, 234, 2.2, sideOf(p))]) };
+definePart('accessories', 'helixRings', { tags: TAGS, draw: { at: 'ear', ops: (p) => onEar(p, 1, [...[[290, 206], [292, 216], [291, 226]].flatMap(([x, y]) => ring(x, y, 3.6, sideOf(p), 1.3)), ...dome(281, 234, 2.2, sideOf(p))]) } });
 /** Both lobes stretched round black tunnels, a steel rim on each. */
-ACCESSORIES.lobeTunnels = { at: 'ear', ops: (p) => [-1, 1].flatMap((s) => onEar(p, s, [ellipse(200 + s * 81, 233, 5, 5.4, fp('#131113')), ellipse(200 + s * 81, 233, 5, 5.4, { fill: 'none', stroke: STEEL, sw: 1.3 }), path(`M ${200 + s * 81 - 3.4} 230 Q ${200 + s * 81} 227.6 ${200 + s * 81 + 3.4} 230`, stroke(STEEL_HI, 0.8, 0.8))])) };
+definePart('accessories', 'lobeTunnels', { tags: TAGS, draw: { at: 'ear', ops: (p) => [-1, 1].flatMap((s) => onEar(p, s, [ellipse(200 + s * 81, 233, 5, 5.4, fp('#131113')), ellipse(200 + s * 81, 233, 5, 5.4, { fill: 'none', stroke: STEEL, sw: 1.3 }), path(`M ${200 + s * 81 - 3.4} 230 Q ${200 + s * 81} 227.6 ${200 + s * 81 + 3.4} 230`, stroke(STEEL_HI, 0.8, 0.8))])) } });
 const noseAt = (p) => { const st = NOSES[p.nose?.style] ?? NOSES.straight, y0 = p.eyes.y + 10, ky = (p.nose?.length ?? 38) / 38, kx = (p.nose?.width ?? 20) / 20; return { y: (u) => y0 + u * ky, x: (u) => 200 + u * kx, st }; }; // this face's nose, as portrait.mjs scales it: about the bridge's top
 /** A ring through the septum, hanging under the tip. */
-MARKS.punkSeptum = { face: (p) => { const n = noseAt(p); return ring(200, n.y(n.st.len + n.st.tip * 1.05), 4.2, sideOf(p), 1.6); } };
+definePart('marks', 'punkSeptum', { tags: TAGS, draw: { face: (p) => { const n = noseAt(p); return ring(200, n.y(n.st.len + n.st.tip * 1.05), 4.2, sideOf(p), 1.6); } } });
 /** A ring through the left nostril's wing. */
-MARKS.punkNostril = { face: (p) => { const n = noseAt(p); return ring(n.x(-n.st.w * 0.85), n.y(n.st.len + n.st.tip * 0.35), 3.4, sideOf(p), 1.4); } };
+definePart('marks', 'punkNostril', { tags: TAGS, draw: { face: (p) => { const n = noseAt(p); return ring(n.x(-n.st.w * 0.85), n.y(n.st.len + n.st.tip * 0.35), 3.4, sideOf(p), 1.4); } } });
 
 // --- on the neck and body -----------------------------------------------------------------------------------------
 /** A dog collar: a leather band round the throat under the jaw, its top edge lit, round studs across it foreshortening round the neck, an O-ring at the front. */
-MARKS.studCollar = { neck: (p) => {
+definePart('marks', 'studCollar', { tags: TAGS, draw: { neck: (p) => {
   const w = Math.min(p.neck?.width ?? 60, (p.face?.width ?? 156) * (p.face?.jaw ?? 0.85) * 0.8), hw = w / 2 + 1.5, y = CHIN_Y + 6, sd = sideOf(p); // portrait.mjs's neckW, without the build's head scale (the punks are built as humans)
   const top = (dy) => `${f1(200 - hw)} ${f1(y - 3 + dy)} Q 200 ${f1(y + 6 + dy)} ${f1(200 + hw)} ${f1(y - 3 + dy)}`;
   return [path(`M ${top(0)} L ${f1(200 + hw)} ${f1(y + 9)} Q 200 ${f1(y + 18)} ${f1(200 - hw)} ${f1(y + 9)} Z`, fp('#151416')), path(`M ${top(0.8)}`, stroke('#ffffff', 1, 0.3)), path(`M ${top(12)}`, stroke('#000', 2.4, 0.4)),
     ...[-0.75, -0.4, 0, 0.4, 0.75].flatMap((u) => { const x = 200 + hw * u, yy = y + 4.5 + 4.5 * (1 - u * u) - 0.5, r = 2.4 * Math.sqrt(1 - u * u * 0.6); return dome(f1(x), f1(yy), f1(r), sd); }),
     ellipse(200, y + 17, 3.6, 4.2, { fill: 'none', stroke: '#000', sw: 2.8, op: 0.35 }), ellipse(200, y + 16, 3.6, 4.2, { fill: 'none', stroke: STEEL, sw: 1.6 })];
-} };
+} } });
 /** A padlock on a chain round the neck, lying on the chest: links alternately face on and edge on, the lock's body lit down one side. */
-MARKS.padlockChain = { body: (p) => {
+definePart('marks', 'padlockChain', { tags: TAGS, draw: { body: (p) => {
   const sd = sideOf(p), links = [...qpts([168, 350], [176, 394], [200, 398], 8), ...qpts([200, 398], [224, 394], [232, 350], 8).slice(1)];
   return [...links.flatMap(([x, y], i) => (i % 2 ? [line(f1(x - 2), f1(y), f1(x + 2), f1(y), stroke(STEEL_LO, 2.2))] : [ellipse(f1(x), f1(y), 2.6, 2.2, { fill: 'none', stroke: '#000', sw: 2.4, op: 0.3 }), ellipse(f1(x), f1(y), 2.6, 2.2, { fill: 'none', stroke: STEEL, sw: 1.3 })])),
     path('M 193 412 C 193 398, 207 398, 207 412', stroke(STEEL_LO, 3.2)), path('M 193 412 C 193 400, 207 400, 207 412', stroke(STEEL, 1.6)), // the shackle
     path('M 189 410 L 211 410 L 212 428 Q 200 432 188 428 Z', fp('#000', 0.35)), path('M 188 408 L 212 408 L 211 426 Q 200 430 189 426 Z', fp(STEEL)),
     path(`M ${200 + sd * 9} 410 L ${200 + sd * 9} 425`, stroke(STEEL_HI, 2.2, 0.9)), path(`M ${200 - sd * 9} 410 L ${200 - sd * 9} 425`, stroke(STEEL_LO, 2.4, 0.8)), ellipse(200, 416, 1.6, 1.6, fp('#111')), line(200, 417, 200, 421, stroke('#111', 1.2))];
-} };
+} } });
 /** A bullet belt slung from one shoulder across the chest: brass cartridges in a leather loop band, each lit down one side, their tips standing proud of the belt. */
-MARKS.bandolier = { body: (p) => {
+definePart('marks', 'bandolier', { tags: TAGS, draw: { body: (p) => {
   const sd = sideOf(p), a = [104, 376], b = [318, 540], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l, nx = uy, ny = -ux; // n: across the belt, toward its top edge
   const P = (s, t) => [a[0] + ux * s + nx * t, a[1] + uy * s + ny * t];
   const belt = poly([P(0, -11), P(l, -11), P(l, 11), P(0, 11)]), shells = [];
@@ -223,17 +225,16 @@ MARKS.bandolier = { body: (p) => {
       path(`M ${f1(P(s - 3, 13)[0])} ${f1(P(s - 3, 13)[1])} Q ${f1(P(s, 23)[0])} ${f1(P(s, 23)[1])} ${f1(P(s + 3, 13)[0])} ${f1(P(s + 3, 13)[1])} Z`, fp('#8a6a52')), ellipse(f1(P(s + lit, 16)[0]), f1(P(s + lit, 16)[1]), 0.9, 0.9, fp('#f0d0b0', 0.8))); } // the casing, its lit and dark sides, the bullet's ogive
   return [path(poly([P(0, -9), P(l, -9), P(l, 13), P(0, 13)].map(([x, y]) => [x + 2, y + 4])), fp('#000', 0.3)), path(belt, fp('#2a1d16')), ...shells, path(poly([P(0, -3), P(l, -3), P(l, 6), P(0, 6)]), fp('#241812')), path(`M ${f1(P(0, -3)[0])} ${f1(P(0, -3)[1])} L ${f1(P(l, -3)[0])} ${f1(P(l, -3)[1])}`, stroke('#ffffff', 1, 0.18)), // the loops across them
     ...Array.from({ length: Math.floor(l / 10.5) }, (_, i) => { const [x, y] = P(8 + i * 10.5 + 5.25, 1.5); return line(f1(x - nx * 4.5), f1(y - ny * 4.5), f1(x + nx * 4.5), f1(y + ny * 4.5), stroke('#000', 1, 0.4)); })]; // the stitching between loops
-} };
+} } });
 
 // --- paint --------------------------------------------------------------------------------------------------------
 /** Heavy liner all round the eyes, a flick out of the outer corner, smudged down into the socket: on each eye's own
  *  outline (eyeShape), so it rings the eye this face has, whatever its shape, size, tilt or openness. */
-MAKEUP.punkLiner = {
+definePart('makeup', 'punkLiner', { tags: TAGS, draw: {
   skin: (p) => [-1, 1].flatMap((s) => { const E = eyeShape(p, s); return [...soft(E.cx + s * 2, E.y + E.bh + 4, E.w * 1.5, 8, '#141214', 0.42), ...soft(E.cx, E.y - 2, E.w * 1.8, E.th + 8, '#2a1a26', 0.25)]; }),
   face: (p) => [-1, 1].flatMap((s) => { const E = eyeShape(p, s), k = E.k; return [path(E.lid, stroke('#141214', 3.6, 0.85)),
     path(`M ${E.xo} ${E.yo} L ${E.xo + s * 12 * k} ${E.yo - 7 * k}`, stroke('#141214', 2.8, 0.85)), // the flick
-    path(`M ${E.xi + s * 3} ${E.yi + 4} Q ${E.cx - s} ${E.y + E.bh + 9} ${E.xo - s * 2} ${E.yo + 4}`, stroke('#141214', 4, 0.32))]; }) }; // the smudge under it
+    path(`M ${E.xi + s * 3} ${E.yi + 4} Q ${E.cx - s} ${E.y + E.bh + 9} ${E.xo - s * 2} ${E.yo + 4}`, stroke('#141214', 4, 0.32))]; }) } }); // the smudge under it
 
-/** The pack's own names, by kind: what its sheet shows and what is tagged. */
+/** The pack's own names, by kind: what its sheet shows. */
 export const PUNK = { hair: ['libertySpikes', 'mohawkFin', 'chelsea', 'leopardCrop'], jackets: ['studdedLeather'], tops: ['rippedBandTee', 'tartanShirt'], accessories: ['safetyPinEar', 'helixRings', 'lobeTunnels'], makeup: ['punkLiner'], marks: ['punkSeptum', 'punkNostril', 'studCollar', 'padlockChain', 'bandolier'] };
-tagPack(PUNK, 'only:punk');
