@@ -90,8 +90,8 @@ The side-table keys, all optional. A key left out writes nothing:
 | `hair` | `onSkin: true` | only a shadow on the scalp, clipped to the head's outline | `ON_SKIN` |
 
 Every other kind has none. Tops and jackets share `NECKLINES`, so a top and a jacket of the same name share one
-neckline: a `neckline` that differs from the one the table already holds for that name is refused (the same path is
-fine). Give the two different names.
+neckline. A `neckline` that would change what a top or jacket already registered under that name draws with is refused,
+also when that one has no neckline at all (the same path is fine). Give the two different names.
 
 It throws, and writes nothing, when the name is already registered for that kind (a built-in part counts; the same name
 under another kind does not), and on an unknown kind or key, a missing `draw`, `tags` that are not a list, or a `texture`

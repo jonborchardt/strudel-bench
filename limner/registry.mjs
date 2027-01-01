@@ -4,7 +4,7 @@
 //
 // The order of the two maps is the registration order, which is the order `parts()` returns, so these lists are not to
 // be sorted. A name used twice throws in a pack that registers through `definePart`; in one that still assigns into a
-// registry itself the later import wins, which test/packs.test.mjs refuses.
+// registry itself the later import wins; test/packs.test.mjs fails on that when both packs' tables list the name.
 import * as eighties from './parts/eighties.mjs';
 import * as undeadPack from './parts/undead.mjs';
 import * as dwarf from './parts/dwarf.mjs';

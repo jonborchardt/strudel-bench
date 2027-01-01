@@ -70,6 +70,12 @@ test('definePart refuses a name its kind already has, and leaves the first as it
 
 test('definePart refuses a neckline that would replace another part\'s, and takes an equal one', () => {
   refuses(['jacket', 'tunic', { draw, neckline: 'M 1 1 L 2 2' }], /jacket "tunic".*neckline/); // a built-in top's
+  refuses(['top', 'bomber', { draw, neckline: 'M 1 1 L 2 2' }], /top "bomber".*neckline/); // a built-in jacket's
+  refuses(['jacket', 'hoodie', { draw, neckline: 'M 1 1 L 2 2' }], /jacket "hoodie".*neckline/); // a built-in top that has none
+  refuses(['top', 'blazer', { draw, neckline: 'M 1 1 L 2 2' }], /top "blazer".*neckline/); // a built-in jacket that has none
+  definePart('jacket', '_t_none', { draw });
+  refuses(['top', '_t_none', { draw, neckline: 'M 1 1 L 2 2' }], /top "_t_none".*neckline/);
+  definePart('top', '_t_none', { draw }); // neither has one: nothing changes
   definePart('jacket', '_t_shared', { draw, neckline: 'M 1 1 L 2 2' });
   refuses(['top', '_t_shared', { draw, neckline: 'M 3 3 L 4 4' }], /top "_t_shared".*neckline/);
   definePart('top', '_t_shared', { draw, neckline: 'M 1 1 L 2 2' });
