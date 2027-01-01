@@ -1163,7 +1163,7 @@ export function definePart(kind, name, { draw, tags = [], ...side }) {
   const writes = SIDE_TABLES[kind] ?? {};
   for (const key of Object.keys(side)) if (!Object.hasOwn(writes, key)) throw new Error(`definePart: ${kind} "${name}" has an unknown key "${key}"`);
   if (side.texture !== undefined && !['curls', 'none'].includes(side.texture)) throw new Error(`definePart: ${kind} "${name}" has an unknown texture "${side.texture}"`);
-  if (side.neckline !== undefined && NECKLINES[name] !== side.neckline && [NECKLINES, TOPS, JACKETS].some((t) => Object.hasOwn(t, name))) throw new Error(`definePart: ${kind} "${name}" has a neckline that would change the one another part of that name draws with`); // tops and jackets share the table, and having no entry in it is a neckline too: none
+  if (side.neckline !== undefined && NECKLINES[name] !== side.neckline && [TOPS, JACKETS].some((t) => Object.hasOwn(t, name))) throw new Error(`definePart: ${kind} "${name}" has a neckline that would change the one another part of that name draws with`); // tops and jackets share the table, and having no entry in it is a neckline too: none
   REGISTRIES[kind][name] = draw;
   tag(kind, name, ...tags);
   for (const [key, v] of Object.entries(side)) if (v !== undefined) writes[key](name, v);
