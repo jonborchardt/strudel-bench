@@ -94,7 +94,6 @@ neckline: a `neckline` that differs from the one the table already holds for tha
 fine). Give the two different names.
 
 It throws, and writes nothing, when the name is already registered for that kind (a built-in part counts; the same name
-under another kind does not), when the kind is unknown, when `draw` is missing, when `tags` is not a list, when a key is
-one the kind does not have, when a `texture` is anything but `'curls'` or `'none'`, and when a `neckline` differs from
-the one already held for that name. `parts()` returns names in the order they were registered, so the order of the
-calls decides who a seed invents.
+under another kind does not), and on an unknown kind or key, a missing `draw`, `tags` that are not a list, or a `texture`
+other than `'curls'` or `'none'`. `parts()` returns names in the order they were registered, so the order of the calls
+decides who a seed invents.
