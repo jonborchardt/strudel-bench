@@ -48,7 +48,8 @@ Worth knowing before you adopt it:
   them.
 - **It is not a likeness tool.** You can drive it toward a photograph by hand, and the parameters are fine enough to get
   close, but nothing here looks at an image.
-- **It is pre-1.0.** The surface is wider than it should be (see *Stability*), and names may be withdrawn before 1.0.
+- **It is pre-1.0.** The surface is an explicit list of names, but some of it may still move before 1.0 (see
+  *Stability*).
 
 ## Two shapes you will pass around
 
@@ -282,11 +283,15 @@ Grouped by what you reach for. `DEFAULTS` and the `*_STYLES` arrays are the auth
 
 ## Stability
 
-`0.1.0`, and honest about it. Two things will change before 1.0:
+`0.1.0`, and honest about it. Three things will change before 1.0:
 
-- **The surface is too wide.** `index.mjs` re-exports everything `portrait.mjs` exports, which includes internal tuning
-  constants (`EAR_TURN`, `HAT_PUFF_MAX`, `BEARD_PULL`) that were never meant to be public. They will be withdrawn.
-  Nothing listed under *API* above is going anywhere.
+- **The surface is a written list, and wider than *API*.** `index.mjs` names every export and a test pins the list, so
+  internal tuning constants (`EAR_TURN`, `HAT_PUFF_MAX`, `BEARD_PULL`) are no longer reachable. Beside what *API* lists
+  it still carries names kept for limner's own sheets and tests (the part registries by kind, a few geometry helpers
+  and constants); those may be withdrawn. Nothing listed under *API* above is going anywhere.
+- **Themes are coming.** A project will bring one theme of its own that can change anything that is configuration:
+  people, parts, ranges, odds, costumes. [THEMES.md](THEMES.md) is the contract that work builds to; none of it is
+  built yet.
 - **Two stances still carry a placement field** (`swaggerLean.dx`, `graveReach.dy`), which contradicts the rule that a
   stance says nothing about placement. They will move out.
 
