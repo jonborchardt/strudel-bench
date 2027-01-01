@@ -34,6 +34,13 @@ export function mend(text, { post, play, credit }) {
   return t;
 }
 
+/** The three answers every video has, a Short too: made with AI, no paid promotion, category Music. */
+export const settingsFaults = (live) => [
+  ...(live.ai ? [] : ['AI use is not set to Yes: its page has no "Made with AI" label']),
+  ...(live.paid ? ['Paid promotion is set to Yes, and it is not one'] : []),
+  ...(live.category === 'Music' ? [] : [`Category is ${live.category}, not Music`]),
+];
+
 /** What is wrong with one video, the worst first. `live` is what readVideo gives, `dead` the links in it that lead nowhere. */
 export function faultsOf(live, { post, postName, play, credit, dead = [], thumb = true }) {
   const d = live.desc, out = [], listed = (d.match(/^\d+:\d\d /gm) ?? []).length;
@@ -47,8 +54,7 @@ export function faultsOf(live, { post, postName, play, credit, dead = [], thumb 
   if (/^TAGS$/m.test(d)) out.push(`Tags are in the description${live.tags.length ? '' : ', and the Tags box is empty'}`);
   else if (!live.tags.length) out.push('The Tags box is empty');
   if (!thumb) out.push('Its new thumbnail is made but not uploaded');
-  if (live.category !== 'Music') out.push(`Category is ${live.category}, not Music`);
-  return out;
+  return [...out, ...settingsFaults(live)];
 }
 
 /** issues.md, which issuesOf in web/videos.mjs reads back: rows of `{ id, song, title, faults, blocks }`. */
@@ -83,7 +89,8 @@ const inSixes = async (list, fn) => { const out = []; for (let i = 0; i < list.l
 async function readVideo(id) {
   const { text } = await get(`https://www.youtube.com/watch?v=${id}`), json = /ytInitialPlayerResponse\s*=\s*(\{.+?\});(?:var|<\/script>)/s.exec(text)?.[1], p = json && JSON.parse(json), v = p?.videoDetails, m = p?.microformat?.playerMicroformatRenderer;
   if (!v || !m) throw new Error(`could not read video ${id}: youtube sent no details`); // never a clean bill for a page that was not read
-  return { id, title: v.title, desc: (v.shortDescription ?? '').replace(/\r/g, ''), tags: v.keywords ?? [], category: m.category, published: m.publishDate.slice(0, 10), chapters: (text.match(/"chapterRenderer"/g) ?? []).length };
+  return { id, title: v.title, desc: (v.shortDescription ?? '').replace(/\r/g, ''), tags: v.keywords ?? [], category: m.category, published: m.publishDate.slice(0, 10), chapters: (text.match(/"chapterRenderer"/g) ?? []).length,
+    ai: /"(?:label":"AI: Content was|content":"Made) (?:made )?with AI"/.test(text), paid: !!p.paidContentOverlay }; // the labels a viewer sees; the page is asked for in English
 }
 
 /** Which videos wear the thumbnail in their song's folder: both pictures shrunk to 32 x 18 and compared. */
@@ -143,13 +150,13 @@ export async function audit() {
       const own = songs.find((x) => partsOf(x).some((p) => idOf(p.url) === v.id)), y = own?.notes.youtube;
       if (!own) { rows.push({ id: v.id, song: '-', title: v.title, faults: ['It is not in any song\'s notes: tell Claude which song it is'], blocks: {} }); continue; }
       const text = shortText(y, partsOf(own).find((p) => idOf(p.url) === v.id)), off = tidy(text) !== tidy(v.desc); // a Short: its own text, no blog, play link or chapters
-      const faults = [...(off ? ['Its description is not the one in the notes'] : []), ...(v.tags.length ? [] : ['The Tags box is empty']), ...(v.category === 'Music' ? [] : [`Category is ${v.category}, not Music`])];
+      const faults = [...(off ? ['Its description is not the one in the notes'] : []), ...(v.tags.length ? [] : ['The Tags box is empty']), ...settingsFaults(v)];
       if (faults.length) rows.push({ id: v.id, song: own.name, title: v.title, faults, blocks: { ...(off && { description: text }), ...(!v.tags.length && y.tags && { tags: y.tags.join(', ') }) } });
       continue;
     }
     const want = Object.fromEntries(youtubeView(s.notes).blocks.map((b) => [b.name, b.text])), faults = faultsOf(v, { ...s, dead: [...dead].filter((l) => v.desc.includes(l)), thumb: thumbs[v.id] ?? true });
     const differs = tidy(want.description) !== tidy(v.desc);
-    if (differs && !faults.some((f) => !/^(Its |Category|The Tags box)/.test(f))) faults.unshift('Its description is not the one in the notes');
+    if (differs && !faults.some((f) => !/^(Its |Category|AI use|Paid promotion|The Tags box)/.test(f))) faults.unshift('Its description is not the one in the notes');
     if (faults.length) rows.push({ id: v.id, song: s.name, title: v.title, faults, blocks: { ...(differs && { description: want.description }), ...(!v.tags.length && want.tags && { tags: want.tags }) } });
   }
   const file = path.join(ROOT, 'youtube', 'issues.md');
