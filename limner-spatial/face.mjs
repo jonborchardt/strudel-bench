@@ -21,7 +21,7 @@ export function furrows(f, lines) {
 export function faceSolid(p, rig, skull) {
   const h = p.head, { my, EX } = rig, fw = h.width, jw = h.jaw, jl = h.jawLength, es = p.eyes.size, sq = h.boxy ? 1 : 0, co = h.cheekOut - 1, cz = 2.5 * (h.chin - 1), mid = 1.5 * h.midface;
   const W = (y) => sideOf(skull, y, -2.5), Z = (y) => frontOf(skull, 0, y), w0 = W(0), cheek = mix(w0, max(rig.jawW, 0.86 * w0), 0.34) + 0.2 + 1.6 * co;
-  // a jaw narrow for its skull, or close under the cheek: past a fall of 1.2 to the centimetre the cheek would stand over it as a ledge, so the jaw is let out, and what is hollowed out of so little is less
+  // a jaw narrow for its skull, or close under the cheek: past a fall of 1.2 to the centimetre the cheek would stand over it as a ledge, so the jaw is let out, and what is hollowed out of so little is less. `span`: from the cheek's row of `wide` below, -5.2, down to the jaw's, -10.2 * jl; they change together
   const span = 10.2 * jl - 5.2, steep = max(0, (cheek - rig.jawW) / span - 1.2), jaw = rig.jawW + steep * span;
   // from the brow down: half the width where it is widest, how far forward the middle is, where the widest place is, and how square the outline
   const low = -20.3 * jl, chinW = rig.chinW, wide = curve([[low - 3, chinW * 0.72], [-17.6 * jl, chinW], [my, rig.mouthW], [-10.2 * jl, jaw], [-5.2, cheek], [0, w0 * 0.985], [4, W(4)], [8, W(8)], [13, W(13)]]);

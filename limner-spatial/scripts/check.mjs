@@ -12,7 +12,7 @@ export function crease({ rig: { HD, K, my }, parts }, long = 1) { // `long`: the
   for (const s of [-1, 1]) for (let a = 0.72; a < 1.2; a += 0.09) for (let y = max(my - 1.5, 1.2 - 16.8 * long); y < -4.5; y += 0.5) { const m = r(s * a, y), d = max(r(s * a, y - 1) + r(s * a, y + 1) - 2 * m, r(s * (a - 0.075), y) + r(s * (a + 0.075), y) - 2 * m); if (d > worst) { worst = d; where = [+(s * a).toFixed(2), +y.toFixed(1)]; } }
   return { worst, where };
 }
-/** The cut hair is looked at again in. Braids and locks are about as thick as a cell of the quick one and come out torn by it: over 240 people this one finds fault with the same hair as 1.4 does (2.2 and 1.6 each tear a tip of their own). */
+/** The finer cut that has to confirm a finding about hair: a braid or a lock thinner than a cell of the quick cut comes out of it torn, however sound it is. */
 const FINE = 2.5;
 /** What is wrong with the triangles of one part, by what it is: { inward, flat, loose }, in words. Hair's `inward` and `loose` count only if a finer cut has them as well. */
 export function torn(part, parts, coarse, { V, I } = meshPart(part, parts, coarse)) {
@@ -23,9 +23,9 @@ export function torn(part, parts, coarse, { V, I } = meshPart(part, parts, coars
   if (part.name === 'hair' && coarse > FINE && (found.inward || found.loose)) { const again = torn(part, parts, FINE); for (const k of ['inward', 'loose']) if (!again[k]) delete found[k]; }
   return found;
 }
-/** What is wrong with one person, in words; nothing wrong is an empty list. */
-export function check(settings, coarse = 5) {
-  const person = personOf(settings), made = partsOf(person), { rig, parts } = made, bad = [], K = rig.K, B = poseOf(rig, restOf(person)); let low = 99;
+/** What is wrong with one person, in words; nothing wrong is an empty list. `made`: their solids, which a test may spoil first. */
+export function check(settings, coarse = 5, made = partsOf(personOf(settings))) {
+  const person = personOf(settings), { rig, parts } = made, bad = [], K = rig.K, B = poseOf(rig, restOf(person)); let low = 99;
   for (const part of parts) { const mesh = meshPart(part, parts, coarse), { V, I } = mesh, n = V.length / STRIDE, say = (s) => bad.push(`${part.name}: ${s}`); if (!I.length) { if (ONE.test(part.name)) say('empty'); continue; }
     if (!V.every(Number.isFinite)) { say('not a number in it'); continue; }
     Object.values(torn(part, parts, coarse, mesh)).forEach(say);
