@@ -24,15 +24,15 @@ export function torn(part, parts, coarse, { V, I } = meshPart(part, parts, coars
   return found;
 }
 /** What is wrong with one person, in words; nothing wrong is an empty list. `made`: their solids, which a test may spoil first. */
-export function check(settings, coarse = 5, made = partsOf(personOf(settings))) {
-  const person = personOf(settings), { rig, parts } = made, bad = [], K = rig.K, B = poseOf(rig, restOf(person)); let low = 99;
+export function check(settings, coarse = 5, made) {
+  const person = personOf(settings), { rig, parts } = made ?? partsOf(person), bad = [], K = rig.K, B = poseOf(rig, restOf(person)); let low = 99;
   for (const part of parts) { const mesh = meshPart(part, parts, coarse), { V, I } = mesh, n = V.length / STRIDE, say = (s) => bad.push(`${part.name}: ${s}`); if (!I.length) { if (ONE.test(part.name)) say('empty'); continue; }
     if (!V.every(Number.isFinite)) { say('not a number in it'); continue; }
     Object.values(torn(part, parts, coarse, mesh)).forEach(say);
     if (part.locks) { const from = parts.filter((q) => /^(hair|skin|beard)$/.test(q.name) && q !== part).map((q) => q.f), loose = /^stache/.test(part.name) ? 0 /* one lies on another */ : part.locks.filter(({ P: [[x, y, z]] }) => min(...from.map((f) => f(x, y, z))) > 0.8 * K).length; if (loose) say(`${loose} locks begin in the air`); }
     if (/^(boot|sole|skinfoot|peg)/.test(part.name)) for (let i = 0; i < n; i++) { const o = i * STRIDE; let y = 0; for (let j = 0; j < 3; j++) { const b = V[o + 10 + j] * 16, w = V[o + 13 + j]; if (w) y += w * (B[b + 1] * V[o] + B[b + 5] * V[o + 1] + B[b + 9] * V[o + 2] + B[b + 13]); } low = min(low, y); } }
   if (low < 90 && abs(low) > 1.6) bad.push(`feet: ${low.toFixed(1)} cm off the floor`);
-  const c = crease(made, person.head.jawLength); if (c.worst > 1.25) bad.push(`face: a crease of ${c.worst.toFixed(2)} at ${c.where}`);
+  const c = crease({ rig, parts }, person.head.jawLength); if (c.worst > 1.25) bad.push(`face: a crease of ${c.worst.toFixed(2)} at ${c.where}`);
   return bad;
 }
 const NEAR = { beard: { style: 'none', moustache: false }, head: { width: 0.92, jaw: 0.92, boxy: false, lines: 0, cheek: 0.8, ridge: 0.8 }, build: { neck: 12, neckR: 6.4, shoulders: 20.5, chest: 19.5, waist: 17, hips: 17.5, belly: 12.5, chestDepth: 13, hipDepth: 14.5, stride: 9, thigh: 8.2, shin: 6, armR: 4.6, headForward: 3.5 }, outfit: { style: 'tee' } };
