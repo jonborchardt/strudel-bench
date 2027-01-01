@@ -84,15 +84,17 @@ The side-table keys, all optional. A key left out writes nothing:
 | `top` | `neckline` (a path) | the opening the neck shows through | `NECKLINES` |
 | `jacket` | `neckline` (a path) | the same, when the jacket closes over the top | `NECKLINES` |
 | `jacket` | `edge` (two paths) | the inner edges of a jacket that hangs open, which shadow the shirt | `JACKET_EDGE` |
-| `hair` | `underHat: true` | a hat can sit on it | `HAT_HAIR` |
+| `hair` | `underHat: true` | adds it to the list a random hat picks hair from | `HAT_HAIR` |
 | `hair` | `long: true` | it hangs past the jaw, so a long oval head is not given it | `LONG_HAIR` |
 | `hair` | `texture: 'curls'` or `'none'` | its grain; left out, combed strands | `HAIR_TEXTURE` |
 | `hair` | `onSkin: true` | only a shadow on the scalp, clipped to the head's outline | `ON_SKIN` |
 
 Every other kind has none. Tops and jackets share `NECKLINES`, so a top and a jacket of the same name share one
-neckline: give them different names.
+neckline: a `neckline` that differs from the one the table already holds for that name is refused (the same path is
+fine). Give the two different names.
 
 It throws, and writes nothing, when the name is already registered for that kind (a built-in part counts; the same name
-under another kind does not), when the kind is unknown, when `draw` is missing, and when a key or a `texture` is one the
-kind does not have. `parts()` returns names in the order they were registered, so the order of the calls decides who a
-seed invents.
+under another kind does not), when the kind is unknown, when `draw` is missing, when `tags` is not a list, when a key is
+one the kind does not have, when a `texture` is anything but `'curls'` or `'none'`, and when a `neckline` differs from
+the one already held for that name. `parts()` returns names in the order they were registered, so the order of the
+calls decides who a seed invents.

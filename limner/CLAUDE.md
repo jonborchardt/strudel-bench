@@ -19,7 +19,7 @@ precedent, and the four duplicated lines are cheaper than the dependency.
 
 | file | what it is |
 |---|---|
-| `portrait.mjs` | the figure. One 154 KB leaf that imports nothing: every part, the drawing, `portraitOps`, `toSvg`, `drawOn`, the registries and `tag`/`parts`. |
+| `portrait.mjs` | the figure. One 154 KB leaf that imports nothing: every part, the drawing, `portraitOps`, `toSvg`, `drawOn`, the registries, `definePart` and `tag`/`parts`. |
 | `people.mjs` | who a person is. The generators (`characterFrom`, `identityFrom`), `dress`, families, costumes, expressions, `ANATOMY`, `buildOf`. |
 | `casts/<name>.mjs` | one people: pools as tag queries, a `build`, archetypes, a signature merged over every member. |
 | `parts/<name>.mjs` | drawable parts, registered **by name** into `portrait.mjs`'s registries and **tagged**. |

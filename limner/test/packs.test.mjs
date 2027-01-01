@@ -1,5 +1,6 @@
-// Two packs assigning the same name into the same registry do not fail (`definePart` throws, tested below): the later import silently replaces the earlier
-// part, for every cast that wears it. Found twice when the future casts landed (a wasteland war paint over the fantasy
+// `definePart` throws on a name its kind already has (tested below), but a pack that still assigns straight into a
+// registry does not: there the later import silently replaces the earlier part, for every cast that wears it. Found
+// twice when the future casts landed (a wasteland war paint over the fantasy
 // one the orcs wear, steampunk goggles over the gnomes'). Each pack exports one table of its own names by kind, named
 // for the pack (`PUNK` in parts/punk.mjs), which is what this reads.
 import { test } from 'node:test';
@@ -67,7 +68,16 @@ test('definePart refuses a name its kind already has, and leaves the first as it
   definePart('top', '_t_twice', { draw }); // another kind is another registry
 });
 
+test('definePart refuses a neckline that would replace another part\'s, and takes an equal one', () => {
+  refuses(['jacket', 'tunic', { draw, neckline: 'M 1 1 L 2 2' }], /jacket "tunic".*neckline/); // a built-in top's
+  definePart('jacket', '_t_shared', { draw, neckline: 'M 1 1 L 2 2' });
+  refuses(['top', '_t_shared', { draw, neckline: 'M 3 3 L 4 4' }], /top "_t_shared".*neckline/);
+  definePart('top', '_t_shared', { draw, neckline: 'M 1 1 L 2 2' });
+  assert.equal(REGISTRIES.top._t_shared, draw);
+});
+
 test('definePart refuses what it does not know', () => {
+  refuses(['hat', '_t_bad', { draw, tags: 'only:dwarf' }], /hat "_t_bad".*tags/);
   refuses(['hats', '_t_bad', { draw }], /kind "hats"/);
   refuses(['top', '_t_bad', { draw, tags: ['a'], crownY: 130 }], /top "_t_bad".*"crownY"/);
   refuses(['hat', '_t_bad', { draw, tags: ['a'], texture: 'curls' }], /hat "_t_bad".*"texture"/);

@@ -1159,9 +1159,11 @@ export function definePart(kind, name, { draw, tags = [], ...side }) {
   if (!Object.hasOwn(REGISTRIES, kind)) throw new Error(`definePart: no registry for kind "${kind}"`);
   assertNewName(REGISTRIES[kind], name, kind);
   if (!draw) throw new Error(`definePart: ${kind} "${name}" has no draw`);
+  if (!Array.isArray(tags)) throw new Error(`definePart: ${kind} "${name}" has tags that are not a list`); // a string would spread into one tag a letter
   const writes = SIDE_TABLES[kind] ?? {};
   for (const key of Object.keys(side)) if (!Object.hasOwn(writes, key)) throw new Error(`definePart: ${kind} "${name}" has an unknown key "${key}"`);
   if (side.texture !== undefined && !['curls', 'none'].includes(side.texture)) throw new Error(`definePart: ${kind} "${name}" has an unknown texture "${side.texture}"`);
+  if (side.neckline !== undefined && Object.hasOwn(NECKLINES, name) && NECKLINES[name] !== side.neckline) throw new Error(`definePart: ${kind} "${name}" has a neckline other than the one NECKLINES already holds for that name`); // tops and jackets share the table
   REGISTRIES[kind][name] = draw;
   tag(kind, name, ...tags);
   for (const [key, v] of Object.entries(side)) if (v !== undefined) writes[key](name, v);
