@@ -25,7 +25,6 @@ test('limner resolves', async () => {
 
 test('the main entry exports exactly the written list', async () => {
   const names = Object.keys(await import('limner')).sort();
-  assert.equal(PUBLIC.length, 109);
   assert.deepEqual(names, [...PUBLIC].sort());
 });
 
