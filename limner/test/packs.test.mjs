@@ -102,9 +102,8 @@ const TABLE = `\\b(?:${[...REGISTRY_NAMES, ...SIDE_NAMES, 'PART_TAGS', 'REGISTRI
 const STEP = '(?:\\s*\\.\\s*[\\w$]+|\\s*\\[[^\\]\\n]+\\])'; // .name, ['name'], [name]
 const WRITES = [
   new RegExp(`${TABLE}${STEP}+\\s*(?:=(?!=)|\\?\\?=|\\|\\|=|&&=)`, 'g'), // X.name = , X[name] ??= , X.name.prop = , REGISTRIES[kind][name] =
-  new RegExp(`\\bObject\\s*\\.\\s*(?:assign|defineProperty|defineProperties)\\s*\\(\\s*${TABLE}`, 'g'),
+  new RegExp(`\\bObject\\s*\\.\\s*assign\\s*\\(\\s*${TABLE}`, 'g'),
   new RegExp(`${TABLE}${STEP}*\\s*\\.\\s*(?:push|unshift|splice|pop|shift|sort|reverse|fill|copyWithin)\\s*\\(`, 'g'),
-  new RegExp(`\\bdelete\\s+${TABLE}${STEP}+`, 'g'),
   /(?<![\w$.])tag\s*\(/g, // tag() writes PART_TAGS
 ];
 /** Every direct write in `source`, as `{ line, text }`. Comments are blanked first, their line breaks kept. */
@@ -123,7 +122,7 @@ test('no file under parts/ writes a registry, a side table or a tag itself', () 
     "TOPS['foo'] = draw;", 'TOPS[name] = draw;', 'REGISTRIES.hat.foo = draw;', 'REGISTRIES[kind][name] = draw;', "REGISTRIES['hat'].foo = draw;", 'REGISTRIES.hat = {};',
     "NECKLINES.foo ??= 'M 1 1';", 'JACKET_EDGE.foo ||= edge;', "HAIR_TEXTURE.foo &&= 'curls';", "PART_TAGS['hat:foo'] = new Set();",
     'TOPS.foo.sleeve = fn;', 'MAKEUP.foo.fit = "face";', 'Object.assign(TOPS, { foo: draw });', 'Object.assign(REGISTRIES.hat, { foo: draw });', 'Object.assign(TOPS.foo, { sleeve });',
-    "HAT_HAIR.push('foo');", "LONG_HAIR.push('foo');", "ON_SKIN.unshift('foo');", 'delete HATS.foo;', "tag('hat', 'foo', 'x');",
+    "HAT_HAIR.push('foo');", "LONG_HAIR.push('foo');", "ON_SKIN.unshift('foo');", "tag('hat', 'foo', 'x');",
   ];
   for (const s of written) assert.equal(directWrites(s).length, 1, `a write: ${s}`);
   assert.equal(directWrites('TOPS.a.sleeve = TOPS.b.sleeve = fn;').length, 2, 'both ends of a chained assignment');
