@@ -27,12 +27,55 @@
           "why": "the climax bass tears by FM and bus saturation: a distortion worklet on eleven notes a bar broke up live playback"
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "ask": "Listening notes: (1) the voice sounds like it is on a TV in the room, make it present and real in the room, all throughout; (2) litany should get going more and be oppressive, make me worry, instead it is more of the same; (3) layer omnipresent emotional tones: low industrial hum, metallic ringing, distorted heartbeat, rhythmic buzzing",
+      "changes": [
+        {
+          "section": "song",
+          "layer": "raw4",
+          "why": "the voice is a broadcast stem with nothing under 300 Hz or over 3 kHz: every clip now plays as itself plus its chest band doubled, a driven copy of its upper half for overtones above 3 kHz, and a second copy 15 ms late on the other side; the band-pass on the wall and horn treatments is gone, the room send is .22>.12 and the level 1.35>1.6. Rendered alone in gears: +3.9 dB, centroid 1248>1680 Hz, energy over 3 kHz 0>2.5%"
+        },
+        {
+          "section": "song",
+          "layer": "raw4",
+          "why": "each clip is now one hit as long as its own file instead of a hit as long as the section, so the load count is honest (frenzy read 40, reads 27); every clip starts at the same instant as before"
+        },
+        {
+          "section": "litany",
+          "why": "closes in instead of repeating gears: a two-note cluster (raw11) climbs a semitone every two bars from C to G, the bass plan goes from sparse to sitting on the flat second for the last five bars, and at bar 9 the kick doubles to eighths (drums2) and the heartbeat doubles with it. Rendered: -15.7>-13.8 dBFS, 4.8>5.9 onsets a second, still 1 dB under frenzy"
+        },
+        {
+          "section": "song",
+          "why": "four tones under every section, each a part of its own (raw12 hum, raw13 ring, raw14/raw16 heart, raw15 buzz) with a fader in TONE: a detuned C hum under 240 Hz ducked by the kick, a G and Db ringing above 2.4 kHz, an overdriven lub-dub placed between the kicks, a buzz in 2.4-5.2 kHz that circles. vigil and embers keep the furnace as their hum. In gears they sit 17 to 24 dB under the mix"
+        },
+        {
+          "section": "song",
+          "why": "master .8>.72 so the louder voice and the tones land at the loudness the song had; peaks reach .87-.89 in yard, litany and frenzy (frenzy was .89 before), inside the output soft clip"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "ask": "do a final master",
+      "changes": [
+        {
+          "section": "song",
+          "why": "master .72>.68 after reading the whole render: frenzy peaked at .95 and litany at .89 against the output soft clip"
+        },
+        {
+          "section": "litany",
+          "layer": "drums2",
+          "why": "level .52>.47 and litany.raw16 (the fast heart) .95>.85 so the second half of litany stays under frenzy: litany -13.6 dBFS, frenzy -12.8, whole song -14.7"
+        }
+      ]
     }
   ],
   "youtube": {
     "url": "",
     "title": "Brian Eno & David Byrne - Help Me Somebody (Afro-Industrial Techno Remix)",
-    "description": "A remix of \"Help Me Somebody\" by Brian Eno and David Byrne as Afro-industrial techno: 2 minutes 57 in C phrygian at 130 BPM, with a twelve-pulse bell on a brake drum, congas, a hammered balafon, a distorted bass and a TR-909 under the preacher's voice.\n\nThe only thing taken from the record is its voice, unstretched and at its own pitch. Everything under it is new. Four rhythms run at once and agree only on the downbeat: the kick in four, the bell in twelve, one machine that repeats every five sixteenths and one that repeats every three. The tempo never moves; each section adds strokes to the same patterns, so it gets frantic without getting faster.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Yard — the bell and the balafon, then the kick\n0:29 Testify — the sermon\n0:59 Gears — the machine takes the tune, the refrain calls it\n1:28 Vigil — the kick stops, a choir over the furnace\n1:43 Litany — a line every three bars over a machine that counts in four\n2:12 Frenzy — everything\n2:42 Embers — the bell goes last\n\nThe voice comes from the official remix stems of \"Help Me Somebody\" (My Life in the Bush of Ghosts), released by Brian Eno and David Byrne in 2006 under CC BY-NC-SA 2.5, and this track is shared under the same terms: attribution to Brian Eno and David Byrne, non-commercial, share-alike. This remix is unofficial.\nhttps://creativecommons.org/licenses/by-nc-sa/2.5/\nhttps://archive.org/details/help_me_somebody_stems\n\nPlay and edit this song in your browser. Press play, drag a slider, change a note, hear it immediately. Nothing to install:\nhttps://jonborchardt.github.io/strudel-bench/#help-me-somebody-afro-industrial-techno.strudel\n\nEvery song here is a text file. This one is songs/help-me-somebody-afro-industrial-techno.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, a weaving machine whose every mechanism is a part of the song.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe 909, the brake drum, the anvil, the congas, the log drum and the balafon come from the public Strudel packs, and the choir from a General MIDI soundfont, each under its own license. The reverb is a real tunnel: \"Innocent Railway Tunnel\" by Andrew Chadwick, OpenAIR, University of York, CC BY 4.0, shortened for this song. https://strudel.cc/learn/samples/",
+    "description": "A remix of \"Help Me Somebody\" by Brian Eno and David Byrne as Afro-industrial techno: 2 minutes 57 in C phrygian at 130 BPM, with a twelve-pulse bell on a brake drum, congas, a hammered balafon, a distorted bass and a TR-909 under the preacher's voice.\n\nThe only thing taken from the record is its voice, unstretched and at its own pitch. Everything under it is new. Four rhythms run at once and agree only on the downbeat: the kick in four, the bell in twelve, one machine that repeats every five sixteenths and one that repeats every three. The tempo never moves; each section adds strokes to the same patterns, so it gets frantic without getting faster. Under all of it run a low hum, a metallic ringing, a distorted heartbeat and a buzz that never quite stops.\n\nWritten as text, mixed by measurement, rendered in the browser.\n\nAll of my music, with the story behind each song:\nhttps://jonborchardt.github.io/blog/series/music/\n\nChapters\n0:00 Yard — the bell and the balafon, then the kick\n0:29 Testify — the sermon\n0:59 Gears — the machine takes the tune, the refrain calls it\n1:28 Vigil — the kick stops, a choir over the furnace\n1:43 Litany — a line every three bars over a machine that counts in four\n2:12 Frenzy — everything\n2:42 Embers — the bell goes last\n\nThe voice comes from the official remix stems of \"Help Me Somebody\" (My Life in the Bush of Ghosts), released by Brian Eno and David Byrne in 2006 under CC BY-NC-SA 2.5, and this track is shared under the same terms: attribution to Brian Eno and David Byrne, non-commercial, share-alike. This remix is unofficial.\nhttps://creativecommons.org/licenses/by-nc-sa/2.5/\nhttps://archive.org/details/help_me_somebody_stems\n\nPlay and edit this song in your browser. Press play, drag a slider, change a note, hear it immediately. Nothing to install:\nhttps://jonborchardt.github.io/strudel-bench/#help-me-somebody-afro-industrial-techno.strudel\n\nEvery song here is a text file. This one is songs/help-me-somebody-afro-industrial-techno.strudel in the repo, along with the harness that plays it:\nhttps://github.com/jonborchardt/strudel-bench\n\nstrudel-bench is a live-coding harness where a song is a text file written in a high-level language: parts, sections, and twelve musical axes (density, brightness, weight, space, articulation and so on) that a phrase like \"darker and more spacious\" can move. Most of the code and the songs were written by coding agents working from a written spec, in the spirit of my blog, \"always shippable, always improving\":\nhttps://jonborchardt.github.io/blog/\n\nThe video is not a screen recording. It is generated from the song itself: every hit in the music drives the animation, a bare-knuckle fight in the cellars of a rundown city, where the blows land on the song’s own hits.\n\nBuilt on Strudel, the JavaScript port of TidalCycles: https://strudel.cc\nThe 909, the brake drum, the anvil, the congas, the log drum and the balafon come from the public Strudel packs, and the choir from a General MIDI soundfont, each under its own license. The reverb is a real tunnel: \"Innocent Railway Tunnel\" by Andrew Chadwick, OpenAIR, University of York, CC BY 4.0, shortened for this song. https://strudel.cc/learn/samples/",
     "tags": [
       "brian eno",
       "david byrne",
@@ -58,6 +101,86 @@
       "#brianeno",
       "#industrialtechno",
       "#livecoding"
-    ]
+    ],
+    "shorts": {
+      "credit": "Voice: the official remix stems of \"Help Me Somebody\" (My Life in the Bush of Ghosts), Brian Eno and David Byrne, CC BY-NC-SA 2.5. This track is shared under the same licence.\nhttps://creativecommons.org/licenses/by-nc-sa/2.5/\nReverb: Innocent Railway Tunnel, by Andrew Chadwick, OpenAIR, University of York, CC BY 4.0",
+      "a": {
+        "title": "Every kick drum is a fist",
+        "description": "The climax of Brian Eno and David Byrne’s \"Help Me Somebody\", remixed as Afro-industrial techno. Every blow lands on a beat.",
+        "bar": 72,
+        "bars": 12,
+        "made": {
+          "worlds": [
+            "boxing-spatial"
+          ],
+          "commit": "642d02bfcc",
+          "dirty": true,
+          "on": "2027-01-01"
+        }
+      },
+      "b": {
+        "title": "A preacher, a cellar, and nobody wins",
+        "description": "Brian Eno and David Byrne’s \"Help Me Somebody\" as Afro-industrial techno: the kick doubles, a heartbeat speeds up, and the fight starts.",
+        "bar": 56,
+        "bars": 12,
+        "made": {
+          "worlds": [
+            "boxing-spatial"
+          ],
+          "commit": "642d02bfcc",
+          "dirty": true,
+          "on": "2027-01-01"
+        }
+      }
+    },
+    "thumb": {
+      "lines": [
+        "HELP ME",
+        "SOMEBODY"
+      ],
+      "at": 85,
+      "crop": "125% 0% 45%",
+      "side": "right",
+      "a": 6,
+      "b": 10,
+      "say": {
+        "a": "the brawl",
+        "b": "the cellar"
+      },
+      "made": {
+        "full": {
+          "worlds": [
+            "boxing-spatial"
+          ],
+          "commit": "642d02bfcc",
+          "dirty": true,
+          "on": "2027-01-01"
+        },
+        "a": {
+          "worlds": [
+            "boxing-spatial"
+          ],
+          "commit": "642d02bfcc",
+          "dirty": true,
+          "on": "2027-01-01"
+        },
+        "b": {
+          "worlds": [
+            "boxing-spatial"
+          ],
+          "commit": "642d02bfcc",
+          "dirty": true,
+          "on": "2027-01-01"
+        }
+      }
+    },
+    "made": {
+      "worlds": [
+        "boxing-spatial"
+      ],
+      "commit": "642d02bfcc",
+      "dirty": true,
+      "on": "2027-01-01"
+    }
   }
 }

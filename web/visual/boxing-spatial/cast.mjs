@@ -5,7 +5,7 @@
 //            come, whether they flinch
 //   fights   how good a pair they make: only these are ever in the middle, and always bare to the waist
 import { folk, shaped, personOf, rigOf } from '../limner-spatial.mjs';
-import { hash } from '../troupe.mjs';
+import { hash, smooth } from '../troupe.mjs';
 
 const { min } = Math, NONE = { style: 'none' }, bruise = (x, y, size, more = {}) => ({ shape: 'blotch', place: 'face', x, y, size, color: '#4a2538', alpha: 0.72, edge: 1, vary: 0.4, count: 3, spread: size * 0.35, ...more }), rib = (x, y, size) => ({ shape: 'blotch', place: 'trunk', x, y, size, color: '#523046', alpha: 0.6, edge: 1, count: 4, spread: size * 0.4, vary: 0.6 });
 const jeans = (c) => ({ legs: c, boots: '#8b887c', soles: '#a9a69a', shoe: 'shoe', belt: '#2b2019', worn: 0.8 }), track = (c) => ({ legs: c, boots: '#b3afa2', soles: '#b9b5a8', shoe: 'shoe', belt: c, worn: 0.6 }); // cheap trainers, whatever the trousers
@@ -54,5 +54,5 @@ export function memberOf(seedN, n) {
 }
 /** The same man with his shirt off, as he fights: his head is the one already cut. */
 export function strippedOf(seedN, n) {
-  const m = memberOf(seedN, n); if (!m.bare) { const o = m.person.outfit, person = personOf({ ...m.person, outfit: { style: 'bare', ...Object.fromEntries(['legs', 'boots', 'soles', 'shoe', 'belt', 'worn'].map((k) => [k, o[k]])), wide: 0.35, leg: 1 }, worn: {}, hands: { ...m.person.hands, fist: 1 } }); m.bare = { ...m, person, rig: rigOf(person), bodyKey: `${m.key}:bare` }; } return m.bare;
+  const m = memberOf(seedN, n); if (!m.bare) { const o = m.person.outfit, b = m.person.build, person = personOf({ ...m.person, build: { ...b, pecs: (b.pecs ?? 0) * (1 - smooth(0, 4.5, b.belly - b.chestDepth)) } /* a heavy man has a chest, not a bust */,outfit: { style: 'bare', ...Object.fromEntries(['legs', 'boots', 'soles', 'shoe', 'belt', 'worn'].map((k) => [k, o[k]])), wide: 0.35, leg: 1 }, worn: {}, hands: { ...m.person.hands, fist: 1 } }); m.bare = { ...m, person, rig: rigOf(person), bodyKey: `${m.key}:bare` }; } return m.bare;
 }

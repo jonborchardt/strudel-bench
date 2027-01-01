@@ -59,6 +59,35 @@ export function planOf(songs, today) {
   return out;
 }
 
+/**
+ * How far a song has come toward being out, as steps in the order they are done: `[{ name, done, count, how, run, skip }]`. Every one is
+ * read from what is on disk (the server's `facts` and the folder's files), so nothing is ticked by hand: doing the work ticks it.
+ * `count` says how much of a step with several files is there, `how` what to do next and `run` the command for it, `skip` why a
+ * step will never apply to this song.
+ */
+export function stepsOf({ song, files = [], facts: f = {} }) {
+  const file = `songs/${song}.strudel`, up = f.up ?? [];
+  const set = (name, names, rest) => { const n = names.filter((x) => files.some((y) => y.name === x)).length; return { name, done: n === names.length, count: `${n} of ${names.length}`, ...rest }; };
+  return [
+    { name: 'Song written', done: true },
+    { name: 'Title, description and tags', done: !!f.text, how: 'Ask Claude for the upload info.', run: `give me the upload info for ${song}` },
+    { name: 'Moments chosen for the two Shorts', done: !!f.moments, how: 'Make the sheet of moments, then tell Claude which two.', run: `npm run youtube -- ${file} find` },
+    set('Videos rendered', ['full.mp4', 'short-a.mp4', 'short-b.mp4'], { how: 'Render the full video and both Shorts.', run: `make the YouTube set for ${song}` }),
+    set('Thumbnails', ['thumb-full.jpg', 'thumb-short-a.jpg', 'thumb-short-b.jpg'], { how: 'Ask Claude for the thumbnails.', run: `make the thumbnails for ${song}` }),
+    { name: 'Blog post online, linked in the description', done: !!f.blog, how: 'Publish its post before the video goes up, then tell Claude, who adds the link.' },
+    { name: 'Full video on YouTube', done: !!up[0], how: 'Upload it, then give Claude the link.' },
+    { name: 'Shorts on YouTube', done: !!(up[1] && up[2]), count: `${up.slice(1).filter(Boolean).length} of 2`, how: 'One a day, as Home says, then give Claude each link.' },
+    { name: 'On the listen page', done: !!f.listen, how: 'Publish its mp3.', run: `npm run publish-audio -- ${song}`,
+      ...(f.local?.length && { skip: `stays off the site: ${f.local.join(', ')} does not ship` }) },
+  ];
+}
+
+/** The songs whose full video is not up: `active`, the ones somebody has begun on (notes for youtube, a folder, or made in the last 30 days), and `idle`, the rest. `today` is yyyy-mm-dd. */
+export function progressOf(sets, today) {
+  const waiting = sets.filter((s) => !s.facts?.up?.[0]), begun = (s) => s.facts.started || s.files.length > 0 || Date.parse(today) - Date.parse(s.made || 0) <= 30 * DAY;
+  return { active: waiting.filter(begun), idle: waiting.filter((s) => !begun(s)) };
+}
+
 // the one way from a Short to the song: youtube makes no url in a Short's description or comments clickable, only the related video
 const FULL = 'Full song: tap the video link on this Short.';
 

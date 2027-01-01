@@ -4,7 +4,7 @@ import path from 'node:path';
 import { pipeline } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { wavToMp3Async } from './scripts/mp3.mjs';
-import { DEF_KEYS } from './lib/packs.mjs';
+import { DEF_KEYS, packsOf } from './lib/packs.mjs';
 import { titleOf } from './lib/title.mjs';
 
 const ROOT = import.meta.dirname;
@@ -35,15 +35,31 @@ export const listedSongs = () => songList().flatMap((name) => {
   const src = fs.readFileSync(path.join(SONGS, name), 'utf8');
   return isUnlisted(src) ? [] : [{ name, date: songMeta(name).made, note: titleOf(name, src).line }];
 });
-/** What videos.html shows: every song with a folder in youtube/, newest song first, as { song, title, url, files: [{ name, at }] }, the names relative to the folder. */
-export const youtubeSets = (dir = YOUTUBE) => (fs.existsSync(dir) ? fs.readdirSync(dir) : [])
-  .filter((song) => fs.existsSync(path.join(SONGS, `${song}.strudel`)))
-  .map((song) => {
-    const { made = '', youtube: y = {} } = songMeta(`${song}.strudel`), at = path.join(dir, song);
-    const files = fs.readdirSync(at, { recursive: true }).filter((f) => YOUTUBE_FILE.test(f)).sort()
+/**
+ * What videos.html shows: every song with a folder in youtube/ and every listed song whose video is not up yet, newest song first, as
+ * { song, title, url, files: [{ name, at }], facts }, the names relative to the folder. `facts` is how far the song has come, read from
+ * what is on disk and never kept by hand (web/videos.mjs `stepsOf` turns it into steps): its one line, whether the upload text and the
+ * Shorts' bars are in the notes, which of the three videos have a url, whether the description links its blog post, whether its mp3 is
+ * rendered and on the listen page, and `local`, the packs it declares that do not ship (then the song stays off the site).
+ */
+export function youtubeSets(dir = YOUTUBE) {
+  const folders = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((song) => fs.existsSync(path.join(SONGS, `${song}.strudel`)));
+  const source = (song) => fs.readFileSync(path.join(SONGS, `${song}.strudel`), 'utf8');
+  const waiting = songList().map((f) => f.replace(/\.strudel$/, '')).filter((song) => !folders.includes(song) && !songMeta(`${song}.strudel`).youtube?.url && !isUnlisted(source(song)));
+  let listen = []; try { listen = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'listen', 'published.json'), 'utf8')).songs ?? []; } catch { /* none published */ }
+  const packs = userPacks();
+  return [...folders, ...waiting].map((song) => {
+    const { made = '', youtube: y } = songMeta(`${song}.strudel`), at = path.join(dir, song), src = source(song), s = y?.shorts ?? {};
+    const files = !fs.existsSync(at) ? [] : fs.readdirSync(at, { recursive: true }).filter((f) => YOUTUBE_FILE.test(f)).sort()
       .map((f) => ({ name: f.replaceAll('\\', '/'), at: Math.round(fs.statSync(path.join(at, f)).mtimeMs) }));
-    return { song, made, title: y.title ?? '', url: y.url ?? '', files };
+    const facts = {
+      line: titleOf(`${song}.strudel`, src).line, started: !!y, text: !!(y?.title && y?.description), moments: s.a?.bar != null && s.b?.bar != null,
+      up: [!!y?.url, !!s.a?.url, !!s.b?.url], blog: /\/blog\/song-[\w-]+\//.test(y?.description ?? ''),
+      mp3: fs.existsSync(path.join(RENDERS, `${song}.mp3`)), listen: listen.includes(`${song}.strudel`), local: packsOf(src).filter((p) => !packs[p]?.deploy),
+    };
+    return { song, made, title: y?.title ?? '', url: y?.url ?? '', files, facts };
   }).sort((a, b) => b.made.localeCompare(a.made) || a.song.localeCompare(b.song));
+}
 const isAudio = (f) => AUDIO.has(path.extname(f).toLowerCase());
 
 /**

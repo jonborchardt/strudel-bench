@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createServer } from '../server.mjs';
-import { videosOf, sheetOf, planOf } from '../web/videos.mjs';
+import { videosOf, sheetOf, planOf, stepsOf, progressOf } from '../web/videos.mjs';
 import { uploadSheet } from '../scripts/youtube.mjs';
 
 test('a song folder\'s videos: the full one, the Shorts, then older takes, each with its thumbnail', () => {
@@ -33,6 +33,19 @@ test('the plan: one a day, fresh songs first, then new full videos, then old Sho
   assert.deepEqual(line([song('x', '2026-12-01', '2026-12-02', '2026-12-04')], '2026-12-31'), []);
 });
 
+test('a song in progress: its steps are read from its notes and files, and the next one is the first not done', () => {
+  const files = ['full.mp4', 'short-a.mp4', 'thumb-full.jpg', 'thumb-short-a.jpg', 'thumb-short-b.jpg'].map((name) => ({ name }));
+  const steps = stepsOf({ song: 'x', files, facts: { text: true, moments: true, up: [false, false, false], local: ['x-voice'] } });
+  assert.deepEqual(steps.map((p) => [p.name.split(' ')[0], p.done, p.count]), [['Song', true, undefined], ['Title,', true, undefined], ['Moments', true, undefined], ['Videos', false, '2 of 3'],
+    ['Thumbnails', true, '3 of 3'], ['Blog', false, undefined], ['Full', false, undefined], ['Shorts', false, '0 of 2'], ['On', false, undefined]]);
+  assert.match(steps.at(-1).skip, /x-voice does not ship/);
+  assert.equal(stepsOf({ song: 'x' }).find((p) => !p.done).run, 'give me the upload info for x', 'a song just begun: its text comes first');
+  assert.ok(stepsOf({ song: 'x', files: [...files, { name: 'short-b.mp4' }], facts: { text: true, moments: true, blog: true, listen: true, up: [true, true, true] } }).every((p) => p.done && !p.skip));
+  const set = (song, made, facts = {}, n = 0) => ({ song, made, files: Array(n).fill({ name: 'f' }), facts: { up: [false], ...facts } });
+  const w = progressOf([set('out', '2026-12-30', { up: [true] }), set('noted', '2026-09-01', { started: true }), set('new', '2026-12-20'), set('folder', '2026-09-01', {}, 1), set('demo', '2026-09-01')], '2026-12-31');
+  assert.deepEqual([w.active.map((s) => s.song), w.idle.map((s) => s.song)], [['noted', 'new', 'folder'], ['demo']]);
+});
+
 test('the server lists and serves the sets, in ranges, and nothing outside youtube/', async () => {
   const root = path.resolve(import.meta.dirname, '..'), dir = path.join(root, 'youtube', 'demo'), had = fs.existsSync(dir);
   const file = path.join(dir, '_t_x.mp4');
@@ -42,6 +55,9 @@ test('the server lists and serves the sets, in ranges, and nothing outside youtu
   try {
     const sets = await (await fetch(`${base}/youtube/index.json`)).json();
     assert.ok(sets.find((s) => s.song === 'demo').files.some((f) => f.name === '_t_x.mp4' && f.at > 0));
+    const ping = sets.find((s) => s.song === 'ping'); // no folder and no video: listed all the same, with how far it has come
+    assert.deepEqual([ping.files, ping.facts.up, ping.facts.started, ping.facts.local], [[], [false, false, false], false, []]);
+    assert.ok(!sets.some((s) => s.song === 'darker0'), 'a hidden song is not one in progress');
     const r = await fetch(`${base}/youtube/demo/_t_x.mp4`, { headers: { range: 'bytes=2-4' } });
     assert.deepEqual([r.status, r.headers.get('content-type'), await r.text()], [206, 'video/mp4', '234']);
     for (const p of ['..%2FREADME.md', '..%2F.env', 'demo/nope.mp4', 'demo']) assert.equal((await fetch(`${base}/youtube/${p}`)).status, 404, p);

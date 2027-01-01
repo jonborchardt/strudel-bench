@@ -36,7 +36,7 @@ const setup = await page.evaluate(async ({ world, times, W, H }) => {
   const { createPerformance } = await import('/web/visual/host.mjs');
   if (!WORLDS[world]) return { error: `no world "${world}": ${Object.keys(WORLDS).join(', ')}` };
   const pat = await globalThis.strudelBench.evalCode(globalThis.strudelBench.source());
-  const ir = pat.strudel, score = { ...composeVisual(ir, onsetsOf(ir, 2)), world }; delete score.composition;
+  const ir = pat.strudel, score = { ...composeVisual(ir, { onsets: onsetsOf(ir, 2) }), world }; delete score.composition;
   const seconds = ir.total / ir.meta.cps, perf = createPerformance(WORLDS[world], score, H > W ? { w: 9, h: 16 } : { w: 16, h: 9 }) /* as renderFrames has it */;
   await WORLDS[world].prepare?.();
   for (const e of streamOf(pat)) perf.push(e);
