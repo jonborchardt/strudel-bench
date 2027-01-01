@@ -23,6 +23,8 @@ One full video and two Shorts, in `youtube/<song>/` (gitignored). The words, url
    since, delete that file first.
 5. **Hand over** `http://localhost:3000/videos.html#<song>` (`npm start`; everything in the folder, to watch and compare; it
    only shows, the user decides in the conversation) and `upload.md`. The user uploads and schedules everything and sets each Short's related video in Studio.
+   **Three settings on every video, Shorts too**, said in the message when handing over and not only in the sheet:
+   AI use **Yes**, paid promotion **No**, category **Music** (YouTube's own default is People & Blogs).
 6. **The url.** When the user gives the full video's url, write it to `youtube.url` and run `make` again (no bars):
    only the sheet is rewritten. Do the same with each Short's url (`youtube.shorts.a.url`). `make` reads the publish date off the
    video's page and keeps it as `published`.

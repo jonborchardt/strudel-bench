@@ -21,8 +21,12 @@ The user runs this often. Do all of it without asking, then answer in a few line
 5. Something wrong that the check does not know: add it to `faultsOf` in `scripts/youtube-audit.mjs` with a case in
    `test/youtube.test.mjs`, not only to the answer.
 
+**Every video, Shorts too, must have** AI use set to Yes, paid promotion set to No, and the category Music, not People & Blogs. The
+audit reads all three off the public page (`settingsFaults`: the "Made with AI" label, the paid promotion notice, the category). If one
+is listed, say it first. A draft or a scheduled video has no public page, so remind the user of the three when one is waiting.
+
 Answer with: what is fixed since last time, what is new, how many videos are left, and the one to do next, with its Studio link
 (`https://studio.youtube.com/video/<id>/edit`). Do not list everything: the page does.
 
-Claude cannot edit YouTube: there is no login here, so the user pastes and saves. Never ask for one. Drafts, scheduled videos, the
-AI-use answer, related videos and monetization show only in Studio.
+Claude cannot edit YouTube: there is no login here, so the user pastes and saves. Never ask for one. Drafts, scheduled videos,
+related videos and monetization show only in Studio.

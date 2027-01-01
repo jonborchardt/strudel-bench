@@ -61,19 +61,19 @@ test('the channel check: faults named worst first, and a mended description has 
   const post = 'https://jonborchardt.github.io/blog/song-x/', play = 'https://jonborchardt.github.io/strudel-bench/#x.strudel', credit = roomCredit("room: { ir: 'room' }, b: { ir: 'hall' }, c: { ir: 'room' }", table);
   assert.match(credit, /: A Studio, by Ann; A Hall, by Bo\. OpenAIR/); assert.equal(roomCredit("room: 'hall'", table), '');
   const text = 'DESCRIPTION\nA song.\n\nChapters\n0:00 In\n0:20 Out\n\nPlay and edit this song in your browser at jonborchardt.github.io/strudel-bench — press play. \n\nEvery song here is a text file. x\n\nBuilt on Strudel, the port: https://strudel.cc\nHorns; the hall is a generated impulse response. y\n';
-  const live = { desc: `${text}\nTAGS\na, b\n`, tags: [], category: 'People & Blogs', chapters: 0 };
+  const live = { desc: `${text}\nTAGS\na, b\n`, tags: [], category: 'People & Blogs', chapters: 0, ai: false, paid: true };
   const facts = { post, postName: 'song-x', play, credit }, bad = faultsOf(live, { ...facts, thumb: false });
-  assert.deepEqual(bad.map((f) => /credited|blog post|DESCRIPTION|https|Chapters|Tags|thumbnail|Category/.exec(f)?.[0]), ['credited', 'blog post', 'DESCRIPTION', 'https', 'Chapters', 'Tags', 'thumbnail', 'Category']);
+  assert.deepEqual(bad.map((f) => /credited|blog post|DESCRIPTION|https|Chapters|Tags|thumbnail|AI use|Paid|Category/.exec(f)?.[0]), ['credited', 'blog post', 'DESCRIPTION', 'https', 'Chapters', 'Tags', 'thumbnail', 'AI use', 'Paid', 'Category']);
   const good = mend(text, facts);
-  assert.deepEqual(faultsOf({ desc: good, tags: ['a'], category: 'Music', chapters: 3 }, facts), []);
+  assert.deepEqual(faultsOf({ desc: good, tags: ['a'], category: 'Music', chapters: 3, ai: true, paid: false }, facts), []);
   assert.equal(mend(good, facts), good, 'mending twice changes nothing');
   assert.ok(!/generated/.test(good));
   const off = mend(good, { ...facts, post: '' });
   assert.ok(!off.includes('/blog/song-') && off.includes('/blog/series/music/'), 'a post that is not online is not linked');
-  assert.match(faultsOf({ desc: off, tags: ['a'], category: 'Music', chapters: 3 }, { ...facts, post: '' })[0], /not online yet.*add the link/);
+  assert.match(faultsOf({ desc: off, tags: ['a'], category: 'Music', chapters: 3, ai: true, paid: false }, { ...facts, post: '' })[0], /not online yet.*add the link/);
   assert.equal(mend(off, facts), good, 'and is linked again once it is');
   const back = issuesOf(issuesSheet([{ id: 'abc', song: 'x', title: 'X — y', faults: bad, blocks: { description: good, tags: 'a, b' } }, { id: 'def', song: 'z', title: 'Z', faults: ['one'], blocks: {} }], { checked: 'now', total: 2 }));
-  assert.deepEqual(back.videos.map((v) => [v.id, v.title, v.faults.length, v.text.description]), [['abc', 'X — y', 8, good], ['def', 'Z', 1, undefined]]);
+  assert.deepEqual(back.videos.map((v) => [v.id, v.title, v.faults.length, v.text.description]), [['abc', 'X — y', 10, good], ['def', 'Z', 1, undefined]]);
 });
 
 test('the channel check: an upload is matched by its title, and two checks are compared', async () => {
