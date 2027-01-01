@@ -12,8 +12,42 @@
 //
 // Ops, not SVG, are the published output type. A video export pushes 1920x1080 at thirty frames a second through a
 // canvas, and rasterising an SVG string per frame would not keep up.
-export * from './portrait.mjs';
-export * from './people.mjs';
+//
+// Every public name is written out below, and test/exports.test.mjs pins the list: a name is a promise, so adding or
+// withdrawing one is a decision made here, never a side effect of exporting something from portrait.mjs or people.mjs
+// for another internal module to use. The tuning constants (EAR_TURN, HAT_PUFF_MAX, BEARD_PULL, ...) are not public.
+// `path`, `rect`, `soft`, `shade` and `merge` are reached through `limner/primitives`.
+
+// the figure: draw it, measure it
+export {
+  portraitOps, toSvg, drawOn, renderPortrait, renderFigure,
+  eyeY, mouthY, feetY, headBox, CHIN_Y, FEET_Y, DEFAULTS,
+} from './portrait.mjs';
+
+// the parts: the registries by kind, the tags, the catalogues of names and colours
+export {
+  REGISTRIES, PART_TAGS, parts, tag, tagsOf,
+  FACIAL_HAIR, HAIR, HATS, JACKETS, MAKEUP, MARKS, NOSES, PROPS, TEETH, TOPS,
+  FACE_SHAPES, NECK_TYPES, EYE_STYLES, BROW_STYLES, NOSE_STYLES, MOUTH_STYLES, TEETH_STYLES, HAIR_STYLES,
+  FACIAL_HAIR_STYLES, MUSTACHE_STYLES, GLASSES_STYLES, HAT_STYLES, TOP_STYLES, JACKET_STYLES, LEG_STYLES,
+  ACCESSORY_STYLES, DETAIL_STYLES, MAKEUP_STYLES, MARK_STYLES, PROP_STYLES, GRAPHIC_STYLES,
+  SKIN_COLORS, HAIR_COLORS, EYE_COLORS, CLOTHING_COLORS, COLORS,
+} from './portrait.mjs';
+
+// what a part pack or a host posing its own limbs draws with, and the geometry the tests hold still
+export {
+  arm, ellipse, line, stroke, mix, sheen, tracePath, eyeShape, facePath, hatWidth, mapXY,
+  EAR_POINT, HAT_CROWN, HAT_TUCK, HEAD_DY, LONG_HAIR,
+} from './portrait.mjs';
+
+// who a person is: the generators, the wardrobe, expressions, anatomy
+export {
+  characterFrom, identityFrom, characterOf, identityOf, faceOf, signatureOf,
+  dress, COSTUMES, COSTUME_FAMILIES, EXPRESSIONS, exprVals, WARDROBE, wearable, hoodFits, LOOKS,
+  ANATOMY, buildOf, FAMILIES, FAMILY_NAMES, ARCHETYPE_NAMES,
+  HOODED, HOOD_MAX_WIDTH, METALLIC, GOLD, RED, WHITE,
+} from './people.mjs';
+
 export { CASTS, PACKS, CAST_MODULES } from './registry.mjs';
 export { STANCES, stanceOf, stanceNames } from './stances.mjs';
 export { seed, rand, prng, pick, clamp, lerp } from './rng.mjs';

@@ -27,7 +27,7 @@ precedent, and the four duplicated lines are cheaper than the dependency.
 | `stances.mjs` | named single-body stances. One body only — see below. |
 | `schema.mjs` | the editor's spec: every parameter with the control that fits it, the presets, the hash codec. Not an entry: it is in `files`, so it ships and a path import finds it, but it is out of `exports`, so `limner/schema.mjs` is refused and its shape is not a promise. |
 | `rng.mjs` | the seeded generators, copied verbatim from the host. Do not touch. |
-| `index.mjs` | the published barrel, plus the `person`/`archetype` sugar. |
+| `index.mjs` | the published barrel, every name written out, plus the `person`/`archetype` sugar. |
 | `primitives.mjs` | the second entry: drawing primitives a host may reuse for its own scenery. |
 | `brand/` | the brand kit: `BRAND.md` (the rules) and the masters; the `-black`/`-white` copies are generated and checked by `test/brand.test.mjs` (`UPDATE_BRAND=1`), never edited. |
 
@@ -121,9 +121,18 @@ new op kind and both renderers need the case, plus the `--sweep` sheet to look a
 strip `import './parts/undead.mjs'` and the registries would come up empty, which shows up as a missing hat rather than
 an error. It is deliberately absent; leave it absent.
 
-**`index.mjs` uses `export *`**, so the published surface is currently 155 names, including tuning constants
-(`EAR_TURN`, `HAT_PUFF_MAX`, `BEARD_PULL`) that were never meant to be public. Every exported name is a promise once
-this is on npm. Narrowing it is a breaking change worth making before 1.0, not a tidy-up to slip in.
+**`index.mjs` names every export**, 109 of them, and `test/exports.test.mjs` pins the list, so exporting something from
+`portrait.mjs` or `people.mjs` for another internal module does not publish it: tuning constants (`EAR_TURN`,
+`HAT_PUFF_MAX`, `BEARD_PULL`) stay internal. Every exported name is a promise once this is on npm. A new public name
+goes into both lists on purpose; a sheet or a host that needs one that is not there fails at import (in a worker,
+silently), so search the importers before withdrawing one.
+
+## Themes
+
+[THEMES.md](THEMES.md) is the theme contract: the shape of a theme object and the nine rules the theme layer
+(`theme.mjs`, `limner(theme)`) will keep. That layer is not built yet; work on it builds to that file. It is not the
+editor's "theme", which is a cast's menus (`CAST_MENUS`, `CAST_NAMES` in `schema.mjs`; the state key and the saved
+hashes still say `theme`).
 
 ## Verifying a change
 
