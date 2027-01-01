@@ -598,7 +598,7 @@ const hang = (p, ops, cut, edges = true) => { // edges: a front panel, whose edg
       if (gap <= 0.05) break; g += gap; out = push(g); }
   }
   return out; };
-const HAIR_TEXTURE = { curlyMedium: 'curls', afroShort: 'curls', afroMedium: 'curls', locsShort: 'none', boxBraids: 'none', cornrows: 'none', shortMohawk: 'none' }; // the grain each style takes; unlisted styles are combed strands
+export const HAIR_TEXTURE = { curlyMedium: 'curls', afroShort: 'curls', afroMedium: 'curls', locsShort: 'none', boxBraids: 'none', cornrows: 'none', shortMohawk: 'none' }; // the grain each style takes; unlisted styles are combed strands
 export const HAIR = {
   bald: () => [],
   buzz: CAP,
@@ -642,7 +642,7 @@ export const HAIR = {
   shavedHead: (p) => CAP(p).map((o) => ({ ...o, op: 0.34 })), // shaved to the skin: the hair is only the shadow it leaves where it grows
 };
 export const HAIR_STYLES = Object.keys(HAIR);
-const ON_SKIN = ['shavedHead']; // styles that are only a shadow on the scalp: clipped to the head's outline, or the cap's fitted crown stands clear above a flat-topped skull as a halo (T008)
+export const ON_SKIN = ['shavedHead']; // styles that are only a shadow on the scalp: clipped to the head's outline, or the cap's fitted crown stands clear above a flat-topped skull as a halo (T008)
 export const LONG_HAIR = ['bob', 'bluntBob', 'longStraight']; // the styles that hang past the jaw: never on a long oval head, which they stretch further
 const hairOf = (p) => { const r = HAIR[p.hair.style] ?? HAIR.sidePart; return typeof r === 'function' ? { back: [], front: r(p) } : { back: r.back(p), front: r.front(p) }; };
 
@@ -1144,6 +1144,31 @@ const details = (p, fitFace, fitEyes) => p.details.flatMap((n) => { const d = DE
 // placed by the seed. A bare torso keeps only the head's shadow. The hems are below the sheet.
 export const NECKLINES = { crewTshirt: 'M 161 361 Q 200 389 239 361', heavyweightTshirt: 'M 158 359 Q 200 389 242 359', henley: 'M 163 360 Q 200 386 237 360', crewSweater: 'M 159 356 Q 200 387 241 356', polo: 'M 165 355 L 192 377 L 200 386 L 208 377 L 235 355', vneckTshirt: 'M 165 359 L 200 398 L 235 359', buttonDown: 'M 164 356 L 195 377 L 200 386 L 205 377 L 236 356', tunic: 'M 162 347 Q 200 372 238 347', trackTop: 'M 168 358 L 200 386 L 232 358', denimJacket: 'M 163 352 L 198 380 L 202 380 L 237 352', bomber: 'M 162 352 Q 200 385 238 352', leatherJacket: 'M 160 349 L 202 385 L 240 349', fieldJacket: 'M 161 351 Q 200 384 239 351', puffer: 'M 160 348 Q 200 380 240 348', trenchCoat: 'M 158 346 L 200 396 L 242 346' };
 export const JACKET_EDGE = { blazer: ['M 161 354 L 193 480 L 200 700', 'M 239 354 L 207 480 L 200 700'], openJacket: ['M 158 352 L 172 480 L 168 700', 'M 242 352 L 228 480 L 232 700'], waistcoat: ['M 165 359 L 196 442 L 196 700', 'M 235 359 L 204 442 L 204 700'] }; // the inner edges of the jackets that hang open: they drop a shadow on the shirt
+
+/** The duplicate-name guard: throws when `table` already holds `name`. It closes over nothing, so it can move to theme.mjs as it is (THEMES.md rule 9). */
+function assertNewName(table, name, kind) { if (Object.hasOwn(table, name)) throw new Error(`${kind} "${name}" is already registered`); }
+// What a kind keeps about a part beside its drawing: the option key `definePart` takes -> where it is written.
+const SIDE_TABLES = {
+  hat: { crownY: (n, v) => { HAT_CROWN[n] = v; } },
+  top: { neckline: (n, v) => { NECKLINES[n] = v; } },
+  jacket: { neckline: (n, v) => { NECKLINES[n] = v; }, edge: (n, v) => { JACKET_EDGE[n] = v; } },
+  hair: { underHat: (n, v) => { if (v) HAT_HAIR.push(n); }, long: (n, v) => { if (v) LONG_HAIR.push(n); }, texture: (n, v) => { HAIR_TEXTURE[n] = v; }, onSkin: (n, v) => { if (v) ON_SKIN.push(n); } },
+};
+/** Register one part: its drawing (`draw`, the registry's value as that kind takes it), its tags and its side-table values, in one call. Everything is checked before anything is written. THEMES.md lists each kind's keys. */
+export function definePart(kind, name, { draw, tags = [], ...side }) {
+  if (!Object.hasOwn(REGISTRIES, kind)) throw new Error(`definePart: no registry for kind "${kind}"`);
+  assertNewName(REGISTRIES[kind], name, kind);
+  if (!draw) throw new Error(`definePart: ${kind} "${name}" has no draw`);
+  if (!Array.isArray(tags)) throw new Error(`definePart: ${kind} "${name}" has tags that are not a list`); // a string would spread into one tag a letter
+  const writes = SIDE_TABLES[kind] ?? {};
+  for (const key of Object.keys(side)) if (!Object.hasOwn(writes, key)) throw new Error(`definePart: ${kind} "${name}" has an unknown key "${key}"`);
+  if (side.texture !== undefined && !['curls', 'none'].includes(side.texture)) throw new Error(`definePart: ${kind} "${name}" has an unknown texture "${side.texture}"`);
+  if (side.neckline !== undefined && NECKLINES[name] !== side.neckline && [TOPS, JACKETS].some((t) => Object.hasOwn(t, name))) throw new Error(`definePart: ${kind} "${name}" has a neckline that would change the one another part of that name draws with`); // tops and jackets share the table, and having no entry in it is a neckline too: none
+  REGISTRIES[kind][name] = draw;
+  tag(kind, name, ...tags);
+  for (const [key, v] of Object.entries(side)) if (v !== undefined) writes[key](name, v);
+}
+
 function cloth(p, ops, style, color, seed) {
   const d = region(ops); if (!d) return ops;
   const rnd = lcg(seed), dark = shade(color, 0.55), neckline = NECKLINES[style], bare = style === 'bare';
