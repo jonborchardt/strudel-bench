@@ -3,15 +3,16 @@
 // makeup on the skin and face slots (bruised sockets, gaunt cheeks, grey cracked lips, veins, gashes, the jaw torn
 // open to the teeth, stitches, peeling skin, drool, blood), the grave as marks on the clothes, and the clawed hands
 // on portrait.mjs's `arm`. The undead cast (casts/undead.mjs) wears them; parts.html?pack=undead is the sheet.
-import { MOUTHS, MAKEUP, MARKS, PROPS, TEETH, arm, soft, path, ellipse, rect, line, stroke } from '../portrait.mjs';
-import { tagPack, fp } from './pen.mjs';
+import { MOUTHS, TEETH, definePart, arm, soft, path, ellipse, rect, line, stroke } from '../portrait.mjs';
+import { fp } from './pen.mjs';
 
+const TAGS = ['only:undead'];
 
 /** The skins of the dead: ashen, grey-green, a greyed warm, one deep; no live tone among them. */
 export const ZOMBIE_SKINS = ['#8e9a86', '#9aa08f', '#a7a899', '#8b9483', '#b2ac9c', '#9c9d90', '#a39a8e', '#7f8b7a', '#5f6a5e', '#b5b2a6'];
 /** Milky eyes: a pale iris, a grey pupil, the sockets deep and bagged. */
 export const DEAD_EYES = { iris: '#bdb9ab', pupil: '#55524c', sclera: 0.85, bags: 1, depth: 0.95 };
-TEETH.rotten = (d, cx, w, ty, th) => [path(d, { fill: '#c9b27a' }), ...[-0.2, -0.08, 0.05, 0.18].map((f) => line(cx + w * f, ty - th, cx + w * f + 1.5, ty + th, stroke('#3a2a18', 1.8, 0.7))), rect(cx + w * 0.1, ty - th, w * 0.07, th * 2, fp('#2a1a14', 0.9))]; // yellowed, a gap where one is gone
+definePart('teeth', 'rotten', { tags: TAGS, draw: (d, cx, w, ty, th) => [path(d, { fill: '#c9b27a' }), ...[-0.2, -0.08, 0.05, 0.18].map((f) => line(cx + w * f, ty - th, cx + w * f + 1.5, ty + th, stroke('#3a2a18', 1.8, 0.7))), rect(cx + w * 0.1, ty - th, w * 0.07, th * 2, fp('#2a1a14', 0.9))] }); // yellowed, a gap where one is gone
 
 // --- the rot: makeup on the skin (under the features) and the face (over them), laid out by the eyes or the face ---
 const GASH = (d, rim) => [path(d, stroke('#5a1216', 7, 0.92)), path(d, stroke('#1e0608', 2.6, 0.9)), path(rim, stroke('#b2584f', 1.4, 0.5))]; // a slash: the raw flesh, the dark of it, a lighter edge where the skin has pulled
@@ -31,7 +32,7 @@ export const ZOMBIE_MAKEUP = {
   drool: { face: (p) => { const x = 200 + p.mouth.width * 0.42, y = p.mouth.y + 3; return [path(`M ${x} ${y} Q ${x + 3} ${y + 18} ${x + 1} ${y + 36}`, stroke('#e4ebe6', 4, 0.8)), ellipse(x + 1, y + 38, 3, 4, fp('#e4ebe6', 0.85))]; } },
   bloodMouth: { face: (p) => { const w = p.mouth.width / 2, y = p.mouth.y; return [path(`M ${200 - w} ${y} Q ${200 - w - 6} ${y + 12} ${200 - w - 2} ${y + 30}`, stroke('#4a0c10', 4, 0.85)), path(`M ${200 + w - 4} ${y + 2} Q ${200 + w + 2} ${y + 16} ${200 + w - 1} ${y + 40}`, stroke('#4a0c10', 3.2, 0.85)), ...soft(200, y + 2, w * 0.9, 7, '#4a0c10', 0.6), ellipse(200 + w - 1, y + 42, 2.6, 3.2, fp('#4a0c10', 0.9))]; } }, // dark blood smeared on the mouth and running from its corners
 };
-Object.assign(MAKEUP, ZOMBIE_MAKEUP);
+for (const [name, draw] of Object.entries(ZOMBIE_MAKEUP)) definePart('makeup', name, { draw, tags: TAGS });
 /** The grave on the clothes: drawn on the body slot, over the garments. */
 export const ZOMBIE_MARKS = {
   graveDirt: { body: () => [...soft(166, 442, 62, 40, '#3a2f22', 0.75), ...soft(252, 500, 52, 36, '#3a2f22', 0.6), ...soft(200, 392, 40, 22, '#3a2f22', 0.5), path('M 140 470 C 160 484, 150 510, 172 528', stroke('#2a2118', 3, 0.35)), path('M 236 414 C 254 430, 242 452, 262 470', stroke('#2a2118', 2.4, 0.35))] },
@@ -40,7 +41,7 @@ export const ZOMBIE_MARKS = {
   mossStreaks: { body: () => [path('M 130 400 C 150 430, 140 470, 160 500', stroke('#5a6e3a', 6, 0.45)), path('M 262 396 C 248 430, 268 462, 250 496', stroke('#5a6e3a', 5, 0.45)), ...soft(206, 456, 30, 18, '#5a6e3a', 0.5)] },
   dustShoulders: { body: () => [...soft(118, 390, 48, 18, '#bdb7a8', 0.55), ...soft(282, 390, 48, 18, '#bdb7a8', 0.55)] },
 };
-Object.assign(MARKS, ZOMBIE_MARKS);
+for (const [name, draw] of Object.entries(ZOMBIE_MARKS)) definePart('marks', name, { draw, tags: TAGS });
 export const EXTRA_MARKS = ['bloodSplatter', 'tornShirt', 'graveDirt', 'mossStreaks', 'dustShoulders']; // what a phase adds and a snare cuts through
 
 // --- the hands: the Thriller claw, on arms from portrait.mjs's `arm` ---
@@ -68,7 +69,6 @@ export const ZOMBIE_PROPS = {
   reachRight: { lift: [1], front: (p) => [...arm(p, 1, { lift: 0.7, elbow: [304, 436], wrist: [272, 404], hand: false }), ...claw(p, 264, 386, 0.1, 2)] },
   veilBack: { back: () => [path('M 150 96 C 118 160, 92 260, 74 430 L 326 430 C 308 260, 282 160, 250 96 Z', fp('#f6f2ea', 0.5)), path('M 150 96 C 118 160, 92 260, 74 430', stroke('#fff', 1.5, 0.5)), path('M 250 96 C 282 160, 308 260, 326 430', stroke('#fff', 1.5, 0.5))] }, // the veil's sheet, behind the figure
 };
-Object.assign(PROPS, ZOMBIE_PROPS);
+for (const [name, draw] of Object.entries(ZOMBIE_PROPS)) definePart('props', name, { draw, tags: TAGS });
 /** The pack's own names, by kind: what its sheet shows. */
 export const UNDEAD = { makeup: Object.keys(ZOMBIE_MAKEUP), marks: Object.keys(ZOMBIE_MARKS), props: Object.keys(ZOMBIE_PROPS), teeth: ['rotten'] };
-tagPack(UNDEAD, 'only:undead');
