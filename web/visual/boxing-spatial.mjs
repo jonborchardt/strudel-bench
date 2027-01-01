@@ -8,6 +8,7 @@
 //   a voice     somebody's face, and his mouth moves
 //   a riser     the ones at the back come forward, the cuts come closer, the camera stops keeping level
 //   a blow      seen square on, on the beat: the fist on his face, everything still for three frames, and then he goes
+//   an empty room   those who stand round a fight here are there for a frame or two, and gone (hauntAt)
 //   a dropout   one lamp left; a breakdown is whoever is still there, breathing, or nobody, and water
 // What is a blow is decided beforehand (acts.mjs boutOf), and most beats are not: one that lands is on a hit the score predicts.
 //   places.mjs  one building, eight parts of it        film.mjs   its lamps, its air, and the bad copy of a film it is seen on
@@ -22,6 +23,7 @@ import { LOOK } from './boxing-spatial/film.mjs';
 import { PLACES, toRoom, meshesOf, ground, tube, bulb, shade } from './boxing-spatial/places.mjs';
 import { CAST, STILL, memberOf, strippedOf } from './boxing-spatial/cast.mjs';
 import { fighter, watcher, placesAt, strikeOf } from './boxing-spatial/acts.mjs';
+import { freed, armAt, hullOf, outOf } from './boxing-spatial/flesh.mjs';
 import { SHOTS, planOf, onAt, seatsOf, slotsOf, bloodOf } from './boxing-spatial/shots.mjs';
 
 const { sin, cos, PI, abs, min, max, floor, exp, hypot, atan2 } = Math, HEAD = BONES.indexOf('head'), HAND = BONES.indexOf('handR');
@@ -29,15 +31,21 @@ const OPEN = new Set(['strike', 'round', 'tight', 'low']), PAIRED = new Set(['st
 const KEY = { pit: 0, stair: 1, alley: 5, boiler: 6, bath: 1, office: 5, garage: 1, warehouse: 5 }; // which switch the light that throws the shadows is on
 const n1 = (t, k) => 0.5 * sin(t * 1.13 + k * 2.4) + 0.3 * sin(t * 2.71 + k * 5.1) + 0.2 * sin(t * 5.3 + k * 1.7); // a hand that is not quite steady
 
+/** An empty room is not quite empty: those who stand round a fight here are there for a frame or two, and gone. 0 or 1, from the clock alone: a few times a second for a while, and then not for a while. */
+export const hauntAt = (t, salt = 0) => (hash(floor(t / 0.8), salt + 5.5) < 0.55 && hash(floor(t * 15), salt + 9.1) < 0.42 ? 1 : 0);
+
 /** The people of a moment: { pair, crowd }, each { m, q, move, x, z, yaw, head } in the room's measure. */
 function peopleOf(s, shot, sc, t, { pairOnly = false, lens = null } = {}) {
   const o = toRoom(sc.place, [0, 0, 0]), P = PLACES[sc.place], [hx, hz] = (sc.mode === 'mundane' && P.heart) || P.stage, c = [hx + o[0], o[1] + ground(sc.place, hz), hz + o[2]], place = (r, m) => ({ ...r, m, blood: bloodOf(s.plan, m.n, t), get bones() { return (this.b ??= bonesOf(m.rig, r.q, r.move)); }, get head() { return on(this.bones, HEAD, m.rig.HD); } });
   const b = shot.vanish || shot.alone !== undefined || shot.nobody ? null : sc.bout, talk = s.voice, late = sc.mode === 'after' ? 1 : clamp((t - sc.at) / 40);
   const men = sc.pair.map((n) => strippedOf(s.seedN, n)), pair = b ? [0, 1].map((i) => { const m = men[i]; return { ...place(fighter(b, i, men, t, c, { tired: late, talk: 0 }), m), sweat: clamp(0.25 + late + 0.4 * sc.loud) }; }) : []; if (pairOnly) return { pair, crowd: [], c };
   let blow = null; if (b) for (const x of b.blows) if (x.t <= t) blow = x; const rising = sc.riser ? smooth(sc.until - sc.riser, sc.until, t) : 0, up = sc.mode === 'after' || sc.mode === 'gather' ? 0.1 : clamp(0.75 * sc.loud + 0.55 * rising + 0.12 * s.snare), mid = b ? (({ two }) => [c[0] + (two[0].x + two[1].x) / 2, c[2] + (two[0].z + two[1].z) / 2])(placesAt(b, t)) : [c[0], c[2]];
-  const seats = shot.alone !== undefined ? [{ n: shot.alone, x: P.stage[0], z: P.stage[1], y: ground(sc.place, P.stage[1]), yaw: 0.4 * (shot.k[3] - 0.5), row: 0, id: 7 }] : shot.vanish || shot.nobody ? [] : seatsOf(sc, s.seedN);
+  const seats = shot.alone !== undefined ? [{ n: shot.alone, x: P.stage[0], z: P.stage[1], y: ground(sc.place, P.stage[1]), yaw: 0.4 * (shot.k[3] - 0.5), row: 0, id: 7 }] : shot.vanish || shot.nobody ? [] : sc.mode === 'empty' && hauntAt(t, sc.salt) ? [...seatsOf(sc, s.seedN), ...seatsOf({ ...sc, mode: 'circle', him: false, loud: max(sc.loud, 0.5) }, s.seedN).map((q) => ({ ...q, id: q.id + 900 }))] : seatsOf(sc, s.seedN);
   const crowd = seats.map((p, i) => { const m = memberOf(s.seedN, p.n), w = { t, to: mid, up, since: blow ? t - blow.t : 99, force: blow?.w ?? 0, lens: lens ?? (shot.alone !== undefined || (p.n === STILL && shot.kind === 'him') ? [c[0] + sin(p.yaw) * 300, c[2] + cos(p.yaw) * 300] : null), id: p.id, kick: s.kick, voice: i === shot.who && ['face', 'eyes', 'profile'].includes(shot.kind) ? talk : 0, pose: p.pose }; return { ...place(watcher(m, { ...p, x: p.x + o[0], z: p.z + o[2] }, o[1] + (p.y ?? 0), w), m), sweat: m.temper === 'nervous' || m.temper === 'heavy' ? 0.5 : 0.2 * sc.loud, row: p.row, again: p.again, desk: p.pose === 'desk', i }; });
-  let hit = null; if (blow && !blow.floor && t - blow.t < 0.9) { const g = 1 - blow.by, f = fighter(b, g, men, blow.t, c), x = strikeOf(men[g], bonesOf(men[g].rig, f.q, f.move), blow); hit = { ...x, age: t - blow.t, blow, n: men[g].n }; }
+  // they stand shoulder to shoulder, and each was posed alone: whoever has a hand or a forearm in somebody else takes it out again
+  { const all = [...pair, ...crowd]; for (const a of crowd) { if (!a.give) continue; const G = a.m.rig.scale, arms = [0, 1].map((i) => armAt(a.m, a.bones, i, a.q.curl?.[i] ?? 0)), foes = all.filter((b) => b !== a && hypot(b.x - a.x, b.z - a.z) < 120 * G && arms.some((A) => A.some(([p, r]) => outOf(hullOf(b.m.rig, b.m.person), b.bones, b.m.rig.scale, p, r)))); if (!foes.length) continue;
+    freed(a.m, a.q, { foe: foes.map((b) => ({ m: b.m, B: b.bones })), tries: 3, self: a.give > 0.5 }); a.bones = bonesOf(a.m.rig, a.q, a.move); a.head = on(a.bones, HEAD, a.m.rig.HD); } }
+  let hit = null; if (blow && !blow.floor && t - blow.t < 0.9) { const g = 1 - blow.by, f = fighter(b, g, men, blow.t, c), by = fighter(b, blow.by, men, blow.t, c), x = strikeOf(men[g], bonesOf(men[g].rig, f.q, f.move), blow, [by.x, by.z]); hit = { ...x, age: t - blow.t, blow, n: men[g].n }; }
   return { pair, crowd, c, hit };
 }
 
@@ -125,10 +133,10 @@ function thingsOf(s, v, people) {
   // water: a drop off the ceiling now and then, the few beads it throws up, and the wet place where the ones before it fell
   const wet = (p, r, k, turn, tint) => out.push({ of: T(`spot${floor(turn * 7) % 4}`, spot(floor(turn * 7) % 4)), m: at(p[0], p[1], p[2], r / 100, turn), tint, mist: k });
   const drops = [v.detail?.drop, v.mode === 'empty' || v.mode === 'after' ? [P.stage[0] + 30, P.h > 500 ? 420 : P.h - 14, P.stage[1] - 20] : null].filter(Boolean); for (const [i, d] of drops.entries()) { const y0 = d[1] + o[1], fl = o[1] + ground(v.place, d[2]), q = [d[0] + o[0], fl + 0.5, d[2] + o[2]], secs = 1.9 + 0.7 * i, u = (t + i * 0.9) % secs, y = y0 - 490 * u * u, land = Math.sqrt(max(0, y0 - fl) / 490), a = u - land; wet(q, 5.5, 0.55, 0.3 + i, lit(q, 0.02)); if (y > fl) out.push({ of: T('drop', () => [build().ball([0, 0, 0], [0.35, 1.5, 0.35], [0.6, 0.66, 0.6], 8, 6).mesh(39)]), m: at(q[0], y, q[2]), shadow: false }); if (a > 0 && a < 0.26) out.push({ of: T('beads', beads(9, 4.5, 60)), m: at(q[0], fl + 62 * a - 260 * a * a, q[2], [0.012 + 0.2 * a, 0.03 + 0.05 * a, 0.012 + 0.2 * a]), tint: [0.55, 0.6, 0.55], shadow: false }); }
-  for (const p of v.spots) wet([p.at[0], p.at[1] + 0.35, p.at[2]], p.r * p.k * 1.3, 0.86, p.turn, lit(p.at, 1).map((q, i) => q * [0.10, 0.006, 0.004][i]));
+  for (const p of v.spots) wet([p.at[0], p.at[1] + 0.35, p.at[2]], p.r * p.k * 1.3, 0.86, p.turn, lit(p.at, 1).map((q, i) => q * [0.05, 0.003, 0.003][i]));
   // what a blow shakes loose: sweat, and from somebody already open a little blood
   const b = v.hit; if (b && people.length && b.age < 0.5) { const yaw = atan2(b.go[0], b.go[2]), g = b.age, far = 0.10 + 1.15 * g ** 0.62, p = [b.at[0], b.at[1] - 210 * g * g, b.at[2]], l = lit(b.at, 1), k = b.blow.w * (1 - g / 0.5); out.push({ of: T('sweat', spray(110, 1.1, 0.16)), m: at(...p, far, yaw), tint: l.map((q) => 0.03 + 0.4 * q), glow: 0.55 * k * (b.blow.body ? 0.35 : 1) }); if (g < 0.09) out.push({ of: T('glow', AIR.glow), m: facing(b.at, eye, 9 + 130 * g), tint: l, glow: 0.35 * (1 - g / 0.09) * b.blow.w });
-    const had = bloodOf(s.plan, b.n, b.blow.t - 0.01); if (!b.blow.body && (b.blow.w > 0.8 || had?.face.some((q, i) => i < 3 && q > 0.2))) out.push({ of: T('flecks', spray(22, 0.7, 0.42)), m: at(...p, far * 0.9, yaw), tint: l.map((q, i) => q * [0.12, 0.007, 0.005][i]), mist: 0.9 * k }); }
+    const had = bloodOf(s.plan, b.n, b.blow.t - 0.01); if (!b.blow.body && (b.blow.w > 0.8 || had?.face.some((q, i) => i < 3 && q > 0.2))) out.push({ of: T('flecks', spray(22, 0.7, 0.42)), m: at(...p, far * 0.9, yaw), tint: l.map((q, i) => q * [0.06, 0.004, 0.003][i]), mist: 0.9 * k }); }
   // a cigarette here and there
   for (const p of v.people) if (p.hand && p.m.n % 2 === 0) { const e = on(p.bones, HAND, p.m.rig.wrist(1).map((q, i) => q + [1, -9, 5][i])); out.push({ of: T('glow', AIR.glow), m: facing(e, eye, 1.6 + 1.2 * s.hat), tint: [1, 0.32, 0.06], glow: 1 }); }
   return out;

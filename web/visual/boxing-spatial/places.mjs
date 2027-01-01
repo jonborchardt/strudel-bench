@@ -177,9 +177,9 @@ export const meshesOf = (name) => () => { const b = site(); PLACES[name].make(b)
 /** How high the ground is at a place's own x, z: the stairs are the only thing that is not flat. */
 export const ground = (name, z) => (name !== 'stair' ? 0 : max(0, min(STEPS, Math.ceil((210 - z) / RUN))) * RISE);
 
-/** Where the i-th of a crowd stands round the clear floor of a place: not a circle, nobody evenly spaced, some in front of others; in the room's own measure, or null where there is a wall or something in the way. */
-export function standing(name, i, n, seed) {
-  const P = PLACES[name], [cx, cz] = P.stage, [rx, rz] = P.ring, h = (k) => hash(seed * 1.7 + i * 13.1, k), row = i % 5 === 3 || i % 5 === 1 ? 1 : 0, a = ((i + 0.72 * (h(1) - 0.5)) / n) * 2 * PI + seed, wob = 1 + 0.10 * sin(a * 3 + seed) + 0.07 * sin(a * 5 + 2 * seed), r = wob * (1 + 0.05 * h(2)) + row * (0.26 + 0.10 * h(3));
+/** Where the i-th of a crowd stands round the clear floor of a place: not a circle, nobody evenly spaced, some in front of others; in the room's own measure, or null where there is a wall or something in the way. `back` 1, 2: the rows behind those, where the room has them. */
+export function standing(name, i, n, seed, back = 0) {
+  const P = PLACES[name], [cx, cz] = P.stage, [rx, rz] = P.ring, h = (k) => hash(seed * 1.7 + i * 13.1, k), row = back ? 1 + back : i % 5 === 3 || i % 5 === 1 ? 1 : 0, a = ((i + 0.72 * (h(1) - 0.5)) / n) * 2 * PI + seed, wob = 1 + 0.10 * sin(a * 3 + seed) + 0.07 * sin(a * 5 + 2 * seed), r = wob * (1 + 0.05 * h(2)) + row * (0.26 + 0.10 * h(3));
   const x = cx + sin(a) * rx * r, z = cz + cos(a) * rz * r, [hx, hz] = P.half;
   if (abs(x) > hx - 42 || abs(z) > hz - 42 || BLOCKED[name]?.some(([bx, bz, br]) => hypot(x - bx, z - bz) < br)) return null;
   return { x, z, yaw: Math.atan2(cx - x, cz - z), row };

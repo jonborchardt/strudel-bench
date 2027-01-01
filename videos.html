@@ -43,6 +43,15 @@
   .field-text { margin-top: .75rem; }
   details summary { font-weight: 600; font-size: 1rem; }
   details + details { margin-top: 1rem; }
+  .marks { display: inline-flex; gap: .25rem; margin: .3rem 0; }
+  .marks i { width: 1.4rem; height: .5rem; border-radius: 3px; border: 1px solid #999; }
+  .marks .done { background: var(--ink); border-color: var(--ink); }
+  .marks .na { border-style: dashed; }
+  .steps { list-style: none; margin: 0 0 .75rem; padding: 0; }
+  .steps li::before { content: '○  '; }
+  .steps .done::before { content: '✓  '; }
+  .steps .na { opacity: .6; }
+  .steps .na::before { content: '–  '; }
 </style>
 <nav class="top" id="nav"></nav>
 <main>
@@ -52,7 +61,7 @@
 <footer class="site" id="foot"></footer>
 <script type="module">
   import { nav, footer } from './web/boot.mjs';
-  import { videosOf, sheetOf, planOf, issuesOf } from './web/videos.mjs';
+  import { videosOf, sheetOf, planOf, issuesOf, stepsOf, progressOf } from './web/videos.mjs';
   const $ = (id) => document.getElementById(id);
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   $('nav').innerHTML = nav('Videos', { local: true });
@@ -62,7 +71,8 @@
   const has = (s, name) => s.files.find((f) => f.name === name);
   await Promise.all(sets.map(async (s) => { const md = has(s, 'upload.md'); s.sheet = md ? sheetOf(await (await fetch(src(s, md))).text()) : []; }));
   const found = await fetch('youtube/issues.md', { cache: 'no-store' }), issues = found.ok ? issuesOf(await found.text()) : { videos: [] };
-  const plan = planOf(sets, new Date().toLocaleDateString('sv')); // sv writes yyyy-mm-dd, in this machine's time
+  const today = new Date().toLocaleDateString('sv'), plan = planOf(sets, today); // sv writes yyyy-mm-dd, in this machine's time
+  const work = progressOf(sets, today); // the songs not out yet: the ones begun on, and the rest
 
   const card = (title, ...kids) => el('section', { className: 'card' }, el('h2', { textContent: title }), ...kids);
   const copier = (text, label = 'Copy') => { const b = el('button', { textContent: label, onclick: async () => { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } }); return b; };
@@ -106,6 +116,23 @@
       el('ol', { className: 'plan' }, ...issues.videos.map(row)))];
   }
 
+  // how far a song has come: a mark a step, and what comes next
+  const marks = (steps) => el('span', { className: 'marks' }, ...steps.map((p) => el('i', { className: p.skip ? 'na' : p.done ? 'done' : '', title: `${p.name}${p.skip ? `: ${p.skip}` : p.done ? '' : p.count ? `: ${p.count}` : ': not yet'}` })));
+  const nextOf = (steps) => steps.find((p) => !p.done && !p.skip);
+  const todo = (p) => (p ? [el('strong', { textContent: 'Next: ' }), `${p.name}${p.count ? ` (${p.count})` : ''}. ${p.how} `, ...(p.run ? [copier(p.run, /^npm /.test(p.run) ? 'Copy the command' : 'Copy the ask for Claude')] : [])] : ['Everything is done.']);
+  const tally = (steps) => `${steps.filter((p) => p.done).length} of ${steps.filter((p) => !p.skip).length}`;
+  function progress() {
+    if (!work.active.length && !work.idle.length) return [];
+    const row = (s) => {
+      const steps = stepsOf(s), thumb = has(s, 'thumb-full.jpg');
+      return el('li', {}, el('a', { className: 'thumb', href: `#${s.song}` }, ...(thumb ? [el('img', { src: src(s, thumb), alt: '' })] : [])),
+        el('div', {}, el('a', { href: `#${s.song}`, textContent: s.song }), ` · ${tally(steps)} steps${s.made ? ` · begun ${long(s.made)}` : ''}`, el('br'), marks(steps), el('br'), ...todo(nextOf(steps))));
+    };
+    return [card(`Songs in progress (${work.active.length})`, el('p', { className: 'muted', textContent: 'Every song whose video is not on YouTube yet, and how far it has come. Nothing here is ticked by hand: each step is read from the song\'s notes and files, so doing the work ticks it.' }),
+      el('ol', { className: 'plan' }, ...work.active.map(row)),
+      ...(work.idle.length ? [el('details', {}, el('summary', { textContent: `Older songs nobody has begun a video for (${work.idle.length})` }), el('p', {}, ...work.idle.flatMap((s, i) => [i ? ', ' : '', el('a', { href: `#${s.song}`, textContent: s.song })])))] : []))];
+  }
+
   // everything still to go up, in order, the next one large
   function homePage() {
     const kind = (p) => (/full/.test(p.name) ? 'Full video' : p.name.replace(/^Day \d+: /, ''));
@@ -122,17 +149,18 @@
     };
     const links = el('div', { className: 'row' }, add(), link('https://studio.youtube.com', 'YouTube Studio'), link('https://www.youtube.com/@JonathanBorchardt/videos', 'Your videos'), link('https://www.youtube.com/@JonathanBorchardt/shorts', 'Your Shorts'));
     const best = el('p', { className: 'muted' }, `Best time: ${clock}, noon on the US East Coast and early evening in Europe. Upload whenever suits you and pick Schedule under Visibility. It is a starting guess: once Studio has enough views, use `, link('https://studio.youtube.com', 'Analytics, Audience, When your viewers are on YouTube'), '.');
-    if (!plan.length) return [el('h1', { textContent: 'Home' }), links, el('p', { textContent: 'Everything is on YouTube.' }), ...fixes()];
-    return [el('h1', { textContent: 'Home' }), links, best, card('Next', el('ol', { className: 'plan' }, row(plan[0], true))), ...fixes(),
+    if (!plan.length) return [el('h1', { textContent: 'Home' }), links, el('p', { textContent: 'Nothing is ready to upload.' }), ...progress(), ...fixes()];
+    return [el('h1', { textContent: 'Home' }), links, best, card('Next', el('ol', { className: 'plan' }, row(plan[0], true))), ...progress(), ...fixes(),
       ...(plan.length > 1 ? [card(`Then, one a day (${plan.length - 1})`, el('ol', { className: 'plan' }, ...plan.slice(1).map((t) => row(t))))] : [])];
   }
 
   function songPage(s) {
     const { sheet } = s;
     const figures = videosOf(s.files).map((f) => {
-      const p = sheet.find((p) => p.file === f.name), name = f.name.replace(/\.\w+$/, ''), v = el('video', { src: src(s, f), controls: true, preload: 'metadata' });
+      const name0 = f.name.replace(/\.\w+$/, ''), p = sheet.find((p) => p.file === f.name) ?? (name0 === 'full' && s.url ? { text: { title: s.title }, ...sheet.find((p) => p.url === s.url), url: s.url } : undefined); // an older sheet names no file: the full video is the song's
+      const name =f.name.replace(/\.\w+$/, ''), v = el('video', { src: src(s, f), controls: true, preload: 'metadata' });
       return el('figure', { className: name === 'full' ? 'wide' : '' }, screen(s, f.thumb, name, v, () => v.play()),
-        el('figcaption', {}, el('strong', { textContent: p?.text.title ?? name }), el('br'), [name, p?.from].filter(Boolean).join(' · '), ...(p ? [el('br'), p.url ? online(p.url, p.published) : add(), ...(p.url ? [] : [el('br'), when(plan.find((t) => t.part === p))])] : [])));
+        el('figcaption', {}, el('strong', { textContent: p?.text.title || (name === 'full' && s.title) || name }), el('br'), [name, p?.from].filter(Boolean).join(' · '), ...(p ? [el('br'), p.url ? online(p.url, p.published) : add(), ...(p.url ? [] : [el('br'), when(plan.find((t) => t.part === p))])] : [])));
     });
     const id = idOf(s.url);
     if (id && !figures.some((f) => f.className)) {
@@ -140,7 +168,10 @@
       if (!thumb) frame.src = at;
       figures.unshift(el('figure', { className: 'wide' }, screen(s, thumb, 'full', frame, () => { frame.src = `${at}?autoplay=1`; }), el('figcaption', {}, el('strong', { textContent: s.title }), el('br'), 'full', el('br'), online(s.url, sheet.find((p) => p.url === s.url)?.published))));
     }
-    const out = [el('h1', { textContent: s.song }), card('Videos', ...figures.filter((f) => f.className), el('div', { className: 'shorts' }, ...figures.filter((f) => !f.className)))];
+    const steps = stepsOf(s), out = [el('h1', { textContent: s.song }), el('p', { className: 'muted', textContent: s.facts.line }),
+      card(`Progress: ${tally(steps)} steps`, el('p', {}, ...todo(nextOf(steps))), el('ul', { className: 'steps' }, ...steps.map((p) => el('li', { className: p.skip ? 'na' : p.done ? 'done' : '' }, p.name, ...(p.skip ? [` (${p.skip})`] : !p.done && p.count ? [` (${p.count})`] : [])))),
+        el('p', {}, el('a', { href: `./#${s.song}.strudel`, textContent: 'Open the song in Compose' })))];
+    if (figures.length) out.push(card('Videos', ...figures.filter((f) => f.className), el('div', { className: 'shorts' }, ...figures.filter((f) => !f.className))));
     const texts = sheet.filter((p) => Object.keys(p.text).length);
     if (texts.length) out.push(card('Text to paste', ...texts.map((p) => el('details', { open: true }, el('summary', { textContent: p.name }), ...Object.entries(p.text).map(([k, t]) => words(k, t))))));
     const c = has(s, 'candidates.png');
@@ -149,9 +180,9 @@
   }
 
   const late = plan.filter((t) => t.late).length;
-  $('songs').append(el('a', { href: '#home', className: 'home' }, el('strong', { textContent: 'Home' }), plan.length ? `${plan.length} left to release${late ? `, ${late} overdue` : ''}` : 'all released', ...(issues.videos.length ? [el('span', { textContent: `${issues.videos.length} to fix on YouTube` })] : [])), ...sets.map((s) => {
+  $('songs').append(el('a', { href: '#home', className: 'home' }, el('strong', { textContent: 'Home' }), plan.length ? `${plan.length} left to release${late ? `, ${late} overdue` : ''}` : 'nothing ready to release', ...(work.active.length ? [el('span', { textContent: `${work.active.length} songs in progress` })] : []), ...(issues.videos.length ? [el('span', { textContent: `${issues.videos.length} to fix on YouTube` })] : [])), ...sets.filter((s) => !work.idle.includes(s)).map((s) => {
     const f = has(s, 'thumb-full.jpg');
-    return el('a', { href: `#${s.song}` }, ...(f ? [el('img', { src: src(s, f), alt: '' })] : []), s.song);
+    return el('a', { href: `#${s.song}` }, ...(f ? [el('img', { src: src(s, f), alt: '' })] : []), s.song, ...(s.facts.up[0] ? [] : [el('span', { className: 'muted', textContent: `in progress, ${tally(stepsOf(s))}` })]));
   }));
   function route() {
     const s = sets.find((x) => `#${x.song}` === location.hash);

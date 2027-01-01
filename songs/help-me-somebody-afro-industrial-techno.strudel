@@ -10,17 +10,26 @@
 // sixteenths and one that repeats every three. Each section adds strokes to the same patterns, so it gets frantic without
 // getting faster.
 //
+// TONES. Four things that are not played by anyone run under all of it: a transformer's hum, a ringing in the ears, an overdriven
+// heart and a bad ballast buzzing (hum, ring, heart, buzz; TONE holds a fader for each).
+//
 // PITCH. The refrain trembles between C and Db, leaps to F and falls through Eb to C: C phrygian. The sermon rides Ab and Bb above it.
 
-const M = .8;                              // the master
+const M = .68;                             // the master
 const BAR = 240 / 130, BEAT = BAR / 4, DT = BAR * 3 / 16;
-// clip: [the second inside it that falls on a beat, its makeup gain]
-const CLIP = { a1: [.042, 2.4], a2: [.008, 2.3], call1: [.162, 2.2], b1: [.231, 2.7], b2: [.042, 3.4], b3: [.242, 2.9], b4: [.25, 2.9], c1: [.442, 3.5],
-  murmur: [.162, 7], d1: [.115, 2.9], d2: [.219, 2.8], d3: [.254, 2.3], d4: [.146, 2.3], d5: [.138, 2.4], help: [.285, 3.8], ref1: [.365, 2.3], ref2: [.385, 2.3], ref3: [.454, 2.4] };
-const dry = (p) => p, slap = (p) => p.delay(.22).delaytime(DT).delayfeedback(.4);
-// a public address horn across the yard: the refrain again, late and thin, never first
-const horn = (p) => stack(p, p.hpf(800).lpf(2700).late(.125).pan(.85).velocity(.3), p.hpf(800).lpf(2700).late(.1875).pan(.12).velocity(.22));
-const wall = (p) => p.hpf(300).lpf(1500).delay(.4).delaytime(DT).delayfeedback(.55);
+// clip: [the second inside it that falls on a beat, its makeup gain, its length in seconds]
+const CLIP = { a1: [.042, 2.4, 3.95], a2: [.008, 2.3, 5.18], call1: [.162, 2.2, 1.54], b1: [.231, 2.7, 4.17], b2: [.042, 3.4, 2.07], b3: [.242, 2.9, 3.19], b4: [.25, 2.9, 3.9],
+  c1: [.442, 3.5, 2.43], murmur: [.162, 7, 3.16], d1: [.115, 2.9, 4.58], d2: [.219, 2.8, 3.76], d3: [.254, 2.3, 3.35], d4: [.146, 2.3, 3.71], d5: [.138, 2.4, 4.4],
+  help: [.285, 3.8, 1.55], ref1: [.365, 2.3, 1.86], ref2: [.385, 2.3, 1.86], ref3: [.454, 2.4, 2.33] };
+// THE VOICE IN THE ROOM. The stem is a broadcast: nothing under 300 Hz, nothing over 3 kHz, one point in space. So every clip is
+// four things: itself, its chest again (the lowest band it has, doubled), an edge made from its own upper half driven until it
+// has overtones above what the tape kept, and a second mouth 15 ms late on the other side, which is what gives it a size.
+// (these take the clip already placed in its section, so a `late` here is in bars)
+const near = (p) => stack(p.pan(.42), p.lpf(480).velocity(.55).pan(.42), p.hpf(1500).distort('3.5:.26').pan(.5), p.late(.015 / BAR).pan(.68).velocity(.6));
+const dry = near, slap = (p) => near(p).delay(.13).delaytime(DT).delayfeedback(.4);
+// the refrain thrown back off the far walls two and three bars on: quieter, but whole, never a loudspeaker
+const horn = (p) => stack(near(p), p.late(2).pan(.85).velocity(.16), p.late(3).pan(.12).velocity(.11));
+const wall = (p) => near(p).delay(.22).delaytime(DT).delayfeedback(.4);
 // [clip, bar, beat, gain, treatment]
 const V = [['murmur', 2, 0, .9, wall], ['ref1', 5, 0, .85, wall], ['ref2', 9, 0, .9, slap], ['call1', 13, 0, 1, slap], ['help', 14, 2, 1, slap],
   ['a1', 16, 0], ['a2', 19, 0], ['call1', 22, 0, 1, slap], ['b1', 24, 0], ['b2', 26, 2], ['b3', 28, 0], ['b4', 30, 0, .95, slap],
@@ -29,10 +38,11 @@ const V = [['murmur', 2, 0, .9, wall], ['ref1', 5, 0, .85, wall], ['ref2', 9, 0,
   ['d1', 56, 0], ['d2', 59, 0], ['d3', 62, 0], ['d4', 65, 0], ['d5', 68, 0, 1.05], ['help', 71, 0, 1.05, slap],
   ...[72, 74, 76, 78, 80, 82, 84, 86].map((b, i) => [['ref1', 'ref2', 'ref3', 'call1'][i % 4], b + (i % 4 === 3 ? 0 : 1), 0, 1.72, horn]),
   ['ref2', 89, 0, .9, wall], ['help', 93, 0, .9, wall]]
-  .map(([n, b, q, g = 1, fx = dry]) => ['hms_' + n, b * BAR + q * BEAT - CLIP[n][0], g * CLIP[n][1], fx]);
-const voice = (s0, bars) => ({ level: 1.35 * M, space: .22, width: .3, position: .02,
+  .map(([n, b, q, g = 1, fx = dry]) => ['hms_' + n, b * BAR + q * BEAT - CLIP[n][0], g * CLIP[n][1], fx, CLIP[n][2]]);
+// each clip is one hit as long as its own file, at its own instant in the section: never clipped, so it plays to its end
+const voice = (s0, bars) => ({ level: 1.6 * M, space: .12, width: .3, position: .02,
   pattern: stack(silence, ...V.filter(([, t]) => t >= s0 * BAR && t < (s0 + bars) * BAR)
-    .map(([n, t, g, fx]) => fx(s(n).hpf(120).gain(g)).slow(bars).late(t / BAR - s0))) });
+    .map(([n, t, g, fx, len]) => fx(s(n).hpf(90).gain(g).compress((t / BAR - s0) / bars, Math.min(1, (t + len) / BAR / bars - s0 / bars)).slow(bars)))) });
 
 const B = (xs) => '<' + xs.join(' ') + '>';
 
@@ -89,13 +99,33 @@ const furnace = (level = .6) => ({ level: level * M, space: .6, width: .6, posit
   pattern: stack(note('[c2,g2]').s('sawtooth').fmi(sine.range(.3, 3).slow(6)).fmh(.5).clip(1.03).attack(.1).release(.2).lpf(sine.range(200, 900).slow(8)).lpq(5).gain(.28),
     s('brown').clip(1.03).attack(.1).release(.2).lpf(sine.range(300, 1500).slow(5)).lpq(6).gain(.18)) });
 
+// ---- the four tones under everything: what the place feels like, not what is played in it. TONE is their own four faders ----
+const TONE = { hum: 1, ring: 1, heart: 1, buzz: 1 };
+// a transformer: C with itself a hair sharp (a throb every three seconds) and its octave, under the kick like the machines
+const hum = (level = .8) => ({ level: level * TONE.hum * M, space: 0, position: -.04, ...DUCK,
+  pattern: note('[36,36.09,48.05]').s('sawtooth').slow(4).clip(1.02).attack(.2).release(.3).hpf(45).lpf(240).lpq(3).gain(.17) });
+// a ringing in the ears: G and the Db a tritone over it, each beating against a near twin, above everything the voice has
+const ring = (level = .6) => ({ level: level * TONE.ring * M, space: .5, width: .6, position: .22,
+  pattern: note('[91,91.05,97.4]').s('sine').fmh(2.76).fmi(1.1).slow(2).clip(1.02).attack(.35).release(.5).hpf(2400).gain(.1) });
+// a heart, overdriven: lub and dub in the gaps between the kicks, `rate` of them a bar (2 is a man at rest, 4 is not)
+const heart = (rate = 2, level = .7) => ({ level: level * TONE.heart * M, space: .1, position: 0,
+  pattern: note('[~ 41 ~ 38 ~ ~ ~ ~]').fast(rate).velocity('[~ 1 ~ .62 ~ ~ ~ ~]').s('sine').penv(16).pdecay(.045).decay(.17).sustain(0).release(.03).lpf(420).distort('4:.24').gain(.9) });
+// a bad ballast: two long buzzes, two short and a gap, circling, in the band over the voice
+const buzz = (level = .5) => ({ level: level * TONE.buzz * M, space: .1, position: 0,
+  pattern: note('[36@3 ~ 36@3 ~ 36@2 ~ 36@2 ~ ~ ~]').s('sawtooth').fmh(2.01).fmi(2).attack(.004).decay(.04).sustain(.8).release(.015).hpf(2400).lpf(5200).lpq(4).gain(3).pan(sine.range(.15, .85).slow(3)) });
+// dread: two notes a semitone apart that climb a semitone every two bars, from C to the G above, opening as they go
+const dread = (level = .6) => ({ level: level * M, space: .35, width: .5, position: .4,
+  pattern: note('<[48,49] [49,50] [50,51] [51,52] [52,53] [53,54] [54,55] [55,56]>/2').s('sawtooth').clip(1.01).attack(.3).release(.3).lpf(saw.range(450, 2400).slow(16)).lpq(4).gain(.6) });
+
 const K = { articulation: .62, weight: .55, space: .2, fill: false, level: .5 * M, sounds: { sd: 'RolandTR909_cp' } };
 const kick = { ...K, density: .3, template: { bd: 'x...x...x...x...' } };
 const walk = { ...K, density: .6, template: { bd: 'x...x...x...x...', sd: '............X...|....x.......X...', hh: '..x...x...x...x.' } };
 const run = { ...K, density: .8, template: { bd: 'x...x...x...x..x|x...x...x..xx...', sd: '....x.......X..o', hh: 'o.x.o.xoo.x.o.xo', oh: '..x...x...x...x.' } };
+// eighth-note kicks: nothing in it swings, it only leans on you
+const pound = { ...K, density: .85, level: .47 * M, template: { bd: 'x.x.x.x.x.x.x.x.', sd: '....X.......X..o|....X..o.o..X.oo', hh: 'xoxoxoxoxoxoxoxo', oh: '..x...x...x...x.' } };
 const mad = { ...K, density: .85, level: .55 * M, template: { bd: 'x...x...x..xx..x|x..xx...x..xx.xx', sd: '....X..o.o..X..o|....X..o.o..X.oo', hh: 'xoxoxoxoxoxoxoxo', oh: '..x...x...x...x.' } };
 
-song({ cps: 130 / 240, key: 'C:phrygian', seed: 130, visual: { world: 'loom', composition: 'single' }, saturate: .36, kit: 'RolandTR909',
+song({ cps: 130 / 240, key: 'C:phrygian', seed: 130, visual: { world: 'boxing-spatial', composition: 'single' }, saturate: .36, kit: 'RolandTR909',
        packs: ['help-me-somebody-voice', 'rooms'], room: { ir: 'tunnel', size: 1.4, damping: 5200 } }, [
 
   // 0:00 the bell and the tune at once, the kick and the bass at the fifth bar, a voice behind the wall
@@ -107,6 +137,9 @@ song({ cps: 130 / 240, key: 'C:phrygian', seed: 130, visual: { world: 'loom', co
     raw5: { ...bass('a a a b', saw.range(350, 750).slow(16), .95), enter: 4, exit: 1 },
     raw6: { ...five(saw.range(500, 1500).slow(16), .5), enter: 8 },
     raw4: voice(0, 16),
+    raw12: hum(.8),
+    raw13: { ...ring(.5), enter: 8 },
+    raw14: { ...heart(2, .6), enter: 12 },
   }),
 
   // 0:30 the sermon: the tune keeps to the ends of his lines
@@ -119,6 +152,10 @@ song({ cps: 130 / 240, key: 'C:phrygian', seed: 130, visual: { world: 'loom', co
     raw6: five(900, .45),
     raw7: { ...three(1800, .4), enter: 8 },
     raw4: voice(16, 16),
+    raw12: hum(.8),
+    raw13: ring(.5),
+    raw14: heart(2, .7),
+    raw15: { ...buzz(.4), enter: 8 },
     fx: { riser: 2, level: .5 * M },
   }),
 
@@ -134,6 +171,10 @@ song({ cps: 130 / 240, key: 'C:phrygian', seed: 130, visual: { world: 'loom', co
     raw8: { ...press([Q1, A1, Q2, A2, Q1, A1, Q3, A3], .5), enter: 8, exit: 1 },
     raw9: anvil('<[x ~ ~ ~] ~ [~ ~ ~ x] ~>', .9),
     raw4: voice(32, 16),
+    raw12: { ...hum(.9), exit: 1 },
+    raw13: ring(.6),
+    raw14: heart(2, .7),
+    raw15: buzz(.55),
     fx: { impact: true, level: .5 * M },
   }),
 
@@ -146,15 +187,20 @@ song({ cps: 130 / 240, key: 'C:phrygian', seed: 130, visual: { world: 'loom', co
     raw6: { ...five(saw.range(300, 2200).slow(8), .5), ...FREE, enter: 4 },
     raw7: anvil('<[x ~ ~ ~] ~ ~ ~>', .8),
     raw4: voice(48, 8),
+    raw13: ring(.8),
+    raw14: heart(2, 1),
+    raw15: { ...buzz(.4), enter: 4 },
     fx: { riser: 4, level: .6 * M },
   }),
 
-  // 1:43 the litany: a line every three bars over a machine that turns in fours, and more strokes under each one
+  // 1:43 the litany: a line every three bars over a machine that turns in fours, and it closes in: a cluster climbing a semitone
+  // every two bars, the bass thickening until it sits on the flat second, and at the ninth bar the kick doubles and the heart with it
   section('litany', 16, { role: 'develop', progression: 'i i i bII',
-    drums: { ...run, exit: 1 },
+    drums: { ...run, exit: 8 },
+    drums2: { ...pound, enter: 8, exit: 1 },
     raw:  bell(.85),
     raw3: hands(BUSY, .95),
-    raw5: { ...bass('a b c d', saw.range(600, 1500).slow(16), 1), exit: 1 },
+    raw5: { ...bass('a b a b c b c d c d c d d d d d', saw.range(600, 1900).slow(16), 1), exit: 1 },
     raw6: five(saw.range(800, 2400).slow(16), .5),
     raw7: { ...three(2400, .45), enter: 4 },
     raw8: { ...logs(.8), enter: 6 },
@@ -162,6 +208,12 @@ song({ cps: 130 / 240, key: 'C:phrygian', seed: 130, visual: { world: 'loom', co
     raw2: balafon(['~', '~', R2, '~', '~', R1], .7),
     raw10: anvil('<~ ~ [~ ~ ~ x]>', 1),
     raw4: voice(56, 16),
+    raw11: dread(.6),
+    raw12: { ...hum(1), exit: 1 },
+    raw13: ring(.8),
+    raw14: { ...heart(2, .8), exit: 8 },
+    raw16: { ...heart(4, .85), enter: 8 },
+    raw15: buzz(.7),
     fx: { impact: true, riser: 4, level: .55 * M },
   }),
 
@@ -178,6 +230,10 @@ song({ cps: 130 / 240, key: 'C:phrygian', seed: 130, visual: { world: 'loom', co
     raw10: anvil('<[x ~ ~ ~] [~ ~ ~ x] [x ~ ~ ~] [~ x ~ x]>', 1.1),
     raw11: choir('Cm Db Cm Db', .6, 3200),
     raw4: voice(72, 16),
+    raw12: hum(.9),
+    raw13: ring(.7),
+    raw14: heart(4, .8),
+    raw15: buzz(.6),
     fx: { impact: true, level: .6 * M },
   }),
 
@@ -189,5 +245,7 @@ song({ cps: 130 / 240, key: 'C:phrygian', seed: 130, visual: { world: 'loom', co
     raw2: balafon(['~', R2, '~', '~', '~', R2, '~', '~'], .7),
     raw6: furnace(.6),
     raw4: voice(88, 8),
+    raw13: { ...ring(.6), exit: 2 },
+    raw14: heart(2, .8),
   }),
 ])

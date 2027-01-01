@@ -7,14 +7,14 @@ import { run, ctxStub, forbid } from './_visual.mjs';
 import { composeVisual } from '../lib/visual.mjs';
 import { createPerformance } from '../web/visual/host.mjs';
 import { WORLDS } from '../web/visual/stage.mjs';
-import world, { viewOf, itemsOf } from '../web/visual/boxing-spatial.mjs';
+import world, { viewOf, itemsOf, hauntAt } from '../web/visual/boxing-spatial.mjs';
 import { planOf, seatsOf, onAt, bloodOf } from '../web/visual/boxing-spatial/shots.mjs';
 import { PLACES, NAMES, meshesOf, toRoom } from '../web/visual/boxing-spatial/places.mjs';
 import { CAST, memberOf, strippedOf } from '../web/visual/boxing-spatial/cast.mjs';
 import { POSES, fighter, strikeOf } from '../web/visual/boxing-spatial/acts.mjs';
 import { armAt, hullOf, outOf } from '../web/visual/boxing-spatial/flesh.mjs';
 import { bonesOf } from '../web/visual/troupe.mjs';
-import { partsOf, poseOf } from '../web/visual/limner-spatial.mjs';
+import { partsOf, poseOf, BONES } from '../web/visual/limner-spatial.mjs';
 
 const song = (g, seed = 3) => g.song({ cps: 0.5, key: 'C:minor', seed }, [
   g.section('a', 8, { role: 'establish', pad: {} }),
@@ -66,7 +66,7 @@ test('boxing-spatial: a blow lands on the other man on its beat, from somewhere,
     for (const sc of p.scenes) {
       const men = sc.pair.map((n) => strippedOf(seed, n)), bones = (i, t) => { const f = fighter(sc.bout, i, men, t, [0, 0, 0]); return { ...f, B: poseOf(men[i].rig, f.q) }; };
       for (const b of (sc.bout?.blows ?? []).filter((x) => !x.floor).slice(0, 5)) {
-        const i = b.side > 0 ? 1 : 0, m = men[b.by], far = (t) => { const me = bones(b.by, t), he = bones(1 - b.by, b.t), at = strikeOf(men[1 - b.by], he.B, b).at; return Math.hypot(...armAt(m, me.B, i, 1)[0][0].map((v, k) => v - at[k])); };
+        const i = b.side > 0 ? 1 : 0, m = men[b.by], far = (t) => { const me = bones(b.by, t), he = bones(1 - b.by, b.t), at = strikeOf(men[1 - b.by], he.B, b, ((by) => [by.x, by.z])(bones(b.by, b.t))).at; return Math.hypot(...armAt(m, me.B, i, 1)[0][0].map((v, k) => v - at[k])); };
         seen++; assert.ok(far(b.t) < 6, `${far(b.t).toFixed(0)} cm off on the beat`); assert.ok(far(b.t - 0.12) > 18, 'it comes from somewhere'); assert.equal(onAt(p, b.t).shot.kind, 'strike', 'and it is looked at');
       }
       if (sc.bout) for (let t = sc.at; t < sc.until; t += 0.9) { const f = bones(0, t), h = hullOf(men[0].rig, men[0].person); if (f.down > 0.05 || sc.bout.blows.some((b) => Math.abs(b.t - t) < 0.5)) continue; for (const a of [0, 1]) { const [q, r] = armAt(men[0], f.B, a, f.q.curl[a])[0], o = outOf(h, f.B, men[0].rig.scale, q, r); held++; if (o && Math.hypot(...o) > 4) sunk++; } }
@@ -81,4 +81,28 @@ test('boxing-spatial: every place and everybody can be made, and every pose is w
   for (let n = 0; n < CAST; n++) { const m = memberOf(5, n); partsOf(m.person); finite(m.person.build, m.key); const b = strippedOf(5, n); partsOf(b.person); assert.equal(b.rig.HD[1], m.rig.HD[1], 'the same head fits'); }
   for (const [n, f] of Object.entries(POSES)) for (const v of [0.1, 0.4, 0.6, 0.9]) finite(f({ H: 170, S: 138, W: 90, X: 27, far: 80 }, v), n);
   assert.ok(seatsOf({ key: 0, salt: 3, mode: 'fight', place: 'pit', pair: [1, 2], loud: 1 }, 5).length > 9);
+});
+
+test('boxing-spatial: no forearm flips between two frames, an empty room is haunted by the clock alone, and a big room has rows behind the rows', async () => {
+  const g = await ready, score = composeVisual(song(g)), rot = (B, n, G) => { const k = 16 * BONES.indexOf(n), m = []; for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) m.push(B[k + c * 4 + r] / G); return m; }; let frames = 0, flips = 0;
+  for (let seed = 1; seed < 3; seed++) for (const sc of planOf({ ...score, seed }).scenes.filter((x) => x.bout).slice(0, 3)) {
+    const men = sc.pair.map((n) => strippedOf(seed, n));
+    for (const i of [0, 1]) { let was = null; for (let t = sc.at; t < Math.min(sc.until, sc.at + 12); t += 1 / 60) { const f = fighter(sc.bout, i, men, t, [0, 0, 0]), B = poseOf(men[i].rig, f.q), now = ['foreL', 'foreR'].map((n) => rot(B, n, men[i].rig.scale)); if (was && f.down < 0.05) for (const a of [0, 1]) { frames++; if (Math.acos(Math.max(-1, Math.min(1, (now[a].reduce((q, v, k) => q + v * was[a][k], 0) - 1) / 2))) > 1.2) flips++; } was = f.down < 0.05 ? now : null; } }
+  }
+  assert.ok(frames > 2000 && flips < frames * 0.004, `${flips} of ${frames} forearms turned right round in a sixtieth of a second`);
+  let on = 0; for (let t = 0; t < 20; t += 1 / 30) { assert.equal(hauntAt(t, 3), hauntAt(t, 3)); on += hauntAt(t, 3); } assert.ok(on > 20 && on < 300, `there for ${on} of 600 frames`);
+  const sc = { key: 0, salt: 3, place: 'warehouse', pair: [1, 2], loud: 0.9, him: false }, ring = seatsOf({ ...sc, mode: 'fight' }, 5); assert.ok(ring.some((p) => p.row > 1) && ring.length > 26, `${ring.length} in a warehouse`); assert.ok(seatsOf({ ...sc, mode: 'fight', place: 'stair' }, 5).length < 12, 'and no more on the stairs than fit');
+  for (const [k, p] of ring.entries()) for (const q of ring.slice(k + 1)) assert.ok(Math.hypot(p.x - q.x, p.z - q.z) > 30, 'nobody stands in anybody');
+});
+
+test('boxing-spatial: those who stand round keep their hands out of each other and out of their own heads', async () => {
+  const g = await ready, score = composeVisual(song(g)); let hands = 0, inOther = 0, inHead = 0;
+  for (let t = 20; t < 95; t += 2.5) { const people = viewOf(at(score, t)).people; for (const a of people) {
+    if (a.row === undefined) continue; // the two who fight are meant to reach each other
+    for (const i of [0, 1]) { const [p, r] = armAt(a.m, a.bones, i, a.q.curl?.[i] ?? 0)[0]; hands++;
+      for (const b of people) { const o = outOf(hullOf(b.m.rig, b.m.person), b.bones, b.m.rig.scale, p, r); if (!o || Math.hypot(...o) / b.m.rig.scale < 6) continue; if (b.m === a.m && b.x === a.x) inHead += p[1] > a.head[1] - 30 * a.m.rig.scale ? 1 : 0; else inOther++; } }
+  } }
+  assert.ok(hands > 200, `a crowd to look at (${hands} hands)`);
+  assert.ok(inOther <= hands * 0.02, `${inOther} of ${hands} hands are in somebody else`);
+  assert.ok(inHead <= hands * 0.02, `${inHead} of ${hands} hands are in their owner's head`);
 });

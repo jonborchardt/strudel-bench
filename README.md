@@ -9,7 +9,7 @@ Local [Strudel](https://strudel.cc) harness: edit `songs/*.strudel`, press play 
 
 ## Setup
 
-Needs Node 22 (what CI runs; the Node scripts rely on `module.registerHooks`).
+Needs Node 26 (what CI runs; the Node scripts rely on `module.registerHooks`).
 
     npm install
     npm run samples          # one-time, downloads Strudel's default packs (~300 MB, resumable, re-run if any fail)
