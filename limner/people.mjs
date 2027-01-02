@@ -113,8 +113,8 @@ export function obey(p, st, drew = () => false, pinned = false) {
     return 0;
   };
   for (const [path, r, b, c] of st) if (path !== 'mouth.y') { const d = one(path, r, b, c, drew(path)); if (FOLLOWED.includes(path)) moved += d; }
-  const free = [-Infinity, Infinity], [, r, b, c] = st.find(([path]) => path === 'mouth.y') ?? [, free, undefined, free];
-  one('mouth.y', r, b, c, false, pinned ? 0 : moved); // no stated range: the mouth only follows
+  const m = st.find(([path]) => path === 'mouth.y'), free = [-Infinity, Infinity];
+  one('mouth.y', m?.[1] ?? free, m?.[2], m?.[3] ?? free, false, pinned ? 0 : moved); // no stated range: the mouth only follows
   return p;
 }
 /** Whether the archetype `name` of `cast` pins the mouth's height, for `dress`, which has only the names. It finds the archetype as the first line of `identityFrom` does (keep the order alike), but takes no cast too: a copied identity has lost its own. */
