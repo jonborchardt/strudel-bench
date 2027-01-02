@@ -107,7 +107,7 @@ function obey(p, st, drew = () => false, pinned = false) {
   one('mouth.y', mouth?.[1] ?? [-Infinity, Infinity], mouth?.[2], false, pinned ? 0 : moved); // no stated range: the mouth only follows
   return p;
 }
-/** Whether the archetype `name` of `cast` pins the mouth's height: the generator and `dress` ask the same way. */
+/** Whether the archetype `name` of `cast` pins the mouth's height, by the lookup `identityFrom` makes: `dress` has only the names. */
 const mouthPinned = (cast, name) => (cast?.archetypes?.[name] ?? ARCHETYPES[name] ?? ARCHETYPES.plainContrast).set?.mouth?.y !== undefined;
 const within = (keys, path) => keys.some((k) => path === k || path.startsWith(k + '.'));
 /** The structure of a face from a family, perturbed by the seed: the shape, the eyes, the nose, the mouth, and three or four coherent asymmetries tied to one side (the fuller cheek's jaw corner is the softer one, the eye over it a little lower, the chin toward it, a temple wider). `a` (an archetype) overrides the family's lists. `theme` (a resolved one, optional; unset is base) gives the odds, and its ranges for everybody are applied to the face. */
@@ -283,7 +283,7 @@ export function identityFrom(cast, s, name, id = 0, theme) {
     pose: { turn: (r() - 0.5) * 0.5, shoulder: (r() - 0.5) * 0.6 }, // how this person stands: a shot's pose adds to it
   }, sig = signatureOf(cast, s), base = merge(merge(drawn, sig), a.set ?? {}); // the cast's signature (the undead's milky eyes, an elf's pointed ears) over the seed's draw, then the archetype's pinned numbers over both: the art direction
   if (a.set?.mouth?.y === undefined) base.mouth.y = base.eyes.y + 10 + base.nose.length + LIP_GAP[0] + r() * (LIP_GAP[1] - LIP_GAP[0]); // a pinned nose moves the mouth with it, as the seed's draw would have
-  obey(base, statedOf(cast, theme), (path) => !within(['build', 'body', 'neck', 'light.contrast', 'mouth.smile'], path) && at(sig, path) === undefined && at(a.set, path) === undefined, mouthPinned(cast, name)); // what the archetype, the cast or the signature fixed is clamped, what the seed drew is mapped
+  obey(base, statedOf(cast, theme), (path) => !within(['build', 'body', 'neck', 'light.contrast', 'mouth.smile'], path) && at(sig, path) === undefined && at(a.set, path) === undefined, a.set?.mouth?.y !== undefined); // what the archetype, the cast or the signature fixed is clamped, what the seed drew is mapped
   // the cast object rides along unlisted (Object.keys is unchanged), so dress finds this people's ranges; a copy of the identity loses it and is dressed by everybody's
   return Object.defineProperty({ id, name, torso, base, home: { costume: a.costume ?? 'plainTee', makeup: a.makeup ?? 'none', marks: a.marks ?? 'none', prop: 'none', hat: a.hat ?? null } }, 'cast', { value: cast });
 }
