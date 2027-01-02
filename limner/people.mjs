@@ -107,7 +107,7 @@ function obey(p, st, drew = () => false, pinned = false) {
   one('mouth.y', mouth?.[1] ?? [-Infinity, Infinity], mouth?.[2], false, pinned ? 0 : moved); // no stated range: the mouth only follows
   return p;
 }
-/** Whether the archetype `name` of `cast` pins the mouth's height, by the lookup `identityFrom` makes: `dress` has only the names. */
+/** Whether the archetype `name` of `cast` pins the mouth's height, for `dress`, which has only the names: the same lookup as the first line of `identityFrom`, so keep the two alike. */
 const mouthPinned = (cast, name) => (cast?.archetypes?.[name] ?? ARCHETYPES[name] ?? ARCHETYPES.plainContrast).set?.mouth?.y !== undefined;
 const within = (keys, path) => keys.some((k) => path === k || path.startsWith(k + '.'));
 /** The structure of a face from a family, perturbed by the seed: the shape, the eyes, the nose, the mouth, and three or four coherent asymmetries tied to one side (the fuller cheek's jaw corner is the softer one, the eye over it a little lower, the chin toward it, a temple wider). `a` (an archetype) overrides the family's lists. `theme` (a resolved one, optional; unset is base) gives the odds, and its ranges for everybody are applied to the face. */
