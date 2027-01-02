@@ -4,6 +4,7 @@
 import { rng } from './solids.mjs';
 import { aged, GRAY } from './age.mjs';
 import { shaped } from './shape.mjs';
+import { DEFAULTS } from './person.mjs';
 
 const HUMAN = { legs: [1.02, 1.12], trunk: [0.96, 1.04], arms: [1.02, 1.08], head: [0.88, 0.97], hands: [0.95, 1.12], feet: [0.86, 1.02], neck: [13, 19], neckR: [6, 9], shoulders: [18.5, 25], chest: [17, 25], waist: [13.5, 22], hips: [16, 22], belly: [10, 15.5], chestDepth: [12, 15.5], hipDepth: [13, 17], stride: [8.4, 10.4], thigh: [7.8, 9.6], shin: [5.6, 7.2], armR: [4.2, 5.9], headForward: [3, 4.5] };
 const SKIN = ['#f0c8ae', '#e7b99a', '#d9a184', '#c98d68', '#a86f4c', '#8a5636', '#6b4029', '#4e2f22'], HAIR = ['#1c1716', '#2a1d18', '#4a2c1c', '#7c3b22', '#a5622e', '#c99a55', '#8d8a86', '#e6e0d2'], GRAYS = ['#8d8a86', '#e6e0d2'], EYES = ['#548c85', '#6a7f3a', '#3f6fa0', '#6b4423', '#8a6a2c', '#4a5560'];
@@ -42,6 +43,14 @@ export const BASE = { name: 'base', people: KINDS, skin: SKIN, hairColors: HAIR,
 const PATTERN_SHARE = 0.0734 / 0.22; // of the chance of a pattern, each of the three: not quite a third, which would move a few seeds
 const BOXLESS = ['elf', 'goblin', 'ghoul', 'visitor'], PLAIN = ['orc', 'goblin', 'ghoul', 'visitor']; // PLAIN have no glasses, lid paint or stubble, and a hat only if it is their kind's
 
+/** The ranges a theme names, by path, for a kind (its own over everybody's) or, with no kind, for everybody. */
+export const rangesOf = (T, kind) => { if (kind !== undefined && !T.people[kind]) throw new Error(`no such kind of people: ${kind}`); return { ...T.ranges, ...(kind === undefined ? null : T.people[kind].ranges) }; };
+const at = (o, path) => path.split('.').reduce((v, k) => v?.[k], o), allow = (deny, a) => (deny ? a.filter((n) => !deny.includes(n)) : a);
+/** `o` with every number at a path `R` names inside its range. With `written`, a default that lies outside is written too, at the nearest end; auto (null) stays auto. */
+function kept(o, R, written) {
+  for (const [path, [a, b]] of Object.entries(R)) { const v = at(o, path) ?? (written ? at(DEFAULTS, path) : null); if (typeof v !== 'number' || (v >= a && v <= b)) continue; const ks = path.split('.'), last = ks.pop(); let t = o; for (const k of ks) t = t[k] ??= {}; t[last] = Math.min(b, Math.max(a, v)); }
+  return o;
+}
 const over = (range, own) => ({ ...range, ...Object.fromEntries(Object.entries(own ?? {}).filter(([, v]) => v !== undefined)) }), browOf = (hair) => (/^#[ec]/i.test(hair) ? null : '#1d1715');
 const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), light = (c) => rgb(c).reduce((a, v) => a + v, 0) / 765, toward = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
 // How far one head goes from another: [most it moves either way, least, most]. Nobody moves far in everything: a few things
@@ -54,7 +63,7 @@ const APART = {
 /** Everything that came after the first settings, on a generator of its own. The clothes, the cut of the hair and most colours a seed had are kept (nobody under 38 stays gray); the face goes on from there to another, so a seed from before this looks like somebody else. */
 function apart(T, him, her, kind, years) {
   const O = T.odds, r = rng(Math.imul(him.seed + 11, 1597334677) ^ Object.keys(T.people).indexOf(kind) * 7919); for (let i = 0; i < 4; i++) r(); const u = () => 2 * r() - 1, some = (p, v) => { const a = r(), b = r(); return a < p ? v(b) : 0; }, human = kind === 'human', all = Object.entries(APART).flatMap(([g, m]) => Object.keys(m).map((k) => [g, k]));
-  const known = new Set(Array.from({ length: 5 }, () => all[Math.floor(r() * all.length)].join('.'))), own = T.people[kind];
+  const known = new Set(Array.from({ length: 5 }, () => all[Math.floor(r() * all.length)].join('.'))), own = T.people[kind], R = rangesOf(T, kind), cuts = allow(own.deny?.beards, ['goatee', 'moustache', 'curtain', 'sideburns']);
   const said = ['head', 'eyes', 'nose'].flatMap((g) => Object.keys(own[g] ?? {}).filter((k) => !APART[g][k] && him[g][k] !== undefined).map((k) => [g, k, him[g][k]])); // what the kind names beyond APART is put back below, over what anybody is given
   for (const [g, k] of all) { const v = u(), [most, lo, hi] = APART[g][k], strong = known.has(`${g}.${k}`); if (!human && own[g]?.[k]) continue; /* what makes a kind stays as the kind has it */ const was = him[g][k] ?? AS_THEY_ARE[k], to = was + most * (strong ? Math.sign(v) * (0.75 + 0.25 * Math.abs(v)) : v * 0.75) * (human ? 1 : 0.6); him[g][k] = +(Math.min(Math.max(hi, was), Math.max(Math.min(lo, was), to))).toFixed(3); }
   him.head.jaw = Math.max(him.head.jaw, +(him.head.width * 0.93).toFixed(3)); // cheeks far wider than the jaw look wrong on anybody
@@ -64,22 +73,25 @@ function apart(T, him, her, kind, years) {
   if (human) { const v = rng(him.seed * 53 + 19), w = () => 2 * v() - 1, at = (p, f) => { const a = v(), b = v(); return +(a < p ? f(b) : 0).toFixed(2); }, E = him.eyes; Object.assign(E, { wide: +(1 + 0.16 * w()).toFixed(2), almond: at(O.almond, (t) => 0.25 + 0.75 * t), peak: +(0.7 * w()).toFixed(2), inner: +(0.6 * w()).toFixed(2), outer: +(0.75 * w()).toFixed(2), lower: +(0.75 * w()).toFixed(2), socket: +(0.8 * w()).toFixed(2), irisSize: +(1 + 0.1 * w()).toFixed(2) }); const f = v(), t = v(); E.lashes = +(0.3 + 0.6 * v()).toFixed(2); E.lashCurl = at(O.lashCurl, (t) => t); E.crease = E.hood ? 0 : +(f < 0.5 ? 0.3 + 0.7 * t : f < 0.68 ? -0.4 - 0.6 * t : 0).toFixed(2); E.size = +Math.min(E.size, 1.36 / Math.max(1, E.wide)).toFixed(3); }
   him.uneven = Object.fromEntries(['eye', 'lid', 'cheek', 'ear', 'mouth', 'jaw'].map((k) => [k, +(0.75 * u() ** 3).toFixed(2)]));
   const h = him.hair, pale = light(him.skin), drawn = r(), y = years ?? Math.round(drawn < 0.8 ? 22 + 38 * (drawn / 0.8) : drawn < 0.86 ? 18 + 4 * (drawn - 0.8) / 0.06 : 60 + 25 * (drawn - 0.86) / 0.14); const dark = (own.hairColors ?? T.hairColors).filter((c) => !T.grays.includes(c)); if (human && y < 38 && dark.length && T.grays.includes(h.color)) { h.color = dark[him.seed % dark.length]; him.brows.color = browOf(h.color); } /* gray comes with the years */ h.line = +(0.9 * u()).toFixed(2); h.sides = +(1 + 0.35 * u()).toFixed(2); h.stray = +some(O.stray, (t) => t).toFixed(2); h.fringe = +some(O.fringe, (t) => t).toFixed(2); h.lock = +some(O.lock, (t) => t).toFixed(2); h.curl = +some(O.curl, (t) => 0.4 + 0.6 * t).toFixed(2);
-  him.beard = { ...him.beard, cheeks: +(1 - some(O.thinCheeks, (t) => 0.8 * t)).toFixed(2), wide: +(1 + 0.25 * u()).toFixed(2), point: +some(O.beardPoint, (t) => t).toFixed(2) }; const cut = r(); if (human && him.beard.style === 'full' && cut < O.cutBeard) him.beard.style = ['goatee', 'moustache', 'curtain', 'sideburns'][Math.floor(cut / (O.cutBeard / 4))];
+  him.beard = { ...him.beard, cheeks: +(1 - some(O.thinCheeks, (t) => 0.8 * t)).toFixed(2), wide: +(1 + 0.25 * u()).toFixed(2), point: +some(O.beardPoint, (t) => t).toFixed(2) }; const cut = r(); if (human && him.beard.style === 'full' && cut < O.cutBeard && cuts.length) him.beard.style = cuts[Math.floor(cut / (O.cutBeard / cuts.length))];
+  if (own.deny?.beards?.includes(him.beard.style)) him.beard.style = human && cuts.length ? cuts[Math.floor(cut * cuts.length)] : 'none'; // a denied beard: another the kind could have had, else none
   him.mark = { freckles: +some(pale > 0.55 ? O.frecklesPale : O.frecklesDark, (t) => 0.25 + 0.4 * t).toFixed(2), ruddy: +some(O.ruddy, (t) => 0.15 + 0.35 * t).toFixed(2), weather: +some(y > 40 ? O.weatherOld : O.weather, (t) => 0.2 + 0.4 * t).toFixed(2), veins: +some(y > 55 ? O.veinsOld : 0, (t) => 0.2 + 0.35 * t).toFixed(2), mottle: +some(y > 65 ? O.mottleOld : O.mottle, (t) => 0.2 + 0.35 * t).toFixed(2), wart: +some(O.wart, (t) => 0.4 + 0.6 * t).toFixed(2), scar: +some(O.scar, (t) => 0.5 + 0.5 * t).toFixed(2) };
   const o = him.outfit, p = r(), n = r(); o.loose = +some(O.loose, (t) => 0.9 * t).toFixed(2); o.length = +(0.5 * u()).toFixed(2); if (human && p < O.pattern && !o.metal) { o.pattern = ['stripe', 'check', 'dots'][Math.floor(p / (PATTERN_SHARE * O.pattern))]; o.patternColor = o.trim; } if (human && n < O.neckwear) { o.neck = n < O.neckwear / 2 ? 'scarf' : 'kerchief'; o.neckColor = o.under; } if (r() < O.shoe) o.shoe = 'shoe';
   for (const [g, k, v] of said) him[g][k] = v;
-  const done = aged(shaped(her ? asBodyIn(T, him, 'feminine') : him, human ? { frame, muscle, fat } : { frame: 0.4 * frame, muscle: 0.4 * muscle, fat: 0.4 * fat }), y, T.gray);
+  const done = aged(shaped(her ? asBodyIn(T, him, 'feminine') : him, human ? { frame, muscle, fat } : { frame: 0.4 * frame, muscle: 0.4 * muscle, fat: 0.4 * fat }, R), y, T.gray, R);
   // shortcut: nobody gets these ears, `done` was copied before them; handing them on would move every human, so its 0.35 is no chance in ODDS until that is wanted
   if (human) { const h = rng((him.seed ?? 1) * 4211 + 5), v = (w, c = 0) => +(c + w * (h() + h() - 1)).toFixed(2); for (let i = 0; i < 4; i++) h(); him.ears = { ...him.ears, length: v(0.2, 1), width: v(0.18, 1), tilt: v(0.22, 0.06), rim: v(0.6, 1), fold: v(0.8, 1), lobe: Math.max(0, v(1, 0.9)), attached: h() < 0.35 ? +h().toFixed(2) : 0, top: v(0.8) }; }
   if (human) { const h = rng((him.seed ?? 1) * 7331 + 17); for (let i = 0; i < 4; i++) h(); const x = h(), old = y > 66 && h() < O.bentOld; him.stance = { ...him.stance, bearing: old ? (x < 0.55 ? 'frail' : 'hunched') : x < 0.5 ? 'relaxed' : x < 0.72 ? 'confident' : x < 0.84 ? 'rigid' : x < 0.92 ? 'hunched' : 'confrontational', much: +(0.45 + 0.5 * h()).toFixed(2) }; } // nobody stands like anybody else
-  return { ...done, stance: him.stance, age: y, mouth: { ...done.mouth, full: Math.max(0.52, done.mouth.full) } }; // thinner, and the teeth look out
+  return kept({ ...done, stance: him.stance, age: y, mouth: { ...done.mouth, full: Math.max(0.52, done.mouth.full) } }, R, true); // thinner, and the teeth look out
 }
 function folkIn(T, seed = 1, kind = 'human', body = null, years = null) {
-  const O = T.odds, k = T.people[kind], plain = PLAIN.includes(kind); if (!k) throw new Error(`no such kind of people: ${kind}`);
+  const O = T.odds, k = T.people[kind], plain = PLAIN.includes(kind); if (!k) throw new Error(`no such kind of people: ${kind}`); const D = k.deny ?? {};
   const r = rng(Math.imul(seed + 1, 2654435761) ^ Object.keys(T.people).indexOf(kind) * 7919); for (let i = 0; i < 4; i++) r();
   const pick = (a) => a[Math.floor(r() * a.length)], within = (o) => Object.fromEntries(Object.entries(o).map(([n, v]) => [n, Array.isArray(v) ? +(v[0] + (v[1] - v[0]) * r()).toFixed(2) : v]));
-  const coin = r() < O.feminine, her = body ? body === 'feminine' : coin, own = T.common[her ? 'feminine' : 'masculine'], free = r() < O.free, usual = (list, common) => { if (free) return pick(list ?? common); const l = list?.filter((n) => !own.not.includes(n)); return pick(l ? (l.length ? l : common) : common); }; if (body && !BODIES.includes(body)) throw new Error(`no such body: ${body}`);
-  const big = r(), skin = pick(k.skin ?? T.skin), hair = pick(k.hairColors ?? T.hairColors), [color, under, trim, legs] = pick(T.looks), style = usual(k.hairs, free ? T.heads : own.hair), bearded = r() < (k.beards ?? T.people.human.beards), hat = k.hats ? pick(k.hats) : r() < O.hat && !plain ? pick(['beanie', 'cap', 'bucket', 'brim', 'hood']) : 'none';
+  const coin = r() < O.feminine, her = body ? body === 'feminine' : coin, own = T.common[her ? 'feminine' : 'masculine'], free = r() < O.free, worn = (key, a) => { const l = allow(D[key], a); return l.length ? pick(l) : 'none'; };
+  // deny is applied last, at the pick: the kind's own list, then what stands in for it, then what is common for the body
+  const usual = (key, list, common, last) => { const l = [list && (free ? list : list.filter((n) => !own.not.includes(n))), common, last].map((a) => a && allow(D[key], a)).find((a) => a?.length); if (!l) throw new Error(`theme "${T.name}": ${kind} has nothing left to be given after people.${kind}.deny.${key}`); return pick(l); }; if (body && !BODIES.includes(body)) throw new Error(`no such body: ${body}`);
+  const big = r(), skin = pick(k.skin ?? T.skin), hair = pick(k.hairColors ?? T.hairColors), [color, under, trim, legs] = pick(T.looks), style = usual('hairs', k.hairs, free ? T.heads : own.hair, own.hair), bearded = r() < (k.beards ?? T.people.human.beards), hat = k.hats ? worn('hats', k.hats) : r() < O.hat && !plain ? worn('hats', ['beanie', 'cap', 'bucket', 'brim', 'hood']) : 'none';
   const wear = (k.wear ?? EVERYDAY) === EVERYDAY ? T.everyday : k.wear; // base's EVERYDAY is never picked from: it stands for whatever is common for the body
   // width goes together: one number places somebody in all of a kind's ranges, and each measure strays a little from it
   const build = Object.fromEntries(Object.entries(over(HUMAN, k.build)).map(([n, [a, b]]) => [n, +(a + (b - a) * Math.min(1, Math.max(0, big * 1 + (r() - 0.5) * 0.3))).toFixed(2)]));
@@ -91,13 +103,13 @@ function folkIn(T, seed = 1, kind = 'human', body = null, years = null) {
     brows: { ...within({ thick: [0.7, 1.15], lift: [-0.4, her ? 1.8 : 0.8], arch: [0, 1.1] }), ...(k.brows ? { thick: k.brows } : {}), color: browOf(hair) },
     nose: within(over({ length: [0.75, 1.2], width: [0.7, 1.15], tip: [0.7, 1.2], out: [0.85, 1.2], hook: [0, 0.8], bend: [-0.6, 0.6] }, k.nose)), ears: { ...within(over({ size: [0.8, 1.1] }, k.ears)), hoops: r() < (her ? O.hoopsFeminine : O.hoopsMasculine) ? 1 : 0 }, mouth: within(over({ width: [0.95, 1.3], full: [0.7, 1.05] }, k.mouth)),
     hair: { style, color: hair, volume: +(0.8 + r() * 0.5).toFixed(2), part: Math.round((r() - 0.5) * 14), wave: r() < O.wave ? 1 : 0 }, beard: bearded ? { style: 'full', length: +(k.beard ? k.beard[0] + (k.beard[1] - k.beard[0]) * r() : 0.55 + r() * 0.6).toFixed(2), color: null } : { style: 'none', moustache: false, stubble: plain ? 0 : pick([0, 0, 0.5, 1]) },
-    hat: { style: hat, color: pick(T.looks)[0], trim }, glasses: { style: !plain && r() < O.glasses ? pick(['round', 'aviator', 'rect']) : 'none' }, outfit: { style: usual(wear === EVERYDAY ? null : wear, own.wear), color, under, trim, legs, boots: pick(['#2b2224', '#4a2c1f', '#1b1a1c', '#d8d2c4']), soles: pick(['#c98a3c', '#1b1417', '#c9c3b6']) },
+    hat: { style: hat, color: pick(T.looks)[0], trim }, glasses: { style: !plain && r() < O.glasses ? worn('glasses', ['round', 'aviator', 'rect']) : 'none' }, outfit: { style: usual('wear', wear === EVERYDAY ? null : wear, own.wear), color, under, trim, legs, boots: pick(['#2b2224', '#4a2c1f', '#1b1a1c', '#d8d2c4']), soles: pick(['#c98a3c', '#1b1417', '#c9c3b6']) },
     stance: { open: [0.72, 0.7], ...(build.headForward > 9 ? { bow: 0.1, headPitch: -0.08 } : {}), ...(kind === 'orc' ? { slant: 0.2, browTilt: [0.18, 0.16], arm: [[0.52, -0.85, 0.06], [0.52, -0.85, 0.06]], fore: [[0.02, -0.93, 0.36], [0.02, -0.93, 0.36]] } : {}) },
   };
   return apart(T, him, her, kind, years);
 }
-/** `{ folk, asBody, aged }` reading one resolved theme. */
-export const bind = (T) => ({ folk: (...a) => folkIn(T, ...a), asBody: (settings, body) => asBodyIn(T, settings, body), aged: (settings, years) => aged(settings, years, T.gray) });
+/** `{ folk, asBody, aged }` reading one resolved theme. `kind` says whose ranges hold; left out, everybody's. */
+export const bind = (T) => ({ folk: (...a) => folkIn(T, ...a), asBody: (settings, body, kind) => kept(asBodyIn(T, settings, body), rangesOf(T, kind)), aged: (settings, years, kind) => { const R = rangesOf(T, kind); return kept(aged(settings, years, T.gray, R), R); } });
 const base = bind(BASE);
 /** The settings of one person, `folk(seed, kind, body, years)`: `personOf` them, or change them first. `body` is 'feminine' or 'masculine'; left out, the seed picks. Hair and clothes come from what is common for the body, except for one in eight, who wear what they like. `years` is their age, 18 to 85 if the seed picks. */
 export const folk = base.folk;
