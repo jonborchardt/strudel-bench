@@ -23,21 +23,20 @@ import { crowdOf } from './crowds.mjs';
 import { resolveLayers } from './theme.mjs';
 
 const is = (ok, must) => ({ merge: 'replace', check: (v) => (ok(v) ? null : `must be ${must}`) }), keys = (names, of) => ({ merge: 'keys', keys: Object.fromEntries(names.map((n) => [n, of])) });
-const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v), isNum = Number.isFinite, listOf = (ok) => (v) => Array.isArray(v) && v.length > 0 && v.every(ok), isNames = (v) => Array.isArray(v) && v.every((n) => typeof n === 'string' && n);
-const HEX = is(isHex, 'a colour, #rrggbb'), COLORS = is(listOf(isHex), 'a list of colours, #rrggbb, and not an empty one'), NAMES = is((v) => isNames(v) && v.length > 0, 'a list of names, and not an empty one');
+const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v), isNum = Number.isFinite, listOf = (ok) => (v) => Array.isArray(v) && v.length > 0 && v.every(ok), isName = (n) => typeof n === 'string' && n !== '';
+const HEX = is(isHex, 'a colour, #rrggbb'), COLORS = is(listOf(isHex), 'a list of colours, #rrggbb, and not an empty one'), NAMES = is(listOf(isName), 'a list of names, and not an empty one');
 const ODD = is((v) => isNum(v) && v >= 0 && v <= 1, 'a chance from 0 to 1'), RANGE = is((v) => Array.isArray(v) && v.length === 2 && v.every(isNum) && v[0] <= v[1], '[min, max]: two numbers, min <= max'), NUMBER = is(isNum, 'a number'), FACTOR = is((v) => isNum(v) && v > 0, 'a number above 0');
 // the numbers a person has in a group, without the four that folk and asBody settle from the body and by chance
 const numbers = (g) => Object.keys(_DEFAULTS[g]).filter((k) => typeof _DEFAULTS[g][k] === 'number' && !['bust', 'lines', 'lash', 'hoops'].includes(k)), HERS = ['build', 'head', 'brows', 'nose', 'mouth', 'eyes', 'ears'];
 const KIND = { merge: 'keys', keys: {
-  about: is((v) => typeof v === 'string', 'a sentence'), ...Object.fromEntries(['build', 'head', 'eyes', 'nose', 'ears', 'mouth'].map((g) => [g, keys(numbers(g), RANGE)])),
+  about: is((v) => typeof v === 'string', 'a sentence'), ...Object.fromEntries(['build', 'head', 'nose', 'ears', 'mouth'].map((g) => [g, keys(numbers(g), RANGE)])), eyes: { merge: 'keys', keys: { ...keys(numbers('eyes'), RANGE).keys, white: HEX } },
   skin: COLORS, hairColors: COLORS, irises: COLORS, hairs: NAMES, wear: NAMES, hats: NAMES, beards: ODD, beard: RANGE, brows: FACTOR, lips: HEX, blush: HEX,
 } };
-KIND.keys.eyes.keys.white = HEX;
 const THEME = { merge: 'keys', keys: {
   name: { merge: 'replace' }, people: { merge: 'map', of: KIND, key: (k) => (/^\d+$/.test(k) ? 'is a number, and a kind has a name' : null) }, // an object puts number keys first, and a kind's place is part of its seed
   skin: COLORS, hairColors: COLORS, irises: COLORS, grays: is((v) => Array.isArray(v) && v.every(isHex), 'a list of colours, #rrggbb'), gray: HEX,
   looks: is(listOf((l) => Array.isArray(l) && l.length === 4 && l.every(isHex)), 'a list of looks, each four colours, #rrggbb, and not an empty one'), everyday: NAMES, heads: NAMES,
-  common: keys(_BODIES, { merge: 'keys', keys: { hair: NAMES, not: is(isNames, 'a list of names'), wear: NAMES } }),
+  common: keys(_BODIES, { merge: 'keys', keys: { hair: NAMES, not: is((v) => Array.isArray(v) && v.every(isName), 'a list of names'), wear: NAMES } }),
   hers: { merge: 'keys', keys: Object.fromEntries(HERS.map((g) => [g, keys(numbers(g), FACTOR)])) }, least: keys(HERS.flatMap(numbers), NUMBER), most: keys(HERS.flatMap(numbers), NUMBER), odds: keys(Object.keys(BASE.odds), ODD),
 } };
 
