@@ -4,7 +4,7 @@ import { cone, ell, box, un, sub, both, sm, mix, smin, smax, placed, tabled, cur
 import { side } from './rig.mjs';
 import { faceSolid, mounds, furrows } from './face.mjs';
 import { grow, coil, solidOf, boundsOf } from './locks.mjs';
-import { HAIRS, HATS, hairOf, dressed, hatOf, glassesOf } from './hair.mjs';
+import { HAIRS, hairOf, dressed, hatOf, glassesOf } from './hair.mjs';
 const { sin, cos, abs, max, min } = Math;
 const sqrt1 = (v) => Math.sqrt(max(0, v));
 const lerp3 = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
@@ -116,7 +116,7 @@ if (p.eyes.hood) { const H = p.eyes.hood; face = mounds(face, [{ x: EX + 1.2 * e
   if (p.hair.style === 'bun') { const cap = sub(1.6, ell(0, 8 * hh, -3.6, 17.4 * fw, 16 * hh, 18.8), un(4, ell(0, 1.5, 17, 15 * fw, 13.6 * hh, 14), ell(0, -22, 2, 30, 18, 24))), by = 23.5 * hh, bun = ell(0, by + 5, -8, 9.6, 8.6, 9.2), lie = (x, y) => Math.atan2(x, 26 * hh - y + 4), run = flow(cap, lie);
     out.push({ name: 'hair', f: (x, y, z) => { let a = cap(x, y, z), b = bun(x, y, z); if (abs(a) < 2.5) { const u = lie(x, y, z), g = strand(u, y, 13, 0.8); a += g < 0.02 ? g : g * run(x, y, z); } if (abs(b) < 2.5) { const u = Math.atan2(y - by - 5, x) + 0.09 * z; b += strand(u, 2 * z, 6, 1.5); } return smin(smax(a, -earHole(x, y, z), 1), b, 1); }, bounds: [-20 * fw, -12, -25, 20 * fw, by + 16, 14], cell: 0.42, color: HC, mat: 2, bone: 'head' });
     const tie = (x, y, z) => hypot(hypot(x, z + 6.6) - 7.6, y - by + 0.8) - 1.15; out.push({ name: 'tie', f: tie, bounds: [-11, by - 4, -17, 11, by + 3, 4], cell: 0.35, color: hex(p.outfit.trim), mat: 6, bone: 'head' }); }
-  if (!HAIRS.includes(p.hair.style) || !HATS.includes(p.hat.style)) throw new Error(`no such hair or hat: ${p.hair.style}, ${p.hat.style}`);
+  if (!HAIRS.includes(p.hair.style)) throw new Error(`no such hair: ${p.hair.style}`); // an unknown hat is refused by hatOf
   const dims = { ear: [max(EA - side0 + 4.4, 6.4 * E.size * sn + 2.6), 5.2 * E.size * max(1, eL) + 4 + 3 * abs(U.ear), 3.7 * E.size * max(1, eW) + 4.5 + abs(U.ear)], tip: E.point ? [EA + 9 * E.point * E.size * mix(0.6, 1, E.out - 0.5), 5.5 * E.size, -6.5] : E.peak > 0.3 ? [side0 + ((2.7 + 3 * E.peakBack) * sn + tipOut * cs) * E.size, 5.1 * (1 + 0.45 * E.peak) * E.size * eL - 1.4, -1.4 - (2.7 + 3 * E.peakBack) * E.size * cs] : null /* a pointed ear needs room in a hood */, saddle: N.root > 0 || bw > 1 ? frontOf(skinF, 0, 0.8) + 0.3 : 0, fw, hh, nb, r, ears: earHole, scalp, skin: SK, EX, face: skinF, plain, side0, frontOf }, H = hairOf(p.hair.style, dims, p.hair); if (H) out.push({ name: 'hair', cell: 0.44, color: HC, mat: 2, bone: 'head', ...H });
   { const i = out.findIndex((q, j) => j >= face2 && q.name === 'hair'); if (i >= 0) { out.splice(i, 1, ...dressed(out[i], p.hair, dims, skull)); } }
   // ---- a hat
