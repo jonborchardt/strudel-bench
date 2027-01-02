@@ -73,9 +73,9 @@ test('an unknown key or a malformed value throws, naming the theme and the key',
   assert.throws(() => resolveTheme('fantasy'), /must be a plain object/);
 });
 
-test('limner(theme) is exactly person, archetype, dress, portraitOps, casts, parts, and a people a theme adds is its alone', () => {
+test('limner(theme) is exactly person, archetype, dress, portraitOps, casts, parts, check, and a people a theme adds is its alone', () => {
   const mine = limner({ name: 'mine', people: { ratfolk } });
-  assert.deepEqual(Object.keys(mine).sort(), ['archetype', 'casts', 'dress', 'parts', 'person', 'portraitOps']);
+  assert.deepEqual(Object.keys(mine).sort(), ['archetype', 'casts', 'check', 'dress', 'parts', 'person', 'portraitOps']);
   assert.ok(!('default' in plain), 'no default export');
   const rat = mine.person({ cast: 'ratfolk', seed: 5 });
   assert.equal(rat.top.color, '#123456', 'drawn from the new cast: its one colour of cloth');

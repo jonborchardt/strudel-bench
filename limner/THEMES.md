@@ -1,18 +1,18 @@
 # Themes
 
-**This is the contract, and only part of it is shipped code.** limner is to be usable by other projects, each with one
+**This is the contract.** limner is to be usable by other projects, each with one
 theme of its own that can change anything that is configuration. A change that disagrees with this file changes this
 file first.
 
 Shipped: `theme.mjs` (rule 9), `resolveTheme(theme)`, `limner(theme)` with `person`, `archetype`, `dress`,
-`portraitOps`, `casts` and `parts`, pools as queries resolved when used, `ranges` and `odds` obeyed by the
+`portraitOps`, `casts`, `parts` and `check`, pools as queries resolved when used, `ranges` and `odds` obeyed by the
 generators, `dress` and the editor (the section of that name), the five tables `costumes`, `anatomy`, `families`,
 `expressions` and `wardrobe` read by `dress`, `identityFrom`, `characterFrom`, `faceOf` and `buildOf` (the section
-of that name), and `definePart` (the last section). A resolved theme is checked whole, and a bound instance obeys
-its `people` (the casts it has), its `odds`, its `ranges` and those five tables.
+of that name), a people's `add` and `deny`, a theme's own `parts` and `check` (the section "Deny, add, parts and
+check"), and `definePart` (the last section). A resolved theme is checked whole, and a bound instance obeys all of it.
 
-Not shipped yet: `check` on the bound instance; `deny` and `add` applied to the pools a generator picks from; a
-theme's `parts` registered. Until then those keys are resolved, checked and carried, and change nobody.
+Not built: the editor's menus stay base's (it never offers a theme's part), and a registered part cannot be taken
+back.
 
 A word on the word: the editor (`schema.mjs`, `../limner.html`) still calls its cast menu a "theme" in its state and
 its saved hashes, and the host that limner was pulled out of has world themes of its own. Neither is what this file
@@ -48,7 +48,8 @@ A theme is a plain object. Functions appear only where something is drawn.
    `archetype`, `dress`, `portraitOps`, `casts`, `parts`, `check`). The plain exports are bound to the base theme. Two
    bound instances can be used on one page.
 4. A consumer has one theme. Themes are combined only through `extends`.
-5. Parts live in one process-wide registry under namespaced names; registering a name twice throws. Policy (people,
+5. Parts live in one process-wide registry under namespaced names; registering a name twice throws, except the very
+   same part again (the same theme object resolved twice). Policy (people,
    pools, ranges, deny, costumes, odds, anatomy, families, expressions, wardrobe) lives in the resolved theme, and a
    pool is a query resolved when used.
 6. A theme cannot add anatomy, meaning a feature of the body: anything worn or drawn on is a part; a muzzle or a tail
@@ -70,7 +71,8 @@ A theme is a plain object. Functions appear only where something is drawn.
 first; a theme reached twice is one layer, where it first stood), then the theme, and returns it frozen, without
 `extends`. What the resolver builds is frozen; a cast, a costume or a drawing it only carries is the object it was
 given. The base theme is everything limner ships. A theme needs a `name`. An unknown key or a malformed value throws,
-naming the theme and the key: `theme "myGame": people.dwarves.deny.tops is not a kind of part`.
+naming the theme and the key: `theme "myGame": people.dwarves.deny.tops is not a kind of part`. Resolving also
+registers the theme's `parts` (the section "Deny, add, parts and check"); a theme that throws registers none.
 
 A people under a new name is a whole cast (`families`, `pools`, `archetypes`, `archetypeNames` at the least). Under
 a name a lower layer has, it is merged over that one key by key: `ranges` as a map, each `add` list after the lower
@@ -102,6 +104,69 @@ Any other kind (`hat`, `makeup`, ...) has no pool: it is carried in `deny` and r
 A query is run when a generator reads the pool, never when the cast's file loads. A cast has every pool but
 `accessories`, which may be absent: the generator then picks from its own earrings and headphones, while an empty
 list means none.
+
+## Deny, add, parts and check (shipped)
+
+**Whose.** A people's `add` and `deny` are those of the cast object a generator is given, found exactly as its
+`ranges` are: the resolved people carries them (`resolveTheme(t).people.dwarves`, which the bound `person` and
+`archetype` pass), and `dress` reads the cast riding on the identity, so a copied identity is dressed without its
+denial. There is no lookup by name.
+
+**`add`.** `poolOf(cast, key, resolvedTheme)` is the pool's names, then `cast.add[key]`, then all of it without
+`cast.deny[<the pool's kind>]`. `accessories` is the one pool a cast may lack: an `add.accessories` for such a cast
+adds to the generator's own earrings and headphones, and is picked on the same one draw. With nothing added,
+`poolOf` of a pool the cast lacks stays `undefined`.
+
+**`deny` is applied last, to everything a person wears.** Beside the pools, the generator takes the denied hats out
+of the role's wardrobe list (the cast's, else the theme's) and the denied names out of its built-in accessories; a
+list emptied that way gives the default it always gave, on the same draw. Then the finished person is swept: what
+`characterFrom` returns (after the signature) and what `dress` returns (after the costume and the shot's hat). The
+sweep consumes no draw and does nothing for a cast without `deny`. Where each kind is worn, and what a denied name
+there becomes:
+
+| kind | where it is worn | a denied name becomes |
+|---|---|---|
+| `top`, `jacket`, `hat`, `hair`, `facialHair` | `<kind>.style` | the portrait's default: `crewTshirt`, `none`, `none`, `sidePart`, `none` |
+| `legs` | `pants.style` | `trousers` |
+| `teeth` | `mouth.teeth` | `even` |
+| `glasses` | `glasses.style` | `glasses: null` |
+| `graphics` | `top.graphic` | `null` |
+| `accessories`, `details`, `makeup`, `marks`, `props` | the list of that name | the name dropped |
+
+A default that is itself denied (`deny: { top: ['crewTshirt'] }`) stays, there being nothing else to give; `check`
+reports it.
+
+**A theme's `parts`** are `{ <kind>: { <name>: { draw, tags, ...side-table values } } }`, what `definePart` takes.
+`resolveTheme` registers each under the name of the layer that declares it: `myGame/crown` for the theme itself,
+`fantasy/robe` for one in an extended theme `fantasy`. Every part of every layer is checked first (the kind, and
+all that `definePart` refuses) and only then is the first one written, so a theme that throws, for a part or for
+anything else, registers nothing; the message is `theme "myGame": parts.hat.crown ...`.
+
+- **Twice.** A part whose namespaced name is already registered with the very same `draw` value is skipped, so the
+  same theme object resolves any number of times. Any other clash is the duplicate-name error. A theme object
+  rebuilt on every call with inline `draw` functions has new functions each time and throws on the second resolve:
+  build the theme once.
+- **Isolation.** A pool's query finds a theme's part only for a theme that declares it, itself or through
+  `extends`. Under base, with no theme, or under another theme, no query returns it, and the plain `parts()` never
+  does. Named outright (an `add`, a list pool, a wardrobe, a costume) it is worn by whoever names it.
+- **Order.** A query under a theme gives the matching parts no theme registered, in the registry's order as ever,
+  and then the matching parts the theme declares, in its layer order: each theme in `extends` in order (its own
+  `extends` first), then the theme, each layer's `parts.<kind>` as written, a layer reached twice at its first
+  place. It never depends on what else was resolved earlier in the process. The resolved theme carries those names
+  as `declared` (`{ <kind>: [names] }`, unlisted), and the bound `parts(kind, query)` returns the same list.
+
+**`check(params, cast)`** on a bound instance returns what a set of parameters breaks in that theme, as a list that
+is empty when nothing is. It draws nothing, throws nothing and changes nothing. `cast` is a name of the theme's
+people or a cast object; without one, or with a name the theme lacks, everybody's ranges and no denial.
+
+- `{ check: 'range', path, value, min, max }`: a number outside the range the cast is held to, which is the
+  editor's: its own `ranges`, else its numeric `limits` inside everybody's, else everybody's.
+- `{ check: 'denied', path, name }`: a part the cast denies, in any slot of the table above (a list's entry is
+  `accessories.1`).
+- `{ check: 'unknown', path, name }`: a name that kind's registry lacks, or another theme's part. `none` and
+  null are not names.
+
+It reports and moves nobody: a shipped archetype's own pin outside base's ranges is reported like any other number.
 
 ## Costumes, anatomy, families, expressions and wardrobe (shipped)
 
@@ -205,8 +270,8 @@ unpinned beard, a detail) are not in the table.
 
 ## definePart (shipped)
 
-It lives in `portrait.mjs`, for the packs in `parts/`. It is not exported from `limner`, so a project that installed
-the package cannot import it until a theme's `parts` are registered.
+It lives in `portrait.mjs`, for the packs in `parts/`. It is not exported from `limner`: a project that installed
+the package brings its parts in its theme's `parts`, which `resolveTheme` registers through it.
 
     definePart(kind, name, { draw, tags, ...side-table values })
 

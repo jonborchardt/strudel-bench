@@ -171,6 +171,6 @@ test('the pool and theme examples', () => {
   assert.ok(L.poolOf(CASTS.dwarves, 'tops').length > 0 && L.poolOf(CASTS.dwarves, 'accessories') === undefined);
   const game = L.limner({ name: 'myGame', people: { ratfolk: { ...CASTS.halflings, name: 'ratfolk' } } });
   svgOf(renderPortrait(game.person({ cast: 'ratfolk', seed: 7 })));
-  assert.deepEqual(Object.keys(game).sort(), ['archetype', 'casts', 'dress', 'parts', 'person', 'portraitOps'], 'the bound API the README lists');
+  assert.deepEqual(Object.keys(game).sort(), ['archetype', 'casts', 'check', 'dress', 'parts', 'person', 'portraitOps'], 'the bound API the README lists');
   assert.ok(Object.isFrozen(L.resolveTheme({ name: 'myGame' })));
 });

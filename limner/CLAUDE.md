@@ -144,8 +144,10 @@ silently), so search the importers before withdrawing one.
 ## Themes
 
 [THEMES.md](THEMES.md) is the theme contract: the shape of a theme object and the nine rules the theme layer keeps. Its
-opening says which part is built (`resolveTheme`, `limner(theme)`, pools as queries) and which is not; work on the rest
-builds to that file. It is not the editor's "theme", which is a cast's menus (`CAST_MENUS`, `CAST_NAMES` in
+opening says what is built (`resolveTheme`, `limner(theme)` with `check`, pools as queries with a people's `add` and
+`deny`, a theme's own `parts`); a change builds to that file. A theme's parts are registered by `resolveTheme` and
+marked in `THEME_PARTS` (`portrait.mjs`), so the plain `parts()` and every other theme's pools never return one: base's
+goldens do not move when a test resolves a theme. It is not the editor's "theme", which is a cast's menus (`CAST_MENUS`, `CAST_NAMES` in
 `schema.mjs`; the state key and the saved hashes still say `theme`).
 
 **`limner/theme.mjs` is the source and `limner-spatial/theme.mjs` is a copy that is never edited.** Change the limner
