@@ -7,6 +7,6 @@
   "type": "module",
   "engines": { "node": ">=18" },
   "exports": { ".": "./index.mjs", "./schema.mjs": "./schema.mjs", "./crowds.mjs": "./crowds.mjs", "./measure.mjs": "./measure.mjs", "./translate.mjs": "./translate.mjs", "./verify.mjs": "./verify.mjs", "./package.json": "./package.json" },
-  "files": ["index.mjs", "solids.mjs", "locks.mjs", "person.mjs", "rig.mjs", "head.mjs", "face.mjs", "hair.mjs", "body.mjs", "wear.mjs", "tailor.mjs", "props.mjs", "sculpt.mjs", "pose.mjs", "gl.mjs", "ink.mjs", "decor.mjs", "folk.mjs", "age.mjs", "shape.mjs", "stances.mjs", "dance.mjs", "dances", "bench.mjs", "worker.mjs", "schema.mjs", "measure.mjs", "described.mjs", "described-final.mjs", "benchmarks.mjs", "crowds.mjs", "ordinary.mjs", "translate.mjs", "verify.mjs", "theme.mjs", "TRANSLATE.md", "ANIMATIONS.md", "benchmark", "README.md"],
+  "files": ["index.mjs", "solids.mjs", "locks.mjs", "person.mjs", "rig.mjs", "head.mjs", "face.mjs", "hair.mjs", "body.mjs", "wear.mjs", "tailor.mjs", "props.mjs", "parts.mjs", "theme.mjs", "sculpt.mjs", "pose.mjs", "gl.mjs", "ink.mjs", "decor.mjs", "folk.mjs", "age.mjs", "shape.mjs", "stances.mjs", "dance.mjs", "dances", "bench.mjs", "worker.mjs", "schema.mjs", "measure.mjs", "described.mjs", "described-final.mjs", "benchmarks.mjs", "crowds.mjs", "ordinary.mjs", "translate.mjs", "verify.mjs", "TRANSLATE.md", "ANIMATIONS.md", "benchmark", "README.md"],
   "scripts": { "test": "node --test \"test/*.test.mjs\"" }
 }

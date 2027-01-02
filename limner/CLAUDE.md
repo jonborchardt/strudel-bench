@@ -86,9 +86,10 @@ generator picks through `parts(kind, { any, all, not })`, and a part tagged `onl
 names `only:<x>`. A cast's `pools` are those queries, as data: `{ kind, any, all, not }`, a list of names, or a list
 of both, and `poolOf(cast, key)` runs them when a generator reads the pool, so a part registered later is found. Never
 call `parts()` for a pool when a cast's file loads. `poolOf` gives `undefined` for a pool the cast lacks, which the
-generator tells from an empty one (`accessories`). A pool's order is the golden: a pick indexes it. **Sharing is a tag; quarantine is a pool.** Ten casts share one
-wardrobe this way without a zombie's rot reaching an editorial face, and `parts/fantasy.mjs` (tagged `era:fantasy`, no
-`only:`) is the proof — six casts reach it, and `humans` is dressed out of it alone, with no pack of its own.
+generator tells from an empty one (`accessories`). A pool's order is the golden: a pick indexes it. **Sharing is a
+tag; quarantine is a pool.** Ten casts share one wardrobe this way without a zombie's rot reaching an editorial face,
+and `parts/fantasy.mjs` (tagged `era:fantasy`, no `only:`) is the proof — six casts reach it, and `humans` is dressed
+out of it alone, with no pack of its own.
 
 Iterating `REGISTRIES[kind]` or a `*_STYLES` list to pick a part breaks the quarantine silently. Don't.
 

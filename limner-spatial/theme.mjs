@@ -25,7 +25,8 @@ function validate(d, v, path, who) {
     if (!isPlain(v)) fail(who, path, 'must be a plain object');
     for (const [k, x] of Object.entries(v)) {
       if (d.merge === 'keys' && !Object.hasOwn(d.keys, k)) fail(who, under(path, k), 'is not a key a theme has there');
-      const bad = d.merge === 'map' && d.key?.(k); if (bad) fail(who, under(path, k), bad);
+      const bad = d.merge === 'map' && d.key?.(k);
+      if (bad) fail(who, under(path, k), bad);
       if (x !== undefined) validate(d.merge === 'keys' ? d.keys[k] : d.of, x, under(path, k), who);
     }
   } else if (d.merge === 'list' || d.merge === 'union') {
@@ -38,6 +39,7 @@ function validate(d, v, path, who) {
 function merged(d, vals, path) {
   if (d.merge === 'list' || d.merge === 'union') { const all = vals.flatMap((x) => x.v); return Object.freeze(d.merge === 'union' ? [...new Set(all)] : all); }
   if (d.merge !== 'keys' && d.merge !== 'map') return vals.at(-1).v;
+  // A lone layer's object is handed on as it is, unfrozen (a cast stays CASTS[name]); never the root, which is always built and frozen.
   if (path && d.merge === 'keys' && vals.length === 1 && !(d.deny && vals[0].v[d.deny.from])) return vals[0].v;
   const out = {};
   for (const k of new Set(vals.flatMap((x) => Object.keys(x.v)))) {
@@ -65,8 +67,10 @@ export function layerThemes(description, layers) {
   return merged(description, layers.map((t) => ({ who: t.name, v: t })), '');
 }
 
-/** The duplicate-name guard: throws when `table` already holds `name`. */
-export function assertNewName(table, name, kind) { if (Object.hasOwn(table, name)) throw new Error(`${kind} "${name}" is already registered`); }
+/** The duplicate-name guard: throws when `table` (a plain object or a Map, as each package keeps its registries) already holds `name`. */
+export function assertNewName(table, name, kind) {
+  if (table instanceof Map ? table.has(name) : Object.hasOwn(table, name)) throw new Error(`${kind} "${name}" is already registered`);
+}
 
 // The generic checks: each returns its findings as a list, empty when there is nothing to say, and throws nothing.
 /** A number outside `[min, max]`. */

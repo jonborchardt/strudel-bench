@@ -59,6 +59,8 @@ test('an unknown key or a malformed value throws, naming the theme and the key',
 test('the duplicate-name guard', () => {
   assert.throws(() => assertNewName({ cap: 1 }, 'cap', 'hat'), /^Error: hat "cap" is already registered$/);
   assertNewName({ cap: 1 }, 'toString', 'hat'); assertNewName({ cap: 1 }, 'crown', 'hat');
+  const map = new Map([['cap', 1]]); // limner-spatial keeps its registries as Maps
+  assert.throws(() => assertNewName(map, 'cap', 'hat'), /^Error: hat "cap" is already registered$/); assertNewName(map, 'crown', 'hat');
 });
 
 test('the generic checks return findings and throw nothing', () => {
