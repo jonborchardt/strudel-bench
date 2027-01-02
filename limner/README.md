@@ -176,6 +176,32 @@ parts('makeup', { any: ['only:undead'] });        // the rot: reached only by as
 `only:<x>`, which is how twenty-one casts share one wardrobe without a zombie's rot reaching an ordinary face. Register your
 own with `tag(kind, name, ...tags)` after adding it to the matching registry.
 
+A cast's `pools` are such queries, written as data and run when a generator uses them, so a part registered after the
+cast's file loaded is still found. A pool is a query (`{ kind: 'top', any: ['only:dwarf'] }`), a list of names, or a
+list of both in the order they are picked from. `poolOf(cast, key)` gives the names a pool holds now:
+
+```js
+import { CASTS, poolOf } from 'limner';
+poolOf(CASTS.dwarves, 'tops');                  // the names, in the order a seed indexes them
+poolOf(CASTS.dwarves, 'accessories');           // undefined: no such pool, which is not an empty one
+```
+
+## Themes
+
+`limner(theme)` gives the API bound to one theme: `{ person, archetype, dress, portraitOps, casts, parts }`. Nothing
+global is switched, so two bound instances work side by side on one page, and the plain exports are the base theme's.
+
+```js
+import { limner, CASTS, renderPortrait } from 'limner';
+
+const game = limner({ name: 'myGame', people: { ratfolk: { ...CASTS.halflings, name: 'ratfolk' } } });
+renderPortrait(game.person({ cast: 'ratfolk', seed: 7 }));
+```
+
+`resolveTheme(theme)` is the resolving alone: base, each theme in `extends`, then the theme, key by key, frozen; an
+unknown key or a malformed value throws and names it. Today a bound instance obeys the theme's `people`; the other
+keys are checked and carried. [THEMES.md](THEMES.md) is the contract and says what is still to come.
+
 ### Anatomy is solved, not stated
 
 `ANATOMY` is a published table: a stature relative to a human (`height`, human = 1) and then the figure itself in
@@ -267,7 +293,9 @@ Grouped by what you reach for. `DEFAULTS` and the `*_STYLES` arrays are the auth
 
 **Stances** — `STANCES`, `stanceOf`, `stanceNames`
 
-**Registries** — `CASTS`, `PACKS`, `CAST_MODULES`, `parts`, `tag`, `tagsOf`, `REGISTRIES`, `PART_TAGS`
+**Registries** — `CASTS`, `PACKS`, `CAST_MODULES`, `parts`, `poolOf`, `tag`, `tagsOf`, `REGISTRIES`, `PART_TAGS`
+
+**Themes** — `limner`, `resolveTheme`
 
 **Anatomy and families** — `ANATOMY`, `buildOf`, `FAMILIES`, `FAMILY_NAMES`
 
@@ -289,9 +317,10 @@ Grouped by what you reach for. `DEFAULTS` and the `*_STYLES` arrays are the auth
   internal tuning constants (`EAR_TURN`, `HAT_PUFF_MAX`, `BEARD_PULL`) are no longer reachable. Beside what *API* lists
   it still carries names kept for limner's own sheets and tests (the part registries by kind, a few geometry helpers
   and constants); those may be withdrawn. Nothing listed under *API* above is going anywhere.
-- **Themes are coming.** A project will bring one theme of its own that can change anything that is configuration:
-  people, parts, ranges, odds, costumes. [THEMES.md](THEMES.md) is the contract that work builds to; none of it is
-  built yet.
+- **Themes are half built.** A project brings one theme of its own that can change anything that is configuration:
+  people, parts, ranges, odds, costumes. `limner(theme)` and `resolveTheme` ship and a theme's `people` are obeyed;
+  its ranges, odds, denials and parts are checked and carried but not yet obeyed. [THEMES.md](THEMES.md) is the
+  contract that work builds to.
 - **Two stances still carry a placement field** (`swaggerLean.dx`, `graveReach.dy`), which contradicts the rule that a
   stance says nothing about placement. They will move out.
 

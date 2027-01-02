@@ -13,7 +13,7 @@
 // kind; a random one in a crowd draws its kind, body and all, from the cast's own `base`.
 import '../parts/alien.mjs'; // the parts this cast is made of register by name
 import { COSTUMES, FAMILIES, buildOf, pickIn } from '../people.mjs';
-import { parts, merge } from '../portrait.mjs';
+import { merge } from '../portrait.mjs';
 
 const SILVER = '#a9b2b8', VOID = '#1e2230', VIOLET = '#4a3a6a', MOSS = '#3e5a3a', GOLD = '#c9a03c', BONE = '#d8d4cc', RUST = '#7a3b2a', CYAN = '#6fe0ff';
 /** What they wear: the silver suit, the envoy's robe, a flight crew's one-piece, a warrior's banded plate and the nordic's high collar, each in two colourings. */
@@ -70,7 +70,7 @@ const base = (s) => { const k = pickIn(s, KIND_NAMES), sk = SKINS[k], hs = HAIRS
 export default {
   name: 'aliens', families: { fineBoned: FAMILIES.fineBoned, roundSoft: FAMILIES.roundSoft, heavyBrow: FAMILIES.heavyBrow, longMidface: FAMILIES.longMidface },
   skins: Object.values(SKINS).flat(), hairColors: HAIRS.nordic, irises: ['#0b0b0f', '#1a1a1a', '#d9b02a', '#9cc8e0'], clothes: [SILVER, VOID, VIOLET, MOSS, GOLD, BONE, RUST],
-  pools: { tops: parts('top', { any: ['only:alien'] }), jackets: [], beards: ['none'], hair: ['bald'], glasses: [], details: [], graphics: [] },
+  pools: { tops: { kind: 'top', any: ['only:alien'] }, jackets: [], beards: ['none'], hair: ['bald'], glasses: [], details: [], graphics: [] },
   wardrobe: { none: ['none'] }, // every role
   archetypes: ALIENS, archetypeNames: Object.keys(ALIENS), costumes: Object.keys(ALIEN_COSTUMES), build: ALIEN_BUILDS.green, contrast: 1.5, asym: 0.6,
   base,

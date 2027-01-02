@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ready } from './_scope.mjs';
 import tableau, { TEMPLATES as EDITORIAL } from '../web/visual/tableau.mjs';
-import { CASTS, CAST_MODULES, PACKS } from 'limner';
+import { CASTS, CAST_MODULES, PACKS, poolOf } from 'limner';
 const ELVES = CASTS.elves, { ELF_EARS } = CAST_MODULES.elves, { ELF } = PACKS.elf;
 import { THEMES } from '../web/visual/themes.mjs';
 import { identityFrom, characterFrom, dress, ARCHETYPE_NAMES } from 'limner';
@@ -47,8 +47,8 @@ test('the elves cast: six archetypes, slight and long-legged by the build, narro
   const s = {}; seed(s, prng(7));
   assert.equal(ELVES.name, 'elves'); assert.equal(ELVES.archetypeNames.length, 6); assert.ok(ELVES.archetypeNames.every((n) => !ARCHETYPE_NAMES.includes(n)));
   assert.ok(ELVES.build.legs > ELVES.build.trunk + 0.08 && ELVES.build.shoulders < 0.95 && ELVES.build.hands < 1, 'the build is an elf: taller than a human with all of it in the leg, narrow shoulders, slight hands');
-  assert.deepEqual(ELVES.pools.beards, [], 'no beard pool: beardless by the empty-pool fallback, which is the Review Focus pin exercised by a real cast');
-  assert.ok(!ELVES.pools.hair.some((h) => tagsOf('hair', h).has('overEars')) && ELVES.pools.hair.length > 15, 'and the hair is every everyday style but the two whose mass hangs over the ears: on this cast the ears are the point');
+  assert.deepEqual(poolOf(ELVES, 'beards'), [], 'no beard pool: beardless by the empty-pool fallback, which is the Review Focus pin exercised by a real cast');
+  assert.ok(!poolOf(ELVES, 'hair').some((h) => tagsOf('hair', h).has('overEars')) && poolOf(ELVES, 'hair').length > 15, 'and the hair is every everyday style but the two whose mass hangs over the ears: on this cast the ears are the point');
   const cast = ELVES.archetypeNames.map((n, i) => identityFrom(ELVES, s, n, i));
   assert.equal(new Set(cast.map((c) => JSON.stringify(c.base))).size, cast.length, 'no two alike');
   for (const c of cast) {
@@ -62,7 +62,7 @@ test('the elves cast: six archetypes, slight and long-legged by the build, narro
     assert.ok(ELVES.costumes.includes(c.home.costume));
   }
   const crowd = Array.from({ length: 12 }, (_, i) => characterFrom(ELVES, s, ['establish', 'develop', 'climax', 'release'][i % 4], (i % 4) / 3));
-  for (const k of crowd) assert.ok(clean(portraitOps(k)) && k.facialHair.style === 'none' && k.ears.pointed >= ELF_EARS[0] && portraitOps(k).filter((o) => o.ear).length === 2 && ELVES.pools.tops.includes(k.top.style) && ELVES.skins.includes(k.skin), 'a random elf is beardless, pointed-eared, pale, in the cast\'s tops');
+  for (const k of crowd) assert.ok(clean(portraitOps(k)) && k.facialHair.style === 'none' && k.ears.pointed >= ELF_EARS[0] && portraitOps(k).filter((o) => o.ear).length === 2 && poolOf(ELVES, 'tops').includes(k.top.style) && ELVES.skins.includes(k.skin), 'a random elf is beardless, pointed-eared, pale, in the cast\'s tops');
 });
 
 test('the ears are a rule, not a number: every elf is pointed, no two of them alike, an archetype may pin its own, and the same seed draws the same ears', () => {

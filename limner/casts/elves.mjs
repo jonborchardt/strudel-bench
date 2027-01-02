@@ -8,7 +8,7 @@
 // prove the system: a pack, a cast and a row, nothing else touched.
 import '../parts/elf.mjs'; // the parts this cast is made of register by name
 import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
-import { parts, SKIN_COLORS, HAIR_COLORS, EYE_COLORS } from '../portrait.mjs';
+import { SKIN_COLORS, HAIR_COLORS, EYE_COLORS } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
 const MOSS = '#405547', BARK = '#4a3a2e', SILVER = '#b9b8b3', MIST = '#8da0a8', FERN = '#5f7a56', NIGHT = '#2a3340', GOLD = '#c9a03c';
@@ -36,7 +36,7 @@ const pickKeys = (o, ks) => Object.fromEntries(ks.map((k) => [k, o[k]]));
 export default {
   name: 'elves', families: pickKeys(FAMILIES, ['fineBoned', 'longMidface']),
   skins: ['porcelain', 'fair', 'lightWarm', 'lightOlive'].map((k) => SKIN_COLORS[k]), hairColors: ['platinum', 'white', 'silver', 'lightBlond', 'jetBlack', 'copper'].map((k) => HAIR_COLORS[k]), irises: ['green', 'grayGreen', 'lightBlue', 'blueGray'].map((k) => EYE_COLORS[k]), clothes: [MOSS, BARK, SILVER, MIST, FERN, NIGHT],
-  pools: { tops: parts('top', { any: ['only:elf'] }), jackets: parts('jacket', { any: ['only:elf'] }), beards: parts('facialHair', { all: ['only:elf'] }), hair: parts('hair', { all: ['everyday'], not: ['overEars'] }), glasses: parts('glasses', { all: ['everyday'] }), details: parts('details', { all: ['everyday'] }), graphics: [] /* no streetwear print on a fantasy garment (T027), as the other fantasy casts */ },
+  pools: { tops: { kind: 'top', any: ['only:elf'] }, jackets: { kind: 'jacket', any: ['only:elf'] }, beards: { kind: 'facialHair', all: ['only:elf'] }, hair: { kind: 'hair', all: ['everyday'], not: ['overEars'] }, glasses: { kind: 'glasses', all: ['everyday'] }, details: { kind: 'details', all: ['everyday'] }, graphics: [] /* no streetwear print on a fantasy garment (T027), as the other fantasy casts */ },
   wardrobe: { establish: ['none', 'leafCirclet'], develop: ['none', 'leafCirclet', 'none'], climax: ['leafCirclet'], release: ['none'], none: ['none', 'leafCirclet'] },
   archetypes: ELVES, archetypeNames: Object.keys(ELVES), costumes: Object.keys(ELF_COSTUMES), build: ELF_BUILD, contrast: 1.4, asym: 1.2,
   base: (s) => ({ ears: { pointed: ELF_EARS[0] + rand(s) * (ELF_EARS[1] - ELF_EARS[0]) } }), // the cast's signature as a rule, on its archetypes and its crowd alike: the ear itself comes to a point (portrait's ears.pointed), by this much on this one, and an archetype may pin its own

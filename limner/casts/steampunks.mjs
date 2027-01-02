@@ -8,7 +8,7 @@
 // tobacco, black, plum, with linen for the shirts and the dust coats.
 import '../parts/steampunk.mjs'; // the parts this cast is made of register by name
 import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
-import { parts, HAIR_COLORS } from '../portrait.mjs';
+import { HAIR_COLORS } from '../portrait.mjs';
 
 const OXBLOOD = '#6a2a2a', BOTTLE = '#2a4a3a', TOBACCO = '#6a4a2a', BLACK = '#1e1c1c', PLUM = '#4a2a4a', LINEN = '#e8dfcc', DUST = '#9a8466', BRASSY = '#c9a03c', NAVY = '#24304a', LEATHER = '#5a3a26';
 /** What they wear. A waistcoat or corset with `vest` is worn in shirtsleeves: `color` is the shirt. */
@@ -33,11 +33,11 @@ export const STEAMPUNKS = {
   dandy: { family: 'squareJaw', hair: 'sidePart', hairColors: ['jetBlack', 'darkBrown'], beard: 'pencilStache', hat: { style: 'bowler', color: BLACK, accent: '#2a2a2a' }, costume: 'frockAndWaistcoat', set: { face: { width: 160, height: 210 }, eyes: { style: 'narrow', spacing: 54, browLift: 2 }, nose: { style: 'straight', width: 18, length: 44 }, mouth: { width: 44, fullness: 0.35 }, body: { width: 1 }, pose: { turn: -0.2, headTilt: 0.04 } } },
   corsair: { family: 'fineBoned', hair: 'wavyMedium', hairColors: ['jetBlack', 'auburn'], hat: { style: 'topHatGoggles', color: '#2a2422', accent: OXBLOOD }, costume: 'dusterAndCorset', set: { face: { width: 148, height: 210 }, eyes: { style: 'upturned', spacing: 56, browLift: -2 }, nose: { style: 'narrow', width: 16, length: 42 }, mouth: { style: 'full', width: 42, fullness: 0.6 }, body: { width: 0.92 }, pose: { turn: 0.35, shoulder: 0.4 } } },
 };
-const own = (kind) => parts(kind, { any: ['only:steampunk'] });
+const own = (kind) => ({ kind, any: ['only:steampunk'] });
 export default {
   name: 'steampunks', families: FAMILIES,
   skins: [], hairColors: ['jetBlack', 'darkBrown', 'chestnut', 'auburn', 'copper', 'saltPepper', 'silver', 'white'].map((k) => HAIR_COLORS[k]), irises: ['#3a2a22', '#4a6a5a', '#5a7a8a'], clothes: [OXBLOOD, BOTTLE, TOBACCO, BLACK, PLUM, NAVY, DUST],
-  pools: { tops: own('top'), jackets: own('jacket'), beards: parts('facialHair', { all: ['everyday'] }), hair: parts('hair', { all: ['everyday'] }), glasses: own('glasses'), accessories: ['studEarringLeft', 'studEarringRight', 'hoopLeft', 'hoopRight', 'foreheadGoggles', 'brassEar'], details: [], graphics: [] },
+  pools: { tops: own('top'), jackets: own('jacket'), beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: own('glasses'), accessories: ['studEarringLeft', 'studEarringRight', 'hoopLeft', 'hoopRight', 'foreheadGoggles', 'brassEar'], details: [], graphics: [] },
   wardrobe: { establish: ['bowler', 'none', 'none'], develop: ['aviatorCap', 'bowler', 'none'], climax: ['topHatGoggles', 'ladyTopHat', 'bowler'], release: ['none'], none: ['none', 'topHatGoggles', 'bowler', 'aviatorCap'] },
   archetypes: STEAMPUNKS, archetypeNames: Object.keys(STEAMPUNKS), costumes: Object.keys(STEAMPUNK_COSTUMES), build: STEAMPUNK_BUILD, contrast: 1.6, asym: 1.1,
 };

@@ -12,19 +12,27 @@ export function crease({ rig: { HD, K, my }, parts }, long = 1) { // `long`: the
   for (const s of [-1, 1]) for (let a = 0.72; a < 1.2; a += 0.09) for (let y = max(my - 1.5, 1.2 - 16.8 * long); y < -4.5; y += 0.5) { const m = r(s * a, y), d = max(r(s * a, y - 1) + r(s * a, y + 1) - 2 * m, r(s * (a - 0.075), y) + r(s * (a + 0.075), y) - 2 * m); if (d > worst) { worst = d; where = [+(s * a).toFixed(2), +y.toFixed(1)]; } }
   return { worst, where };
 }
-/** What is wrong with one person, in words; nothing wrong is an empty list. */
-export function check(settings, coarse = 5) {
-  const person = personOf(settings), made = partsOf(person), { rig, parts } = made, bad = [], K = rig.K, B = poseOf(rig, restOf(person)); let low = 99;
-  for (const part of parts) { const { V, I } = meshPart(part, parts, coarse), n = V.length / STRIDE, say = (s) => bad.push(`${part.name}: ${s}`); if (!I.length) { if (ONE.test(part.name)) say('empty'); continue; }
+/** The finer cut that has to confirm a finding about hair: a braid or a lock thinner than a cell of the quick cut comes out of it torn, however sound it is. */
+const FINE = 2.5;
+/** What is wrong with the triangles of one part, by what it is: { inward, flat, loose }, in words. Hair's `inward` and `loose` count only if a finer cut has them as well. */
+export function torn(part, parts, coarse, { V, I } = meshPart(part, parts, coarse)) {
+  const n = V.length / STRIDE, found = {}; let inside = 0, flat = 0; const up = new Int32Array(n).map((_, i) => i), root = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };
+  for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t] * STRIDE, I[t + 1] * STRIDE, I[t + 2] * STRIDE], u = [0, 1, 2].map((j) => V[b + j] - V[a + j]), v = [0, 1, 2].map((j) => V[c + j] - V[a + j]), x = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = hypot(...x); up[root(I[t])] = root(I[t + 1]); up[root(I[t + 1])] = root(I[t + 2]); if (l < 1e-7) { flat++; continue; } if ([0, 1, 2].reduce((s, j) => s + x[j] / l * (V[a + 3 + j] + V[b + 3 + j] + V[c + 3 + j]) / 3, 0) < -0.35) inside++; }
+  if (ONE.test(part.name) /* what is thinner than a coarse cell has no side */ && inside > max(3, I.length / 3 * 0.02)) found.inward = `${inside} of ${I.length / 3} triangles face in`; if (flat > I.length / 3 * 0.1) found.flat = `${flat} of ${I.length / 3} triangles have no area`;
+  if (ONE.test(part.name) && !part.locks) { const size = new Map(); for (let i = 0; i < n; i++) size.set(root(i), (size.get(root(i)) ?? 0) + 1); const crumbs = [...size.values()].sort((a, b) => b - a).slice(1).filter((s) => s > 2 && s < n * 0.04).length; if (crumbs) found.loose = `${crumbs} loose bits`; }
+  if (part.name === 'hair' && coarse > FINE && (found.inward || found.loose)) { const again = torn(part, parts, FINE); for (const k of ['inward', 'loose']) if (!again[k]) delete found[k]; }
+  return found;
+}
+/** What is wrong with one person, in words; nothing wrong is an empty list. `made`: their solids, which a test may spoil first. */
+export function check(settings, coarse = 5, made) {
+  const person = personOf(settings), { rig, parts } = made ?? partsOf(person), bad = [], K = rig.K, B = poseOf(rig, restOf(person)); let low = 99;
+  for (const part of parts) { const mesh = meshPart(part, parts, coarse), { V, I } = mesh, n = V.length / STRIDE, say = (s) => bad.push(`${part.name}: ${s}`); if (!I.length) { if (ONE.test(part.name)) say('empty'); continue; }
     if (!V.every(Number.isFinite)) { say('not a number in it'); continue; }
-    let inside = 0, flat = 0; const up = new Int32Array(n).map((_, i) => i), root = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };
-    for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t] * STRIDE, I[t + 1] * STRIDE, I[t + 2] * STRIDE], u = [0, 1, 2].map((j) => V[b + j] - V[a + j]), v = [0, 1, 2].map((j) => V[c + j] - V[a + j]), x = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = hypot(...x); up[root(I[t])] = root(I[t + 1]); up[root(I[t + 1])] = root(I[t + 2]); if (l < 1e-7) { flat++; continue; } if ([0, 1, 2].reduce((s, j) => s + x[j] / l * (V[a + 3 + j] + V[b + 3 + j] + V[c + 3 + j]) / 3, 0) < -0.35) inside++; }
-    if (ONE.test(part.name) /* what is thinner than a coarse cell has no side */ && inside > max(3, I.length / 3 * 0.02)) say(`${inside} of ${I.length / 3} triangles face in`); if (flat > I.length / 3 * 0.1) say(`${flat} of ${I.length / 3} triangles have no area`);
-    if (ONE.test(part.name) && !part.locks) { const size = new Map(); for (let i = 0; i < n; i++) size.set(root(i), (size.get(root(i)) ?? 0) + 1); const crumbs = [...size.values()].sort((a, b) => b - a).slice(1).filter((s) => s > 2 && s < n * 0.04).length; if (crumbs) say(`${crumbs} loose bits`); }
+    Object.values(torn(part, parts, coarse, mesh)).forEach(say);
     if (part.locks) { const from = parts.filter((q) => /^(hair|skin|beard)$/.test(q.name) && q !== part).map((q) => q.f), loose = /^stache/.test(part.name) ? 0 /* one lies on another */ : part.locks.filter(({ P: [[x, y, z]] }) => min(...from.map((f) => f(x, y, z))) > 0.8 * K).length; if (loose) say(`${loose} locks begin in the air`); }
     if (/^(boot|sole|skinfoot|peg)/.test(part.name)) for (let i = 0; i < n; i++) { const o = i * STRIDE; let y = 0; for (let j = 0; j < 3; j++) { const b = V[o + 10 + j] * 16, w = V[o + 13 + j]; if (w) y += w * (B[b + 1] * V[o] + B[b + 5] * V[o + 1] + B[b + 9] * V[o + 2] + B[b + 13]); } low = min(low, y); } }
   if (low < 90 && abs(low) > 1.6) bad.push(`feet: ${low.toFixed(1)} cm off the floor`);
-  const c = crease(made, person.head.jawLength); if (c.worst > 1.25) bad.push(`face: a crease of ${c.worst.toFixed(2)} at ${c.where}`);
+  const c = crease({ rig, parts }, person.head.jawLength); if (c.worst > 1.25) bad.push(`face: a crease of ${c.worst.toFixed(2)} at ${c.where}`);
   return bad;
 }
 const NEAR = { beard: { style: 'none', moustache: false }, head: { width: 0.92, jaw: 0.92, boxy: false, lines: 0, cheek: 0.8, ridge: 0.8 }, build: { neck: 12, neckR: 6.4, shoulders: 20.5, chest: 19.5, waist: 17, hips: 17.5, belly: 12.5, chestDepth: 13, hipDepth: 14.5, stride: 9, thigh: 8.2, shin: 6, armR: 4.6, headForward: 3.5 }, outfit: { style: 'tee' } };
