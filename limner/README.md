@@ -200,7 +200,8 @@ renderPortrait(game.person({ cast: 'ratfolk', seed: 7 }));
 
 `resolveTheme(theme)` is the resolving alone: base, each theme in `extends`, then the theme, key by key, frozen; an
 unknown key or a malformed value throws and names it. Today a bound instance obeys the theme's `people`, `odds` and
-`ranges`; the other keys are checked and carried. A cast's numeric `limits` (a dwarf's `ears.pointed` is at most
+`ranges`, and reads its `costumes`, `expressions`, `families`, `wardrobe` and `anatomy` (a cast's `build` may name a
+row, and `buildOf(row, resolveTheme(theme))` solves one); the other keys are checked and carried. A cast's numeric `limits` (a dwarf's `ears.pointed` is at most
 0.15) clamp everybody the generators and `dress` make of it, with a theme or without. [THEMES.md](THEMES.md) is the
 contract and says what is still to come.
 
@@ -321,8 +322,8 @@ Grouped by what you reach for. `DEFAULTS` and the `*_STYLES` arrays are the auth
   and constants); those may be withdrawn. Nothing listed under *API* above is going anywhere.
 - **Themes are half built.** A project brings one theme of its own that can change anything that is configuration:
   people, parts, ranges, odds, costumes. `limner(theme)` and `resolveTheme` ship and a theme's `people`, `odds`
-  and `ranges` are obeyed (the generators, `dress` and the editor's sliders); its denials, parts, costumes and
-  anatomy are checked and carried but not yet obeyed. [THEMES.md](THEMES.md) is the contract that work builds to.
+  and `ranges` are obeyed (the generators, `dress` and the editor's sliders), as are its costumes, expressions,
+  families, wardrobe and anatomy; its denials and parts are checked and carried but not yet obeyed. [THEMES.md](THEMES.md) is the contract that work builds to.
 - **Two stances still carry a placement field** (`swaggerLean.dx`, `graveReach.dy`), which contradicts the rule that a
   stance says nothing about placement. They will move out.
 

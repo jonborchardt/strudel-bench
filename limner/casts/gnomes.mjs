@@ -4,7 +4,7 @@
 // from the gnome pack (parts/gnome.mjs) over the shared kit (parts/fantasy.mjs), on the tableau's own shots.
 import '../parts/gnome.mjs'; // the parts this cast is made of register by name
 import '../parts/fantasy.mjs'; // the shared pack beside them
-import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
+import { FAMILIES, buildOf } from '../people.mjs';
 import { SKIN_COLORS, HAIR_COLORS, EYE_COLORS } from '../portrait.mjs';
 
 const RUST = '#a4532c', TEAL = '#3f6b6b', BRASS = '#b08d3c', LOAM = '#5c4631', SKY = '#6f8ea8', WINE = '#6b3246';
@@ -15,7 +15,6 @@ export const GNOME_COSTUMES = {
   brightTunic: (v) => ({ top: { style: 'roughTunic', color: v ? SKY : RUST }, jacket: { style: 'none' }, pants: { style: 'trousers', color: LOAM } }),
   burrowCloak: (v) => ({ top: { style: 'roughTunic', color: v ? WINE : TEAL }, jacket: { style: 'hoodedCloak', color: LOAM }, pants: { style: 'trousers', color: '#4a3f33' } }),
 };
-Object.assign(COSTUMES, GNOME_COSTUMES);
 export const GNOME_BUILD = buildOf('gnome'); // the anatomy table in people.mjs: a halfling's height, the slighter of the two, with the larger head and hands
 const tiny = (width, height, face = {}) => ({ face: { width, height, ...face }, neck: { width: 66, height: 42 }, ears: { pointed: 0.75, size: 1.15 } }); // every gnome: a small head on a short neck, the ear long and drawn to a point
 /** The five, by the hair's and beard's mass, the hat, the goggles and the costume's colour block. */
@@ -34,6 +33,6 @@ export default {
   pools: { tops: pool('top', 'only:gnome'), jackets: pool('jacket', 'only:gnome'), beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: pool('glasses', 'only:gnome'), details: { kind: 'details', all: ['everyday'] }, graphics: [] },
   wardrobe: { establish: ['none', 'pointedFeltHat'], develop: ['pointedFeltHat', 'none', 'feltTravelHat'], climax: ['pointedFeltHat', 'pointedFeltHat', 'feltTravelHat'], release: ['none', 'pointedFeltHat'], none: ['none', 'pointedFeltHat', 'feltTravelHat'] },
   archetypes: GNOMES, archetypeNames: Object.keys(GNOMES), costumes: Object.keys(GNOME_COSTUMES), build: GNOME_BUILD, contrast: 1.3, asym: 1.3,
-  base: { ears: { pointed: 0.75, size: 1.15 }, build: GNOME_BUILD }, // the signature every random one in a crowd carries too, the skeleton with it (an identity takes the build from the cast)
+  base: { ears: { pointed: 0.75, size: 1.15 } }, // the signature every random one in a crowd carries too (the skeleton is the cast's `build`, which both generators apply)
   limits: { 'ears.pointed': [0.5, 1], 'ears.size': [0.9, 1.4], 'nose.muzzle': [0, 0], 'build.legs': [0.32, 0.5], 'build.trunk': [0.44, 0.64], 'build.head': [0.64, 0.84], 'build.shoulders': [0.46, 0.68] }, // the build bands are the table's row either side of GNOME_BUILD: a gnome stands a halfling's height and is the slighter of the two
 };

@@ -43,12 +43,12 @@ export {
 // who a person is: the generators, the wardrobe, expressions, anatomy
 export {
   characterFrom, identityFrom, characterOf, identityOf, faceOf, signatureOf, poolOf,
-  dress, COSTUMES, COSTUME_FAMILIES, EXPRESSIONS, exprVals, WARDROBE, wearable, hoodFits, LOOKS,
+  COSTUME_FAMILIES, EXPRESSIONS, exprVals, WARDROBE, wearable, hoodFits, LOOKS,
   ANATOMY, buildOf, FAMILIES, FAMILY_NAMES, ARCHETYPE_NAMES,
   HOODED, HOOD_MAX_WIDTH, METALLIC, GOLD, RED, WHITE,
 } from './people.mjs';
 
-export { CASTS, PACKS, CAST_MODULES } from './registry.mjs';
+export { CASTS, PACKS, CAST_MODULES, COSTUMES } from './registry.mjs'; // COSTUMES: every shipped cast's, the base theme's
 export { STANCES, stanceOf, stanceNames } from './stances.mjs';
 export { seed, rand, prng, pick, clamp, lerp } from './rng.mjs';
 
@@ -57,9 +57,9 @@ export { seed, rand, prng, pick, clamp, lerp } from './rng.mjs';
 // THEMES.md is the contract. theme.mjs does the layering and knows none of limner's keys; the description of them is
 // here. All of it lives here rather than in people.mjs because the base theme is the cast registry, and registry.mjs
 // imports the casts, which import people.mjs.
-import { characterFrom as _characterFrom, identityFrom as _identityFrom, dress as _dress, COSTUMES as _COSTUMES, ANATOMY as _ANATOMY, POOL_KIND as _POOL_KIND, ODDS as _ODDS, RANGES as _RANGES } from './people.mjs';
+import { characterFrom as _characterFrom, identityFrom as _identityFrom, dress as _dress, ANATOMY as _ANATOMY, FAMILIES as _FAMILIES, EXPRESSIONS as _EXPRESSIONS, WARDROBE as _WARDROBE, POOL_KIND as _POOL_KIND, ODDS as _ODDS, RANGES as _RANGES } from './people.mjs';
 import { portraitOps as _portraitOps, parts as _parts, REGISTRIES as _REGISTRIES } from './portrait.mjs';
-import { CASTS as _CASTS } from './registry.mjs';
+import { CASTS as _CASTS, COSTUMES as _COSTUMES } from './registry.mjs';
 import { seed as _seed, prng as _prng } from './rng.mjs';
 import { resolveLayers, isPlain } from './theme.mjs';
 
@@ -87,12 +87,24 @@ const PEOPLE = { merge: 'keys',
     add: { merge: 'map', of: { merge: 'list' }, key: (k) => (POOL_KEYS.includes(k) ? null : 'is not a pool key') }, // by pool key: add: { tops: [...] }
     deny: { merge: 'map', of: { merge: 'union' }, key: (k) => (Object.hasOwn(_REGISTRIES, k) ? null : 'is not a kind of part') } }, // by kind: deny: { top: [...] }
   deny: { from: 'deny', to: 'add', via: Object.fromEntries(Object.entries(_POOL_KIND).map(([key, kind]) => [kind, key])) } }; // a kind with no pool (hat) is carried and removes nothing
+// The five tables the generators and `dress` read from the theme: a map by name, each entry replaced whole and checked.
+const table = (check) => ({ merge: 'map', of: { merge: 'replace', check } });
+const COLUMNS = ['totalHeight', 'shoulderWidth', 'torsoLength', 'armLength', 'legLength', 'handSize', 'footLength'];
+const rowProblem = (v) => { if (!isPlain(v) || !Number.isFinite(v.height)) return 'must be a row with a numeric height'; const bad = COLUMNS.find((c) => !isRange(v[c])); return bad ? `has a "${bad}" that is not [min, max]` : null; };
 const THEME = { merge: 'keys', keys: {
   name: ANY, ranges: RANGES, odds: ODDS_KEYS,
-  parts: { merge: 'map', of: MAP }, costumes: MAP, anatomy: MAP,
+  parts: { merge: 'map', of: MAP },
+  costumes: table((v) => (typeof v === 'function' ? null : 'must be a function of the variant, returning garments')),
+  anatomy: table(rowProblem),
+  families: table((v) => (isPlain(v) ? null : 'must be a plain object')),
+  expressions: table((v) => (Number.isFinite(v?.eyes?.openness) && Number.isFinite(v?.mouth?.smile) ? null : 'must have eyes.openness and mouth.smile as numbers')),
+  wardrobe: table((v) => (Array.isArray(v) && v.every((n) => typeof n === 'string') ? null : 'must be a list of names')),
   people: { merge: 'map', of: PEOPLE, whole: ['families', 'pools', 'archetypes', 'archetypeNames'] },
 } };
-const BASE = { name: 'base', ranges: _RANGES, odds: _ODDS, costumes: _COSTUMES, people: _CASTS, anatomy: _ANATOMY }; // everything limner ships
+const BASE = { name: 'base', ranges: _RANGES, odds: _ODDS, costumes: _COSTUMES, people: _CASTS, anatomy: _ANATOMY, families: _FAMILIES, expressions: _EXPRESSIONS, wardrobe: _WARDROBE }; // everything limner ships
+
+/** The identity dressed for a shot (people.mjs has the styling keys). With no theme it is base's: every shipped cast's costumes. */
+export const dress = (idn, styling, theme) => _dress(idn, styling, theme ?? BASE);
 
 /** A theme resolved: the base theme, then each theme in `extends` in order (its own `extends` first), then the theme
  *  itself, a later layer winning key by key, and `deny` taken out of what every layer added. The result is frozen,
@@ -100,9 +112,11 @@ const BASE = { name: 'base', ranges: _RANGES, odds: _ODDS, costumes: _COSTUMES, 
  *  An unknown key or a malformed value throws, naming the theme and the key. With no argument, the base theme.
  *
  *  The resolved theme is obeyed for `people` (which casts a bound instance has), for `odds` (the chances and spreads
- *  `faceOf` and `characterFrom` draw with) and for `ranges` (a range that differs from base's is obeyed by the
- *  generators and `dress`, and the editor's sliders read them); `deny`/`add`, `parts`, `costumes` and `anatomy`
- *  are checked and carried. THEMES.md has the rules and says what is still to come. */
+ *  `faceOf` and `characterFrom` draw with), for `ranges` (a range that differs from base's is obeyed by the
+ *  generators and `dress`, and the editor's sliders read them) and for its five tables: `costumes` and `expressions`
+ *  (`dress`), `families` (what a family a cast names means, to `faceOf` and the generators), `wardrobe` (the hats of
+ *  a cast without its own) and `anatomy` (`buildOf(row, theme)`, and a cast whose `build` is a row's name);
+ *  `deny`/`add` and `parts` are checked and carried. THEMES.md has the rules and says what is still to come. */
 export const resolveTheme = (theme) => resolveLayers(THEME, BASE, theme);
 
 const stateFor = (n) => { const s = {}; _seed(s, _prng(n)); return s; };

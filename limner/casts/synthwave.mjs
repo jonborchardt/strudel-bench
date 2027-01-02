@@ -6,7 +6,7 @@
 // Each archetype carries one or two things worth remembering, and no more.
 import '../parts/synthwave.mjs'; // the parts this cast is made of register by name
 import '../parts/eighties.mjs';
-import { COSTUMES, FAMILIES, buildOf, pickIn } from '../people.mjs';
+import { FAMILIES, buildOf, pickIn } from '../people.mjs';
 import { HAIR_COLORS } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
@@ -19,7 +19,6 @@ export const SYNTHWAVE_COSTUMES = {
   vinylNight: (v) => ({ top: { style: v ? 'vneckTshirt' : 'crewTshirt', color: v ? MAGENTA : BLACK }, jacket: { style: 'vinylJacket', color: VINYL }, pants: { style: 'trousers', color: BLACK } }),
   aerobics: (v) => ({ top: { style: v ? 'leotard' : 'offShoulderSweat', color: v ? BLACK : VIOLET, accent: CYAN }, jacket: { style: 'none' }, pants: { style: 'trousers', color: BLACK } }),
 };
-Object.assign(COSTUMES, SYNTHWAVE_COSTUMES);
 const KEY = ['neonKey'];
 /** The five: a driver in the sunset shades, a diva in glitter and chrome, a DJ under the visor, a runner in a headband, a kid in a chrome jacket. */
 export const SYNTHS = {
