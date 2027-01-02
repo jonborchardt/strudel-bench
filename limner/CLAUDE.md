@@ -21,7 +21,7 @@ precedent, and the four duplicated lines are cheaper than the dependency.
 |---|---|
 | `portrait.mjs` | the figure. One 154 KB file that imports only the duplicate-name guard from `theme.mjs`: every part, the drawing, `portraitOps`, `toSvg`, `drawOn`, the registries, `definePart` and `tag`/`parts`. |
 | `people.mjs` | who a person is. The generators (`characterFrom`, `identityFrom`), `dress`, families, costumes, expressions, `ANATOMY`, `buildOf`. |
-| `theme.mjs` | the theme layer, shared with limner-spatial: layering, `deny` last, the duplicate-name guard, the generic checks. Imports nothing and knows no key of limner's. **This copy is the source**; see Themes below. |
+| `theme.mjs` | the theme layer, shared with limner-spatial: layering, `extends`, `deny` last, the duplicate-name guard, the generic checks. Imports nothing and knows no key of limner's. **This copy is the source**; see Themes below. |
 | `casts/<name>.mjs` | one people: pools as tag queries (data, run when used), a `build`, archetypes, a signature merged over every member. |
 | `parts/<name>.mjs` | drawable parts, each registered **by name** and **tagged** through one `definePart` call. `parts/pen.mjs` is not a pack: the drawing helpers the packs share. |
 | `registry.mjs` | `CASTS`, `PACKS`, `CAST_MODULES`. Importing it registers every part. |

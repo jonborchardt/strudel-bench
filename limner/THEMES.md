@@ -50,8 +50,10 @@ A theme is a plain object. Functions appear only where something is drawn.
    a core change.
 7. Determinism is per theme: the same theme and seed always give the same person. A theme has its own goldens; it never
    moves base's.
-8. limner-spatial takes the same shape with the same rules; there `people` are kinds and there is no `anatomy` table.
-9. The theme layer is one file, `theme.mjs`, byte-identical in limner and limner-spatial: layering, `deny`, the
+8. limner-spatial takes the same shape with the same layering and `extends`; there `people` are kinds, and its palettes
+   and body tables are theme keys of its own, described in the THEMES.md it ships. It has no `anatomy` and no `costumes`,
+   and refuses the shared keys it does not obey yet (`ranges`, `deny`, `add`, `parts`).
+9. The theme layer is one file, `theme.mjs`, byte-identical in limner and limner-spatial: layering, `extends`, `deny`, the
    duplicate-name guard and the checks `check` runs. It knows nothing of 2D or 3D; each package tells it which keys it
    has. `limner/theme.mjs` is the source, a script copies it, and a test fails when the two differ. The packages still
    import nothing from each other.
