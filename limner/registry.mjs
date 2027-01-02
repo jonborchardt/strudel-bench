@@ -3,8 +3,8 @@
 // reaches a generator only when a pool names it.
 //
 // The order of the two maps is the registration order, which is the order `parts()` returns, so these lists are not to
-// be sorted. A name used twice throws in a pack that registers through `definePart`; in one that still assigns into a
-// registry itself the later import wins; test/packs.test.mjs fails on that when both packs' tables list the name.
+// be sorted. Every pack registers through `definePart`, so a name used twice in one kind throws at import;
+// test/packs.test.mjs fails when a file under parts/ writes a registry or a side table itself.
 import * as eighties from './parts/eighties.mjs';
 import * as undeadPack from './parts/undead.mjs';
 import * as dwarf from './parts/dwarf.mjs';

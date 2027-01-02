@@ -1,11 +1,7 @@
 // Not a pack: the few drawing helpers the packs had each copied for themselves, in one place. It registers nothing and
 // exports no table of names, so registry.mjs (which lists its packs by hand) never meets it. A pack may import from here
 // and from portrait.mjs, never from another pack.
-import { HAIR, FACIAL_HAIR, mapX, scaleAbout, path, lcg, tag } from '../portrait.mjs';
-
-/** A pack's table of its own names, tagged: the table's plural keys are the registries' kinds. */
-const KIND = { tops: 'top', jackets: 'jacket', hats: 'hat', beards: 'facialHair' };
-export const tagPack = (table, ...tags) => { for (const [k, names] of Object.entries(table)) for (const n of names) tag(KIND[k] ?? k, n, ...tags); };
+import { HAIR, FACIAL_HAIR, mapX, scaleAbout, path, lcg } from '../portrait.mjs';
 
 /** One decimal: a path's numbers as the packs print them. */
 export const f1 = (v) => Math.round(v * 10) / 10;
