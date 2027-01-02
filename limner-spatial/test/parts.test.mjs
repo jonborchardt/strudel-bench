@@ -1,6 +1,7 @@
-// Hair, beards, hats, props and pendants are registered by name, and somebody else may add to them.
-import { test } from 'node:test'; import assert from 'node:assert/strict';
-import { definePart, HAIRS, HATS, PROPS, personOf, partsOf, sharesOf, meshPart, rigOf, restOf, poseOf, holding, keepHold } from '../index.mjs'; import { PENDANTS } from '../props.mjs'; import { BEARDS } from '../schema.mjs';
+// Hair, beards, hats, props, pendants and outfits are registered by name, and somebody else may add to them.
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process';
+import { definePart, HAIRS, HATS, PROPS, CUTS, personOf, partsOf, sharesOf, meshPart, rigOf, restOf, poseOf, holding, keepHold } from '../index.mjs'; import { PENDANTS } from '../props.mjs'; import { BEARDS, OUTFITS } from '../schema.mjs'; import { MAIN } from '../tailor.mjs'; import { along } from '../rig.mjs';
+const ALL = ['overcoat', 'gown', 'hides', 'tunic', 'suit', 'jacket', 'puffer', 'hoodie', 'sweater', 'tee', 'robe', 'bare'], WHITE = ['suit', 'jacket', 'puffer', 'hoodie', 'sweater', 'tee', 'robe', 'bare'];
 const ball = ([x, y, z], r) => (X, Y, Z) => Math.hypot(X - x, Y - y, Z - z) - r, round = ([x, y, z], r) => [x - r, y - r, z - r, x + r, y + r, z + r];
 
 test('the built-in ones, in their order', () => { // before anything is added below
@@ -9,6 +10,14 @@ test('the built-in ones, in their order', () => { // before anything is added be
   assert.deepEqual([...HATS], ['none', 'cone', 'beanie', 'cap', 'bucket', 'brim', 'hood', 'tall']);
   assert.deepEqual([...PROPS], ['none', 'flower', 'orb', 'staff', 'cane', 'crutch', 'book', 'bag']);
   assert.deepEqual([...PENDANTS], ['none', 'disc', 'drop', 'cross']);
+  assert.deepEqual([...OUTFITS], ALL);
+  assert.deepEqual([...CUTS], WHITE);
+});
+test('the outfits are in their order whichever module is loaded first', () => {
+  for (const first of ['index', 'schema', 'wear']) {
+    const code = `await import('./${first}.mjs'); const { OUTFITS, CUTS } = await import('./wear.mjs'), { OUTFITS: listed } = await import('./schema.mjs'); console.log(JSON.stringify([OUTFITS, CUTS, listed]));`;
+    assert.deepEqual(JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', code], { cwd: new URL('..', import.meta.url), encoding: 'utf8' })), [ALL, WHITE, ALL], first);
+  }
 });
 test('a hat, a prop and a pendant from outside are worn and held', () => {
   definePart('hat', 'test/crown', { solids: ({ hh, C, bone }) => ({ line: 10 * hh, parts: [{ name: 'hat', f: ball([0, 24 * hh, -3], 6), bounds: round([0, 24 * hh, -3], 8), cell: 0.5, color: C, mat: 6, bone }] }) });
@@ -85,14 +94,61 @@ test('a beard from outside is worn: as a coat, as single hairs when it is sparse
   assert.equal(staches(coat), 0, 'no moustache when none is asked for');
   assert.equal(staches(strap({ moustache: true })), 2, 'both halves of one when it is');
 });
+// ---- outfits: a smock made with what the body hands every garment, registered with cloth and, the same solids, without
+const smock = ({ b, rig, Y, ZF, hemOf, trunkOf, armOf, ended, follow, add, AX }) => {
+  const hem = Y(hemOf(70)), tr = trunkOf(3, hem, b.hips + 4, b.hipDepth + 4), trunk = tr.f(), sleeves = [-1, 1].map((s) => ended(armOf(s, 2.5), s, 0.8)), X = AX(3);
+  add('main', (x, y, z) => Math.min(trunk(x, y, z), sleeves[0](x, y, z), sleeves[1](x, y, z)), [-X, hem - 4, -b.hipDepth - 14, X, rig.shoulderY + 17, ZF + 16], 0.55, '#ffffff', 7, follow(sleeves, trunk));
+  return tr;
+};
+const body = (outfit, more = {}) => partsOf(personOf({ ...more, outfit }), 'body'), names = (q) => q.parts.map((p) => p.name), part = (q, n) => q.parts.find((p) => p.name === n), main = (q) => q.parts.find((p) => MAIN.test(p.name));
+/** How far forward a solid comes at (x, y). */
+const front = (f, x, y) => { let z = 70; while (z > -30 && f(x, y, z) > 0) z -= 0.1; return z; };
+/** A place `t` of the way down the arm on side `s`. */
+const down = (q, s, t) => along(q.rig.shoulder(s), [s * 0.643, -0.766, 0], t * (q.rig.UA + q.rig.FA));
+const TAILORED = { sleeve: 0.45, cuff: 'turned', collar: 'stand', front: 'buttons' };
+test('an outfit from outside is cut round the body, tailored and worn under a necklace and a scarf', () => {
+  definePart('outfit', 'test/smock', { white: true, solids: smock });
+  assert.equal(OUTFITS.at(-1), 'test/smock', 'it is last in the list'); assert.deepEqual([...CUTS], WHITE, 'the cuts are still the package\'s own');
+  const worn = (o = {}, more) => body({ style: 'test/smock', ...o }, more), plain = worn(), lowest = (q) => { const { V } = meshPart(main(q), [], 4); let y = 1e9; for (let i = 1; i < V.length; i += 16) y = Math.min(y, V[i]); return y; };
+  assert.ok(meshPart(main(plain), [], 4).I.length, 'its body has a mesh'); assert.ok(main(plain).cut, 'white: it is coloured when drawn');
+  const short = worn({ sleeve: 0.45 });
+  for (const s of [-1, 1]) { const past = down(short, s, 0.57), arm = part(short, 'skinarm' + (s < 0 ? 'L' : 'R')); assert.ok(main(plain).f(...past) < 0, 'as cut, the sleeve goes on down the arm'); assert.ok(main(short).f(...past) > 0.5, 'sleeve: it ends where it is told'); assert.ok(arm && arm.f(...past) < 0, 'and the arm comes out of it'); assert.ok(main(short).f(...down(short, s, 0.33)) < 0, 'and no sooner'); }
+  assert.deepEqual(names(worn({ cuff: 'turned' })).filter((n) => /^cuff/.test(n)), ['cuffL', 'cuffR'], 'cuff');
+  assert.ok(part(worn({ collar: 'stand' }), 'neckline'), 'collar');
+  const open = worn({ front: 'open' }), y = open.rig.hipY + open.rig.T * 0.6; assert.ok(front(part(open, 'under').f, 0, y) > front(main(open).f, 0, y), 'front: open, what is under it shows');
+  const done = worn({ front: 'buttons' }), by = done.rig.shoulderY + 2, d = front(part(done, 'buttons').f, 0.8, by) - front(main(done).f, 0.8, by); assert.ok(d > 0.3 && d < 1.8, `front: its buttons lie on it (${d})`);
+  const belted = worn({ belt: '#ff0000' }); assert.ok(part(belted, 'belt') && part(belted, 'clasp'), 'belt');
+  const [high, mid, low] = [-1, 0, 1].map((length) => lowest(worn({ length }))); assert.ok(high > mid + 5 && mid > low + 5, `hem: it follows outfit.length (${high}, ${mid}, ${low})`);
+  const decked = worn({ neck: 'scarf' }, { worn: { necklace: 2, pendant: 'disc' } }); for (const n of ['necklace', 'pendant', 'scarf']) assert.ok(meshPart(part(decked, n), [], 2).I.length, n);
+});
+test('an outfit can say it has no cloth to cut, as bare and hides do', () => {
+  definePart('outfit', 'test/pelt', { white: true, noCloth: true, solids: smock });
+  const past = (q) => down(q, 1, 0.57);
+  for (const style of ['test/pelt', 'bare', 'hides']) { const plain = body({ style }), set = body({ style, ...TAILORED }); assert.deepEqual(names(set), names(plain), `${style} is as it was cut`); }
+  const pelt = body({ style: 'test/pelt', ...TAILORED }), cloth = body({ style: 'test/smock', ...TAILORED });
+  assert.ok(main(pelt).f(...past(pelt)) < 0, 'its sleeve is as long as it was cut');
+  assert.ok(main(cloth).f(...past(cloth)) > 0.5, 'the same solids with cloth are cut short');
+  assert.notDeepEqual(names(cloth), names(body({ style: 'test/smock' })), 'and have a cuff, a collar and buttons');
+});
+test('every outfit is cut round the bust', () => {
+  assert.ok(OUTFITS.includes('test/smock'));
+  for (const style of OUTFITS) {
+    const [flat, full] = [0, 5].map((bust) => { const q = body({ style }, { build: { bust } }), b = personOf({ build: { bust } }).build, y = q.rig.hipY + (118.5 - 84) * q.rig.T / 49; return { q, z: Math.max(...q.parts.map((p) => front(p.f, b.chest * 0.43, y))) }; });
+    assert.ok(full.z > flat.z + 2, `${style}: ${flat.z} -> ${full.z}`);
+    if (/^(bare|hides)$/.test(style)) { assert.ok(part(full.q, 'tank'), `${style} has a tank top over a bust`); assert.ok(!part(flat.q, 'tank'), `${style} has none without`); }
+  }
+});
 test('a name is taken once, and only these kinds of thing have names', () => {
-  for (const [kind, name, list] of [['hair', 'crop', HAIRS], ['beard', 'full', BEARDS]]) { assert.throws(() => definePart(kind, name, { solids: () => null }), new RegExp(`${kind}.*${name}`)); assert.equal(list.filter((n) => n === name).length, 1); }
+  for (const [kind, name, list] of [['hair', 'crop', HAIRS], ['beard', 'full', BEARDS], ['outfit', 'suit', OUTFITS]]) { assert.throws(() => definePart(kind, name, { solids: () => null }), new RegExp(`${kind}.*${name}`)); assert.equal(list.filter((n) => n === name).length, 1); }
   assert.throws(() => definePart('hat', 'cap', { solids: () => ({ line: null, parts: [] }) }), /hat.*cap/); assert.equal(HATS.filter((n) => n === 'cap').length, 1);
   assert.throws(() => definePart('shoe', 'x', { solids: () => [] }), /shoe/);
   for (const part of [undefined, {}, { solids: [] }]) assert.throws(() => definePart('hat', 'test/empty', part), /hat.*test\/empty.*solids/);
   assert.ok(!HATS.includes('test/empty'));
+  for (const part of [undefined, {}, { white: true }]) assert.throws(() => definePart('outfit', 'test/empty', part), /outfit.*test\/empty.*solids/);
+  assert.ok(!OUTFITS.includes('test/empty'));
 });
 test('what nobody has defined is refused by name', () => {
-  for (const s of [{ hair: { style: 'nope' } }, { beard: { style: 'nope' } }, { hat: { style: 'nope' } }, { prop: { style: 'nope' } }, { worn: { pendant: 'nope' } }]) assert.throws(() => partsOf(personOf(s)), /nope/);
+  for (const s of [{ hair: { style: 'nope' } }, { beard: { style: 'nope' } }, { hat: { style: 'nope' } }, { prop: { style: 'nope' } }, { worn: { pendant: 'nope' } }, { outfit: { style: 'nope' } }]) assert.throws(() => partsOf(personOf(s)), /nope/);
+  assert.throws(() => partsOf(personOf({ outfit: { style: 'nope' } }), 'body'), /outfit.*nope/);
   const p = personOf({ prop: { style: 'nope' } }); assert.deepEqual(holding(p, rigOf(p)), {});
 });
