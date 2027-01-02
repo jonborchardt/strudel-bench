@@ -55,6 +55,13 @@ test('an odds value has the shape of base\'s entry, and a name base lacks is ref
   assert.equal(resolveTheme({ name: 't', odds: { beard: 0.6 } }).odds.jacket, ODDS.jacket, 'the rest stays base\'s');
 });
 
+test('a range is two finite numbers', () => {
+  for (const r of [[14, Infinity], [-Infinity, 30], [NaN, 30]]) {
+    assert.throws(() => resolveTheme({ name: 't', ranges: { 'nose.width': r } }), /ranges\.nose\.width must be \[min, max\]: two finite numbers/);
+    assert.throws(() => resolveTheme({ name: 't', people: { dwarves: { ranges: { 'nose.width': r } } } }), /must be \[min, max\]/);
+  }
+});
+
 test('a widened nose.width gives noses past base\'s range, and changes nothing else', () => {
   const wide = limner({ name: 'noses', ranges: { 'nose.width': [7, 60] } }), base = limner();
   let past = 0;
@@ -147,6 +154,16 @@ test('the mouth follows the eyes and the nose', () => {
   assert.ok(Math.abs(gap(a) - gap(b)) < 1e-9, 'a clamped pin takes the mouth with it');
   const held = limner({ name: 'held', ranges: { 'nose.length': [22, 90], 'mouth.y': [250, 262] } });
   for (const sd of SEEDS) assert.ok(inside(held.person({ seed: sd }).mouth.y, [250, 262]), 'and then takes its own range');
+  const own = limner({ name: 'own', ranges: { 'mouth.y': [240, 290] } }); // nobody draws the mouth: its own range clamps it and never maps it
+  let free = 0;
+  for (const sd of SEEDS) {
+    const p = own.person({ seed: sd }), b = base.person({ seed: sd });
+    assert.ok(inside(p.mouth.y, [240, 290]));
+    if (inside(b.mouth.y, [240, 290])) { free++; assert.ok(Math.abs(gap(p) - gap(b)) < 1e-9, `seed ${sd}: the mouth stays under its nose`); }
+    const f = faceOf(state(sd), 'fineBoned', {}, undefined, resolveTheme({ name: 'own', ranges: { 'mouth.y': [240, 290] } })), g = faceOf(state(sd), 'fineBoned');
+    if (inside(g.mouth.y, [240, 290])) assert.equal(f.mouth.y, g.mouth.y, 'faceOf alone too');
+  }
+  assert.ok(free > 30);
 });
 
 test('a dial the person lacks is written only when the default is outside the range', () => {

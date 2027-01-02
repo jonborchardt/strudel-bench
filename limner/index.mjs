@@ -64,8 +64,8 @@ import { seed as _seed, prng as _prng } from './rng.mjs';
 import { layerThemes, isPlain } from './theme.mjs';
 
 const POOL_KEYS = Object.keys(_POOL_KIND), ANY = { merge: 'replace' }, MAP = { merge: 'map', of: ANY };
-const isRange = (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && !Number.isNaN(n)) && v[0] <= v[1];
-const RANGES = { merge: 'map', of: { merge: 'replace', check: (v) => (isRange(v) ? null : 'must be [min, max]: two numbers, min <= max') } };
+const isRange = (v) => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) && v[0] <= v[1];
+const RANGES = { merge: 'map', of: { merge: 'replace', check: (v) => (isRange(v) ? null : 'must be [min, max]: two finite numbers, min <= max') } };
 // An odds value has the shape of base's entry of that name: a number for a number, two numbers for a pair. A name base lacks is refused by 'keys'.
 const ODDS_KEYS = { merge: 'keys', keys: Object.fromEntries(Object.entries(_ODDS).map(([k, b]) => [k, { merge: 'replace', check: Array.isArray(b)
   ? (v) => (Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) ? null : 'must be a list of two numbers, as base has it')

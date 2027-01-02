@@ -13,7 +13,7 @@ import { CASTS } from './registry.mjs'; // every cast's parts register by name o
 import { seed as seedState, rand, prng, clamp } from './rng.mjs';
 const EXPRESSION_NAMES = EDITORIAL_EXPRESSIONS; // people.mjs's own snapshot, taken before any cast adds to the registry: a cast that pools an editorial expression beside its own no longer deletes it from this menu
 
-const num = (path, step = 0.01, o = {}, [min, max] = RANGES[path]) => ({ kind: 'num', path, min, max, step, ...o }); // a dial's range is the base theme's (people.mjs RANGES), the one copy
+const num = (path, step = 0.01, o = {}, range = RANGES[path]) => { if (!range) throw new Error(`no base range for ${path}`); return { kind: 'num', path, min: range[0], max: range[1], step, ...o }; }; // a dial's range is the base theme's (people.mjs RANGES), the one copy
 const int = (path, o = {}, range) => num(path, 1, o, range);
 const en = (path, options, o = {}) => ({ kind: 'enum', path, options, ...o });
 const col = (path, palette, o = {}) => ({ kind: 'color', path, palette, ...o });
@@ -260,8 +260,8 @@ function themed(c, t) {
   if (out.kind === 'num' && (lim.min !== undefined || lim.max !== undefined)) { const min = Math.max(out.min, lim.min ?? out.min), max = Math.min(out.max, lim.max ?? out.max); if (min <= max) out = { ...out, min, max }; }
   return out;
 }
-/** The groups a page builds its panel from: GROUPS, and with a theme on, its options added, its limits applied and its presets after the base group's. */
-/** With a resolved `theme` (`resolveTheme`), a slider's range is the first of: the range the cast that is on states
+/** The groups a page builds its panel from: GROUPS, and with a theme on, its options added, its limits applied and
+ *  its presets after the base group's. With a resolved `theme` (`resolveTheme`), a slider's range is the first of: the range the cast that is on states
  *  itself (`theme.people[<the state's theme>]`, the editorial people under 'none'; its own `ranges`, whatever the
  *  value), the shipped cast's `limits` inside the theme's range for everybody, that range for everybody. */
 export function groupsFor(st, theme) {

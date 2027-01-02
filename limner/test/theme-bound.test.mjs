@@ -22,7 +22,7 @@ test('extends: each in order, then the theme, key by key', () => {
   const a = { name: 'a', ranges: { 'nose.width': [1, 2], 'nose.length': [1, 2] }, people: { dwarves: { contrast: 1, asym: 1 }, ratfolk } };
   const b = { name: 'b', ranges: { 'nose.width': [3, 4] }, people: { dwarves: { contrast: 2 } } };
   const t = resolveTheme({ name: 't', extends: [a, b], ranges: { 'nose.length': [5, 6] }, people: { dwarves: { ranges: { 'ears.size': [0, 1] } } } });
-  assert.deepEqual([t.ranges['nose.width'], t.ranges['nose.length']], [[3, 4], [5, 6]], 'b over a, the theme over both'); // the two keys it layers: the table now holds base's ranges too
+  assert.deepEqual(t.ranges, { ...resolveTheme().ranges, 'nose.width': [3, 4], 'nose.length': [5, 6] }, 'b over a, the theme over both');
   assert.deepEqual([t.people.dwarves.contrast, t.people.dwarves.asym, t.people.dwarves.ranges], [2, 1, { 'ears.size': [0, 1] }]);
   assert.equal(t.people.dwarves.pools, CASTS.dwarves.pools, 'what no layer names is base\'s');
   assert.equal(t.people.ratfolk, ratfolk);

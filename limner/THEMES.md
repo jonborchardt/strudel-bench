@@ -111,7 +111,7 @@ The comments in the table say which is which. An odd changes what a draw means, 
 is not a chance: `beard: 1` still gives no beard under long hair. `identityFrom`'s own chances (an archetype's
 unpinned beard, a detail) are not in the table.
 
-**`ranges`** are a dial's `[min, max]`, by dotted path. Base's are the editor's sliders. The rules:
+**`ranges`** are a dial's `[min, max]`, by dotted path: two finite numbers, min first. Base's are the editor's sliders. The rules:
 
 - **Whose.** A people's ranges are the `ranges` of the cast object a generator is given, and nothing else: there is no
   lookup by the cast's `name` or by its key in `people`. A resolved people carries its own
@@ -128,7 +128,8 @@ unpinned beard, a detail) are not in the table.
   clamped: an archetype's `set`, the cast's signature (a constant or a rule), its `build`, the smile. A path base
   has no range for is only clamped. `dress` only clamps (an expression or a pose that pushes a dial past the range).
 - **The mouth follows.** Unless the archetype pins `mouth.y`, it moves by what the step above did to `eyes.y` and
-  `nose.length` together; then its own range, if stated, is applied.
+  `nose.length` together; then its own range, if stated, clamps it. The mouth is never mapped: nobody draws it, it
+  hangs under the nose, so inside its range it keeps its distance from the nose.
 - **A dial the person lacks** is written only when the portrait's default for it is a number outside the stated
   range: that default, clamped (`ears.pointed: [0.6, 1]` points every ear). A null default stays absent.
 - **The editor.** `groupsFor(state, theme)` and `controlsFor(state, theme)` (`schema.mjs`) take a resolved theme.
