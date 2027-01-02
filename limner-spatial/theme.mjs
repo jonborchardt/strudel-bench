@@ -1,5 +1,5 @@
-// The theme layer, one file shared by limner and limner-spatial (THEMES.md rule 9): layering, `deny` applied last, the
-// duplicate-name guard and the generic checks. It depends on nothing and knows nothing of how a person is drawn or of
+// The theme layer, one file shared by limner and limner-spatial (THEMES.md rule 9): layering, `extends`, `deny` applied
+// last, the duplicate-name guard and the generic checks. It depends on nothing and knows nothing of how a person is drawn or of
 // any package's key names: a package hands it a description of its own keys, which exist and how each merges.
 //
 // limner/theme.mjs is the source. limner-spatial/theme.mjs is a copy made by limner/scripts/sync-theme.mjs and is never
@@ -65,6 +65,25 @@ export function layerThemes(description, layers) {
     validate(description, t, '', t.name);
   }
   return merged(description, layers.map((t) => ({ who: t.name, v: t })), '');
+}
+
+/** A theme with everything it stands on, as one: `base`, then each theme in its `extends` in order (an extended theme's own
+ *  `extends` first), then the theme itself without its `extends`. With no theme, `base` alone. */
+export function resolveLayers(description, base, theme) {
+  const layers = [base], seen = new Set();
+  const walk = (t, trail) => {
+    if (!isPlain(t)) throw new Error('theme: must be a plain object');
+    const who = `theme "${t.name}"`;
+    if (trail.includes(t)) throw new Error(`${who}: extends reaches the theme itself`);
+    if (seen.has(t)) return; // a theme two others extend is one layer, where it first stood
+    seen.add(t);
+    const { extends: ext, ...own } = t;
+    if (ext !== undefined && !(Array.isArray(ext) && ext.every(isPlain))) throw new Error(`${who}: extends must be a list of theme objects`);
+    for (const e of ext ?? []) walk(e, [...trail, t]);
+    layers.push(own);
+  };
+  if (theme !== undefined) walk(theme, []);
+  return layerThemes(description, layers);
 }
 
 /** The duplicate-name guard: throws when `table` (a plain object or a Map, as each package keeps its registries) already holds `name`. */
