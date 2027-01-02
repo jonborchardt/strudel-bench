@@ -318,9 +318,9 @@ Grouped by what you reach for. `DEFAULTS` and the `*_STYLES` arrays are the auth
   it still carries names kept for limner's own sheets and tests (the part registries by kind, a few geometry helpers
   and constants); those may be withdrawn. Nothing listed under *API* above is going anywhere.
 - **Themes are half built.** A project brings one theme of its own that can change anything that is configuration:
-  people, parts, ranges, odds, costumes. `limner(theme)` and `resolveTheme` ship and a theme's `people` are obeyed;
-  its ranges, odds, denials and parts are checked and carried but not yet obeyed. [THEMES.md](THEMES.md) is the
-  contract that work builds to.
+  people, parts, ranges, odds, costumes. `limner(theme)` and `resolveTheme` ship and a theme's `people`, `odds`
+  and `ranges` are obeyed (the generators, `dress` and the editor's sliders); its denials, parts, costumes and
+  anatomy are checked and carried but not yet obeyed. [THEMES.md](THEMES.md) is the contract that work builds to.
 - **Two stances still carry a placement field** (`swaggerLean.dx`, `graveReach.dy`), which contradicts the rule that a
   stance says nothing about placement. They will move out.
 
