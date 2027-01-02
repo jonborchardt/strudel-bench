@@ -12,7 +12,7 @@ const digest = (s) => { let a = 0x811c9dc5, b = 0x9e3779b9; for (let i = 0; i < 
 /** The text of a module and of every module it statically imports, followed all the way, as one digest. An import worked out at run time is not seen; a source that cannot be read throws. */
 async function sourcesOf(url) {
   const seen = new Map(), read = async (u) => { if (seen.has(u)) return; seen.set(u, ''); const r = await fetch(u); if (r.ok === false) throw new Error(`${u}: ${r.status}`); const t = await r.text(); seen.set(u, t); await Promise.all([...t.matchAll(/\bimport\s*['"]([^'"]+)['"]|\b(?:import|export)\b[^'"`;()=]*?\bfrom\s*['"]([^'"]+)['"]/g)].map((m) => read(new URL(m[1] ?? m[2], u).href))); };
-  await read(url); return digest([...seen].sort(([a], [b]) => (a < b ? -1 : 1)).map(([u, t]) => u + '\n' + t).join('\n'));
+  await read(url); return digest([...seen].map(([u, t]) => u + '\n' + t).sort().join('\n'));
 }
 
 /** `onDone(item, level, { rig, person, meshes })` is called as each comes off the bench. `theme`: as `createBench` takes it (limner-spatial's THEMES.md), a module's absolute URL when it adds parts, which every worker imports before it cuts. */
