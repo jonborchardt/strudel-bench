@@ -5,12 +5,13 @@ theme of its own that can change anything that is configuration. A change that d
 file first.
 
 Shipped: `theme.mjs` (rule 9), `resolveTheme(theme)`, `limner(theme)` with `person`, `archetype`, `dress`,
-`portraitOps`, `casts` and `parts`, pools as queries resolved when used, and `definePart` (the last section). A
-resolved theme is checked whole, and a bound instance obeys its `people`: the casts it has.
+`portraitOps`, `casts` and `parts`, pools as queries resolved when used, `ranges` and `odds` obeyed by the
+generators, `dress` and the editor (the section of that name), and `definePart` (the last section). A resolved
+theme is checked whole, and a bound instance obeys its `people` (the casts it has), its `odds` and its `ranges`.
 
-Not shipped yet: `check` on the bound instance; `ranges` and `odds` obeyed by the generators; `deny` and `add` applied
-to the pools a generator picks from; a theme's `parts` registered; costumes and anatomy read from the theme. Until
-then those keys are resolved, checked and carried, and change nobody.
+Not shipped yet: `check` on the bound instance; `deny` and `add` applied to the pools a generator picks from; a
+theme's `parts` registered; costumes and anatomy read from the theme. Until then those keys are resolved, checked
+and carried, and change nobody.
 
 A word on the word: the editor (`schema.mjs`, `../limner.html`) still calls its cast menu a "theme" in its state and
 its saved hashes, and the host that limner was pulled out of has world themes of its own. Neither is what this file
@@ -24,7 +25,7 @@ A theme is a plain object. Functions appear only where something is drawn.
       name: 'myGame',              // also the namespace of every part it adds: 'myGame/crown'
       extends: [fantasy],          // other theme objects to build on; base is always underneath
       ranges: { 'nose.width': [14, 60] },   // a dial's allowed range, for everybody
-      odds: { beard: 0.6 },                 // the generators' chances and spreads, by name
+      odds: { beard: 0.6 },                 // the generators' chances and spreads, by base's names
       parts: { hat: { crown: { draw, tags: ['formal'], crownY: 128 } } },
       costumes: { ... },
       people: {                    // casts
@@ -95,6 +96,58 @@ Any other kind (`hat`, `makeup`, ...) has no pool: it is carried in `deny` and r
 A query is run when a generator reads the pool, never when the cast's file loads. A cast has every pool but
 `accessories`, which may be absent: the generator then picks from its own earrings and headphones, while an empty
 list means none.
+
+## Odds and ranges (shipped)
+
+The base theme carries both tables: `resolveTheme().odds` and `.ranges` (`ODDS` and `RANGES` in `people.mjs`).
+
+**`odds`** are the chances and spreads `faceOf` and `characterFrom` draw with, by name, at the values they always
+had (`beard: 0.35`, `earSize: [0.85, 0.3]`). A theme replaces an entry, and **its value has the shape of base's
+entry of that name**: a finite number where base has a number, a list of two finite numbers where base has a pair. A
+name base lacks throws (`odds.baerd is not a key a theme has there`). A number is a chance (`beard`, `jacket`) or the
+whole width of a spread centred on nothing (`faceSkew`, `hairline`). A pair is `[low, width]`, not `[low, high]`,
+because that is the form the generator's arithmetic has and the same draw must give the same bits; the exceptions
+are the six a face's family may override (`noseLength`, `noseWidth`, `eyeDepth`, `browLift`, `mouthWidth`,
+`mouthFullness`), which are `[low, high]` as a family writes them, and `smile`, which is `[at energy 0, at energy 1]`.
+The comments in the table say which is which. An odd changes what a draw means, never how many there are. A rule
+is not a chance: `beard: 1` still gives no beard under long hair. `identityFrom`'s own chances (an archetype's
+unpinned beard, a detail) are not in the table.
+
+**`ranges`** are a dial's `[min, max]`, by dotted path: two finite numbers, min first. Base's are the editor's sliders. The rules:
+
+- **Whose.** A people's ranges are the `ranges` of the cast object a generator is given, and nothing else: there is no
+  lookup by the cast's `name` or by its key in `people`. A resolved people carries its own
+  (`resolveTheme(t).people.<key>`, which the bound `person` and `archetype` pass), so a caller with its own stream
+  writes `identityFrom(resolved.people.dwarves, s, name, id, resolved)`. A cast object without `ranges`, such as a
+  plain `CASTS.dwarves` passed beside a theme, gets everybody's. The range of a path is the cast's, else the theme's.
+  `identityFrom` leaves the cast object on the identity as an unlisted property (`Object.keys` is unchanged) and
+  `dress` reads that cast's ranges and limits; a copy of the identity (`{ ...idn }`, `structuredClone`, a worker
+  message) loses it and is dressed by everybody's ranges.
+- **Stated.** Only a path whose range differs in value from base's is touched, so the base theme's ranges move
+  nobody. No draw is consumed.
+- **Draws are mapped, pins are clamped.** A number the generator drew is mapped linearly from base's range to the
+  stated one and then clamped, so widening `nose.width` widens the noses. A number nobody drew there is only
+  clamped: an archetype's `set`, the cast's signature (a constant or a rule), its `build`, the smile. A path base
+  has no range for is only clamped. `dress` only clamps (an expression or a pose that pushes a dial past the range).
+- **The mouth follows.** Unless the archetype pins `mouth.y`, it moves by what the step above did to `eyes.y` and
+  `nose.length` together; then its own range, if stated, clamps it. The mouth is never mapped: nobody draws it, it
+  hangs under the nose, so inside its range it keeps its distance from the nose.
+- **A dial the person lacks** is written only when the portrait's default for it is a number outside the stated
+  range: that default, clamped (`ears.pointed: [0.6, 1]` points every ear). A null default stays absent.
+- **The editor.** `groupsFor(state, theme)` and `controlsFor(state, theme)` (`schema.mjs`) take a resolved theme.
+  The cast that is on is `theme.people[<the state's theme>]`, the `editorial` people under `none`. A slider's range
+  is the first that applies: the range that cast states itself (its own `ranges` has the path, whatever the value,
+  base's included); its numeric `limits` inside everybody's range; everybody's range. With no theme the cast is the
+  shipped one.
+- **A cast's numeric `limits` are enforced.** An entry that is two finite numbers, min first
+  (`limits: { 'ears.pointed': [0, 0.15] }`), clamps what `characterFrom`, `identityFrom` and `dress` return, with a
+  theme or without one. It clamps and never maps, and consumes no draw. Whose limits: those of the cast object, found as
+  its `ranges` are. The order is the editor's: where the people's own `ranges` has the path, that range alone and the
+  limit is not applied; else the limit inside everybody's range, and when the two do not overlap the limit is ignored;
+  else everybody's range. So a slider always reaches the person the generator made. A theme's `limits` for a people
+  replaces that people's whole map: a dial it leaves out has no limit. **A limit that lists names**
+  (`'mouth.teeth': ['fangs']`) **stays the editor's**: it narrows a menu, always the shipped cast's, and no generator
+  reads it, because choosing a name is a pool's business. `faceOf` alone is given no cast and applies no limits.
 
 ## definePart (shipped)
 
