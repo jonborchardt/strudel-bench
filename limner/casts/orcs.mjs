@@ -6,7 +6,7 @@
 import '../parts/orc.mjs'; // the parts this cast is made of register by name
 import '../parts/fantasy.mjs'; // the shared pack beside them
 import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
-import { parts, HAIR_COLORS, EYE_COLORS } from '../portrait.mjs';
+import { HAIR_COLORS, EYE_COLORS } from '../portrait.mjs';
 
 const HIDE = '#6b4a30', FUR = '#4b3b2a', IRON = '#6c7278', BONE = '#cfc3a4', BLOOD = '#6e2a24', MOSS = '#48553f';
 /** What they wear: hide under a wolf pelt, hide under a bone helm, a scout's leather and cloak, stripped to the waist. */
@@ -30,12 +30,12 @@ export const ORCS = {
   ironJaw: { family: 'squareJaw', hair: 'locsShort', hairColors: ['jetBlack', 'espresso'], beard: 'heavyStubble', costume: 'hideAndPelt', makeup: ['tusks'], set: { ...heavy(190, 192, { corner: 50, jaw: 0.72 }), eyes: { style: 'narrow', spacing: 46, depth: 0.9 }, nose: { style: 'broad', width: 32, length: 36 }, mouth: { style: 'wide', width: 58, fullness: 0.25 }, body: { width: 1.3 }, pose: { turn: -0.2, shoulder: 0.5 } } },
   marshWitch: { family: 'heavyBrow', hair: 'boxBraids', hairColors: ['softBlack'], costume: 'orcScout', makeup: ['tusks', 'warPaint'], marks: ['clanTattoo'], set: { ...heavy(182, 206, { chin: 0.1 }), eyes: { style: 'round', spacing: 58, openness: 1.1 }, nose: { style: 'roundedTip', width: 28, length: 38 }, mouth: { style: 'full', width: 50, fullness: 0.6 }, body: { width: 1.16 }, pose: { headTilt: 0.12, turn: -0.4 } } },
 };
-const pool = (kind, own) => parts(kind, { any: [own, 'era:fantasy'] }); // its own tag and the shared pack, never a registry
+const pool = (kind, own) => ({ kind, any: [own, 'era:fantasy'] }); // its own tag and the shared pack, never a registry
 // the cast object (the shape people.mjs's EDITORIAL documents): two of the editorial families, green and grey skins, dark hair, amber eyes, the orc tops and pelts beside the shared kit, a helm on the loud roles, the build, the tusks on everyone
 export default {
   name: 'orcs', families: { heavyBrow: FAMILIES.heavyBrow, squareJaw: FAMILIES.squareJaw },
   skins: ORC_SKINS, hairColors: ['jetBlack', 'softBlack', 'espresso', 'gray'].map((k) => HAIR_COLORS[k]), irises: ['amber', 'hazel', 'brown'].map((k) => EYE_COLORS[k]), clothes: [HIDE, FUR, IRON, BLOOD, MOSS, '#3a2e24'],
-  pools: { tops: pool('top', 'only:orc'), jackets: pool('jacket', 'only:orc'), beards: parts('facialHair', { all: ['everyday'] }), hair: parts('hair', { all: ['everyday'] }), glasses: parts('glasses', { all: ['everyday'] }), details: parts('details', { all: ['everyday'] }), graphics: [] },
+  pools: { tops: pool('top', 'only:orc'), jackets: pool('jacket', 'only:orc'), beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: { kind: 'glasses', all: ['everyday'] }, details: { kind: 'details', all: ['everyday'] }, graphics: [] },
   wardrobe: { establish: ['none', 'none', 'boneHelm'], develop: ['boneHelm', 'none', 'feltTravelHat'], climax: ['boneHelm', 'boneHelm', 'none'], release: ['none', 'boneHelm'], none: ['none', 'boneHelm', 'feltTravelHat'] },
   archetypes: ORCS, archetypeNames: Object.keys(ORCS), costumes: Object.keys(ORC_COSTUMES), build: ORC_BUILD, contrast: 1.7, asym: 1.5,
   base: { makeup: ['tusks'], ears: { pointed: 0.4 }, build: ORC_BUILD }, // the signature every random one in a crowd carries too, the skeleton with it (an identity takes the build from the cast)

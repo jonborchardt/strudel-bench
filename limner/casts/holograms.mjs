@@ -7,7 +7,7 @@
 // `base`, and each archetype's makeup).
 import '../parts/hologram.mjs'; // the parts this cast is made of register by name
 import { COSTUMES, FAMILIES, buildOf, pickIn } from '../people.mjs';
-import { parts, shade, mix } from '../portrait.mjs';
+import { shade, mix } from '../portrait.mjs';
 
 /** The lights, and everything a person is coloured from one of them. */
 export const HOLO_LIGHTS = { cyan: '#45cfe8', green: '#4fe08a', amber: '#f0a83c', rose: '#f07aa6', violet: '#9c86ff' };
@@ -37,7 +37,7 @@ const base = (s) => { const n = pickIn(s, LIGHT_ODDS), t = T[n]; return { makeup
 export default {
   name: 'holograms', families: FAMILIES,
   skins: [T.cyan.skin], hairColors: [T.cyan.hair], irises: [T.cyan.iris], clothes: T.cyan.cloth, // the draws before the light is chosen; `base` recolours every one of them
-  pools: { tops: parts('top', { any: ['only:hologram', 'everyday'] }), jackets: parts('jacket', { all: ['everyday'] }), beards: parts('facialHair', { all: ['everyday'] }), hair: parts('hair', { all: ['everyday'] }), glasses: [], details: [], graphics: [] },
+  pools: { tops: { kind: 'top', any: ['only:hologram', 'everyday'] }, jackets: { kind: 'jacket', all: ['everyday'] }, beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: [], details: [], graphics: [] },
   wardrobe: { none: ['none'] }, // every role
   archetypes: HOLOGRAMS, archetypeNames: Object.keys(HOLOGRAMS), costumes: Object.keys(HOLOGRAM_COSTUMES), build: buildOf('human'), contrast: 0.8, asym: 0.8,
   base,

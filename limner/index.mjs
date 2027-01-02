@@ -42,7 +42,7 @@ export {
 
 // who a person is: the generators, the wardrobe, expressions, anatomy
 export {
-  characterFrom, identityFrom, characterOf, identityOf, faceOf, signatureOf,
+  characterFrom, identityFrom, characterOf, identityOf, faceOf, signatureOf, poolOf,
   dress, COSTUMES, COSTUME_FAMILIES, EXPRESSIONS, exprVals, WARDROBE, wearable, hoodFits, LOOKS,
   ANATOMY, buildOf, FAMILIES, FAMILY_NAMES, ARCHETYPE_NAMES,
   HOODED, HOOD_MAX_WIDTH, METALLIC, GOLD, RED, WHITE,
@@ -52,18 +52,90 @@ export { CASTS, PACKS, CAST_MODULES } from './registry.mjs';
 export { STANCES, stanceOf, stanceNames } from './stances.mjs';
 export { seed, rand, prng, pick, clamp, lerp } from './rng.mjs';
 
-// --- the seeded-person sugar ---
+// --- themes, and the seeded-person sugar ---
 //
-// `characterFrom` and `identityFrom` take a caller-owned PRNG state, because a whole scene of people has to come out of
-// one stream: that is what makes a crowd reproducible, and it is a contract, not an implementation detail. These two are
-// for a caller with no stream of its own. They live here rather than in people.mjs because they need the cast registry,
-// and registry.mjs imports the casts, which import people.mjs.
-import { characterFrom as _characterFrom, identityFrom as _identityFrom } from './people.mjs';
+// THEMES.md is the contract. theme.mjs does the layering and knows none of limner's keys; the description of them is
+// here. All of it lives here rather than in people.mjs because the base theme is the cast registry, and registry.mjs
+// imports the casts, which import people.mjs.
+import { characterFrom as _characterFrom, identityFrom as _identityFrom, dress as _dress, COSTUMES as _COSTUMES, ANATOMY as _ANATOMY, POOL_KIND as _POOL_KIND } from './people.mjs';
+import { portraitOps as _portraitOps, parts as _parts, REGISTRIES as _REGISTRIES } from './portrait.mjs';
 import { CASTS as _CASTS } from './registry.mjs';
 import { seed as _seed, prng as _prng } from './rng.mjs';
+import { layerThemes, isPlain } from './theme.mjs';
 
-const castOf = (cast) => (typeof cast === 'string' ? _CASTS[cast] ?? _CASTS.editorial : cast ?? _CASTS.editorial);
+const POOL_KEYS = Object.keys(_POOL_KIND), ANY = { merge: 'replace' }, MAP = { merge: 'map', of: ANY };
+const isRange = (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && !Number.isNaN(n)) && v[0] <= v[1];
+const RANGES = { merge: 'map', of: { merge: 'replace', check: (v) => (isRange(v) ? null : 'must be [min, max]: two numbers, min <= max') } };
+const isQuery = (q) => isPlain(q) && Object.hasOwn(_REGISTRIES, q.kind) && Object.keys(q).every((k) => k === 'kind' || (['any', 'all', 'not'].includes(k) && Array.isArray(q[k]) && q[k].every((t) => typeof t === 'string')));
+const isPool = (p) => isQuery(p) || (Array.isArray(p) && p.every((x) => typeof x === 'string' || isQuery(x)));
+// A people's `pools` is replaced whole, so it is checked whole: the generators read every pool but `accessories`
+// without asking whether it is there, and a bad one should stop here and not inside a generator.
+const poolsProblem = (v) => {
+  if (!isPlain(v)) return 'must be a plain object';
+  for (const k of Object.keys(v)) { if (!POOL_KEYS.includes(k)) return `has "${k}", which is not a pool key`; if (!isPool(v[k])) return `has a "${k}" that is not a query ({ kind, any, all, not }), a list of names, or a list of both`; }
+  const lacks = POOL_KEYS.find((k) => k !== 'accessories' && v[k] === undefined);
+  return lacks ? `has no "${lacks}"` : null;
+};
+// Every key a shipped cast object has; a key a cast gains later is added here, or the base theme stops resolving.
+const CAST_KEYS = ['name', 'families', 'skins', 'hairColors', 'irises', 'clothes', 'wardrobe', 'archetypes', 'archetypeNames', 'costumes', 'expressions', 'emotes', 'extraMarks', 'build', 'contrast', 'asym', 'base', 'limits'];
+const PEOPLE = { merge: 'keys',
+  keys: { ...Object.fromEntries(CAST_KEYS.map((k) => [k, ANY])), pools: { merge: 'replace', check: poolsProblem }, ranges: RANGES,
+    add: { merge: 'map', of: { merge: 'list' }, key: (k) => (POOL_KEYS.includes(k) ? null : 'is not a pool key') }, // by pool key: add: { tops: [...] }
+    deny: { merge: 'map', of: { merge: 'union' }, key: (k) => (Object.hasOwn(_REGISTRIES, k) ? null : 'is not a kind of part') } }, // by kind: deny: { top: [...] }
+  deny: { from: 'deny', to: 'add', via: Object.fromEntries(Object.entries(_POOL_KIND).map(([key, kind]) => [kind, key])) } }; // a kind with no pool (hat) is carried and removes nothing
+const THEME = { merge: 'keys', keys: {
+  name: ANY, ranges: RANGES, odds: { merge: 'map', of: { merge: 'replace', check: (v) => (typeof v === 'number' && !Number.isNaN(v) ? null : 'must be a number') } },
+  parts: { merge: 'map', of: MAP }, costumes: MAP, anatomy: MAP,
+  people: { merge: 'map', of: PEOPLE, whole: ['families', 'pools', 'archetypes', 'archetypeNames'] },
+} };
+const BASE = { name: 'base', costumes: _COSTUMES, people: _CASTS, anatomy: _ANATOMY }; // everything limner ships
+
+/** A theme resolved: the base theme, then each theme in `extends` in order (its own `extends` first), then the theme
+ *  itself, a later layer winning key by key, and `deny` taken out of what every layer added. The result is frozen,
+ *  as is everything the resolver built; a cast, a costume or a drawing it only carries is the object it was given.
+ *  An unknown key or a malformed value throws, naming the theme and the key. With no argument, the base theme.
+ *
+ *  Today the resolved theme is obeyed for `people` alone (which casts a bound instance has); `ranges`, `odds`,
+ *  `deny`/`add`, `parts`, `costumes` and `anatomy` are checked and carried. THEMES.md says what is still to come. */
+export function resolveTheme(theme) {
+  const layers = [BASE], seen = new Set();
+  const walk = (t, trail) => {
+    if (!isPlain(t)) throw new Error('theme: must be a plain object');
+    const who = `theme "${t.name}"`;
+    if (trail.includes(t)) throw new Error(`${who}: extends reaches the theme itself`);
+    if (seen.has(t)) return; // a theme two others extend is one layer, where it first stood
+    seen.add(t);
+    const { extends: ext, ...own } = t;
+    if (ext !== undefined && !(Array.isArray(ext) && ext.every(isPlain))) throw new Error(`${who}: extends must be a list of theme objects`);
+    for (const e of ext ?? []) walk(e, [...trail, t]);
+    layers.push(own);
+  };
+  if (theme !== undefined) walk(theme, []);
+  return layerThemes(THEME, layers);
+}
+
 const stateFor = (n) => { const s = {}; _seed(s, _prng(n)); return s; };
+
+/** limner bound to a theme: `{ person, archetype, dress, portraitOps, casts, parts }`. The theme is resolved once,
+ *  here (`resolveTheme`), and nothing global is switched, so two bound instances can be used on one page. With no
+ *  argument it is bound to the base theme, which is what the plain exports are.
+ *
+ *    const { person } = limner({ name: 'myGame', people: { ratfolk: { ...a whole cast... } } });
+ *    renderPortrait(person({ cast: 'ratfolk', seed: 7 })) */
+export function limner(theme) {
+  const casts = resolveTheme(theme).people;
+  const castOf = (cast) => (typeof cast === 'string' ? casts[cast] ?? casts.editorial : cast ?? casts.editorial);
+  return {
+    person: ({ cast = 'editorial', seed: sd = 1, role = 'none', energy = 0.5 } = {}) => _characterFrom(castOf(cast), stateFor(sd), role, energy),
+    archetype: ({ cast = 'editorial', seed: sd = 1, name, id = 0 } = {}) => _identityFrom(castOf(cast), stateFor(sd), name ?? castOf(cast).archetypeNames[0], id),
+    dress: _dress, portraitOps: _portraitOps, casts, parts: _parts,
+  };
+}
+
+// `characterFrom` and `identityFrom` take a caller-owned PRNG state, because a whole scene of people has to come out of
+// one stream: that is what makes a crowd reproducible, and it is a contract, not an implementation detail. These two are
+// for a caller with no stream of its own, and are the base theme's.
+const base = limner();
 
 /** A random person of a cast, from a seed: portrait parameters, ready to draw.
  *
@@ -75,13 +147,11 @@ const stateFor = (n) => { const s = {}; _seed(s, _prng(n)); return s; };
  *
  *  Inside a scene, pass your own state to `characterFrom` instead, so every draw comes from one stream and the whole
  *  crowd is reproducible together. */
-export const person = ({ cast = 'editorial', seed: sd = 1, role = 'none', energy = 0.5 } = {}) =>
-  _characterFrom(castOf(cast), stateFor(sd), role, energy);
+export const person = base.person;
 
 /** A named archetype of a cast, from a seed: an identity, which `dress` turns into parameters.
  *
  *    renderPortrait(dress(archetype({ cast: 'elves', seed: 3, name: 'moonsinger' }), { expression: 'deadpan' }))
  *
  *  Same seeding contract as `person`. */
-export const archetype = ({ cast = 'editorial', seed: sd = 1, name, id = 0 } = {}) =>
-  _identityFrom(castOf(cast), stateFor(sd), name ?? castOf(cast).archetypeNames[0], id);
+export const archetype = base.archetype;

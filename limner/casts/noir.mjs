@@ -6,7 +6,7 @@
 // signature, the same look any other cast can be dressed in for a section (`dress(idn, { lighting: 'noir' })`).
 import '../parts/noir.mjs'; // the parts this cast is made of register by name
 import { COSTUMES, FAMILIES, LOOKS, buildOf } from '../people.mjs';
-import { parts, HAIR_COLORS } from '../portrait.mjs';
+import { HAIR_COLORS } from '../portrait.mjs';
 
 const CHARCOAL = '#2e2c2a', CAMEL = '#9a8262', NAVY = '#1f2533', CREAM = '#e4ddcf', WINE = '#5a1a22', DOVE = '#b8b2a8', BLACK = '#141414';
 /** What they wear: the pinstripe and its hat, the trench and its hat over a shirt and a loosened tie, the patrol
@@ -30,7 +30,7 @@ export const NOIRS = {
 export default {
   name: 'noir', families: FAMILIES,
   skins: [], hairColors: ['jetBlack', 'softBlack', 'darkBrown', 'chestnut', 'platinum', 'gray'].map((k) => HAIR_COLORS[k]), irises: ['#3a2a22', '#4a5a6a'], clothes: [CHARCOAL, CAMEL, NAVY, CREAM, WINE, DOVE],
-  pools: { tops: ['noirDoubleBreasted', 'buttonDown', 'turtleneck'], jackets: ['noirTrench', 'blazer'], beards: parts('facialHair', { all: ['everyday'] }), hair: parts('hair', { all: ['everyday'] }), glasses: [], accessories: ['studEarringLeft', 'studEarringRight', 'noirPearls'], details: [], graphics: [] },
+  pools: { tops: ['noirDoubleBreasted', 'buttonDown', 'turtleneck'], jackets: ['noirTrench', 'blazer'], beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: [], accessories: ['studEarringLeft', 'studEarringRight', 'noirPearls'], details: [], graphics: [] },
   wardrobe: { establish: ['fedora', 'none'], develop: ['none', 'fedora'], climax: ['fedora', 'noirCap'], release: ['none'], none: ['fedora', 'none'] },
   archetypes: NOIRS, archetypeNames: Object.keys(NOIRS), costumes: Object.keys(NOIR_COSTUMES), build: buildOf('human'), contrast: 2, asym: 1.1,
   base: { ...LOOKS.noir, makeup: ['noirKey'] }, // the look and the key, on every one of them (a dressed archetype wears its own makeup list, which carries the key)

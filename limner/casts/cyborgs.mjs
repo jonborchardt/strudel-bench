@@ -5,7 +5,7 @@
 // crowd draws its own degree of machine from the same stream (`base`), so the street is as mixed as the archetypes.
 import '../parts/cyborg.mjs'; // the parts this cast is made of register by name
 import { COSTUMES, FAMILIES, buildOf, pickIn } from '../people.mjs';
-import { parts, HAIR_COLORS } from '../portrait.mjs';
+import { HAIR_COLORS } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
 const GUNMETAL = '#4a5058', CHROME = '#8a9099', BLACK = '#1c1e22', RED = '#8a2a2a', TEAL = '#2f6a70', OLIVE = '#4e5440';
@@ -30,11 +30,11 @@ export const CYBORGS = {
 };
 /** A random one's machine, one or two systems: the share of each is the odds a street of them shows. */
 const DEGREES = [['circuitLines'], ['circuitLines'], ['circuitLines', 'earReceiver'], ['earReceiver'], ['templePort'], ['ocularImplant'], ['jawPlate'], ['neckCabling'], ['neckCabling', 'circuitLines'], ['ocularImplant', 'halfPlate']];
-const pool = (kind) => parts(kind, { any: ['only:cyborg', 'everyday'] }); // the chassis beside street clothes
+const pool = (kind) => ({ kind, any: ['only:cyborg', 'everyday'] }); // the chassis beside street clothes
 export default {
   name: 'cyborgs', families: FAMILIES,
   skins: [], hairColors: ['jetBlack', 'softBlack', 'platinum', 'white', 'gray', 'darkBrown'].map((k) => HAIR_COLORS[k]), irises: ['#3a2a22', '#5a7a8a', '#4a3a2e', '#6a8a7a', '#6fe0ff'], clothes: [GUNMETAL, CHROME, BLACK, RED, TEAL, OLIVE],
-  pools: { tops: pool('top'), jackets: parts('jacket', { all: ['everyday'] }), beards: parts('facialHair', { all: ['everyday'] }), hair: parts('hair', { all: ['everyday'] }), glasses: parts('glasses', { all: ['only:cyborg'] }), details: parts('details', { all: ['everyday'] }), graphics: [] },
+  pools: { tops: pool('top'), jackets: { kind: 'jacket', all: ['everyday'] }, beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: { kind: 'glasses', all: ['only:cyborg'] }, details: { kind: 'details', all: ['everyday'] }, graphics: [] },
   wardrobe: { none: ['none'] }, // every role
   archetypes: CYBORGS, archetypeNames: Object.keys(CYBORGS), costumes: Object.keys(CYBORG_COSTUMES), build: CYBORG_BUILD, contrast: 1.6, asym: 1.1,
   // every random one carries some machine, drawn from the stream (an archetype's own makeup is its home styling, so for them this is only a draw)
