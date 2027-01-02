@@ -30,8 +30,9 @@ const BODY = [[], [], ['studCollar'], ['padlockChain'], ['bandolier'], ['punkSep
 const EARS = [[], ['safetyPinEar'], ['helixRings'], ['lobeTunnels']];
 const NATURAL = ['#1c1714', '#2e221a', '#3e2c20', '#5a3e2a']; // the colour the hair grows: a beard is never dyed with the head
 /** A random one of them: an outfit from the wardrobe, liner on most, and one or two pieces of hardware, drawn from the person's own stream. An archetype's costume, makeup and marks replace these; its `set.accessories` replaces the ears. */
-const signature = (s, theme) => { const [costume, v] = pickIn(s, OUTFITS), liner = rand(s) < 0.7, marks = pickIn(s, BODY), accessories = pickIn(s, EARS), beard = pickIn(s, NATURAL), { top, jacket, pants } = (theme?.costumes ?? PUNK_COSTUMES)[costume](v); // the theme's, so a replaced costume reaches a random punk; with none, our own
-  return { top, jacket, pants, makeup: liner ? ['punkLiner'] : [], marks, accessories, facialHair: { color: beard }, eyes: { browColor: beard } }; }; // the brows the hair grew, not the dye
+const signature = (s, theme) => { const [costume, v] = pickIn(s, OUTFITS), liner = rand(s) < 0.7, marks = pickIn(s, BODY), accessories = pickIn(s, EARS), beard = pickIn(s, NATURAL), worn = (theme?.costumes ?? PUNK_COSTUMES)[costume](v); // the theme's, so a replaced costume reaches a random punk; with none, our own
+  const garments = Object.fromEntries(['top', 'jacket', 'pants'].filter((k) => worn[k]).map((k) => [k, worn[k]])); // a costume may leave a garment out: the person keeps the generated one
+  return { ...garments, makeup: liner ? ['punkLiner'] : [], marks, accessories, facialHair: { color: beard }, eyes: { browColor: beard } }; }; // the brows the hair grew, not the dye
 export default {
   name: 'punks', families: FAMILIES,
   skins: [], hairColors: [...DYES, HAIR_COLORS.jetBlack], irises: ['#3a2a22', '#4a5a6a', '#5a6a4a'], clothes: [BLACK, TARTAN, BLEACH, DENIM, OLIVE],

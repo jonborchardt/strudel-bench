@@ -119,7 +119,8 @@ assembled from them, in the order of `CAST_MODULES`.
 - **Costumes** are read by `dress`: the styling's `costume`, else the identity's home one, else the theme's
   `plainTee`. A cast's `costumes` and an archetype's `costume` are names looked up there. A signature that is a rule
   is handed the theme as its second argument (`base: (s, theme) => ...`), which is how a replaced `studded` reaches
-  a generated punk.
+  a generated punk. A costume may leave a garment out (`pants`, `jacket`): the person then keeps the one they had,
+  from `dress` and from the punks' rule alike.
 - **Families.** A cast's `families` says which names its faces are drawn from (only the keys are read); what a name
   means is the theme's `families`. So replacing `heavyBrow` reaches every cast that names it, and a new people
   names a family the theme adds. A name the theme lacks is drawn as `fineBoned`.

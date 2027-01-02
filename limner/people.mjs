@@ -145,7 +145,7 @@ const lightOf = (s, amount) => ({ side: rand(s) < 0.5 ? -1 : 1, amount }); // th
 const stanceOf = (s) => { const r = () => rand(s), d = r() < 0.5 ? -1 : 1, lean = (0.3 + r() * 0.7) * STANCE; return { headX: d * 4 * lean, headY: (r() - 0.5) * 8, headTilt: d * 0.08 * lean, bodyX: 0, bodyTilt: -d * 0.03 * lean, turn: (r() - 0.5) * 0.9, shoulder: d * 0.5 * lean }; };
 export const STANCE = 1; // the crowd's stance amplitude: 0 is a passport photo, 1 the resting lean, more is theatrical
 
-/** A new character of `cast` from the state's generator: a face from one of the cast's structural families (FAMILIES), hair and wardrobe from the cast's pools (tag queries over the part library), the role picking the hat, the energy the smile; one memorable thing per face (a detail, an earring or a chain, glasses, or a beard), never every detail system at once; a resting pose of its own. Every pick consumes one draw whether or not the pool has anything in it (an empty pool gives the registry's default part), so a thinner cast is the same person in plainer clothes. The cast's `base` (its signature: dead eyes, rotten teeth) goes over the result. `theme` (a resolved one, optional; unset is base) gives the families, the wardrobe of a cast without its own, the anatomy row a `build` names, the odds and the ranges: the cast object's own `ranges`, else the theme's. The cast's numeric `limits` clamp the result, theme or none. */
+/** A new character of `cast` from the state's generator: a face from one of the cast's structural families (what each name means is the theme's `families`, base's FAMILIES when unset), hair and wardrobe from the cast's pools (tag queries over the part library), the role picking the hat, the energy the smile; one memorable thing per face (a detail, an earring or a chain, glasses, or a beard), never every detail system at once; a resting pose of its own. Every pick consumes one draw whether or not the pool has anything in it (an empty pool gives the registry's default part), so a thinner cast is the same person in plainer clothes. The cast's `base` (its signature: dead eyes, rotten teeth) goes over the result. `theme` (a resolved one, optional; unset is base) gives the families, the wardrobe of a cast without its own, the anatomy row a `build` names, the odds and the ranges: the cast object's own `ranges`, else the theme's. The cast's numeric `limits` clamp the result, theme or none. */
 export function characterFrom(cast, s, role = 'none', energy = 0.5, theme) {
   const O = theme?.odds ?? ODDS, r = () => rand(s), pick = (a, dflt) => { const t = r(); return a?.length ? a[Math.floor(t * a.length)] : dflt; }, W = cast.wardrobe ?? theme?.wardrobe ?? WARDROBE, hats = W[role] ?? W.none, P = (k) => poolOf(cast, k);
   const skins = cast.skins?.length ? cast.skins : SKINS, hairs = cast.hairColors?.length ? cast.hairColors : HAIRS, clothes = cast.clothes?.length ? cast.clothes : CLOTHES;
@@ -189,7 +189,7 @@ export const characterOf = (s, role = 'none', energy = 0.5) => characterFrom(EDI
 
 // The editorial palette: five colours that read on velvet and on white
 export const GOLD = '#b8892b', BLACK = '#1a1a1c', WHITE = '#eeeae2', OFFWHITE = '#e4dfd4', RED = '#b3202a', BLUE = '#2b4b8f';
-/** Costume families: a name → the garments (portrait keys) it puts on a body; `v` is a variant (a second print, a jacket on or off). Each is one strong silhouette; the gold ones are metallic. */
+/** The editorial costumes only: registry.mjs's `COSTUMES` (the published one) is these and then every cast's. Costume families: a name → the garments (portrait keys) it puts on a body; `v` is a variant (a second print, a jacket on or off). Each is one strong silhouette; the gold ones are metallic. */
 export const COSTUMES = {
   goldHoodedMetallic: (v) => ({ top: { style: 'hoodieBig', color: GOLD, metal: 1 }, jacket: { style: 'none' }, hat: { style: 'hood', color: GOLD, accent: shade(GOLD, 0.6), metal: 1 }, hair: { style: 'bald' }, props: v ? ['gloves'] : [] }),
   severeBlackSuit: (v) => ({ top: { style: 'buttonDown', color: BLACK }, jacket: { style: 'blazer', color: '#141416' }, ...(v ? { props: ['gloves'] } : {}) }),
@@ -393,9 +393,9 @@ const humanHeight = () => feetY({}) - headBox({}).top; // the figure as drawn, c
  *  to a human times that head, because the table measures in heads and a build multiplies the figure as drawn.
  *  `theme` (a resolved one, optional; unset is base) gives the row; the human it is measured against is always
  *  base's, because the drawing does not change with a theme. */
-export const buildOf = (race, theme) => {
+export const buildOf = (race, theme, cast) => { // `cast`: who asked, for the error only
   const t = (theme?.anatomy ?? ANATOMY)[race], h = ANATOMY.human;
-  if (!t) throw new Error(`buildOf(${race}): no such anatomy row`);
+  if (!t) throw new Error(`buildOf(${race}): no such anatomy row in theme "${theme?.name ?? 'base'}"${cast ? `, which the cast "${cast}" names as its build` : ''}`);
   const want = t.height / h.height, H = humanHeight();
   const at = (u) => { const head = want / ((t.totalHeight[0] + u * (t.totalHeight[1] - t.totalHeight[0])) / mid(h.totalHeight));
     const b = { head }; for (const [k, col] of Object.entries(COLUMN)) b[k] = ((t[col][1] - u * (t[col][1] - t[col][0])) / mid(h[col])) * head;
@@ -410,7 +410,7 @@ export const buildOf = (race, theme) => {
 function castBuild(cast, theme) {
   const b = cast.build;
   if (!b || b === 'default') return {};
-  return { build: typeof b === 'string' ? buildOf(b, theme) : { ...b } };
+  return { build: typeof b === 'string' ? buildOf(b, theme, cast.name) : { ...b } };
 }
 
 /** The editorial cast: who the crowd and the tableau's twenty-four are. The shape every cast has (casts/*.mjs): the structural `families` its faces are built in, its palettes (`skins`, `hairColors`, `irises`, `clothes`), its `pools` (tag queries over the parts, never a registry), the hats a role wears (`wardrobe`; this cast has none of its own and wears the theme's), its `archetypes` and their names, its costume families, the expression pools a dance uses (`expressions`/`emotes`, null for the tableau's own), the marks a phase adds (`extraMarks`), its `build` ('default', a portrait build, or the name of an anatomy row of the theme) and the tableau's dials (`contrast`, `asym`); `base` is a signature merged over every generated character (none here). Defined here, at the bottom, because it is made of this module's own constants; casts/editorial.mjs re-exports it. */

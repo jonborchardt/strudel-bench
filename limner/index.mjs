@@ -114,7 +114,7 @@ export const dress = (idn, styling, theme) => _dress(idn, styling, theme ?? BASE
  *  The resolved theme is obeyed for `people` (which casts a bound instance has), for `odds` (the chances and spreads
  *  `faceOf` and `characterFrom` draw with), for `ranges` (a range that differs from base's is obeyed by the
  *  generators and `dress`, and the editor's sliders read them) and for its five tables: `costumes` and `expressions`
- *  (`dress`), `families` (what a family a cast names means, to `faceOf` and the generators), `wardrobe` (the hats of
+ *  (`dress`), `families` (what a name a cast lists in its `families` means, for `faceOf` and the generators), `wardrobe` (the hats of
  *  a cast without its own) and `anatomy` (`buildOf(row, theme)`, and a cast whose `build` is a row's name);
  *  `deny`/`add` and `parts` are checked and carried. THEMES.md has the rules and says what is still to come. */
 export const resolveTheme = (theme) => resolveLayers(THEME, BASE, theme);

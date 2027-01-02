@@ -119,9 +119,14 @@ const STILT_ROW = { ...ANATOMY.human, height: 0.7, legLength: [1, 1.1], torsoLen
 const RAT_FACE = { faces: ['narrow'], brows: ['thin'], eyes: ['round'], noses: ['long'], noseW: [14, 16], noseL: [44, 48], mouthW: [30, 34], full: [0.1, 0.2], mouths: ['thin'] };
 const ratRags = (v) => ({ top: { style: 'tunic', color: v ? '#221100' : '#332211' }, jacket: { style: 'none' } });
 // a whole people of its own (not spread from a shipped cast, so it carries no limits), built by the name of a row
-const ratCast = { name: 'ratfolk', families: { ratFace: RAT_FACE }, pools: CASTS.editorial.pools, archetypes: { sneak: { family: 'ratFace', hair: 'buzz', costume: 'ratRags' } }, archetypeNames: ['sneak'], costumes: ['ratRags'], build: 'ratfolk', contrast: 1.2, asym: 1 };
+const ratCast = {
+  name: 'ratfolk', families: { ratFace: RAT_FACE }, pools: CASTS.editorial.pools,
+  archetypes: { sneak: { family: 'ratFace', hair: 'buzz', costume: 'ratRags' } }, archetypeNames: ['sneak'],
+  costumes: ['ratRags'], build: 'ratfolk', contrast: 1.2, asym: 1,
+};
 const ratTheme = { name: 'rats', costumes: { ratRags }, families: { ratFace: RAT_FACE }, anatomy: { ratfolk: RAT_ROW }, people: { ratfolk: ratCast } };
-const ratFaced = (p) => p.eyes.style === 'round' && p.eyes.browStyle === 'thin' && p.nose.style === 'long' && p.mouth.style === 'thin' && p.nose.length >= 44 && p.nose.length <= 48;
+const ratFaced = (p) => p.eyes.style === 'round' && p.eyes.browStyle === 'thin' && p.nose.style === 'long'
+  && p.mouth.style === 'thin' && p.nose.length >= 44 && p.nose.length <= 48;
 
 test('a theme adds a costume, a family and an anatomy row, and a person is generated and drawn from them', () => {
   const T = resolveTheme(ratTheme), L = limner(ratTheme), solved = buildOf('ratfolk', T);
@@ -131,8 +136,10 @@ test('a theme adds a costume, a family and an anatomy row, and a person is gener
     const p = L.person({ cast: 'ratfolk', seed }), a = L.archetype({ cast: 'ratfolk', seed }), d = L.dress(a);
     assert.deepEqual(p.build, solved, `${seed}: a random one stands on the row`);
     assert.ok(ratFaced(p), `${seed}: a random one has the new family's face`);
-    assert.deepEqual(a.base.build, solved); assert.ok(ratFaced(a.base), `${seed}: the archetype too`);
+    assert.deepEqual(a.base.build, solved);
+    assert.ok(ratFaced(a.base), `${seed}: the archetype too`);
     assert.deepEqual(d.build, solved, 'dressed, the same build');
+    assert.deepEqual(d.pants, a.base.pants, 'the costume names no pants: the person keeps their own');
     assert.deepEqual([d.top.style, d.top.color, a.home.costume], ['tunic', '#332211', 'ratRags'], 'in the new costume, not plainTee');
     assert.equal(L.dress(a, { variant: 1 }).top.color, '#221100');
     assert.ok(clean(L.portraitOps(p)) && clean(L.portraitOps(d)), `${seed}: both draw`);
@@ -141,31 +148,44 @@ test('a theme adds a costume, a family and an anatomy row, and a person is gener
 });
 
 test('buildOf takes the theme\'s row, names one that is missing or cannot stand, and a cast on such a row yields nobody', () => {
-  const T = resolveTheme({ name: 't', anatomy: { ratfolk: RAT_ROW, stilt: STILT_ROW }, people: { stilts: { ...ratCast, name: 'stilts', build: 'stilt' }, lost: { ...ratCast, name: 'lost', build: 'nowhere' } }, families: { ratFace: RAT_FACE } });
+  const people = { stilts: { ...ratCast, name: 'stilts', build: 'stilt' }, lost: { ...ratCast, name: 'lost', build: 'nowhere' } };
+  const T = resolveTheme({ name: 't', anatomy: { ratfolk: RAT_ROW, stilt: STILT_ROW }, people, families: { ratFace: RAT_FACE } });
   assert.deepEqual(buildOf('dwarf', T), buildOf('dwarf'), 'a base row through a theme is the base row');
   assert.throws(() => buildOf('stilt', T), /buildOf\(stilt\): the table does not reach its own height/);
-  assert.throws(() => buildOf('nowhere', T), /buildOf\(nowhere\): no such anatomy row/);
-  assert.throws(() => buildOf('ratfolk'), /buildOf\(ratfolk\): no such anatomy row/, 'base has no such row');
-  const L = limner({ name: 't', anatomy: { stilt: STILT_ROW }, families: { ratFace: RAT_FACE }, people: { stilts: { ...ratCast, name: 'stilts', build: 'stilt' }, lost: { ...ratCast, name: 'lost', build: 'nowhere' } } });
-  for (const make of [L.person, L.archetype]) { assert.throws(() => make({ cast: 'stilts' }), /buildOf\(stilt\)/); assert.throws(() => make({ cast: 'lost' }), /buildOf\(nowhere\): no such anatomy row/); }
-  assert.deepEqual(resolveTheme({ name: 't', anatomy: { dwarf: RAT_ROW } }).people.dwarves.build, CASTS.dwarves.build, 'a shipped cast keeps its solved numbers when its row is overridden');
+  assert.throws(() => buildOf('nowhere', T), /buildOf\(nowhere\): no such anatomy row in theme "t"$/);
+  assert.throws(() => buildOf('ratfolk'), /buildOf\(ratfolk\): no such anatomy row in theme "base"$/, 'base has no such row');
+  const L = limner({ name: 't', anatomy: { stilt: STILT_ROW }, families: { ratFace: RAT_FACE }, people });
+  for (const make of [L.person, L.archetype]) {
+    assert.throws(() => make({ cast: 'stilts' }), /buildOf\(stilt\)/);
+    assert.throws(() => make({ cast: 'lost' }), /buildOf\(nowhere\): no such anatomy row in theme "t", which the cast "lost" names as its build/);
+  }
+  const overridden = resolveTheme({ name: 't', anatomy: { dwarf: RAT_ROW } });
+  assert.deepEqual(overridden.people.dwarves.build, CASTS.dwarves.build, 'a shipped cast keeps its solved numbers when its row is overridden');
 });
 
 test('a shipped people given a row by name: its limits still clamp the build, and stating limits that admit the row gives the row', () => {
   const anatomy = { ratfolk: RAT_ROW }, solved = buildOf('ratfolk', resolveTheme({ name: 't', anatomy }));
-  const free = limner({ name: 'free', anatomy, people: { orcs: { build: 'ratfolk', limits: { 'ears.pointed': [0.2, 0.6] } } } }); // limits replace the people's whole map: no build band left
+  // limits replace the people's whole map: no build band left
+  const free = limner({ name: 'free', anatomy, people: { orcs: { build: 'ratfolk', limits: { 'ears.pointed': [0.2, 0.6] } } } });
   const held = limner({ name: 'held', anatomy, people: { orcs: { build: 'ratfolk' } } });
   const band = CASTS.orcs.limits;
   assert.ok(solved.legs < band['build.legs'][0] && solved.shoulders < band['build.shoulders'][0], 'the row is outside the orcs\' shipped band');
+  const clamped = { ...solved, legs: band['build.legs'][0], shoulders: band['build.shoulders'][0], trunk: band['build.trunk'][0] };
   for (const seed of SEEDS) {
-    assert.deepEqual(free.person({ cast: 'orcs', seed }).build, solved); assert.deepEqual(free.archetype({ cast: 'orcs', seed }).base.build, solved);
-    for (const b of [held.person({ cast: 'orcs', seed }).build, held.archetype({ cast: 'orcs', seed }).base.build]) assert.deepEqual(b, { ...solved, legs: band['build.legs'][0], shoulders: band['build.shoulders'][0], trunk: band['build.trunk'][0] }, 'the shipped band clamps the row');
+    assert.deepEqual(free.person({ cast: 'orcs', seed }).build, solved);
+    assert.deepEqual(free.archetype({ cast: 'orcs', seed }).base.build, solved);
+    assert.deepEqual(held.person({ cast: 'orcs', seed }).build, clamped, 'the shipped band clamps the row');
+    assert.deepEqual(held.archetype({ cast: 'orcs', seed }).base.build, clamped, 'the shipped band clamps the row');
     assert.deepEqual(person({ cast: 'orcs', seed }).build, CASTS.orcs.build);
   }
 });
 
 test('an expression and a wardrobe given by a theme are obeyed', () => {
-  const L = limner({ name: 't', expressions: { gawp: { eyes: { openness: 1.2, browLift: 6 }, mouth: { smile: 0.5, open: 0.3 } }, deadpan: { eyes: { openness: 1 }, mouth: { smile: 0.2 } } }, wardrobe: { none: ['cowboy'] } });
+  const expressions = {
+    gawp: { eyes: { openness: 1.2, browLift: 6 }, mouth: { smile: 0.5, open: 0.3 } },
+    deadpan: { eyes: { openness: 1 }, mouth: { smile: 0.2 } },
+  };
+  const L = limner({ name: 't', expressions, wardrobe: { none: ['cowboy'] } });
   const a = archetype({ cast: 'editorial', seed: 3, name: 'plainContrast' });
   const g = L.dress(a, { expression: 'gawp' });
   assert.deepEqual([g.mouth.smile, g.mouth.open, g.eyes.browLift - a.base.eyes.browLift], [0.5, 0.3, 6]);
@@ -173,32 +193,71 @@ test('an expression and a wardrobe given by a theme are obeyed', () => {
   assert.equal(L.dress(a, { expression: 'grin' }).mouth.smile, dress(a, { expression: 'grin' }).mouth.smile, 'what the theme leaves is base\'s');
   assert.equal(dress(a, { expression: 'gawp' }).mouth.smile, -0.05, 'the plain dress does not know it: deadpan');
   for (const seed of SEEDS) {
-    for (const cast of ['editorial', 'undead']) { assert.equal(L.person({ cast, seed }).hat.style, 'cowboy', `${cast}: wears the theme's hats`); assert.notEqual(person({ cast, seed }).hat.style, 'cowboy'); }
-    assert.deepEqual(L.person({ cast: 'editorial', seed, role: 'climax' }), person({ cast: 'editorial', seed, role: 'climax' }), 'a role the theme leaves is base\'s');
+    for (const cast of ['editorial', 'undead']) {
+      assert.equal(L.person({ cast, seed }).hat.style, 'cowboy', `${cast}: wears the theme's hats`);
+      assert.notEqual(person({ cast, seed }).hat.style, 'cowboy');
+    }
+    const climax = { cast: 'editorial', seed, role: 'climax' };
+    assert.deepEqual(L.person(climax), person(climax), 'a role the theme leaves is base\'s');
     assert.deepEqual(L.person({ cast: 'dwarves', seed }), person({ cast: 'dwarves', seed }), 'a cast\'s own wardrobe wins');
   }
 });
 
 test('an overridden costume or family reaches the shipped casts through the bound instance only, and two instances do not leak', () => {
-  const grab = () => SEEDS.map((seed) => [person({ cast: 'dwarves', seed }), person({ cast: 'punks', seed }), dress(archetype({ cast: 'editorial', seed, name: 'plainContrast' })), dress(archetype({ cast: 'dwarves', seed }), { costume: 'noSuchCostume' })]);
+  const grab = () => SEEDS.map((seed) => [
+    person({ cast: 'dwarves', seed }), person({ cast: 'punks', seed }),
+    dress(archetype({ cast: 'editorial', seed, name: 'plainContrast' })),
+    dress(archetype({ cast: 'dwarves', seed }), { costume: 'noSuchCostume' }),
+  ]);
   const before = grab();
   const tee = (color) => () => ({ top: { style: 'crewTshirt', color }, jacket: { style: 'none' } });
-  const themeA = { name: 'a', costumes: { plainTee: tee('#aa0000'), studded: () => ({ top: { style: 'rippedBandTee', color: '#abcdef' }, jacket: { style: 'none' }, pants: { style: 'trousers', color: '#abcdef' } }) }, families: { heavyBrow: RAT_FACE } };
+  const studded = () => ({ top: { style: 'rippedBandTee', color: '#abcdef' }, jacket: { style: 'none' }, pants: { style: 'trousers', color: '#abcdef' } });
+  const themeA = { name: 'a', costumes: { plainTee: tee('#aa0000'), studded }, families: { heavyBrow: RAT_FACE } };
   const themeB = { name: 'b', costumes: { plainTee: tee('#0000bb') } };
-  const A = limner(themeA), B = limner(themeB), plainC = (L, seed) => L.dress(L.archetype({ cast: 'editorial', seed, name: 'plainContrast' })).top.color;
+  const A = limner(themeA), B = limner(themeB);
+  const plainC = (L, seed) => L.dress(L.archetype({ cast: 'editorial', seed, name: 'plainContrast' })).top.color;
   let rats = 0, studs = 0;
   for (const seed of [...SEEDS, 5, 10, 12, 20]) {
-    assert.equal(plainC(A, seed), '#aa0000'); assert.equal(plainC(B, seed), '#0000bb'); assert.equal(plainC(A, seed), '#aa0000', 'alternately: each its own');
+    assert.equal(plainC(A, seed), '#aa0000');
+    assert.equal(plainC(B, seed), '#0000bb');
+    assert.equal(plainC(A, seed), '#aa0000', 'alternately: each its own');
     assert.equal(A.dress(A.archetype({ cast: 'dwarves', seed }), { costume: 'noSuchCostume' }).top.color, '#aa0000', 'the fallback is the theme\'s plainTee');
     const d = A.person({ cast: 'dwarves', seed }), dB = B.person({ cast: 'dwarves', seed }), plainD = person({ cast: 'dwarves', seed });
     assert.deepEqual(dB, plainD, 'b did not touch the families');
-    if (ratFaced(d)) { rats++; assert.ok(!ratFaced(plainD)); } else assert.deepEqual(d, plainD, 'a dwarf of another family is who they were');
+    if (ratFaced(d)) { rats++; assert.ok(!ratFaced(plainD)); }
+    else assert.deepEqual(d, plainD, 'a dwarf of another family is who they were');
     const k = A.person({ cast: 'punks', seed }), plainK = person({ cast: 'punks', seed });
-    if (k.top.color === '#abcdef') { studs++; assert.equal(plainK.jacket.style, 'studdedLeather', 'it was the studded outfit'); assert.equal(k.jacket.style, 'none'); } else assert.deepEqual(k.top, plainK.top);
+    if (k.top.color === '#abcdef') {
+      studs++;
+      assert.equal(plainK.jacket.style, 'studdedLeather', 'it was the studded outfit');
+      assert.equal(k.jacket.style, 'none');
+    } else assert.deepEqual(k.top, plainK.top);
     assert.deepEqual(B.person({ cast: 'punks', seed }), plainK);
   }
-  assert.ok(rats > 0, 'heavyBrow, replaced, reached some dwarves'); assert.ok(studs > 0, 'studded, replaced, reached some generated punks');
+  assert.ok(rats > 0, 'heavyBrow, replaced, reached some dwarves');
+  assert.ok(studs > 0, 'studded, replaced, reached some generated punks');
   assert.deepEqual(grab(), before, 'the plain exports give what they gave before');
+});
+
+test('a replaced costume that leaves garments out: a generated punk keeps the ones they had, and draws', () => {
+  // top only: no jacket, no pants (shipped costumes leave garments out too)
+  const L = limner({ name: 'a', costumes: { studded: () => ({ top: { style: 'crewTshirt', color: '#abcdef' } }) } });
+  const whole = limner({ name: 'w', costumes: { studded: () => ({ top: { style: 'crewTshirt', color: '#abcdef' }, jacket: { style: 'none' }, pants: { style: 'trousers', color: '#123456' } }) } });
+  let studs = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const k = L.person({ cast: 'punks', seed }), plainK = person({ cast: 'punks', seed });
+    if (k.top.color !== '#abcdef') { assert.deepEqual(k, plainK, `${seed}: another outfit is untouched`); continue; }
+    studs++;
+    const w = whole.person({ cast: 'punks', seed });
+    assert.ok(k.jacket?.style && k.pants?.style, `${seed}: a jacket and pants are still there`);
+    assert.notDeepEqual([k.jacket, k.pants], [w.jacket, w.pants], `${seed}: and they are not the costume's, which gave none`);
+    assert.ok(clean(L.portraitOps(k)), `${seed}: draws`);
+    const a = L.archetype({ cast: 'punks', seed, name: 'spikes' }), d = L.dress(a); // an archetype in the replaced costume
+    assert.equal(d.top.color, '#abcdef');
+    assert.deepEqual([d.jacket, d.pants], [a.base.jacket ?? { style: 'none' }, a.base.pants], `${seed}: dressed in it, the rest is their own (no jacket is dress's default)`);
+    assert.ok(clean(L.portraitOps(d)), `${seed}: and draws`);
+  }
+  assert.ok(studs > 0, 'the top-only studded reached some generated punks');
 });
 
 test('a malformed costume, anatomy row, family, expression or wardrobe role throws, naming the theme and the key', () => {
