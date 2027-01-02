@@ -17,6 +17,11 @@ export function furrows(f, lines) {
   return (x, y, z) => { const v = f(x, y, z); if (v > 3 || v < -4) return v; let m = 0; for (const { A, D, q, t0, t1, deep, w, both } of segs) { const px = (both ? abs(x) : x) - A[0], py = y - A[1], pz = z - A[2], t = min(1, max(0, (px * D[0] + py * D[1] + pz * D[2]) * q)), u = t0 + t * t1, e = hypot(px - D[0] * t, py - D[1] * t, pz - D[2] * t) * w; if (e < 2.6) m = max(m, deep * exp(-e * e) * min(1, 5 * min(u + 0.12, 1.08 - u))); } return v + m; };
 }
 
+/** How sharply the side of a face turns in under the cheek and on again, at the worst place down to the jaw: a radius against those a centimetre over and under it. */
+function ledge(f, my, jl) {
+  let worst = 0; for (let a = 0.72; a < 1.2; a += 0.09) { const s = sin(a), c = cos(a), R = []; for (let y = max(my - 1.5, 1.2 - 16.8 * jl) - 1; y < -3.5; y += 0.5) { R.push(frontOf((x, v, z) => f(z * s + x * c, v, z * c - x * s), 0, y, 26)); const n = R.length; if (n > 4) worst = max(worst, R[n - 1] + R[n - 5] - 2 * R[n - 3]); } }
+  return worst;
+}
 /** The face without its nose, lips and ears. `skull`: the head's own skull as it is bent; `my` the mouth's height. */
 export function faceSolid(p, rig, skull) {
   const h = p.head, { my, EX } = rig, fw = h.width, jw = h.jaw, jl = h.jawLength, es = p.eyes.size, sq = h.boxy ? 1 : 0, co = h.cheekOut - 1, cz = 2.5 * (h.chin - 1), mid = 1.5 * h.midface;
@@ -36,19 +41,21 @@ export function faceSolid(p, rig, skull) {
   const chinned = h.chinWidth !== 1 || h.chinOut, bent = !chinned ? base : (x, y, z) => { const w = sm(my - 0.5, my - 6, y) * sm(-6, 7, z), k = 1 + (h.chinWidth - 1) * (h.chinWidth > 1 ? 0.7 * sm(my + 5, my - 6, y) * sm(-6, 7, z) : w); return base(x / k, y, z - h.chinOut * w) * min(1, k); };
   // bone, then flesh
   const R = h.ridge, c = h.cheek, cy = -4.9 + h.cheekY, lean = (1 - 0.35 * min(1, 2 * max(0, co))) * max(0, 1 - 1.5 * steep);
-  let f = mounds(bent, [
+  const flesh = (take) => mounds(bent, [ // `take`: how much of the hollows and of a corner of the jaw that is not there
     { x: 5.6 * fw, y: 4.1, s: [5.2 * fw, 1.9, 5], d: 0.95 * R, tilt: -0.05 }, { x: 0, y: 4.4, s: [3.2, 2, 4], d: 0.35 * R }, { x: 0, y: 6.6, s: [9, 1.5, 5], d: -0.22 * R }, // the brow, and the forehead starting again over it
     { a: 1.02, y: 7, s: [4.5, 4.6, 5], d: -0.45 - 1.7 * h.temples }, { x: 5, y: 11.5, s: [5, 4, 5], d: 0.3 + 0.35 * max(0, h.forehead) },
     { a: 0.82 + 0.1 * co, y: cy, s: [4.6, 2.9, 5], d: 1.35 * c - 0.35 + 1.5 * co, tilt: 0.12 }, { a: 1.2, y: cy + 0.9, s: [4.4, 2.8, 6], d: 0.55 * c + 1.2 * max(0, co) }, // the cheekbone and the arch it runs back in
-    { a: 0.84, y: -10.4 * mix(1, jl, 0.7) + 0.5 * h.cheekY, s: [4.8, 3.6, 5.5], d: -0.35 + 0.2 * sq }, { a: 0.9, y: -10.9 * mix(1, jl, 0.7) + 0.5 * h.cheekY, s: [6, 4.4, 6.5], d: -2.1 * h.hollow * lean /* wide: a small deep one showed as a dark spot */ }, { a: 1.12, y: -11.5 * jl, s: [4, 3.6, 5], d: -0.8 * h.hollow * lean },
+    { a: 0.84, y: -10.4 * mix(1, jl, 0.7) + 0.5 * h.cheekY, s: [4.8, 3.6, 5.5], d: (-0.35 + 0.2 * sq) * take }, { a: 0.9, y: -10.9 * mix(1, jl, 0.7) + 0.5 * h.cheekY, s: [6, 4.4, 6.5], d: -2.1 * h.hollow * lean * take /* wide: a small deep one showed as a dark spot */ }, { a: 1.12, y: -11.5 * jl, s: [4, 3.6, 5], d: -0.8 * h.hollow * lean * take },
     { a: 0.76, y: -8.4, s: [5.8, 5.4, 6.5], d: 1.75 * h.plump }, { a: 0.72, y: -13.2 * jl, s: [6, 5.4, 6], d: 1.2 * h.plump * min(1, 1.6 - 0.6 * jw) } /* a full cheek runs down into the jaw: alone, it sat on it like a ball */, { a: 0.8, y: my - 3.6, s: [4, 3.1, 5], d: 1.9 * h.jowl }, { a: 0.62, y: my - 1.2, s: [2.6, 3, 4], d: -0.35 * h.jowl },
-    { a: 1.32, y: -11.4 * jl - 1.2 * h.jawAngle, s: [5, 3.8, 5.5], d: (h.jawAngle > 0 ? 2.3 : 1.7) * h.jawAngle + 0.5 * sq + 0.3 },
+    { a: 1.32, y: -11.4 * jl - 1.2 * h.jawAngle, s: [5, 3.8, 5.5], d: (h.jawAngle > 0 ? 2.3 : 1.7 * take) * h.jawAngle + 0.5 * sq + 0.3 },
     { x: 0, y: my + 0.6, s: [5.6 * mix(1, p.mouth.width, 0.6), 4, 4.5], d: 1.15 + 1.4 * h.muzzle }, { x: 0, y: my - 2.9, s: [4, 1.1, 4], d: -0.55 }, { x: 0, y: -17.9 * jl, s: [3.6 * h.chin * h.chinWidth, 2.5, 4], d: 0.9 * h.chin }, { x: 0, y: -18.2 * jl, s: [0.7, 1.7, 3], d: -0.9 * h.cleft },
     // flesh that has come down: a pad over the corner of the mouth, one beside the chin and one on the edge of the jaw, and a hollow above each where it was
     { x: 5.6 * fw, y: my + 3.9, s: [2.5, 3, 4], d: 1.1 * h.sag, tilt: 0.35 }, { x: 4.6 * mix(1, p.mouth.width, 0.6), y: my - 3.1, s: [1.8, 2.4, 4], d: 0.8 * h.sag }, { a: 0.76, y: -13.6 * jl, s: [4.4, 3.4 * jl, 6], d: 1.45 * h.sag * mix(1, jw, 0.6) }, { a: 0.5, y: -17 * jl, s: [2, 2.2, 4], d: -0.9 * h.sag }, { x: EX + 1.6, y: -6.3, s: [3.4, 1.6, 4], d: -0.5 * h.sag }, { a: 0.95, y: -9.2 * jl, s: [4, 2.8, 5], d: -0.45 * h.sag },
     // a mouth with little behind it: it falls in, and the chin and the nose stand out past it
     { x: 0, y: my + 0.4, s: [5.2 * mix(1, p.mouth.width, 0.6), 2.7, 4.5], d: -2.3 * h.sunken }, { x: 0, y: -17.6 * jl, s: [3.4, 2.2, 4], d: 0.7 * h.sunken },
   ]);
+  // on a short jaw the hollows and the corner all fall on the same few rows, and together they can undercut the cheek: then they take less, all alike, until the ledge is under 1.1 or they take nothing (one that is there without them stays). 1.1, not the 1.25 a finished face may have: the folds and the nose are still to come
+  let f = flesh(1); if (ledge(f, my, jl) > 1.1) { let lo = 0, hi = 1; for (let i = 0; i < 6; i++) { const k = (lo + hi) / 2; if (ledge(flesh(k), my, jl) > 1.1) hi = k; else lo = k; } f = flesh(lo); }
   if (h.underchin) { const u = h.underchin, y = low + 0.4 - 0.9 * u, g = f; f = (x, yy, z) => { const k = 3.2, a = g(x, yy, z), b = (hypot(x / (8.6 * mix(1, jw, 0.6) * mix(0.45, 1, min(1, 1.4 * u))), (yy - y - 0.2 * (6 - z)) / (2.2 + 1.5 * u), (z - 5.2) / (6.4 + 0.8 * u)) - 1) * (2.2 + 1.5 * u), q = max(k - abs(a - b), 0) / k; return min(a, b) - q * q * k * 0.25; }; } // what hangs between the chin and the neck
   // the sockets: a hollow the ball sits in, deepest beside the nose
   const eyeZ = rig.eye(1)[2]; f = mounds(f, [{ x: EX - 2.6 * es, y: 0.9, s: [1.7, 2.1, 3.4], d: -0.9 }, { x: EX + 0.3, y: -3.5 * es, s: [3.4 * es, 1.1, 3], d: 0.62 * min(1.6, p.eyes.bags) }, { x: EX - 0.2, y: -5.1 * es, s: [3.4 * es, 1.1, 3], d: -0.3 * min(1.6, p.eyes.bags) }]);
