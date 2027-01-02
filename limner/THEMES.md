@@ -1,9 +1,16 @@
 # Themes
 
-**This is the contract, not a description of shipped code.** limner is to be usable by other projects, each with one
-theme of its own that can change anything that is configuration. The theme layer (`theme.mjs`, `limner(theme)`) is not
-built yet: nothing below can be imported from `limner` today, and only the last section, `definePart`, describes code
-that exists. The rest is what that work builds to, and a change that disagrees with it changes this file first.
+**This is the contract, and only part of it is shipped code.** limner is to be usable by other projects, each with one
+theme of its own that can change anything that is configuration. A change that disagrees with this file changes this
+file first.
+
+Shipped: `theme.mjs` (rule 9), `resolveTheme(theme)`, `limner(theme)` with `person`, `archetype`, `dress`,
+`portraitOps`, `casts` and `parts`, pools as queries resolved when used, and `definePart` (the last section). A
+resolved theme is checked whole, and a bound instance obeys its `people`: the casts it has.
+
+Not shipped yet: `check` on the bound instance; `ranges` and `odds` obeyed by the generators; `deny` and `add` applied
+to the pools a generator picks from; a theme's `parts` registered; costumes and anatomy read from the theme. Until
+then those keys are resolved, checked and carried, and change nobody.
 
 A word on the word: the editor (`schema.mjs`, `../limner.html`) still calls its cast menu a "theme" in its state and
 its saved hashes, and the host that limner was pulled out of has world themes of its own. Neither is what this file
@@ -48,10 +55,49 @@ A theme is a plain object. Functions appear only where something is drawn.
    has. `limner/theme.mjs` is the source, a script copies it, and a test fails when the two differ. The packages still
    import nothing from each other.
 
+## Resolving (shipped)
+
+`resolveTheme(theme)` layers the base theme, each theme in `extends` in order (an extended theme's own `extends`
+first; a theme reached twice is one layer, where it first stood), then the theme, and returns it frozen, without
+`extends`. What the resolver builds is frozen; a cast, a costume or a drawing it only carries is the object it was
+given. The base theme is everything limner ships. A theme needs a `name`. An unknown key or a malformed value throws,
+naming the theme and the key: `theme "myGame": people.dwarves.deny.tops is not a kind of part`.
+
+A people under a new name is a whole cast (`families`, `pools`, `archetypes`, `archetypeNames` at the least). Under
+a name a lower layer has, it is merged over that one key by key: `ranges` as a map, each `add` list after the lower
+layers', each `deny` list united with theirs, every other key replaced, `pools` included, so a `pools` given there
+is a whole one.
+
+**`deny` is keyed by the kind of part, `add` by the pool.** A denied name is gone from the pool's `add` list in the
+resolved theme, whichever layer added it, and stays in `deny`:
+
+| `deny` key (a kind) | `add` and `pools` key |
+|---|---|
+| `top` | `tops` |
+| `jacket` | `jackets` |
+| `facialHair` | `beards` |
+| `hair` | `hair` |
+| `glasses` | `glasses` |
+| `details` | `details` |
+| `graphics` | `graphics` |
+| `accessories` | `accessories` |
+
+Any other kind (`hat`, `makeup`, ...) has no pool: it is carried in `deny` and removes from no `add` list.
+
+**A pool** is one of three forms, and `poolOf(cast, key)` gives the names it holds now:
+
+    tops: { kind: 'top', any: ['only:dwarf'], all: [], not: [] }     // a query, what parts(kind, query) takes
+    jackets: ['noirTrench', 'blazer']                               // names; a name twice is picked twice as often
+    hair: [{ kind: 'hair', any: ['era:80s'] }, 'pixie', 'crewCut']  // both, flattened in this order
+
+A query is run when a generator reads the pool, never when the cast's file loads. A cast has every pool but
+`accessories`, which may be absent: the generator then picks from its own earrings and headphones, while an empty
+list means none.
+
 ## definePart (shipped)
 
-**Unlike the rest of this file, this is code that exists.** It lives in `portrait.mjs`, for the packs in `parts/`. It is
-not exported from `limner`, so a project that installed the package cannot import it until the theme layer exists.
+It lives in `portrait.mjs`, for the packs in `parts/`. It is not exported from `limner`, so a project that installed
+the package cannot import it until a theme's `parts` are registered.
 
     definePart(kind, name, { draw, tags, ...side-table values })
 

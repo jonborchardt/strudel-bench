@@ -5,7 +5,7 @@
 import '../parts/gnome.mjs'; // the parts this cast is made of register by name
 import '../parts/fantasy.mjs'; // the shared pack beside them
 import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
-import { parts, SKIN_COLORS, HAIR_COLORS, EYE_COLORS } from '../portrait.mjs';
+import { SKIN_COLORS, HAIR_COLORS, EYE_COLORS } from '../portrait.mjs';
 
 const RUST = '#a4532c', TEAL = '#3f6b6b', BRASS = '#b08d3c', LOAM = '#5c4631', SKY = '#6f8ea8', WINE = '#6b3246';
 /** What they wear: the apron over a shirt, the apron under the pointed hat, a bright tunic, a cloak for the road. */
@@ -26,12 +26,12 @@ export const GNOMES = {
   gearhollow: { family: 'roundSoft', hair: 'bald', hairColors: ['saltPepper'], beard: 'garibaldi', glasses: 'brassGoggles', costume: 'tinker', set: { ...tiny(172, 162, { jaw: 0.98 }), eyes: { spacing: 58, bags: 0.8, openness: 0.95 }, nose: { style: 'short', width: 24, length: 28 }, mouth: { style: 'wide', width: 44, fullness: 0.4 }, body: { width: 1 }, pose: { turn: 0.2, bodyTilt: 0.05 } } },
   lanternquill: { family: 'wideCheek', hair: 'pixie', hairColors: ['chestnut', 'darkBlond'], costume: 'burrowCloak', set: { ...tiny(162, 170), eyes: { style: 'upturned', spacing: 60, openness: 1.1 }, nose: { style: 'narrow', width: 18, length: 28 }, mouth: { width: 40, fullness: 0.55 }, body: { width: 0.84 }, pose: { turn: -0.45, shoulder: 0.5 } } },
 };
-const pool = (kind, own) => parts(kind, { any: [own, 'era:fantasy'] }); // its own tag and the shared pack, never a registry
+const pool = (kind, own) => ({ kind, any: [own, 'era:fantasy'] }); // its own tag and the shared pack, never a registry
 // the cast object (the shape people.mjs's EDITORIAL documents): three of the editorial families, fair and warm skins, bright and white hair, blue and green eyes, the gnome apron beside the shared kit, the goggles its own glasses pool, the pointed hat on most roles, the build, the long ear on everyone
 export default {
   name: 'gnomes', families: { roundSoft: FAMILIES.roundSoft, wideCheek: FAMILIES.wideCheek, fineBoned: FAMILIES.fineBoned },
   skins: ['porcelain', 'fair', 'lightWarm', 'lightOlive', 'mediumWarm', 'mediumOlive', 'tan', 'brown'].map((k) => SKIN_COLORS[k]), hairColors: ['copper', 'auburn', 'white', 'platinum', 'lightBlond', 'chestnut'].map((k) => HAIR_COLORS[k]), irises: ['lightBlue', 'blue', 'green', 'hazel'].map((k) => EYE_COLORS[k]), clothes: [RUST, TEAL, BRASS, LOAM, SKY, WINE],
-  pools: { tops: pool('top', 'only:gnome'), jackets: pool('jacket', 'only:gnome'), beards: parts('facialHair', { all: ['everyday'] }), hair: parts('hair', { all: ['everyday'] }), glasses: pool('glasses', 'only:gnome'), details: parts('details', { all: ['everyday'] }), graphics: [] },
+  pools: { tops: pool('top', 'only:gnome'), jackets: pool('jacket', 'only:gnome'), beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: pool('glasses', 'only:gnome'), details: { kind: 'details', all: ['everyday'] }, graphics: [] },
   wardrobe: { establish: ['none', 'pointedFeltHat'], develop: ['pointedFeltHat', 'none', 'feltTravelHat'], climax: ['pointedFeltHat', 'pointedFeltHat', 'feltTravelHat'], release: ['none', 'pointedFeltHat'], none: ['none', 'pointedFeltHat', 'feltTravelHat'] },
   archetypes: GNOMES, archetypeNames: Object.keys(GNOMES), costumes: Object.keys(GNOME_COSTUMES), build: GNOME_BUILD, contrast: 1.3, asym: 1.3,
   base: { ears: { pointed: 0.75, size: 1.15 }, build: GNOME_BUILD }, // the signature every random one in a crowd carries too, the skeleton with it (an identity takes the build from the cast)

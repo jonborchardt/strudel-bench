@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { ready } from './_scope.mjs';
 import tableau, { TEMPLATES as EDITORIAL } from '../web/visual/tableau.mjs';
 import { THEMES } from '../web/visual/themes.mjs';
-import { CASTS, PACKS } from 'limner';
+import { CASTS, PACKS, poolOf } from 'limner';
 const { FANTASY } = PACKS.fantasy;
 import { identityFrom, characterFrom, dress, ARCHETYPE_NAMES, ANATOMY, buildOf, COSTUMES } from 'limner';
 import { portraitOps, toSvg, drawOn, parts, tagsOf, feetY, headBox } from 'limner';
@@ -54,7 +54,7 @@ test('the fantasy pack is shared, not quarantined: every part is tagged era:fant
     assert.ok(parts(KIND[kind], { any: ['era:fantasy'] }).includes(n), `${n} comes when asked for`);
     draws(WEAR[kind](n), n);
   }
-  for (const name of Object.keys(RACES)) { const P = CASTS[name].pools;
+  for (const name of Object.keys(RACES)) { const P = { tops: poolOf(CASTS[name], 'tops'), jackets: poolOf(CASTS[name], 'jackets') };
     for (const n of FANTASY.tops) assert.ok(P.tops.includes(n), `${name} reach the shared ${n}`);
     for (const n of FANTASY.jackets) assert.ok(P.jackets.includes(n), `${name} reach the shared ${n}`);
   }
@@ -75,7 +75,7 @@ for (const [name, R] of Object.entries(RACES)) test(`the ${name} pack and cast: 
   assert.equal(new Set(people.map((c) => JSON.stringify(c.base))).size, people.length, 'no two alike');
   for (const c of people) { const p = dress(c); draws(p, `${name}:${c.name}`); R.is(c.base, p); assert.ok(cast.costumes.includes(c.home.costume), `${c.name}: dressed from the cast's own wardrobe`); assert.ok(feetY(p) >= R.feet[0] && feetY(p) <= R.feet[1], `${c.name}: stands ${R.feet[0]}..${R.feet[1]} tall for its race (feet at ${Math.round(feetY(p))}; a human's are at 1078, a dwarf's at 875)`); }
   const crowd = Array.from({ length: 12 }, (_, i) => characterFrom(cast, s, ['establish', 'develop', 'climax', 'release'][i % 4], (i % 4) / 3));
-  for (const k of crowd) { assert.ok(clean(portraitOps(k)), 'a random one draws'); assert.ok(cast.pools.tops.includes(k.top.style), `a random one wears the cast's tops (${k.top.style})`); assert.ok(k.hat.style === 'none' || Object.values(cast.wardrobe).flat().includes(k.hat.style), `a random one wears the cast's hats (${k.hat.style})`); R.is(k, k); }
+  for (const k of crowd) { assert.ok(clean(portraitOps(k)), 'a random one draws'); assert.ok(poolOf(cast, 'tops').includes(k.top.style), `a random one wears the cast's tops (${k.top.style})`); assert.ok(k.hat.style === 'none' || Object.values(cast.wardrobe).flat().includes(k.hat.style), `a random one wears the cast's hats (${k.hat.style})`); R.is(k, k); }
 });
 
 test('the editor is narrowed by a theme, not only widened: the cast\'s pools are its menus, its wardrobe its hats, and `limits` pins the dials that are the race rather than the wardrobe', () => {
@@ -86,7 +86,7 @@ test('the editor is narrowed by a theme, not only widened: the cast\'s pools are
     assert.ok(tops.length < GROUPS.flatMap((g) => g.items).find((c) => c.path === 'top.style').options.length, `${name}: the tops menu is narrowed`);
     assert.ok(!tops.includes('crewTshirt') && !tops.includes('hoodie'), `${name}: no modern top on the menu (${tops})`);
     const wornTops = cast.costumes.map((c) => COSTUMES[c]?.(0).top?.style).filter(Boolean); // what its own costume families put on, which limitsOf allows beside the pool so a preset can never write an off-menu value
-    assert.ok(tops.every((n) => cast.pools.tops.includes(n) || wornTops.includes(n)), `${name}: every top offered is one the cast wears (${tops.filter((n) => !cast.pools.tops.includes(n) && !wornTops.includes(n))})`);
+    assert.ok(tops.every((n) => poolOf(cast, 'tops').includes(n) || wornTops.includes(n)), `${name}: every top offered is one the cast wears (${tops.filter((n) => !poolOf(cast, 'tops').includes(n) && !wornTops.includes(n))})`);
     assert.ok(of(name, 'hat.style').options.every((n) => n === 'none' || Object.values(cast.wardrobe).flat().includes(n)), `${name}: only the cast's own hats`);
     assert.deepEqual(of(name, 'costume').options, cast.costumes, `${name}: its own costume families`);
   }

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ready } from './_scope.mjs';
 import tableau, { TEMPLATES as EDITORIAL } from '../web/visual/tableau.mjs';
-import { CASTS, PACKS } from 'limner';
+import { CASTS, PACKS, poolOf } from 'limner';
 const DWARVES = CASTS.dwarves, { DWARF } = PACKS.dwarf;
 import { THEMES } from '../web/visual/themes.mjs';
 import { identityFrom, characterFrom, dress, ARCHETYPE_NAMES } from 'limner';
@@ -54,7 +54,7 @@ test('the dwarves cast: eight archetypes, each broad, short-necked and built sho
     assert.ok(DWARVES.costumes.includes(c.home.costume), `${c.name}: dressed from the cast's wardrobe`);
   }
   const crowd = Array.from({ length: 12 }, (_, i) => characterFrom(DWARVES, s, ['establish', 'develop', 'climax', 'release'][i % 4], (i % 4) / 3));
-  for (const k of crowd) { assert.ok(clean(portraitOps(k)) && DWARVES.pools.tops.includes(k.top.style) && (k.hat.style === 'none' || parts('hat', { any: ['only:dwarf'] }).includes(k.hat.style)), 'a random dwarf wears the cast\'s tops and hats'); }
+  for (const k of crowd) { assert.ok(clean(portraitOps(k)) && poolOf(DWARVES, 'tops').includes(k.top.style) && (k.hat.style === 'none' || parts('hat', { any: ['only:dwarf'] }).includes(k.hat.style)), 'a random dwarf wears the cast\'s tops and hats'); }
 });
 
 test('the theme: the song names it, the score carries it, the tableau casts the dwarves and plans only editorial shots and poses, deterministically, with no clock or randomness of its own', async () => {

@@ -8,7 +8,7 @@
 // same hash is the same face every time, and every commit is a history entry, so Back steps through the edits.
 import { DEFAULTS, COLORS, EYE_MODES, MOUTH_MODES, EAR_MODES, NOSE_MODES, LEG_STYLES, FACE_SHAPES, NECK_TYPES, EYE_STYLES, BROW_STYLES, NOSE_STYLES, MOUTH_STYLES, TEETH_STYLES, HAIR_STYLES, FACIAL_HAIR_STYLES, MUSTACHE_STYLES, GLASSES_STYLES, HAT_STYLES, TOP_STYLES, JACKET_STYLES, ACCESSORY_STYLES, DETAIL_STYLES, MAKEUP_STYLES, MARK_STYLES, PROP_STYLES, GRAPHIC_STYLES, LONG_HAIR, merge, parts, tagsOf, REGISTRIES } from './portrait.mjs';
 import { STANCES, stanceOf } from './stances.mjs';
-import { FAMILY_NAMES, characterFrom, faceOf, EXPRESSIONS, EDITORIAL_EXPRESSIONS, COSTUMES, COSTUME_FAMILIES, signatureOf } from './people.mjs';
+import { FAMILY_NAMES, characterFrom, faceOf, EXPRESSIONS, EDITORIAL_EXPRESSIONS, COSTUMES, COSTUME_FAMILIES, signatureOf, poolOf, POOL_KIND } from './people.mjs';
 import { CASTS } from './registry.mjs'; // every cast's parts register by name on import; the editor offers them only when the state's theme is on (groupsFor)
 import { seed as seedState, rand, prng, clamp } from './rng.mjs';
 const EXPRESSION_NAMES = EDITORIAL_EXPRESSIONS; // people.mjs's own snapshot, taken before any cast adds to the registry: a cast that pools an editorial expression beside its own no longer deletes it from this menu
@@ -211,10 +211,10 @@ const castPreset = (cast, name) => {
   return flat({ ...sig, ...a.set, hairColor: COLORS.hair[a.hairColors?.[0]] ?? '#30231e', hair: { style: a.hair }, facialHair: { style: a.beard ?? 'none' }, makeup: [a.makeup ?? 'none'].flat().filter(on), marks: [a.marks ?? 'none'].flat().filter(on), props, accessories, glasses: a.glasses ? { style: a.glasses, color: '#1d1b1a' } : null, blush: 0, light: { contrast: cast.contrast }, mouth: { ...(sig.mouth ?? {}), ...(a.set?.mouth ?? {}), smile: -0.05 }, hat: a.hat ?? { style: 'none' }, jacket: { style: 'none' },
     ears: { pointed: a.set?.ears?.pointed ?? sig.ears?.pointed ?? DEFAULTS.ears.pointed }, build: cast.build && cast.build !== 'default' ? cast.build : DEFAULTS.build, ...garments });
 }; // the base's own hat, glasses, smile and blush go, as identityFrom and dress leave them: the costume says what is worn, the cast's contrast lights it
-// the menu each kind of part lands on, and the pools' keys as kinds
-const MENU = { top: 'top.style', jacket: 'jacket.style', hat: 'hat.style', hair: 'hair.style', facialHair: 'facialHair.style', glasses: 'glasses.style', teeth: 'mouth.teeth', makeup: 'makeup', marks: 'marks', props: 'props' }, POOL_KIND = { tops: 'top', jackets: 'jacket', beards: 'facialHair', hair: 'hair', glasses: 'glasses', details: 'details', graphics: 'graphics' };
+// the menu each kind of part lands on (the pools' keys as kinds are people.mjs's POOL_KIND)
+const MENU = { top: 'top.style', jacket: 'jacket.style', hat: 'hat.style', hair: 'hair.style', facialHair: 'facialHair.style', glasses: 'glasses.style', teeth: 'mouth.teeth', makeup: 'makeup', marks: 'marks', props: 'props' };
 /** A theme's tags: `only:<cast>` and every tag (but `everyday`) on a part in the cast's pools, which is how its packs' shared parts (`era:80s`) reach the menus without a hand-written list. */
-const themeTags = (cast) => [...new Set([`only:${cast.name}`, ...Object.entries(cast.pools ?? {}).flatMap(([k, names]) => names.flatMap((n) => [...tagsOf(POOL_KIND[k], n)]))])].filter((t) => t !== 'everyday');
+const themeTags = (cast) => [...new Set([`only:${cast.name}`, ...Object.keys(cast.pools ?? {}).flatMap((k) => (poolOf(cast, k) ?? []).flatMap((n) => [...tagsOf(POOL_KIND[k], n)]))])].filter((t) => t !== 'everyday');
 const editorial = Object.fromEntries(CONTROLS.filter((c) => c.options).map((c) => [c.path, new Set(c.options)]));
 /** What a theme takes away. Adding options was never enough: with every editorial part still on the menu and every
  *  slider still at its full range, a theme was a suggestion rather than a kind of person, and the editor would hand a
@@ -224,7 +224,7 @@ const editorial = Object.fromEntries(CONTROLS.filter((c) => c.options).map((c) =
  *  race rather than the wardrobe: an ear's point, a muzzle, the legs' length. Every garment a costume of the cast puts
  *  on is allowed too, so a preset can never write a value its own menu refuses. */
 function limitsOf(cast) {
-  const l = {}, pool = (k) => cast.pools?.[k] ?? [], worn = { top: [], jacket: [], hat: [], pants: [] };
+  const l = {}, pool = (k) => poolOf(cast, k) ?? [], worn = { top: [], jacket: [], hat: [], pants: [] };
   for (const c of cast.costumes ?? []) { const g = COSTUMES[c]?.(0) ?? {}; for (const k of Object.keys(worn)) if (g[k]?.style) worn[k].push(g[k].style); }
   const put = (path, names, none) => { const v = [...new Set([...(none ? ['none'] : []), ...names])].filter(Boolean); if (v.length) l[path] = { options: v }; };
   put('top.style', [...pool('tops'), ...worn.top]);

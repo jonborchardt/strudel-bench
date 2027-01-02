@@ -14,8 +14,9 @@ const PUBLIC = `
   MAKEUP_STYLES MARKS MARK_STYLES METALLIC MOUTH_STYLES MUSTACHE_STYLES NECK_TYPES NOSES NOSE_STYLES PACKS PART_TAGS
   PROPS PROP_STYLES RED REGISTRIES SKIN_COLORS STANCES TEETH TEETH_STYLES TOPS TOP_STYLES WARDROBE WHITE
   archetype arm buildOf characterFrom characterOf clamp drawOn dress ellipse exprVals eyeShape eyeY faceOf facePath
-  feetY hatWidth headBox hoodFits identityFrom identityOf lerp line mapXY mix mouthY parts person pick portraitOps prng
-  rand renderFigure renderPortrait seed sheen signatureOf stanceNames stanceOf stroke tag tagsOf toSvg tracePath
+  feetY hatWidth headBox hoodFits identityFrom identityOf lerp limner line mapXY mix mouthY parts person pick poolOf portraitOps
+  prng
+  rand renderFigure renderPortrait resolveTheme seed sheen signatureOf stanceNames stanceOf stroke tag tagsOf toSvg tracePath
   wearable
 `.trim().split(/\s+/);
 

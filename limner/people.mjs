@@ -11,10 +11,12 @@ import { SKIN_COLORS, HAIR_COLORS, EYE_COLORS, CLOTHING_COLORS, FACE_SHAPES, NEC
 export const WARDROBE = { establish: ['none', 'beanie', 'baseballCap', 'none', 'cuffedBeanie'], develop: ['dadCap', 'flatCap', 'bucketHat', 'none', 'fishermanBeanie', 'snapback', 'beret'], climax: ['wideBrimFelt', 'cowboy', 'sunHat', 'snapback', 'truckerCap', 'bucketHat'], release: ['none', 'sunHat', 'beanie', 'none', 'bucketHat'], none: ['none', 'beanie', 'baseballCap', 'dadCap', 'flatCap', 'wideBrimFelt', 'bucketHat'] };
 const vals = (o) => Object.values(o);
 const SKINS = vals(SKIN_COLORS), HAIRS = vals(HAIR_COLORS), IRIS = vals(EYE_COLORS), CLOTHES = vals(CLOTHING_COLORS), NECKS = vals(NECK_TYPES);
+/** A pool's key -> the kind of part it holds. The one table: the editor reads it, and a theme's `deny` (by kind) finds the `add` list (by pool key) it removes from through it. */
+export const POOL_KIND = { tops: 'top', jackets: 'jacket', beards: 'facialHair', hair: 'hair', glasses: 'glasses', details: 'details', graphics: 'graphics', accessories: 'accessories' };
 // the editorial pools: explicit queries over the tagged parts (never a registry iterated), what the crowd and the twenty-four have always picked from
-const BEARDS = parts('facialHair', { all: ['everyday'] }), JACKETS = parts('jacket', { all: ['everyday'] });
-const PLAIN_TOPS = parts('top', { all: ['everyday'] }); // the everyday tops a random character wears
-const POOLS = { tops: PLAIN_TOPS, jackets: JACKETS, beards: BEARDS, hair: parts('hair', { all: ['everyday'] }), glasses: parts('glasses', { all: ['everyday'] }), details: parts('details', { all: ['everyday'] }), graphics: parts('graphics', { all: ['everyday'] }) };
+const POOLS = Object.fromEntries(Object.entries(POOL_KIND).filter(([k]) => k !== 'accessories').map(([k, kind]) => [k, { kind, all: ['everyday'] }])); // no accessories pool: the generator's own fallback
+/** The names a cast's pool holds now. A pool is a query (`{ kind, any, all, not }`, what `parts` takes), a list of names, or a list mixing the two, flattened in order; a query is run here, when a generator uses the pool, so a part registered after the cast's file loaded is found. `undefined` for a pool the cast does not have, which is not an empty one. No draw from any generator. */
+export const poolOf = (cast, key) => { const p = cast.pools?.[key]; return p === undefined ? undefined : [p].flat().flatMap((x) => (typeof x === 'string' ? [x] : parts(x.kind, x))); };
 const notLong = (shape, styles) => (shape === FACE_SHAPES.longOval ? styles.filter((h) => !LONG_HAIR.includes(h)) : styles), pickFrom = (a, t) => a[Math.floor(t * a.length)]; // long hair never on a long oval head
 const ONE_SIDED = ['studEarringLeft', 'studEarringRight', 'hoopLeft', 'hoopRight', 'studRowLeft', 'studRowRight', 'earCuffLeft', 'earCuffRight'], EXTRAS = ['earbuds', 'overEarHeadphones'];
 
@@ -52,9 +54,9 @@ export const STANCE = 1; // the crowd's stance amplitude: 0 is a passport photo,
 
 /** A new character of `cast` from the state's generator: a face from one of the cast's structural families (FAMILIES), hair and wardrobe from the cast's pools (tag queries over the part library), the role picking the hat, the energy the smile; one memorable thing per face (a detail, an earring or a chain, glasses, or a beard), never every detail system at once; a resting pose of its own. Every pick consumes one draw whether or not the pool has anything in it (an empty pool gives the registry's default part), so a thinner cast is the same person in plainer clothes. The cast's `base` (its signature: dead eyes, rotten teeth) goes over the result. */
 export function characterFrom(cast, s, role = 'none', energy = 0.5) {
-  const r = () => rand(s), pick = (a, dflt) => { const t = r(); return a?.length ? a[Math.floor(t * a.length)] : dflt; }, hats = (cast.wardrobe ?? WARDROBE)[role] ?? (cast.wardrobe ?? WARDROBE).none, P = cast.pools;
+  const r = () => rand(s), pick = (a, dflt) => { const t = r(); return a?.length ? a[Math.floor(t * a.length)] : dflt; }, hats = (cast.wardrobe ?? WARDROBE)[role] ?? (cast.wardrobe ?? WARDROBE).none, P = (k) => poolOf(cast, k);
   const skins = cast.skins?.length ? cast.skins : SKINS, hairs = cast.hairColors?.length ? cast.hairColors : HAIRS, clothes = cast.clothes?.length ? cast.clothes : CLOTHES;
-  const { shape, face, eyes, nose, mouth } = faceOf(s, pick(Object.keys(cast.families), 'fineBoned'), {}, cast.irises?.length ? cast.irises : IRIS), hair = pick(hairs), hat = pick(hats, 'none'), hairStyle = pick(notLong(shape, hat === 'none' ? P.hair : P.hair.filter((s) => s !== 'highBun')), 'sidePart');
+  const { shape, face, eyes, nose, mouth } = faceOf(s, pick(Object.keys(cast.families), 'fineBoned'), {}, cast.irises?.length ? cast.irises : IRIS), hair = pick(hairs), hat = pick(hats, 'none'), hairStyle = pick(notLong(shape, hat === 'none' ? P('hair') : P('hair').filter((s) => s !== 'highBun')), 'sidePart');
   const beard = r() < 0.35 && !LONG_HAIR.includes(hairStyle), sig = beard ? pick(['none', 'none', 'accessory', 'glasses']) : pick(['detail', 'detail', 'accessory', 'glasses', 'none']); // no beard under a bob or long hair
   const graphic = (g) => (g ? { graphic: g } : {});
   const out = {
@@ -64,16 +66,16 @@ export function characterFrom(cast, s, role = 'none', energy = 0.5) {
     // a beard is a style and then how much of it there is: the density and the cheek line are what separate two men
     // with the same beard, and a beard is often a shade off the hair, so the dials are drawn here and not left at their defaults
     facialHair: beard
-      ? { style: pick(P.beards, 'none'), density: 0.3 + r() * 0.7, cheekLine: 0.2 + r() * 0.7, color: r() < 0.35 ? shade(hair, 0.85 + r() * 0.5) : null, mustache: r() < 0.25 ? r() < 0.5 : null }
+      ? { style: pick(P('beards'), 'none'), density: 0.3 + r() * 0.7, cheekLine: 0.2 + r() * 0.7, color: r() < 0.35 ? shade(hair, 0.85 + r() * 0.5) : null, mustache: r() < 0.25 ? r() < 0.5 : null }
       : { style: 'none' },
     hat: { style: hat, color: pick(clothes), accent: shade(pick(clothes), 0.75) },
-    top: { style: pick(P.tops, 'crewTshirt'), color: pick(clothes), ...(r() < 0.25 ? { ...graphic(pick(P.graphics, null)), graphicScale: 0.65 + r() * 0.8, graphicY: (r() - 0.5) * 50 } : {}) }, // a quarter of them wear something printed, at their own size and height on the chest
-    jacket: r() < 0.35 ? { style: pick(P.jackets, 'none'), color: pick(clothes) } : { style: 'none' },
+    top: { style: pick(P('tops'), 'crewTshirt'), color: pick(clothes), ...(r() < 0.25 ? { ...graphic(pick(P('graphics'), null)), graphicScale: 0.65 + r() * 0.8, graphicY: (r() - 0.5) * 50 } : {}) }, // a quarter of them wear something printed, at their own size and height on the chest
+    jacket: r() < 0.35 ? { style: pick(P('jackets'), 'none'), color: pick(clothes) } : { style: 'none' },
     pants: { style: 'trousers', color: shade(hair, 1.6) }, // dark trousers off the hair's tone: no draw from the generator, so every seeded face stays the face it was
     ...(cast.build && cast.build !== 'default' ? { build: { ...cast.build } } : {}), // a random one of a cast is built like the cast, as its archetypes are (no draw: the editorial crowd is the figure as drawn)
-    glasses: sig === 'glasses' ? { style: pick(P.glasses, 'rectangularThin'), color: pick(['#2b2927', '#211f1e', '#5c5a57', '#6b4a3a']) } : null,
+    glasses: sig === 'glasses' ? { style: pick(P('glasses'), 'rectangularThin'), color: pick(['#2b2927', '#211f1e', '#5c5a57', '#6b4a3a']) } : null,
     // accessories: a cast's own pool when it has one (no earbuds in 1940); one draw either way, so a pool changes no other face
-    accessories: sig === 'accessory' ? [pick(P.accessories ?? [...ONE_SIDED, ...EXTRAS])].filter(Boolean) : [], details: sig === 'detail' ? [pick(P.details, null)].filter(Boolean) : [],
+    accessories: sig === 'accessory' ? [pick(P('accessories') ?? [...ONE_SIDED, ...EXTRAS])].filter(Boolean) : [], details: sig === 'detail' ? [pick(P('details'), null)].filter(Boolean) : [],
     cheeks: r() < 0.35 ? 0 : 0.3 + r() * 0.7, // how much this face colours *when something drives it*: a third not at all. limner never draws this; it is a staging key a host may read to modulate `blush` live, and it draws from the stream here so a seeded person carries it
     blush: r() < 0.45 ? 0 : 0.2 + r() * 0.7, // and the portrait's own: colour in the cheeks on rather more than half of them
     light: lightOf(s, 0.55 + r() * 0.3), // one lighting language across a crowd: every face modelled, none flat, none harsh
@@ -178,18 +180,18 @@ const choose = (s, v, all) => (Array.isArray(v) ? v[Math.floor(rand(s) * v.lengt
 
 /** A stable person of `cast` from one of its archetypes: `{ id, name, base, home, torso }`, `base` what every portrait of them starts from, `home` the styling they arrive in. The seed jitters the face inside the archetype, so two people of one archetype differ; the cast's `asym` and `contrast` dials and its `build` (when not 'default') go on the base. An archetype's own `skins`/`hairColors` name SKIN_COLORS/HAIR_COLORS entries; unnamed, the cast's palettes are drawn from. */
 export function identityFrom(cast, s, name, id = 0) {
-  const a = cast.archetypes[name] ?? ARCHETYPES[name] ?? ARCHETYPES.plainContrast, r = () => rand(s), P = cast.pools;
+  const a = cast.archetypes[name] ?? ARCHETYPES[name] ?? ARCHETYPES.plainContrast, r = () => rand(s), P = (k) => poolOf(cast, k);
   const { shape, face, eyes, nose, mouth } = faceOf(s, a.family ?? pickFrom(Object.keys(cast.families), r()), a, cast.irises?.length ? cast.irises : IRIS);
   const skin = a.skins ? SKIN_COLORS[choose(s, a.skins, Object.keys(SKIN_COLORS))] : pickFrom(cast.skins?.length ? cast.skins : SKINS, r()), hairColor = a.hairColors ? HAIR_COLORS[choose(s, a.hairColors, Object.keys(HAIR_COLORS))] : pickFrom(cast.hairColors?.length ? cast.hairColors : HAIRS, r());
   for (const k of Object.keys(face.asym)) face.asym[k] *= cast.asym; // the tableau's faces are more lopsided than a crowd's
-  const age = a.age ?? 'young', torso = a.torso ?? 'average', hairStyle = a.hair ?? pickFrom(notLong(shape, P.hair), r()) ?? 'sidePart', plain = !a.glasses && !a.accessories?.length; // one memorable thing: a face that already wears glasses or jewellery takes no extra detail
+  const age = a.age ?? 'young', torso = a.torso ?? 'average', hairStyle = a.hair ?? pickFrom(notLong(shape, P('hair')), r()) ?? 'sidePart', plain = !a.glasses && !a.accessories?.length; // one memorable thing: a face that already wears glasses or jewellery takes no extra detail
   const base = merge(merge({
     skin, hairColor,
     face, ears: { size: 0.85 + r() * 0.3 }, eyes, nose, mouth: { ...mouth, smile: -0.05 },
     hair: { style: hairStyle },
-    facialHair: { style: LONG_HAIR.includes(hairStyle) ? 'none' : a.beard ?? (r() < 0.7 ? 'none' : pickFrom(P.beards, r()) ?? 'none') }, // no beard under a bob or long hair, pinned or drawn
+    facialHair: { style: LONG_HAIR.includes(hairStyle) ? 'none' : a.beard ?? (r() < 0.7 ? 'none' : pickFrom(P('beards'), r()) ?? 'none') }, // no beard under a bob or long hair, pinned or drawn
     glasses: a.glasses ? { style: a.glasses, color: '#1d1b1a' } : null,
-    accessories: [...(a.accessories ?? [])], details: [...AGE_DETAILS[age], ...(plain && r() < 0.3 ? [pickFrom(P.details, r())].filter(Boolean) : [])],
+    accessories: [...(a.accessories ?? [])], details: [...AGE_DETAILS[age], ...(plain && r() < 0.3 ? [pickFrom(P('details'), r())].filter(Boolean) : [])],
     body: { width: TORSOS[torso] ?? 1 },
     ...(cast.build && cast.build !== 'default' ? { build: { ...cast.build } } : {}), // the cast's skeleton, carried by dress into every shot
     light: { ...lightOf(s, 0.8 + r() * 0.2), contrast: cast.contrast }, // full light, hard shadow: the tableau's dial, not the renderer's default

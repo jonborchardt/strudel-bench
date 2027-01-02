@@ -19,15 +19,16 @@ precedent, and the four duplicated lines are cheaper than the dependency.
 
 | file | what it is |
 |---|---|
-| `portrait.mjs` | the figure. One 154 KB leaf that imports nothing: every part, the drawing, `portraitOps`, `toSvg`, `drawOn`, the registries, `definePart` and `tag`/`parts`. |
+| `portrait.mjs` | the figure. One 154 KB file that imports only the duplicate-name guard from `theme.mjs`: every part, the drawing, `portraitOps`, `toSvg`, `drawOn`, the registries, `definePart` and `tag`/`parts`. |
 | `people.mjs` | who a person is. The generators (`characterFrom`, `identityFrom`), `dress`, families, costumes, expressions, `ANATOMY`, `buildOf`. |
-| `casts/<name>.mjs` | one people: pools as tag queries, a `build`, archetypes, a signature merged over every member. |
+| `theme.mjs` | the theme layer, shared with limner-spatial: layering, `deny` last, the duplicate-name guard, the generic checks. Imports nothing and knows no key of limner's. **This copy is the source**; see Themes below. |
+| `casts/<name>.mjs` | one people: pools as tag queries (data, run when used), a `build`, archetypes, a signature merged over every member. |
 | `parts/<name>.mjs` | drawable parts, registered **by name** into `portrait.mjs`'s registries and **tagged**. |
 | `registry.mjs` | `CASTS`, `PACKS`, `CAST_MODULES`. Importing it registers every part. |
 | `stances.mjs` | named single-body stances. One body only — see below. |
 | `schema.mjs` | the editor's spec: every parameter with the control that fits it, the presets, the hash codec. Not an entry: it is in `files`, so it ships and a path import finds it, but it is out of `exports`, so `limner/schema.mjs` is refused and its shape is not a promise. |
 | `rng.mjs` | the seeded generators, copied verbatim from the host. Do not touch. |
-| `index.mjs` | the published barrel, every name written out, plus the `person`/`archetype` sugar. |
+| `index.mjs` | the published barrel, every name written out, plus limner's description of a theme's keys, `resolveTheme`, `limner(theme)` and the `person`/`archetype` sugar (the base binding's). |
 | `primitives.mjs` | the second entry: drawing primitives a host may reuse for its own scenery. |
 | `brand/` | the brand kit: `BRAND.md` (the rules) and the masters; the `-black`/`-white` copies are generated and checked by `test/brand.test.mjs` (`UPDATE_BRAND=1`), never edited. |
 
@@ -82,9 +83,13 @@ boxes.
 
 `tag(kind, name, ...tags)` says what a part is (`everyday`, `era:80s`) and who may wear it (`only:undead`). Every
 generator picks through `parts(kind, { any, all, not })`, and a part tagged `only:<x>` comes back only when the query
-names `only:<x>`. A cast's `pools` are those queries. **Sharing is a tag; quarantine is a pool.** Ten casts share one
-wardrobe this way without a zombie's rot reaching an editorial face, and `parts/fantasy.mjs` (tagged `era:fantasy`, no
-`only:`) is the proof — six casts reach it, and `humans` is dressed out of it alone, with no pack of its own.
+names `only:<x>`. A cast's `pools` are those queries, as data: `{ kind, any, all, not }`, a list of names, or a list
+of both, and `poolOf(cast, key)` runs them when a generator reads the pool, so a part registered later is found. Never
+call `parts()` for a pool when a cast's file loads. `poolOf` gives `undefined` for a pool the cast lacks, which the
+generator tells from an empty one (`accessories`). A pool's order is the golden: a pick indexes it. **Sharing is a
+tag; quarantine is a pool.** Ten casts share one wardrobe this way without a zombie's rot reaching an editorial face,
+and `parts/fantasy.mjs` (tagged `era:fantasy`, no `only:`) is the proof — six casts reach it, and `humans` is dressed
+out of it alone, with no pack of its own.
 
 Iterating `REGISTRIES[kind]` or a `*_STYLES` list to pick a part breaks the quarantine silently. Don't.
 
@@ -121,7 +126,7 @@ new op kind and both renderers need the case, plus the `--sweep` sheet to look a
 strip `import './parts/undead.mjs'` and the registries would come up empty, which shows up as a missing hat rather than
 an error. It is deliberately absent; leave it absent.
 
-**`index.mjs` names every export**, 109 of them, and `test/exports.test.mjs` pins the list, so exporting something from
+**`index.mjs` names every export**, 112 of them, and `test/exports.test.mjs` pins the list, so exporting something from
 `portrait.mjs` or `people.mjs` for another internal module does not publish it: tuning constants (`EAR_TURN`,
 `HAT_PUFF_MAX`, `BEARD_PULL`) stay internal. Every exported name is a promise once this is on npm. A new public name
 goes into both lists on purpose; a sheet or a host that needs one that is not there fails at import (in a worker,
@@ -129,10 +134,17 @@ silently), so search the importers before withdrawing one.
 
 ## Themes
 
-[THEMES.md](THEMES.md) is the theme contract: the shape of a theme object and the nine rules the theme layer
-(`theme.mjs`, `limner(theme)`) will keep. That layer is not built yet; work on it builds to that file. It is not the
-editor's "theme", which is a cast's menus (`CAST_MENUS`, `CAST_NAMES` in `schema.mjs`; the state key and the saved
-hashes still say `theme`).
+[THEMES.md](THEMES.md) is the theme contract: the shape of a theme object and the nine rules the theme layer keeps. Its
+opening says which part is built (`resolveTheme`, `limner(theme)`, pools as queries) and which is not; work on the rest
+builds to that file. It is not the editor's "theme", which is a cast's menus (`CAST_MENUS`, `CAST_NAMES` in
+`schema.mjs`; the state key and the saved hashes still say `theme`).
+
+**`limner/theme.mjs` is the source and `limner-spatial/theme.mjs` is a copy that is never edited.** Change the limner
+file, run `node limner/scripts/sync-theme.mjs` (it copies the one over the other), and commit both;
+`test/theme-sync.test.mjs` fails when the two differ by a byte. The script and the test read the two package folders
+and nothing else, because both packages are to move to a repository of their own. `theme.mjs` must stay free of
+imports and of anything about 2D (`test/theme.test.mjs` reads its source): what limner's keys are and how each merges
+is the description in `index.mjs`, which reads the keys a people may have off the shipped casts.
 
 ## Verifying a change
 
