@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { limner, resolveTheme, CASTS, EXPRESSIONS, FAMILY_NAMES, characterFrom, identityFrom, dress, seed, rand, prng } from '../index.mjs';
-import { at, base, blank, controlsFor } from '../schema.mjs';
+import { at, base, blank, controlsFor, params, presetMatch } from '../schema.mjs';
 
 const seeds = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const state = (n) => { const s = {}; seed(s, prng(n)); return s; };
@@ -114,4 +114,26 @@ test('the editor\'s characters stay inside their own sliders, a chosen family\'s
     }
     assert.ok(round > 0, family);
   }
+});
+
+test('a cast\'s presets stay inside the sliders its limits narrow, and a limit writes no dial a preset leaves alone', () => {
+  const menu = (c) => { const cs = controlsFor({ ...blank(), theme: c }); return { cs, preset: cs.find((x) => x.kind === 'preset' && x.path === c) }; };
+  const wearing = (c, name) => params({ ...blank(), theme: c, ov: menu(c).preset.apply(name) });
+  for (const c of LIMITED) {
+    const { cs, preset } = menu(c);
+    for (const name of preset.options) for (const [path] of numeric(CASTS[c])) {
+      const v = preset.apply(name)[path], { min, max } = cs.find((x) => x.path === path);
+      if (v !== undefined) assert.ok(inside(v, [min, max]), `${c} ${name}: ${path} ${v}`);
+    }
+  }
+  const dwarf = menu('dwarves').preset, dragon = menu('dragonborn').preset;
+  for (const name of ['redBraid', 'copperBard']) {
+    const ov = dwarf.apply(name);
+    assert.equal(ov['ears.pointed'], 0.15, name);
+    assert.deepEqual(dwarf.apply(name), ov, 'the same twice');
+    assert.equal(presetMatch(dwarf, wearing('dwarves', name)), name);
+  }
+  for (const name of dragon.options) for (const path of ['ears.size', 'nose.muzzle']) assert.ok(!(path in dragon.apply(name)), `${name}: ${path}`);
+  const p = wearing('dragonborn', 'bronzemaw');
+  assert.deepEqual([p.ears.size, p.nose.muzzle], [0.6, 1], 'the base\'s own stay');
 });

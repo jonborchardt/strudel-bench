@@ -204,13 +204,15 @@ const on = (x) => x && x !== 'none';
  *  teeth, face, neck, body, stance), its hair, beard, home makeup and marks, the cast's build and contrast, and its home
  *  costume. The build and the ears are always written, the cast's own or the portrait's defaults, so picking a person of
  *  one cast sets back what a person of the last one left on the face; a signature that is a rule is drawn once per
- *  archetype, so the preset is the same person every time and reads back as itself. */
+ *  archetype, so the preset is the same person every time and reads back as itself. Every number it writes is held to
+ *  the cast's numeric limits, as the generators' are. */
 const castPreset = (cast, name) => {
   const a = cast.archetypes[name], { props = [], accessories = [], ...garments } = COSTUMES[a.costume](0);
   const s = {}; seedState(s, prng(1 + cast.archetypeNames.indexOf(name)));
   const sig = signatureOf(cast, s);
-  return flat({ ...sig, ...a.set, hairColor: COLORS.hair[a.hairColors?.[0]] ?? '#30231e', hair: { style: a.hair }, facialHair: { style: a.beard ?? 'none' }, makeup: [a.makeup ?? 'none'].flat().filter(on), marks: [a.marks ?? 'none'].flat().filter(on), props, accessories, glasses: a.glasses ? { style: a.glasses, color: '#1d1b1a' } : null, blush: 0, light: { contrast: cast.contrast }, mouth: { ...(sig.mouth ?? {}), ...(a.set?.mouth ?? {}), smile: -0.05 }, hat: a.hat ?? { style: 'none' }, jacket: { style: 'none' },
-    ears: { pointed: a.set?.ears?.pointed ?? sig.ears?.pointed ?? DEFAULTS.ears.pointed }, build: cast.build && cast.build !== 'default' ? cast.build : DEFAULTS.build, ...garments });
+  const p = { ...sig, ...a.set, hairColor: COLORS.hair[a.hairColors?.[0]] ?? '#30231e', hair: { style: a.hair }, facialHair: { style: a.beard ?? 'none' }, makeup: [a.makeup ?? 'none'].flat().filter(on), marks: [a.marks ?? 'none'].flat().filter(on), props, accessories, glasses: a.glasses ? { style: a.glasses, color: '#1d1b1a' } : null, blush: 0, light: { contrast: cast.contrast }, mouth: { ...(sig.mouth ?? {}), ...(a.set?.mouth ?? {}), smile: -0.05 }, hat: a.hat ?? { style: 'none' }, jacket: { style: 'none' },
+    ears: { pointed: a.set?.ears?.pointed ?? sig.ears?.pointed ?? DEFAULTS.ears.pointed }, build: cast.build && cast.build !== 'default' ? cast.build : DEFAULTS.build, ...garments };
+  return flat(obey(p, statedOf(cast)?.filter(([path]) => at(p, path) !== undefined))); // only the dials it writes: obey would also fill in one it leaves to the base (a dragonborn's ears.size)
 }; // the base's own hat, glasses, smile and blush go, as identityFrom and dress leave them: the costume says what is worn, the cast's contrast lights it
 // the menu each kind of part lands on (the pools' keys as kinds are people.mjs's POOL_KIND)
 const MENU = { top: 'top.style', jacket: 'jacket.style', hat: 'hat.style', hair: 'hair.style', facialHair: 'facialHair.style', glasses: 'glasses.style', teeth: 'mouth.teeth', makeup: 'makeup', marks: 'marks', props: 'props' };
