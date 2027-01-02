@@ -406,14 +406,11 @@ export const buildOf = (race, theme) => {
   if (Math.abs(tall(b) - want) > 0.01) throw new Error(`buildOf(${race}): the table does not reach its own height — ${want.toFixed(3)} of a human wanted, its ranges give ${tall(b).toFixed(3)}; widen totalHeight or the lengths`); // a row whose two halves cannot both land would otherwise ship a silently wrong skeleton
   return Object.fromEntries(Object.entries(b).map(([k, v]) => [k, +v.toFixed(2)]));
 };
-const SOLVED = new WeakMap(); // an anatomy table -> its rows solved so far: buildOf bisects through the drawing, so once per theme and not per person
 /** A cast's skeleton as the `build` key of a person, or nothing for 'default'. A `build` that is a name is that row of the theme's anatomy, solved by `buildOf`. */
 function castBuild(cast, theme) {
   const b = cast.build;
   if (!b || b === 'default') return {};
-  if (typeof b !== 'string') return { build: { ...b } };
-  const A = theme?.anatomy ?? ANATOMY, rows = SOLVED.get(A) ?? SOLVED.set(A, {}).get(A);
-  return { build: { ...(rows[b] ??= buildOf(b, theme)) } };
+  return { build: typeof b === 'string' ? buildOf(b, theme) : { ...b } };
 }
 
 /** The editorial cast: who the crowd and the tableau's twenty-four are. The shape every cast has (casts/*.mjs): the structural `families` its faces are built in, its palettes (`skins`, `hairColors`, `irises`, `clothes`), its `pools` (tag queries over the parts, never a registry), the hats a role wears (`wardrobe`; this cast has none of its own and wears the theme's), its `archetypes` and their names, its costume families, the expression pools a dance uses (`expressions`/`emotes`, null for the tableau's own), the marks a phase adds (`extraMarks`), its `build` ('default', a portrait build, or the name of an anatomy row of the theme) and the tableau's dials (`contrast`, `asym`); `base` is a signature merged over every generated character (none here). Defined here, at the bottom, because it is made of this module's own constants; casts/editorial.mjs re-exports it. */

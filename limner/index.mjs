@@ -89,7 +89,7 @@ const PEOPLE = { merge: 'keys',
   deny: { from: 'deny', to: 'add', via: Object.fromEntries(Object.entries(_POOL_KIND).map(([key, kind]) => [kind, key])) } }; // a kind with no pool (hat) is carried and removes nothing
 // The five tables the generators and `dress` read from the theme: a map by name, each entry replaced whole and checked.
 const table = (check) => ({ merge: 'map', of: { merge: 'replace', check } });
-const COLUMNS = ['totalHeight', 'shoulderWidth', 'torsoLength', 'armLength', 'legLength', 'handSize', 'footLength'];
+const COLUMNS = Object.keys(_ANATOMY.human).filter((c) => c !== 'height');
 const rowProblem = (v) => { if (!isPlain(v) || !Number.isFinite(v.height)) return 'must be a row with a numeric height'; const bad = COLUMNS.find((c) => !isRange(v[c])); return bad ? `has a "${bad}" that is not [min, max]` : null; };
 const THEME = { merge: 'keys', keys: {
   name: ANY, ranges: RANGES, odds: ODDS_KEYS,

@@ -109,7 +109,7 @@ range — and `buildOf(race)` solves it against this drawing's own human, which 
 canonical 7.5. The ranges are the slack: it walks one parameter across all of them at once and bisects on
 `feetY`/`headBox` until the figure stands at the race's own stature, and the human row solves to all 1s. No cast writes
 its own build. `buildOf(race, theme)` reads the row from a resolved theme's `anatomy` (always against base's human), and a
-cast inside a theme names its row (`build: 'ratfolk'`), solved once per theme.
+cast inside a theme names its row (`build: 'ratfolk'`), solved when a person is made.
 
 ## Coordinates
 

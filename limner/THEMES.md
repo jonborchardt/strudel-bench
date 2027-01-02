@@ -130,7 +130,7 @@ assembled from them, in the order of `CAST_MODULES`.
 - **Anatomy.** `buildOf(row, resolvedTheme)` solves a row of the theme's table, and throws, naming it, when the row
   is not there or cannot reach its own height. Every row is measured against **base's** `human` row: the drawing
   does not change with a theme, so overriding `human` moves no ruler. A cast's `build` may be the name of a row
-  (`build: 'ratfolk'`), solved when a person is made and once per theme; `'default'` and a written-out build mean
+  (`build: 'ratfolk'`), solved when a person is made; `'default'` and a written-out build mean
   what they always did. A cast on a row that cannot stand yields nobody: the generator throws.
 - **Limits still clamp a build given by name.** A cast's `build` is a pin, and pins are clamped to the cast's
   numeric `limits` and stated `ranges` (the next section). `dwarves`, `orcs`, `halflings`, `gnomes` and
