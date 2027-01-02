@@ -6,7 +6,7 @@ import * as plain from '../index.mjs'; import { limnerSpatial, resolveTheme, KIN
 // Recorded from folk.mjs and age.mjs at c9a1ff4, before a theme was read anywhere. It is never written anew to make this pass: another digest means somebody moved.
 const BEFORE = '0e6292a422c56487840a4cc6f16e95ddb7146eefcf50b58fb1f32f2532f818c2';
 /** Everybody: every kind, 200 seeds, either body and the seed's own; some of them with the other body, and at six ages. */
-export function digest({ folk, asBody, aged }, kinds) {
+function digest({ folk, asBody, aged }, kinds) {
   const h = createHash('sha256'), put = (p) => h.update(JSON.stringify(p));
   for (const kind of Object.keys(kinds)) for (let seed = 0; seed < 200; seed++) for (const body of [null, 'feminine', 'masculine']) {
     const p = folk(seed, kind, body); put(p); if (seed % 10) continue;
@@ -80,6 +80,9 @@ test('a kind of a theme\'s own is a person, whoever it leaves out, and moves nob
   assert.ok(all(L, 'rat').every((p) => p.head.muzzle === 1 && p.eyes.almond === 0.5)); assert.ok(all(L, 'newt', 30, 'masculine').some((p) => p.beard.style === 'full'), 'the ordinary chance of a beard');
   for (const kind of Object.keys(KINDS)) assert.deepEqual(all(L, kind), all(plain, kind), kind);
   const human = bound({ people: { human: { head: { muzzle: [1, 1] }, eyes: { almond: [0.5, 0.5] } } } }); assert.ok(all(human).every((p) => p.head.muzzle === 1 && p.eyes.almond === 0.5), 'what a kind names is not settled again, a human\'s either');
+});
+test('a kind that names no beards has the chance the theme gives a human', () => {
+  for (const beards of [0, 1]) { const L = bound({ people: { human: { beards }, newt: {} } }); assert.ok(all(L, 'newt', 30, 'masculine').every((p) => (p.beard.style === 'full') === !!beards), `beards ${beards}`); }
 });
 test('a skin is a colour and nothing else', () => {
   const L = bound({ people: { human: { skin: ['#7f9a5a'] }, newt: { skin: ['#7f9a5a'] } }, odds: { glasses: 1 } }), skinned = bound({ people: { human: { skin: ['#7f9a5a'] } } }), rest = (p) => [p.glasses, p.hat, p.eyes.lid, p.beard.stubble];

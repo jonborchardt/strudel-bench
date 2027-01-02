@@ -29,7 +29,7 @@ A theme is a plain object. Only `name` is required.
 | `everyday` | garments for a kind that names no `wear` | replaces the list |
 | `heads` | cuts of hair for a free spirit (the chance `free`) whose kind names no `hairs` | replaces the list |
 | `common` | `{ feminine, masculine }`, each `{ hair, not, wear }`: the cuts and garments common for the body, and the ones that are not; `not` may be empty | key by key, each list replaced |
-| `hers` | what a feminine body has against a masculine one, as factors: `{ build: { hips: 1.05 } }`. Groups: `build`, `head`, `brows`, `nose`, `mouth`, `eyes`, `ears`. The other way round divides | key by key |
+| `hers` | what a feminine body has against a masculine one, as factors: `{ build: { hips: 1.05 } }`. Groups: `build`, `head`, `brows`, `nose`, `mouth`, `eyes`, `ears`. The other way round divides. A factor works on a setting the person already has written, and `folk` writes only the ones it draws: one for `ears.width`, say, changes only people whose kind names that range | key by key |
 | `least`, `most` | where `asBody` stops, by setting name without its group: `{ hips: 34 }`. Without one, 0 and 99, so a setting that goes below 0 needs its `least` | key by key |
 | `odds` | the generator's chances, by name | key by key |
 
@@ -57,7 +57,7 @@ Every key is optional. What a kind leaves out is the ordinary human range.
 | `hairs` | cuts of hair; those not common for the body are left out, except for a free spirit |
 | `wear` | garments, likewise |
 | `hats` | everybody of the kind wears one of these (`none` is one) |
-| `beards` | the chance of a beard, 0 to 1; 0.4 when left out |
+| `beards` | the chance of a beard, 0 to 1; `human`'s when left out, which is 0.4 in base |
 | `beard` | the range of its length |
 | `brows` | how thick, one number |
 | `lips`, `blush` | a colour; left out, worked out from the skin and the body |
@@ -84,7 +84,8 @@ A kind you add gets none of these. `skin` is only a colour: an added kind with a
 A kind's name is not a number. If it is also the name of one of the written out `PEOPLE`, `params` takes the kind.
 
 `everyday` is special in base: it stands for "whatever is common for the body" and is never picked from. Once a theme
-gives its own, `human` and every kind that names no `wear` pick from that.
+gives its own, `human` and every kind that names no `wear` pick from that, as from a `wear` of their own: what is in
+`common.<body>.not` is left out, except for a free spirit, and when nothing is left `common.<body>.wear` is used.
 
 ## Chances
 
@@ -125,14 +126,15 @@ A kind's beard is not here: it is the kind's `beards`.
 
 `limnerSpatial(theme)` resolves a theme once and returns `{ folk, asBody, aged, params, crowdOf, kinds }`, each as the
 plain export of that name but for this theme's people (`params` is the one in `schema.mjs`, `crowdOf` the one in
-`crowds.mjs`, `kinds` is `KINDS`). A crowd is editor states, `{ who, seed, ov }`, which say nothing of a theme: make
-people of them with the bound `params`. Cutting, posing and drawing take a person's settings and need no theme.
+`crowds.mjs`, `kinds` is the theme's people, resolved: base's are `KINDS`). A crowd is editor states,
+`{ who, seed, ov }`, which say nothing of a theme: make people of them with the bound `params`. Cutting, posing and drawing take a person's settings and need no theme.
 
 With no theme it is what the plain exports are: those are bound to base. There is no current theme to switch, so two
 can be used on one page.
 
 **Determinism.** The same theme, seed, kind, body and years always give the same person. A theme that adds a kind or
-changes one moves nobody of another kind. A kind's place among the kinds is part of its seed, so adding one before
+changes one moves nobody of another kind, except that `people.human.beards` is also the chance of every kind that names no
+`beards`. A kind's place among the kinds is part of its seed, so adding one before
 yours, in `extends` too, recasts yours. A list of another length, or a range or a chance that was not there, recasts
 whoever it is about.
 
