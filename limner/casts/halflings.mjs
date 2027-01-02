@@ -6,7 +6,7 @@
 // from the halfling pack (parts/halfling.mjs) over the shared kit (parts/fantasy.mjs), on the tableau's own shots.
 import '../parts/halfling.mjs'; // the parts this cast is made of register by name
 import '../parts/fantasy.mjs'; // the shared pack beside them
-import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
+import { FAMILIES, buildOf } from '../people.mjs';
 import { SKIN_COLORS, HAIR_COLORS, EYE_COLORS } from '../portrait.mjs';
 
 const WHEAT = '#c2a86a', BERRY = '#8d4a52', LEAF = '#5f7a4a', OAK = '#6b4a33', CREAM = '#d9cdb0', PLUM = '#5e4257';
@@ -17,7 +17,6 @@ export const HALFLING_COSTUMES = {
   strawAndHomespun: () => ({ top: { style: 'roughTunic', color: CREAM }, jacket: { style: 'none' }, hat: { style: 'strawCap', color: WHEAT, accent: BERRY }, pants: { style: 'trousers', color: '#6b5a3a' } }),
   footpathCloak: (v) => ({ top: { style: 'roughTunic', color: v ? LEAF : WHEAT }, jacket: { style: 'hoodedCloak', color: '#55603f' }, pants: { style: 'trousers', color: OAK } }),
 };
-Object.assign(COSTUMES, HALFLING_COSTUMES);
 export const HALFLING_BUILD = buildOf('halfling'); // the anatomy table in people.mjs: half a human's height, 1:5 of that being a child's head, and the stockier of the two small folk
 const small = (width, height, face = {}) => ({ face: { width, height, ...face }, neck: { width: 72, height: 44 }, ears: { pointed: 0.32 } }); // every halfling: a round head on a short neck, the ear tapered a little
 /** The six, by the hair's curl and colour, the cap, the waistcoat's patches and the costume's colour block. */
@@ -37,6 +36,6 @@ export default {
   pools: { tops: pool('top', 'only:halfling'), jackets: pool('jacket', 'only:halfling'), beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: { kind: 'glasses', all: ['everyday'] }, details: { kind: 'details', all: ['everyday'] }, graphics: [] },
   wardrobe: { establish: ['none', 'strawCap'], develop: ['strawCap', 'none', 'feltTravelHat'], climax: ['strawCap', 'feltTravelHat'], release: ['none', 'strawCap'], none: ['none', 'strawCap', 'feltTravelHat'] },
   archetypes: HALFLINGS, archetypeNames: Object.keys(HALFLINGS), costumes: Object.keys(HALFLING_COSTUMES), build: HALFLING_BUILD, contrast: 1.3, asym: 1.2,
-  base: { ears: { pointed: 0.32 }, build: HALFLING_BUILD }, // the signature every random one in a crowd carries too, the skeleton with it (an identity takes the build from the cast)
+  base: { ears: { pointed: 0.32 } }, // the signature every random one in a crowd carries too (the skeleton is the cast's `build`, which both generators apply)
   limits: { 'ears.pointed': [0.15, 0.5], 'nose.muzzle': [0, 0], 'build.legs': [0.32, 0.5], 'build.trunk': [0.46, 0.66], 'build.head': [0.62, 0.82], 'build.shoulders': [0.5, 0.72] }, // the build bands are the table's row either side of HALFLING_BUILD: a halfling stands a gnome's height and is the stockier of the two
 };

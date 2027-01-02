@@ -7,7 +7,7 @@
 // (parts/elf.mjs) and dance the tableau's own shots (lib/visual.json: dance `editorial`). The third theme, added to
 // prove the system: a pack, a cast and a row, nothing else touched.
 import '../parts/elf.mjs'; // the parts this cast is made of register by name
-import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
+import { FAMILIES, buildOf } from '../people.mjs';
 import { SKIN_COLORS, HAIR_COLORS, EYE_COLORS } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
@@ -18,7 +18,6 @@ export const ELF_COSTUMES = {
   silverCourt: (v) => ({ top: { style: 'elvenTunic', color: v ? MIST : SILVER, accent: MOSS }, jacket: { style: 'none' }, hat: { style: 'leafCirclet', color: SILVER, accent: GOLD }, pants: { style: 'skirt', color: SILVER } }),
   nightWalker: () => ({ top: { style: 'turtleneck', color: NIGHT }, jacket: { style: 'travelCloak', color: '#1f2630' }, pants: { style: 'trousers', color: NIGHT } }),
 };
-Object.assign(COSTUMES, ELF_COSTUMES);
 export const ELF_BUILD = buildOf('elf'); // the anatomy table in people.mjs: taller than a human, all of it in the leg, narrow of shoulder, more heads tall
 export const ELF_EARS = [0.72, 1]; // how far an elf's ear comes to a point: the cast's own range, drawn per person, so no two of them have the same ear and none of them is round
 const slender = (width, height, face = {}) => ({ face: { width, height, ...face }, neck: { width: 48, height: 100 } }); // every elf: a narrow head on a long neck

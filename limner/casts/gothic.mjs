@@ -5,7 +5,7 @@
 // parts, their tips over the lower lip from `fangTips`). A crowd mixes the two (`base` draws the kind), one in three a
 // vampire. Built as a human is. The gothic pack (parts/gothic.mjs) dresses them, in black, oxblood, ivory and silver.
 import '../parts/gothic.mjs'; // the parts this cast is made of register by name
-import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
+import { FAMILIES, buildOf } from '../people.mjs';
 import { HAIR_COLORS } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
@@ -18,7 +18,6 @@ export const GOTHIC_COSTUMES = {
   regal: (v) => ({ top: { style: 'mourningGown', color: v ? BLACK : OXBLOOD }, jacket: { style: 'highCollarCape', color: BLACK, accent: v ? OXBLOOD : '#2a1418' }, pants: { style: 'skirt', color: BLACK }, accessories: ['velvetChoker'] }),
   mourning: (v) => ({ top: { style: 'mourningGown', color: v ? ASH : BLACK }, jacket: { style: 'none' }, pants: { style: 'skirt', color: BLACK }, hat: { style: 'mourningHat', color: '#141214', accent: v ? PLUM : '#241c22' }, accessories: ['velvetChoker'] }),
 };
-Object.assign(COSTUMES, GOTHIC_COSTUMES);
 /** The two kinds, as portrait keys over the person. */
 export const KINDS = {
   mortal: { mouth: { color: '#3a1a24' }, eyes: { bags: 0.3 } },

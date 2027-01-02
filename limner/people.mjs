@@ -120,13 +120,13 @@ export function obey(p, st, drew = () => false, pinned = false) {
 /** Whether the archetype `name` of `cast` pins the mouth's height, for `dress`, which has only the names. It finds the archetype as the first line of `identityFrom` does (keep the order alike), but takes no cast too: a copied identity has lost its own. */
 const mouthPinned = (cast, name) => (cast?.archetypes?.[name] ?? ARCHETYPES[name] ?? ARCHETYPES.plainContrast).set?.mouth?.y !== undefined;
 const within = (keys, path) => keys.some((k) => path === k || path.startsWith(k + '.'));
-/** The structure of a face from a family, perturbed by the seed: the shape, the eyes, the nose, the mouth, and three or four coherent asymmetries tied to one side (the fuller cheek's jaw corner is the softer one, the eye over it a little lower, the chin toward it, a temple wider). `a` (an archetype) overrides the family's lists. `theme` (a resolved one, optional; unset is base) gives the odds, and its ranges for everybody are applied to the face. */
+/** The structure of a face from a family, perturbed by the seed: the shape, the eyes, the nose, the mouth, and three or four coherent asymmetries tied to one side (the fuller cheek's jaw corner is the softer one, the eye over it a little lower, the chin toward it, a temple wider). `a` (an archetype) overrides the family's lists. `theme` (a resolved one, optional; unset is base) gives the families and the odds, and its ranges for everybody are applied to the face. */
 export function faceOf(s, fam, a = {}, irises = IRIS, theme) {
-  return obey(faceDrawn(s, fam, a, irises, theme?.odds), statedOf(null, theme)?.filter(([path]) => within(['face', 'eyes', 'nose', 'mouth'], path)), () => true); // a face alone knows no cast: everybody's ranges
+  return obey(faceDrawn(s, fam, a, irises, theme?.odds, theme?.families), statedOf(null, theme)?.filter(([path]) => within(['face', 'eyes', 'nose', 'mouth'], path)), () => true); // a face alone knows no cast: everybody's ranges
 }
-/** The face as drawn, before any range: what `faceOf` and the generators call, the generators applying the cast's ranges themselves. `O` is the theme's odds. */
-function faceDrawn(s, fam, a = {}, irises = IRIS, O = ODDS) {
-  const f = FAMILIES[fam] ?? FAMILIES.fineBoned, r = () => rand(s), j = (k) => 1 + around(s, k), sd = r() < O.side ? -1 : 1;
+/** The face as drawn, before any range: what `faceOf` and the generators call, the generators applying the cast's ranges themselves. `O` is the theme's odds, `F` its families: a cast says which names it draws from, the theme what a name means. */
+function faceDrawn(s, fam, a = {}, irises = IRIS, O = ODDS, F = FAMILIES) {
+  const f = F[fam] ?? F.fineBoned, r = () => rand(s), j = (k) => 1 + around(s, k), sd = r() < O.side ? -1 : 1;
   const shape = FACE_SHAPES[choose(s, a.faces ?? f.faces, Object.keys(FACE_SHAPES))];
   // the features are tied to each other, not placed each on its own: the eyes sit in the face's width, the nose's wings and the mouth's corners follow the eyes (wings inside the inner corners, corners under the pupils), and the mouth sits a lip's height under the nose tip wherever the nose ends, so a face is one face and not parts
   const width = shape.width * j(O.faceWidth), height = shape.height * j(O.faceHeight), spacing = (f.spacing ? between(s, f.spacing) : 52) * (width / 156) * j(O.eyeSpacing), k = spacing / 52;
@@ -145,11 +145,11 @@ const lightOf = (s, amount) => ({ side: rand(s) < 0.5 ? -1 : 1, amount }); // th
 const stanceOf = (s) => { const r = () => rand(s), d = r() < 0.5 ? -1 : 1, lean = (0.3 + r() * 0.7) * STANCE; return { headX: d * 4 * lean, headY: (r() - 0.5) * 8, headTilt: d * 0.08 * lean, bodyX: 0, bodyTilt: -d * 0.03 * lean, turn: (r() - 0.5) * 0.9, shoulder: d * 0.5 * lean }; };
 export const STANCE = 1; // the crowd's stance amplitude: 0 is a passport photo, 1 the resting lean, more is theatrical
 
-/** A new character of `cast` from the state's generator: a face from one of the cast's structural families (FAMILIES), hair and wardrobe from the cast's pools (tag queries over the part library), the role picking the hat, the energy the smile; one memorable thing per face (a detail, an earring or a chain, glasses, or a beard), never every detail system at once; a resting pose of its own. Every pick consumes one draw whether or not the pool has anything in it (an empty pool gives the registry's default part), so a thinner cast is the same person in plainer clothes. The cast's `base` (its signature: dead eyes, rotten teeth) goes over the result. `theme` (a resolved one, optional; unset is base) gives the odds and the ranges: the cast object's own `ranges`, else the theme's. The cast's numeric `limits` clamp the result, theme or none. */
+/** A new character of `cast` from the state's generator: a face from one of the cast's structural families (what each name means is the theme's `families`, base's FAMILIES when unset), hair and wardrobe from the cast's pools (tag queries over the part library), the role picking the hat, the energy the smile; one memorable thing per face (a detail, an earring or a chain, glasses, or a beard), never every detail system at once; a resting pose of its own. Every pick consumes one draw whether or not the pool has anything in it (an empty pool gives the registry's default part), so a thinner cast is the same person in plainer clothes. The cast's `base` (its signature: dead eyes, rotten teeth) goes over the result. `theme` (a resolved one, optional; unset is base) gives the families, the wardrobe of a cast without its own, the anatomy row a `build` names, the odds and the ranges: the cast object's own `ranges`, else the theme's. The cast's numeric `limits` clamp the result, theme or none. */
 export function characterFrom(cast, s, role = 'none', energy = 0.5, theme) {
-  const O = theme?.odds ?? ODDS, r = () => rand(s), pick = (a, dflt) => { const t = r(); return a?.length ? a[Math.floor(t * a.length)] : dflt; }, hats = (cast.wardrobe ?? WARDROBE)[role] ?? (cast.wardrobe ?? WARDROBE).none, P = (k) => poolOf(cast, k);
+  const O = theme?.odds ?? ODDS, r = () => rand(s), pick = (a, dflt) => { const t = r(); return a?.length ? a[Math.floor(t * a.length)] : dflt; }, W = cast.wardrobe ?? theme?.wardrobe ?? WARDROBE, hats = W[role] ?? W.none, P = (k) => poolOf(cast, k);
   const skins = cast.skins?.length ? cast.skins : SKINS, hairs = cast.hairColors?.length ? cast.hairColors : HAIRS, clothes = cast.clothes?.length ? cast.clothes : CLOTHES;
-  const { shape, face, eyes, nose, mouth } = faceDrawn(s, pick(Object.keys(cast.families), 'fineBoned'), {}, cast.irises?.length ? cast.irises : IRIS, O), hair = pick(hairs), hat = pick(hats, 'none'), hairStyle = pick(notLong(shape, hat === 'none' ? P('hair') : P('hair').filter((s) => s !== 'highBun')), 'sidePart');
+  const { shape, face, eyes, nose, mouth } = faceDrawn(s, pick(Object.keys(cast.families), 'fineBoned'), {}, cast.irises?.length ? cast.irises : IRIS, O, theme?.families), hair = pick(hairs), hat = pick(hats, 'none'), hairStyle = pick(notLong(shape, hat === 'none' ? P('hair') : P('hair').filter((s) => s !== 'highBun')), 'sidePart');
   const beard = r() < O.beard && !LONG_HAIR.includes(hairStyle), sig = beard ? pick(['none', 'none', 'accessory', 'glasses']) : pick(['detail', 'detail', 'accessory', 'glasses', 'none']); // no beard under a bob or long hair
   const graphic = (g) => (g ? { graphic: g } : {});
   const out = {
@@ -165,7 +165,7 @@ export function characterFrom(cast, s, role = 'none', energy = 0.5, theme) {
     top: { style: pick(P('tops'), 'crewTshirt'), color: pick(clothes), ...(r() < O.graphic ? { ...graphic(pick(P('graphics'), null)), graphicScale: from(s, O.graphicScale), graphicY: around(s, O.graphicY) } : {}) }, // a quarter of them wear something printed, at their own size and height on the chest
     jacket: r() < O.jacket ? { style: pick(P('jackets'), 'none'), color: pick(clothes) } : { style: 'none' },
     pants: { style: 'trousers', color: shade(hair, 1.6) }, // dark trousers off the hair's tone: no draw from the generator, so every seeded face stays the face it was
-    ...(cast.build && cast.build !== 'default' ? { build: { ...cast.build } } : {}), // a random one of a cast is built like the cast, as its archetypes are (no draw: the editorial crowd is the figure as drawn)
+    ...castBuild(cast, theme), // a random one of a cast is built like the cast, as its archetypes are (no draw: the editorial crowd is the figure as drawn)
     glasses: sig === 'glasses' ? { style: pick(P('glasses'), 'rectangularThin'), color: pick(['#2b2927', '#211f1e', '#5c5a57', '#6b4a3a']) } : null,
     // accessories: a cast's own pool when it has one (no earbuds in 1940); one draw either way, so a pool changes no other face
     accessories: sig === 'accessory' ? [pick(P('accessories') ?? [...ONE_SIDED, ...EXTRAS])].filter(Boolean) : [], details: sig === 'detail' ? [pick(P('details'), null)].filter(Boolean) : [],
@@ -176,19 +176,20 @@ export function characterFrom(cast, s, role = 'none', energy = 0.5, theme) {
     pose: { ...stanceOf(s), gaze: r() < O.gaze ? 'camera' : null }, // how this person holds themself: one stance, not five dice; half of them look back at the viewer through the turn, half let their eyes go with the head
     frame: r() < O.frameNone ? 0 : around(s, O.frame), // the other staging key, and the one that sits least well here: it is placement, which is the host's, not the body's. It stays because it draws from the stream, so lifting it out would move every face in every golden -- see CLAUDE.md, "A stance is one body"
   };
-  const mark = cast.base ? signatureOf(cast, s) : null; // the signature's own draws, as ever; the ranges below draw nothing
+  const mark = cast.base ? signatureOf(cast, s, theme) : null; // the signature's own draws, as ever; the ranges below draw nothing
   return obey(mark ? merge(out, mark) : out, statedOf(cast, theme), (path) => !within(['build', 'mouth.smile'], path) && at(mark, path) === undefined); // the cast's build, the smile the energy sets and the signature are pins
 }
 /** A cast's signature as values: `base` is the portrait keys that go on every one of its people, written out
  *  (the undead's milky eyes) or, as a rule, drawn from the state's own generator (`(s) => ({ ears: { pointed: … } })`),
- *  so a cast varies within itself instead of stamping one number on everybody. An archetype's `set` wins over it. */
-export const signatureOf = (cast, s) => (typeof cast.base === 'function' ? cast.base(s) : cast.base ?? {});
+ *  so a cast varies within itself instead of stamping one number on everybody. An archetype's `set` wins over it.
+ *  A rule is also handed the resolved `theme` (unset is base), for one that reads a table of it (the punks' costumes). */
+export const signatureOf = (cast, s, theme) => (typeof cast.base === 'function' ? cast.base(s, theme) : cast.base ?? {});
 /** A new editorial character (the crowd every world draws): `characterFrom` on the EDITORIAL cast, pinned by test/cast-golden.test.mjs. */
 export const characterOf = (s, role = 'none', energy = 0.5) => characterFrom(EDITORIAL, s, role, energy);
 
 // The editorial palette: five colours that read on velvet and on white
 export const GOLD = '#b8892b', BLACK = '#1a1a1c', WHITE = '#eeeae2', OFFWHITE = '#e4dfd4', RED = '#b3202a', BLUE = '#2b4b8f';
-/** Costume families: a name → the garments (portrait keys) it puts on a body; `v` is a variant (a second print, a jacket on or off). Each is one strong silhouette; the gold ones are metallic. */
+/** The editorial costumes only: registry.mjs's `COSTUMES` (the published one) is these and then every cast's. Costume families: a name → the garments (portrait keys) it puts on a body; `v` is a variant (a second print, a jacket on or off). Each is one strong silhouette; the gold ones are metallic. */
 export const COSTUMES = {
   goldHoodedMetallic: (v) => ({ top: { style: 'hoodieBig', color: GOLD, metal: 1 }, jacket: { style: 'none' }, hat: { style: 'hood', color: GOLD, accent: shade(GOLD, 0.6), metal: 1 }, hair: { style: 'bald' }, props: v ? ['gloves'] : [] }),
   severeBlackSuit: (v) => ({ top: { style: 'buttonDown', color: BLACK }, jacket: { style: 'blazer', color: '#141416' }, ...(v ? { props: ['gloves'] } : {}) }),
@@ -272,10 +273,10 @@ const AGE_DETAILS = { young: [], mid: ['underEyeLines'], old: ['crowsFeet', 'for
 export const pickIn = (s, list) => pickFrom(list, rand(s));
 const choose = (s, v, all) => (Array.isArray(v) ? v[Math.floor(rand(s) * v.length)] : v ?? all[Math.floor(rand(s) * all.length)]);
 
-/** A stable person of `cast` from one of its archetypes: `{ id, name, base, home, torso }`, `base` what every portrait of them starts from, `home` the styling they arrive in. The seed jitters the face inside the archetype, so two people of one archetype differ; the cast's `asym` and `contrast` dials and its `build` (when not 'default') go on the base. An archetype's own `skins`/`hairColors` name SKIN_COLORS/HAIR_COLORS entries; unnamed, the cast's palettes are drawn from. `theme` (a resolved one, optional; unset is base) gives the face's odds and the ranges: the cast object's own `ranges`, else the theme's. The cast's numeric `limits` clamp the base, theme or none. */
+/** A stable person of `cast` from one of its archetypes: `{ id, name, base, home, torso }`, `base` what every portrait of them starts from, `home` the styling they arrive in. The seed jitters the face inside the archetype, so two people of one archetype differ; the cast's `asym` and `contrast` dials and its `build` (when not 'default') go on the base. An archetype's own `skins`/`hairColors` name SKIN_COLORS/HAIR_COLORS entries; unnamed, the cast's palettes are drawn from. `theme` (a resolved one, optional; unset is base) gives the face's families and odds, the anatomy row a `build` names and the ranges: the cast object's own `ranges`, else the theme's. The cast's numeric `limits` clamp the base, theme or none. */
 export function identityFrom(cast, s, name, id = 0, theme) {
   const a = cast.archetypes[name] ?? ARCHETYPES[name] ?? ARCHETYPES.plainContrast, r = () => rand(s), P = (k) => poolOf(cast, k);
-  const { shape, face, eyes, nose, mouth } = faceDrawn(s, a.family ?? pickFrom(Object.keys(cast.families), r()), a, cast.irises?.length ? cast.irises : IRIS, theme?.odds);
+  const { shape, face, eyes, nose, mouth } = faceDrawn(s, a.family ?? pickFrom(Object.keys(cast.families), r()), a, cast.irises?.length ? cast.irises : IRIS, theme?.odds, theme?.families);
   const skin = a.skins ? SKIN_COLORS[choose(s, a.skins, Object.keys(SKIN_COLORS))] : pickFrom(cast.skins?.length ? cast.skins : SKINS, r()), hairColor = a.hairColors ? HAIR_COLORS[choose(s, a.hairColors, Object.keys(HAIR_COLORS))] : pickFrom(cast.hairColors?.length ? cast.hairColors : HAIRS, r());
   for (const k of Object.keys(face.asym)) face.asym[k] *= cast.asym; // the tableau's faces are more lopsided than a crowd's
   const age = a.age ?? 'young', torso = a.torso ?? 'average', hairStyle = a.hair ?? pickFrom(notLong(shape, P('hair')), r()) ?? 'sidePart', plain = !a.glasses && !a.accessories?.length; // one memorable thing: a face that already wears glasses or jewellery takes no extra detail
@@ -287,11 +288,11 @@ export function identityFrom(cast, s, name, id = 0, theme) {
     glasses: a.glasses ? { style: a.glasses, color: '#1d1b1a' } : null,
     accessories: [...(a.accessories ?? [])], details: [...AGE_DETAILS[age], ...(plain && r() < 0.3 ? [pickFrom(P('details'), r())].filter(Boolean) : [])],
     body: { width: TORSOS[torso] ?? 1 },
-    ...(cast.build && cast.build !== 'default' ? { build: { ...cast.build } } : {}), // the cast's skeleton, carried by dress into every shot
+    ...castBuild(cast, theme), // the cast's skeleton, carried by dress into every shot
     light: { ...lightOf(s, 0.8 + r() * 0.2), contrast: cast.contrast }, // full light, hard shadow: the tableau's dial, not the renderer's default
     neck: { ...(NECK_TYPES[a.neck] ?? NECK_TYPES[torso === 'lanky' ? 'long' : torso === 'heavy' ? 'thick' : 'average']) },
     pose: { turn: (r() - 0.5) * 0.5, shoulder: (r() - 0.5) * 0.6 }, // how this person stands: a shot's pose adds to it
-  }, sig = signatureOf(cast, s), base = merge(merge(drawn, sig), a.set ?? {}); // the cast's signature (the undead's milky eyes, an elf's pointed ears) over the seed's draw, then the archetype's pinned numbers over both: the art direction
+  }, sig = signatureOf(cast, s, theme), base = merge(merge(drawn, sig), a.set ?? {}); // the cast's signature (the undead's milky eyes, an elf's pointed ears) over the seed's draw, then the archetype's pinned numbers over both: the art direction
   if (a.set?.mouth?.y === undefined) base.mouth.y = base.eyes.y + 10 + base.nose.length + LIP_GAP[0] + r() * (LIP_GAP[1] - LIP_GAP[0]); // a pinned nose moves the mouth with it, as the seed's draw would have
   obey(base, statedOf(cast, theme), (path) => !within(['build', 'body', 'neck', 'light.contrast', 'mouth.smile'], path) && at(sig, path) === undefined && at(a.set, path) === undefined, a.set?.mouth?.y !== undefined); // what the archetype, the cast or the signature fixed is clamped, what the seed drew is mapped
   // the cast object rides along unlisted (Object.keys is unchanged), so dress finds this people's ranges and limits; a copy of the identity loses it and is dressed by everybody's ranges
@@ -322,9 +323,9 @@ export const EXPRESSIONS = {
 export const EDITORIAL_EXPRESSIONS = Object.keys(EXPRESSIONS);
 /** An expression as the numbers a world animates between: smile, open, eyes (an openness factor), brow (a lift), skew (the brows'), inner (the brows' inner ends), squint, lip (the mouth's skew), press. */
 export const exprVals = (name) => { const e = EXPRESSIONS[name] ?? EXPRESSIONS.deadpan; return { smile: e.mouth.smile, open: e.mouth.open ?? 0, eyes: e.eyes.openness ?? 1, brow: e.eyes.browLift ?? 0, skew: e.eyes.browSkew ?? 0, inner: e.eyes.browInner ?? 0, squint: e.eyes.squint ?? 0, lip: e.mouth.skew ?? 0, press: e.mouth.press ?? 0 }; };
-/** The identity dressed for a shot: `styling` = { costume, variant, makeup: [names], marks: [names], props: [names], hat: { style, color, accent } | name, expression, pose, look, stance, lighting (a LOOKS name) }; unset keys fall back to the identity's home styling. Returns portraitOps' options. `theme` (a resolved one, optional; unset is base) gives the ranges the result is clamped to: those of the cast the identity was made of, else the theme's. That cast's numeric `limits` clamp it too, theme or none. */
+/** The identity dressed for a shot: `styling` = { costume, variant, makeup: [names], marks: [names], props: [names], hat: { style, color, accent } | name, expression, pose, look, stance, lighting (a LOOKS name) }; unset keys fall back to the identity's home styling. Returns portraitOps' options. `theme` (a resolved one, optional; unset is base) gives the costumes and the expressions, and the ranges the result is clamped to: those of the cast the identity was made of, else the theme's. That cast's numeric `limits` clamp it too, theme or none. Unset, the costumes are this module's own, the editorial ones: `dress` in index.mjs is the one that knows every shipped cast's. */
 export function dress(idn, styling = {}, theme) {
-  const st = styling, family = st.costume ?? idn.home.costume, cos = (COSTUMES[family] ?? COSTUMES.plainTee)(st.variant ?? 0);
+  const st = styling, C = theme?.costumes ?? COSTUMES, E = theme?.expressions ?? EXPRESSIONS, family = st.costume ?? idn.home.costume, cos = (C[family] ?? C.plainTee)(st.variant ?? 0);
   const { props: cprops = [], accessories: cacc = [], ...garments } = cos;
   const p = merge(idn.base, garments);
   p.hat ??= { style: 'none', color: BLACK, accent: '#2a2a2d' }; p.jacket ??= { style: 'none' }; p.top ??= { style: 'crewTshirt', color: '#6e7278' };
@@ -333,7 +334,7 @@ export function dress(idn, styling = {}, theme) {
   const mk = st.makeup ?? [idn.home.makeup].flat(), marks = st.marks ?? [idn.home.marks].flat(), props = [...cprops, ...(st.props ?? [idn.home.prop])]; // a home makeup or marks may be a list (a theme's zombie wears its rot in several layers)
   p.makeup = mk.filter((x) => x && x !== 'none'); p.marks = marks.filter((x) => x && x !== 'none'); p.props = props.filter((x) => x && x !== 'none');
   p.accessories = [...new Set([...(idn.base.accessories ?? []), ...cacc])];
-  const ex = EXPRESSIONS[st.expression] ?? EXPRESSIONS.deadpan;
+  const ex = E[st.expression] ?? E.deadpan;
   p.eyes = { ...p.eyes, openness: idn.base.eyes.openness * ex.eyes.openness, browLift: idn.base.eyes.browLift + (ex.eyes.browLift ?? 0), browSkew: idn.base.eyes.browSkew + (ex.eyes.browSkew ?? 0), browInner: (idn.base.eyes.browInner ?? 0) + (ex.eyes.browInner ?? 0), squint: Math.min(1, (idn.base.eyes.squint ?? 0) + (ex.eyes.squint ?? 0)), look: st.look ?? { x: 0, y: 0 } };
   p.mouth = { ...p.mouth, ...ex.mouth, smile: ex.mouth.smile + (st.smile ?? 0) }; // smile: a per-shot offset, so two deadpans differ
   const own = st.stance === false ? {} : idn.base.pose ?? {}; // stance false: the shot's pose alone, none of the person's own, so two people can hold exactly the same one (the two halves of a split face)
@@ -389,9 +390,13 @@ const humanHeight = () => feetY({}) - headBox({}).top; // the figure as drawn, c
  *  length, or the reverse, and the solver moves it until the figure actually stands at the race's own `height` — which
  *  is the only way both land, since neither does at the midpoints. The head is the height over the height in heads
  *  (a dwarf is short with a human's head on it, a halfling short with a child's) and each length is the table's ratio
- *  to a human times that head, because the table measures in heads and a build multiplies the figure as drawn. */
-export const buildOf = (race) => {
-  const t = ANATOMY[race], h = ANATOMY.human, want = t.height / h.height, H = humanHeight();
+ *  to a human times that head, because the table measures in heads and a build multiplies the figure as drawn.
+ *  `theme` (a resolved one, optional; unset is base) gives the row; the human it is measured against is always
+ *  base's, because the drawing does not change with a theme. */
+export const buildOf = (race, theme, cast) => { // `cast`: who asked, for the error only
+  const t = (theme?.anatomy ?? ANATOMY)[race], h = ANATOMY.human;
+  if (!t) throw new Error(`buildOf(${race}): no such anatomy row in theme "${theme?.name ?? 'base'}"${cast ? `, which the cast "${cast}" names as its build` : ''}`);
+  const want = t.height / h.height, H = humanHeight();
   const at = (u) => { const head = want / ((t.totalHeight[0] + u * (t.totalHeight[1] - t.totalHeight[0])) / mid(h.totalHeight));
     const b = { head }; for (const [k, col] of Object.entries(COLUMN)) b[k] = ((t[col][1] - u * (t[col][1] - t[col][0])) / mid(h[col])) * head;
     return b; };
@@ -401,6 +406,12 @@ export const buildOf = (race) => {
   if (Math.abs(tall(b) - want) > 0.01) throw new Error(`buildOf(${race}): the table does not reach its own height — ${want.toFixed(3)} of a human wanted, its ranges give ${tall(b).toFixed(3)}; widen totalHeight or the lengths`); // a row whose two halves cannot both land would otherwise ship a silently wrong skeleton
   return Object.fromEntries(Object.entries(b).map(([k, v]) => [k, +v.toFixed(2)]));
 };
+/** A cast's skeleton as the `build` key of a person, or nothing for 'default'. A `build` that is a name is that row of the theme's anatomy, solved by `buildOf`. */
+function castBuild(cast, theme) {
+  const b = cast.build;
+  if (!b || b === 'default') return {};
+  return { build: typeof b === 'string' ? buildOf(b, theme, cast.name) : { ...b } };
+}
 
-/** The editorial cast: who the crowd and the tableau's twenty-four are. The shape every cast has (casts/*.mjs): the structural `families` its faces are built in, its palettes (`skins`, `hairColors`, `irises`, `clothes`), its `pools` (tag queries over the parts, never a registry), the hats a role wears (`wardrobe`), its `archetypes` and their names, its costume families, the expression pools a dance uses (`expressions`/`emotes`, null for the tableau's own), the marks a phase adds (`extraMarks`), its `build` ('default' or a portrait build) and the tableau's dials (`contrast`, `asym`); `base` is a signature merged over every generated character (none here). Defined here, at the bottom, because it is made of this module's own constants; casts/editorial.mjs re-exports it. */
-export const EDITORIAL = { name: 'editorial', families: FAMILIES, skins: SKINS, hairColors: HAIRS, irises: IRIS, clothes: CLOTHES, pools: POOLS, wardrobe: WARDROBE, archetypes: ARCHETYPES, archetypeNames: ARCHETYPE_NAMES, costumes: COSTUME_FAMILIES, expressions: null, emotes: null, extraMarks: [], build: 'default', contrast: EDITORIAL_LOOK.contrast, asym: EDITORIAL_LOOK.asym };
+/** The editorial cast: who the crowd and the tableau's twenty-four are. The shape every cast has (casts/*.mjs): the structural `families` its faces are built in, its palettes (`skins`, `hairColors`, `irises`, `clothes`), its `pools` (tag queries over the parts, never a registry), the hats a role wears (`wardrobe`; this cast has none of its own and wears the theme's), its `archetypes` and their names, its costume families, the expression pools a dance uses (`expressions`/`emotes`, null for the tableau's own), the marks a phase adds (`extraMarks`), its `build` ('default', a portrait build, or the name of an anatomy row of the theme) and the tableau's dials (`contrast`, `asym`); `base` is a signature merged over every generated character (none here). Defined here, at the bottom, because it is made of this module's own constants; casts/editorial.mjs re-exports it. */
+export const EDITORIAL = { name: 'editorial', families: FAMILIES, skins: SKINS, hairColors: HAIRS, irises: IRIS, clothes: CLOTHES, pools: POOLS, archetypes: ARCHETYPES, archetypeNames: ARCHETYPE_NAMES, costumes: COSTUME_FAMILIES, expressions: null, emotes: null, extraMarks: [], build: 'default', contrast: EDITORIAL_LOOK.contrast, asym: EDITORIAL_LOOK.asym };

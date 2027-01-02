@@ -6,12 +6,13 @@ file first.
 
 Shipped: `theme.mjs` (rule 9), `resolveTheme(theme)`, `limner(theme)` with `person`, `archetype`, `dress`,
 `portraitOps`, `casts` and `parts`, pools as queries resolved when used, `ranges` and `odds` obeyed by the
-generators, `dress` and the editor (the section of that name), and `definePart` (the last section). A resolved
-theme is checked whole, and a bound instance obeys its `people` (the casts it has), its `odds` and its `ranges`.
+generators, `dress` and the editor (the section of that name), the five tables `costumes`, `anatomy`, `families`,
+`expressions` and `wardrobe` read by `dress`, `identityFrom`, `characterFrom`, `faceOf` and `buildOf` (the section
+of that name), and `definePart` (the last section). A resolved theme is checked whole, and a bound instance obeys
+its `people` (the casts it has), its `odds`, its `ranges` and those five tables.
 
 Not shipped yet: `check` on the bound instance; `deny` and `add` applied to the pools a generator picks from; a
-theme's `parts` registered; costumes and anatomy read from the theme. Until then those keys are resolved, checked
-and carried, and change nobody.
+theme's `parts` registered. Until then those keys are resolved, checked and carried, and change nobody.
 
 A word on the word: the editor (`schema.mjs`, `../limner.html`) still calls its cast menu a "theme" in its state and
 its saved hashes, and the host that limner was pulled out of has world themes of its own. Neither is what this file
@@ -27,12 +28,15 @@ A theme is a plain object. Functions appear only where something is drawn.
       ranges: { 'nose.width': [14, 60] },   // a dial's allowed range, for everybody
       odds: { beard: 0.6 },                 // the generators' chances and spreads, by base's names
       parts: { hat: { crown: { draw, tags: ['formal'], crownY: 128 } } },
-      costumes: { ... },
+      costumes: { rags: (variant) => ({ top: { style: 'tunic', color: '#332211' }, jacket: { style: 'none' } }) },
+      families: { ratFace: { faces: ['narrow'], eyes: ['round'], noses: ['long'], noseL: [44, 48] } },
+      expressions: { gawp: { eyes: { openness: 1.2 }, mouth: { smile: 0.5, open: 0.3 } } },
+      wardrobe: { climax: ['cowboy'] },   // role -> hats, for a cast without a wardrobe of its own
       people: {                    // casts
-        ratfolk: { ...a whole cast... },
+        ratfolk: { ...a whole cast..., families: { ratFace: true }, build: 'ratfolk' },
         dwarves: { ranges: { 'nose.width': [30, 70] }, deny: { hat: ['leatherCap'] }, add: { tops: ['myGame/robe'] } },
       },
-      anatomy: { ratfolk: { height: 0.7, ... } },
+      anatomy: { ratfolk: { height: 0.7, totalHeight: [5, 6.2], ...the six other columns, each [min, max] } },
     }
 
 ## Rules
@@ -45,9 +49,11 @@ A theme is a plain object. Functions appear only where something is drawn.
    bound instances can be used on one page.
 4. A consumer has one theme. Themes are combined only through `extends`.
 5. Parts live in one process-wide registry under namespaced names; registering a name twice throws. Policy (people,
-   pools, ranges, deny, costumes, odds, anatomy) lives in the resolved theme, and a pool is a query resolved when used.
-6. A theme cannot add anatomy. Anything worn or drawn on is a part; a muzzle or a tail is a dial in the figure, which is
-   a core change.
+   pools, ranges, deny, costumes, odds, anatomy, families, expressions, wardrobe) lives in the resolved theme, and a
+   pool is a query resolved when used.
+6. A theme cannot add anatomy, meaning a feature of the body: anything worn or drawn on is a part; a muzzle or a tail
+   is a dial in the figure, which is a core change. A row of the `anatomy` table is proportions, not a feature, and a
+   theme may add one.
 7. Determinism is per theme: the same theme and seed always give the same person. A theme has its own goldens; it never
    moves base's.
 8. limner-spatial takes the same shape with the same layering and `extends`; there `people` are kinds, and its palettes
@@ -96,6 +102,54 @@ Any other kind (`hat`, `makeup`, ...) has no pool: it is carried in `deny` and r
 A query is run when a generator reads the pool, never when the cast's file loads. A cast has every pool but
 `accessories`, which may be absent: the generator then picks from its own earrings and headphones, while an empty
 list means none.
+
+## Costumes, anatomy, families, expressions and wardrobe (shipped)
+
+Five tables, each a top-level key of the theme, a map by name merged key by key, an entry replaced whole. The base
+theme's are `COSTUMES` (every shipped cast's), `ANATOMY`, `FAMILIES`, `EXPRESSIONS` and `WARDROBE`. Each entry is
+checked at `resolveTheme`: a costume is a function (of the variant, returning garments); an anatomy row has a
+numeric `height` and the seven columns, each `[min, max]`; a family is a plain object; an expression has
+`eyes.openness` and `mouth.smile` as numbers; a wardrobe role is a list of hat names.
+
+**How a function gets them.** `dress`, `identityFrom`, `characterFrom`, `faceOf` and `buildOf` take the resolved
+theme as their optional last argument, and `limner(theme)` passes its own. Left out, it is base. No cast file
+writes a shared table: a shipped cast declares its costumes (its module's `*_COSTUMES`) and the base theme is
+assembled from them, in the order of `CAST_MODULES`.
+
+- **Costumes** are read by `dress`: the styling's `costume`, else the identity's home one, else the theme's
+  `plainTee`. A cast's `costumes` and an archetype's `costume` are names looked up there. A signature that is a rule
+  is handed the theme as its second argument (`base: (s, theme) => ...`), which is how a replaced `studded` reaches
+  a generated punk. A costume may leave a garment out (`pants`, `jacket`): the person then keeps the one they had,
+  from `dress` and from the punks' rule alike.
+- **Families.** A cast's `families` says which names its faces are drawn from (only the keys are read); what a name
+  means is the theme's `families`. So replacing `heavyBrow` reaches every cast that names it, and a new people
+  names a family the theme adds. A name the theme lacks is drawn as `fineBoned`.
+- **Expressions** are read by `dress` (`styling.expression`; an unknown name is the theme's `deadpan`). `exprVals`
+  is base's.
+- **Wardrobe** is what a cast without a `wardrobe` of its own wears (`editorial` and `undead` have none); a cast's
+  own wins. A role the cast or theme lacks is its `none`.
+- **Anatomy.** `buildOf(row, resolvedTheme)` solves a row of the theme's table, and throws, naming it, when the row
+  is not there or cannot reach its own height. Every row is measured against **base's** `human` row: the drawing
+  does not change with a theme, so overriding `human` moves no ruler. A cast's `build` may be the name of a row
+  (`build: 'ratfolk'`), solved when a person is made; `'default'` and a written-out build mean
+  what they always did. A cast on a row that cannot stand yields nobody: the generator throws.
+- **Limits still clamp a build given by name.** A cast's `build` is a pin, and pins are clamped to the cast's
+  numeric `limits` and stated `ranges` (the next section). `dwarves`, `orcs`, `halflings`, `gnomes` and
+  `dragonborn` have `build.*` limits round their own skeleton, so whoever gives one of them, or a cast spread from
+  one, another build restates its `limits` too (a theme's `limits` replaces that people's whole map). Nothing
+  throws when a limit moves a row: a cast spread from `dwarves` with the `gnome` build gets legs .55 for .39.
+- **Shipped casts keep their solved numbers.** `CASTS.dwarves.build` is the `dwarf` row solved at import, because
+  hosts read `CASTS.x.build.legs`; overriding `anatomy.dwarf` moves no dwarf by itself. A theme opts in:
+
+      { name: 'myGame', anatomy: { dwarf: { height: 0.7, ... } },
+        people: { dwarves: { build: 'dwarf', limits: { 'ears.pointed': [0, 0.15], 'build.legs': [0.4, 0.8] } } } }
+
+- **`aliens` do not follow a cast-level `build`.** Each kind pins its own skeleton in the signature and in its
+  archetype's `set`, so a `build` given to `aliens` changes nobody.
+- **Not theme-aware:** `exprVals`, `wearable`, `HOODED`, `METALLIC`, `COSTUME_FAMILIES`, `FAMILY_NAMES`, `LOOKS`,
+  the archetypes, and the editor's presets and menus, which are base's.
+- Three costume names are used by two shipped casts each (`aerobics`, `flightCrew`, `plated`); the later cast in
+  `CAST_MODULES` wins, as it always has.
 
 ## Odds and ranges (shipped)
 

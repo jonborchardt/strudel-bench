@@ -20,11 +20,11 @@ precedent, and the four duplicated lines are cheaper than the dependency.
 | file | what it is |
 |---|---|
 | `portrait.mjs` | the figure. One 154 KB file that imports only the duplicate-name guard from `theme.mjs`: every part, the drawing, `portraitOps`, `toSvg`, `drawOn`, the registries, `definePart` and `tag`/`parts`. |
-| `people.mjs` | who a person is. The generators (`characterFrom`, `identityFrom`), `dress`, families, costumes, expressions, `ANATOMY`, `buildOf`. |
+| `people.mjs` | who a person is. The generators (`characterFrom`, `identityFrom`), `dress`, families, the editorial costumes, expressions, `ANATOMY`, `buildOf`. Its tables are base's; each function reads them from the resolved theme it is handed, and from these when handed none. |
 | `theme.mjs` | the theme layer, shared with limner-spatial: layering, `extends`, `deny` last, the duplicate-name guard, the generic checks. Imports nothing and knows no key of limner's. **This copy is the source**; see Themes below. |
 | `casts/<name>.mjs` | one people: pools as tag queries (data, run when used), a `build`, archetypes, a signature merged over every member. |
 | `parts/<name>.mjs` | drawable parts, each registered **by name** and **tagged** through one `definePart` call. `parts/pen.mjs` is not a pack: the drawing helpers the packs share. |
-| `registry.mjs` | `CASTS`, `PACKS`, `CAST_MODULES`. Importing it registers every part. |
+| `registry.mjs` | `CASTS`, `PACKS`, `CAST_MODULES`, and `COSTUMES`: the base theme's, the editorial ones and then every cast's `*_COSTUMES` export. A cast file declares its table and never writes a shared one; `dress` in `index.mjs` is the one that knows them all with no theme given. Importing it registers every part. |
 | `stances.mjs` | named single-body stances. One body only — see below. |
 | `schema.mjs` | the editor's spec: every parameter with the control that fits it, the presets, the hash codec. Not an entry: it is in `files`, so it ships and a path import finds it, but it is out of `exports`, so `limner/schema.mjs` is refused and its shape is not a promise. |
 | `rng.mjs` | the seeded generators, copied verbatim from the host. Do not touch. |
@@ -108,7 +108,8 @@ heights** (`totalHeight`, `shoulderWidth`, `torsoLength`, `armLength`, `legLengt
 range — and `buildOf(race)` solves it against this drawing's own human, which stands about 4.6 heads rather than the
 canonical 7.5. The ranges are the slack: it walks one parameter across all of them at once and bisects on
 `feetY`/`headBox` until the figure stands at the race's own stature, and the human row solves to all 1s. No cast writes
-its own build.
+its own build. `buildOf(race, theme)` reads the row from a resolved theme's `anatomy` (always against base's human), and a
+cast inside a theme names its row (`build: 'ratfolk'`), solved when a person is made.
 
 ## Coordinates
 

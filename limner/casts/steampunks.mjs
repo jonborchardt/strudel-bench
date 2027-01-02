@@ -7,7 +7,7 @@
 // memorable things. Everyday hair and the fuller beards; the colours are a gentleman's club's: oxblood, bottle green,
 // tobacco, black, plum, with linen for the shirts and the dust coats.
 import '../parts/steampunk.mjs'; // the parts this cast is made of register by name
-import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
+import { FAMILIES, buildOf } from '../people.mjs';
 import { HAIR_COLORS } from '../portrait.mjs';
 
 const OXBLOOD = '#6a2a2a', BOTTLE = '#2a4a3a', TOBACCO = '#6a4a2a', BLACK = '#1e1c1c', PLUM = '#4a2a4a', LINEN = '#e8dfcc', DUST = '#9a8466', BRASSY = '#c9a03c', NAVY = '#24304a', LEATHER = '#5a3a26';
@@ -21,7 +21,6 @@ export const STEAMPUNK_COSTUMES = {
   dusterAndCorset: (v) => ({ top: { style: 'corset', color: LINEN, vest: v ? BLACK : OXBLOOD }, jacket: { style: 'duster', color: v ? '#5a4a3a' : DUST }, pants: { style: 'trousers', color: '#2a2622' } }),
   mechanicsArm: (v) => ({ top: { style: 'waistcoat', color: v ? '#cfc4ae' : LINEN, vest: v ? '#3a3026' : TOBACCO, cravat: OXBLOOD }, jacket: { style: 'none' }, pants: { style: 'trousers', color: '#2a2622' }, props: ['brassArm'] }),
 };
-Object.assign(COSTUMES, STEAMPUNK_COSTUMES);
 export const STEAMPUNK_BUILD = buildOf('steampunkHuman');
 /** The seven, by silhouette and by what sits on the head and over the eye. */
 export const STEAMPUNKS = {

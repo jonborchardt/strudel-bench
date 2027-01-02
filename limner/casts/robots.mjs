@@ -6,7 +6,7 @@
 // robot pack (parts/robot.mjs) gives every one the plating's light and some the faceplate, the jaw piece, cheek vents
 // and a status light, and a plated torso. The heads are not skulls: flat-topped boxes, a tall can, a round pod.
 import '../parts/robot.mjs'; // the parts this cast is made of register by name
-import { COSTUMES, FAMILIES, buildOf, pickIn } from '../people.mjs';
+import { FAMILIES, buildOf, pickIn } from '../people.mjs';
 import { merge } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
@@ -18,7 +18,6 @@ export const ROBOT_COSTUMES = {
   enamelled: (v) => ({ top: { style: 'robotTorso', color: v ? BRASS : ENAMEL }, jacket: { style: 'none' }, pants: { style: 'trousers', color: v ? '#5a4020' : '#c9c6be' } }),
   coated: (v) => ({ top: { style: 'robotTorso', color: GUNMETAL }, jacket: { style: v ? 'trenchCoat' : 'fieldJacket', color: v ? '#2a2a2e' : '#4a4a3a' }, pants: { style: 'trousers', color: '#2a2a2e' } }),
 };
-Object.assign(COSTUMES, ROBOT_COSTUMES);
 /** What makes any face a machine: no hair, no brows, a light for eyes, metal modelled as metal (a low tonal contrast:
  *  the face's warm planes are for skin, the plating's own light is the pack's `plating`). */
 const machine = (skin, light, eyes, mouth, ears, nose) => ({ skin, hairColor: '#2a2e34', hair: { style: 'bald' }, facialHair: { style: 'none' }, blush: 0, glasses: null, accessories: [], details: [], light: { contrast: 0.45 },

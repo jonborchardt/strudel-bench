@@ -12,7 +12,7 @@
 // pinned per kind in KINDS; what is drawn on and what is worn is the alien pack (parts/alien.mjs). An archetype is one
 // kind; a random one in a crowd draws its kind, body and all, from the cast's own `base`.
 import '../parts/alien.mjs'; // the parts this cast is made of register by name
-import { COSTUMES, FAMILIES, buildOf, pickIn } from '../people.mjs';
+import { FAMILIES, buildOf, pickIn } from '../people.mjs';
 import { merge } from '../portrait.mjs';
 
 const SILVER = '#a9b2b8', VOID = '#1e2230', VIOLET = '#4a3a6a', MOSS = '#3e5a3a', GOLD = '#c9a03c', BONE = '#d8d4cc', RUST = '#7a3b2a', CYAN = '#6fe0ff';
@@ -24,7 +24,6 @@ export const ALIEN_COSTUMES = {
   warPlate: (v) => ({ top: { style: 'warPlate', color: v ? RUST : '#3a4a32', accent: GOLD }, jacket: { style: 'none' }, pants: { style: 'trousers', color: '#2a2622' } }),
   nordicWhite: (v) => ({ top: { style: 'highCollar', color: v ? '#cfd8e0' : '#ece9e2', accent: v ? '#4a6fa8' : '#7fb8d8' }, jacket: { style: 'none' }, pants: { style: 'trousers', color: v ? '#b8c2cc' : BONE } }),
 };
-Object.assign(COSTUMES, ALIEN_COSTUMES);
 export const ALIEN_BUILDS = { grey: buildOf('greyAlien'), green: buildOf('greenAlien'), reptilian: buildOf('reptilianAlien'), insectoid: buildOf('greenAlien'), nordic: buildOf('elf') };
 // Every kind writes every head key any kind changes, so one kind's dial never leaks into another: an archetype's `set`
 // goes over the cast's `base`, which is a random kind, and a grey must not inherit a reptile's muzzle from it.

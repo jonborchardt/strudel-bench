@@ -5,7 +5,7 @@
 // carries `LOOKS.noir` from people.mjs (the colour graded nearly to grey, the planes deepened) as the cast's
 // signature, the same look any other cast can be dressed in for a section (`dress(idn, { lighting: 'noir' })`).
 import '../parts/noir.mjs'; // the parts this cast is made of register by name
-import { COSTUMES, FAMILIES, LOOKS, buildOf } from '../people.mjs';
+import { FAMILIES, LOOKS, buildOf } from '../people.mjs';
 import { HAIR_COLORS } from '../portrait.mjs';
 
 const CHARCOAL = '#2e2c2a', CAMEL = '#9a8262', NAVY = '#1f2533', CREAM = '#e4ddcf', WINE = '#5a1a22', DOVE = '#b8b2a8', BLACK = '#141414';
@@ -18,7 +18,6 @@ export const NOIR_COSTUMES = {
   rumpled: (v) => ({ top: { style: 'buttonDown', color: v ? CREAM : '#d8d0c0', accent: '#3a3030' }, jacket: { style: 'blazer', color: v ? '#5a5650' : '#6a6050' }, pants: { style: 'trousers', color: CHARCOAL }, accessories: ['noirLooseTie'] }),
   evening: (v) => ({ top: { style: 'noirGown', color: v ? WINE : BLACK }, jacket: { style: 'none' }, pants: { style: 'skirt', color: v ? WINE : BLACK }, props: ['noirStole', 'gloves'], accessories: ['noirPearls'] }),
 };
-Object.assign(COSTUMES, NOIR_COSTUMES);
 /** The five. */
 export const NOIRS = {
   detective: { family: 'squareJaw', hair: 'sidePart', hairColors: ['darkBrown'], beard: 'lightStubble', age: 'mid', costume: 'trench', makeup: ['noirKey', 'cigarette'], set: { face: { width: 166, height: 206 }, eyes: { style: 'hooded', spacing: 50, depth: 0.9, browLift: -2, bags: 0.6 }, nose: { style: 'straight', width: 22, length: 42 }, mouth: { width: 48, fullness: 0.3 }, body: { width: 1.1 }, pose: { turn: 0.3, headTilt: -0.05 } } },

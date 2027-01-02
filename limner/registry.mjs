@@ -26,6 +26,7 @@ import * as noirPack from './parts/noir.mjs';
 import * as synthwavePack from './parts/synthwave.mjs';
 import * as punkPack from './parts/punk.mjs';
 import * as robotPack from './parts/robot.mjs';
+import { COSTUMES as EDITORIAL_COSTUMES } from './people.mjs';
 import * as editorialMod from './casts/editorial.mjs';
 import * as undeadMod from './casts/undead.mjs';
 import * as dwarvesMod from './casts/dwarves.mjs';
@@ -54,3 +55,7 @@ export const PACKS = { eighties, undead: undeadPack, dwarf, elf, fantasy, orc: o
  * everything beside them. Both are published, because the sheets (casts.html, parts.html) show exactly this. */
 export const CAST_MODULES = { editorial: editorialMod, undead: undeadMod, dwarves: dwarvesMod, elves: elvesMod, humans: humansMod, orcs: orcsMod, halflings: halflingsMod, gnomes: gnomesMod, tieflings: tieflingsMod, dragonborn: dragonbornMod, scifi: scifiMod, cyborgs: cyborgsMod, aliens: aliensMod, holograms: hologramsMod, wastelanders: wastelandersMod, steampunks: steampunksMod, gothic: gothicMod, noir: noirMod, synthwave: synthwaveMod, punks: punksMod, robots: robotsMod };
 export const CASTS = Object.fromEntries(Object.entries(CAST_MODULES).map(([k, m]) => [k, m.default]));
+/** The base theme's costumes, and the published `COSTUMES`: the editorial ones, then each cast's own table (its
+ *  `*_COSTUMES` export) in the order of CAST_MODULES. No cast writes a shared table any more; a name two casts use
+ *  (aerobics, flightCrew, plated) is the later cast's, at the earlier one's place, as it always was. */
+export const COSTUMES = Object.assign({}, EDITORIAL_COSTUMES, ...Object.values(CAST_MODULES).flatMap((m) => Object.keys(m).filter((k) => k.endsWith('_COSTUMES')).map((k) => m[k])));

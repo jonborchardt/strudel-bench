@@ -29,8 +29,8 @@
   <h2>crowd <small>(sixteen random people of this cast)</small></h2><div class="row" id="crowd"></div>
 </main>
 <script type="module">
-  import { renderPortrait } from './index.mjs';
-  import { characterFrom, identityFrom, dress } from './people.mjs';
+  import { renderPortrait, dress } from './index.mjs'; // this dress knows every cast's costumes; people.mjs's own only the editorial ones
+  import { characterFrom, identityFrom } from './people.mjs';
   import { seed, prng } from './rng.mjs';
   import { CASTS } from './registry.mjs'; // the casts by name, the editorial one included
   const name = new URLSearchParams(location.search).get('cast') || 'editorial';
