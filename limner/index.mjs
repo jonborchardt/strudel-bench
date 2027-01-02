@@ -61,7 +61,7 @@ import { characterFrom as _characterFrom, identityFrom as _identityFrom, dress a
 import { portraitOps as _portraitOps, parts as _parts, REGISTRIES as _REGISTRIES } from './portrait.mjs';
 import { CASTS as _CASTS } from './registry.mjs';
 import { seed as _seed, prng as _prng } from './rng.mjs';
-import { layerThemes, isPlain } from './theme.mjs';
+import { resolveLayers, isPlain } from './theme.mjs';
 
 const POOL_KEYS = Object.keys(_POOL_KIND), ANY = { merge: 'replace' }, MAP = { merge: 'map', of: ANY };
 const isRange = (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && !Number.isNaN(n)) && v[0] <= v[1];
@@ -96,22 +96,7 @@ const BASE = { name: 'base', costumes: _COSTUMES, people: _CASTS, anatomy: _ANAT
  *
  *  Today the resolved theme is obeyed for `people` alone (which casts a bound instance has); `ranges`, `odds`,
  *  `deny`/`add`, `parts`, `costumes` and `anatomy` are checked and carried. THEMES.md says what is still to come. */
-export function resolveTheme(theme) {
-  const layers = [BASE], seen = new Set();
-  const walk = (t, trail) => {
-    if (!isPlain(t)) throw new Error('theme: must be a plain object');
-    const who = `theme "${t.name}"`;
-    if (trail.includes(t)) throw new Error(`${who}: extends reaches the theme itself`);
-    if (seen.has(t)) return; // a theme two others extend is one layer, where it first stood
-    seen.add(t);
-    const { extends: ext, ...own } = t;
-    if (ext !== undefined && !(Array.isArray(ext) && ext.every(isPlain))) throw new Error(`${who}: extends must be a list of theme objects`);
-    for (const e of ext ?? []) walk(e, [...trail, t]);
-    layers.push(own);
-  };
-  if (theme !== undefined) walk(theme, []);
-  return layerThemes(THEME, layers);
-}
+export const resolveTheme = (theme) => resolveLayers(THEME, BASE, theme);
 
 const stateFor = (n) => { const s = {}; _seed(s, _prng(n)); return s; };
 
