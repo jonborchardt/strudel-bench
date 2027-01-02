@@ -9,16 +9,17 @@ export const canSculpt = () => typeof Worker !== 'undefined' && typeof Offscreen
 const db = () => new Promise((ok) => { try { const r = indexedDB.open('limner-spatial', 1); r.onupgradeneeded = () => r.result.createObjectStore('meshes'); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ok(null); } catch { ok(null); } });
 const ask = (d, mode, f) => new Promise((ok) => { if (!d) return ok(null); try { const q = f(d.transaction('meshes', mode).objectStore('meshes')); q.onsuccess = () => ok(q.result ?? null); q.onerror = () => ok(null); } catch { ok(null); } });
 const digest = (s) => { let a = 0x811c9dc5, b = 0x9e3779b9; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193); b = Math.imul(b + c, 0x85ebca6b) ^ (b >>> 13); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
-// The text is read once, as comments, quoted texts and runs from an `import` or `export` to its first quote, so a keyword
-// inside a comment starts nothing and a comment among the names or before the file is stepped over (or that file would be
-// left out). Each piece can match in one way only and none can fail once begun (every close and the quoted name are
-// optional), so nothing is read twice: the time is in proportion to the text, whatever the text. \x60 is the backtick.
+// The text is read once, as comments, quoted texts and a `from` or `import` with the space and comments after it, so a
+// keyword inside a comment or a text starts nothing. Each piece can match in one way only and none can fail once begun
+// (every close and the quoted name are optional: without that `?`, lines of // are tried two ways each), so the time is
+// in proportion to the text. A `from '...'` inside a regex literal is taken for an import: that costs the cache, never
+// its truth. \x60 is the backtick.
 const COMMENT = String.raw`(?:\/\/[^\n]*|\/\*(?:[^*]|\*(?!\/))*(?:\*\/)?)`, QUOTED = String.raw`'(?:[^'\\\n]|\\.)*'?|"(?:[^"\\\n]|\\.)*"?|\x60(?:[^\x60\\]|\\[^])*\x60?`;
-const COMMENTS = new RegExp(COMMENT, 'g'), IMPORTS = new RegExp(String.raw`${COMMENT}|${QUOTED}|\b(?:import|export)\b(?:${COMMENT}|[^'"\x60;()=/])*(?:['"]([^'"]+)['"])?`, 'g'), END = '\n*/';
+const IMPORTS = new RegExp(String.raw`${COMMENT}|${QUOTED}|\b(?:from|import)\b(?:\s|${COMMENT})*(?:['"]([^'"]+)['"])?`, 'g'), END = '\n*/';
 /** The files a module's text statically imports: the quoted name that follows `from`, or `import` itself, with only space and comments between. A comment or a text left open to the end throws: what it hides is not known. */
 export const importsOf = (text) => [...(text + END).matchAll(IMPORTS)].filter((m) => {
   if (m.index + m[0].length === text.length + END.length) throw new Error('a comment or a quoted text is never closed'); // it took END for its close
-  return m[1] && /(?:^|[^\w$.])(?:from|import)$/.test(m[0].slice(0, -m[1].length - 2).replace(COMMENTS, ' ').trimEnd());
+  return m[1];
 }).map((m) => m[1]);
 /** The text of a module and of every module it statically imports, followed all the way, as one digest. An import worked out at run time is not seen; a source that cannot be read throws. */
 async function sourcesOf(url) {
