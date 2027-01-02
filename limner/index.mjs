@@ -121,7 +121,7 @@ export const dress = (idn, styling, theme) => _dress(idn, styling, theme ?? BASE
  *  A theme's `parts` are registered here through `definePart`, each under the name of the layer that declares it
  *  (`myGame/crown`). All are checked before the first is written, so a theme that throws registers nothing. A part
  *  already registered under that name with the very same `draw` is skipped, so the same theme object resolves any
- *  number of times; another `draw` under a taken name throws. The resolved theme carries `declared`, unlisted: its
+ *  number of times; another `draw` under a taken name throws. A resolved theme that declares parts carries `declared`, unlisted: its
  *  own parts' names by kind, in layer order, which is the order its pools' queries find them in. THEMES.md has the rules. */
 export function resolveTheme(theme) {
   const T = resolveLayers(THEME, BASE, theme), layers = [], seen = new Set(); // resolved first: whatever it throws, nothing is registered

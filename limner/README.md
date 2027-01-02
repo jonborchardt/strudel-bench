@@ -167,6 +167,9 @@ parts('top', { any: ['era:fantasy'] });           // the shared fantasy wardrobe
 parts('makeup', { any: ['only:undead'] });        // the rot: reached only by asking for it
 ```
 
+A part a theme registered is never among them. `parts(kind, query, own)` takes a third argument, a resolved theme's
+`declared[kind]`: those names are asked too and come after the rest, which is what a bound `parts(kind, query)` passes.
+
 `everyday` is carried by the kinds a plain modern person needs — `top`, `jacket`, `hair`, `facialHair`, `glasses`,
 `details`, `graphics`. Hats, makeup, marks, props and teeth are not tagged `everyday`: a hat comes from a cast's
 `wardrobe` or from `HAT_STYLES`, and most makeup and every prop is `only:`-quarantined to the people who wear it. Use

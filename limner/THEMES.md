@@ -152,8 +152,8 @@ anything else, registers nothing; the message is `theme "myGame": parts.hat.crow
 - **Order.** A query under a theme gives the matching parts no theme registered, in the registry's order as ever,
   and then the matching parts the theme declares, in its layer order: each theme in `extends` in order (its own
   `extends` first), then the theme, each layer's `parts.<kind>` as written, a layer reached twice at its first
-  place. It never depends on what else was resolved earlier in the process. The resolved theme carries those names
-  as `declared` (`{ <kind>: [names] }`, unlisted), and the bound `parts(kind, query)` returns the same list.
+  place. It never depends on what else was resolved earlier in the process. A resolved theme that declares any carries those
+  names as `declared` (`{ <kind>: [names] }`, unlisted; absent otherwise), and the bound `parts(kind, query)` returns the same list.
 
 **`check(params, cast)`** on a bound instance returns what a set of parameters breaks in that theme, as a list that
 is empty when nothing is. It draws nothing, throws nothing and changes nothing. `cast` is a name of the theme's

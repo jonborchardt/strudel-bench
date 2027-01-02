@@ -26,6 +26,17 @@ test('a denied hat is on no dwarf over a thousand seeds, generated or dressed', 
   }
 });
 
+test('a denied hat with a wardrobe that lacks the role, a denied hat over a high bun, and a deny key that is no kind', () => {
+  const L = limner({ name: 'denyNoRole', people: { dwarves: { wardrobe: { climax: ['cowboy'] }, deny: { hat: ['leatherCap'] } } } });
+  assert.equal(L.person({ cast: 'dwarves', seed: 1 }).hat.style, 'none', 'no list for the role and no `none` list: bare-headed, as without the deny');
+  const B = limner({ name: 'denyBun', people: { editorial: { deny: { hat: ['cowboy'] } } } }), idn = B.archetype({ cast: 'editorial', name: 'turtleneck' });
+  assert.equal(limner().dress(limner().archetype({ cast: 'editorial', name: 'turtleneck' }), { hat: 'cowboy' }).hair.style, 'lowBun', 'a hat worn flattens the bun');
+  const p = B.dress(idn, { hat: 'cowboy' });
+  assert.deepEqual([p.hat.style, p.hair.style], ['none', 'highBun'], 'a hat never worn does not');
+  const q = person({ cast: { ...CASTS.dwarves, deny: { tops: ['x'] } }, seed: 1 });
+  assert.deepEqual(q, person({ cast: 'dwarves', seed: 1 }), 'a hand-built cast: nothing is worn under that key');
+});
+
 test('a denied part named in a costume becomes that kind\'s default, and the rest of the costume stays', () => {
   const plain = limner().dress(limner().archetype({ cast: 'dwarves', name: 'oldForge' }));
   assert.equal(plain.hat.style, 'leatherCap', 'the costume is leatherAndCap');
@@ -134,6 +145,7 @@ test('a theme\'s parts are found in its own layer order, whatever was resolved b
   assert.deepEqual(L.parts('top', { all: ['everyday'] }), [...parts('top', { all: ['everyday'] }), 'tdF/a', 'tdG/b']);
   assert.deepEqual(poolOf(L.casts.editorial, 'tops', resolveTheme(one.mine)), [...parts('top', { all: ['everyday'] }), 'tdF/a', 'tdG/b']);
   resolveTheme(two.f); resolveTheme(two.g); const M = limner(two.mine); // lowest layer first
+  // the two sets are written alike under other names (a part cannot be unregistered), so M's names are put back to L's before comparing
   const a = crowd(L, 'editorial', SEEDS.slice(0, 200)), b = JSON.parse(JSON.stringify(crowd(M, 'editorial', SEEDS.slice(0, 200))).replaceAll('tdF2/', 'tdF/').replaceAll('tdG2/', 'tdG/'));
   assert.ok(a.some((p) => p.top.style === 'tdF/a') && a.some((p) => p.top.style === 'tdG/b'), 'both are worn');
   assert.deepEqual(JSON.parse(JSON.stringify(a)), b, 'the same people');

@@ -126,7 +126,8 @@ export function obey(p, st, drew = () => false, pinned = false) {
 /** A finished person without what their cast denies, in place and with no draw: a denied name in a slot becomes the portrait's default for it (no glasses, no print), one in a list is dropped. This is what reaches a costume, a signature and the generator's own fallbacks. A default that is itself denied stays: there is nothing else to give. */
 const swept = (p, cast) => {
   for (const [kind, names] of Object.entries(cast?.deny ?? {})) {
-    const path = SLOTS[kind], v = at(p, path);
+    const path = SLOTS[kind]; if (!path) continue; // a hand-built cast's key that is no kind: nothing is worn there
+    const v = at(p, path);
     if (Array.isArray(v)) { if (v.some((n) => names.includes(n))) put(p, path, less(v, names)); }
     else if (names.includes(v)) { if (kind === 'glasses') p.glasses = null; else put(p, path, at(DEFAULTS, path) ?? null); }
   }
@@ -162,7 +163,7 @@ export const STANCE = 1; // the crowd's stance amplitude: 0 is a passport photo,
 
 /** A new character of `cast` from the state's generator: a face from one of the cast's structural families (what each name means is the theme's `families`, base's FAMILIES when unset), hair and wardrobe from the cast's pools (tag queries over the part library), the role picking the hat, the energy the smile; one memorable thing per face (a detail, an earring or a chain, glasses, or a beard), never every detail system at once; a resting pose of its own. Every pick consumes one draw whether or not the pool has anything in it (an empty pool gives the registry's default part), so a thinner cast is the same person in plainer clothes. The cast's `base` (its signature: dead eyes, rotten teeth) goes over the result. `theme` (a resolved one, optional; unset is base) gives the families, the wardrobe of a cast without its own, the anatomy row a `build` names, the odds and the ranges: the cast object's own `ranges`, else the theme's. The cast's numeric `limits` clamp the result, theme or none. */
 export function characterFrom(cast, s, role = 'none', energy = 0.5, theme) {
-  const O = theme?.odds ?? ODDS, r = () => rand(s), pick = (a, dflt) => { const t = r(); return a?.length ? a[Math.floor(t * a.length)] : dflt; }, W = cast.wardrobe ?? theme?.wardrobe ?? WARDROBE, hats = less(W[role] ?? W.none, cast.deny?.hat), P = (k) => poolOf(cast, k, theme);
+  const O = theme?.odds ?? ODDS, r = () => rand(s), pick = (a, dflt) => { const t = r(); return a?.length ? a[Math.floor(t * a.length)] : dflt; }, W = cast.wardrobe ?? theme?.wardrobe ?? WARDROBE, hats = less(W[role] ?? W.none ?? [], cast.deny?.hat), P = (k) => poolOf(cast, k, theme);
   const skins = cast.skins?.length ? cast.skins : SKINS, hairs = cast.hairColors?.length ? cast.hairColors : HAIRS, clothes = cast.clothes?.length ? cast.clothes : CLOTHES;
   const { shape, face, eyes, nose, mouth } = faceDrawn(s, pick(Object.keys(cast.families), 'fineBoned'), {}, cast.irises?.length ? cast.irises : IRIS, O, theme?.families), hair = pick(hairs), hat = pick(hats, 'none'), hairStyle = pick(notLong(shape, hat === 'none' ? P('hair') : P('hair').filter((s) => s !== 'highBun')), 'sidePart');
   const beard = r() < O.beard && !LONG_HAIR.includes(hairStyle), sig = beard ? pick(['none', 'none', 'accessory', 'glasses']) : pick(['detail', 'detail', 'accessory', 'glasses', 'none']); // no beard under a bob or long hair
@@ -345,6 +346,7 @@ export function dress(idn, styling = {}, theme) {
   const p = merge(idn.base, garments);
   p.hat ??= { style: 'none', color: BLACK, accent: '#2a2a2d' }; p.jacket ??= { style: 'none' }; p.top ??= { style: 'crewTshirt', color: '#6e7278' };
   const hat = st.hat ?? idn.home.hat; if (hat && !cos.hat) p.hat = typeof hat === 'string' ? { style: hat, color: BLACK, accent: '#2a2a2d' } : { ...p.hat, ...hat }; // the shot's hat, else the person's own
+  if (idn.cast?.deny?.hat?.includes(p.hat.style)) p.hat = { ...p.hat, style: 'none' }; // before the bun rule: a denied hat must not flatten a bun
   if (p.hat.style !== 'none' && (p.hair.style === 'highBun' || !HAIR[p.hair.style])) p.hair = { style: 'lowBun' }; // a hat sits on any registered style but a high bun (a theme's styles included): HAT_HAIR is the list a random hat picks from, not this check
   const mk = st.makeup ?? [idn.home.makeup].flat(), marks = st.marks ?? [idn.home.marks].flat(), props = [...cprops, ...(st.props ?? [idn.home.prop])]; // a home makeup or marks may be a list (a theme's zombie wears its rot in several layers)
   p.makeup = mk.filter((x) => x && x !== 'none'); p.marks = marks.filter((x) => x && x !== 'none'); p.props = props.filter((x) => x && x !== 'none');
