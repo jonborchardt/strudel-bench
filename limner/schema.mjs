@@ -8,7 +8,7 @@
 // same hash is the same face every time, and every commit is a history entry, so Back steps through the edits.
 import { DEFAULTS, COLORS, EYE_MODES, MOUTH_MODES, EAR_MODES, NOSE_MODES, LEG_STYLES, FACE_SHAPES, NECK_TYPES, EYE_STYLES, BROW_STYLES, NOSE_STYLES, MOUTH_STYLES, TEETH_STYLES, HAIR_STYLES, FACIAL_HAIR_STYLES, MUSTACHE_STYLES, GLASSES_STYLES, HAT_STYLES, TOP_STYLES, JACKET_STYLES, ACCESSORY_STYLES, DETAIL_STYLES, MAKEUP_STYLES, MARK_STYLES, PROP_STYLES, GRAPHIC_STYLES, LONG_HAIR, merge, parts, tagsOf, REGISTRIES } from './portrait.mjs';
 import { STANCES, stanceOf } from './stances.mjs';
-import { FAMILY_NAMES, characterFrom, faceOf, EXPRESSIONS, EDITORIAL_EXPRESSIONS, COSTUMES, COSTUME_FAMILIES, signatureOf, poolOf, POOL_KIND, RANGES } from './people.mjs';
+import { FAMILY_NAMES, characterFrom, faceOf, EXPRESSIONS, EDITORIAL_EXPRESSIONS, COSTUMES, COSTUME_FAMILIES, signatureOf, poolOf, POOL_KIND, RANGES, statedOf, obey, limitIn } from './people.mjs';
 import { CASTS } from './registry.mjs'; // every cast's parts register by name on import; the editor offers them only when the state's theme is on (groupsFor)
 import { seed as seedState, rand, prng, clamp } from './rng.mjs';
 const EXPRESSION_NAMES = EDITORIAL_EXPRESSIONS; // people.mjs's own snapshot, taken before any cast adds to the registry: a cast that pools an editorial expression beside its own no longer deletes it from this menu
@@ -101,6 +101,7 @@ export function base(seed = 1, family = 'any', theme = 'none') {
     const { shape, ...f } = faceOf(s, family, {}, cast.irises?.length ? cast.irises : undefined); // an empty palette is the portrait's own, as characterFrom and identityFrom read it
     Object.assign(c, f);
     if (cast.base) Object.assign(c, merge(c, signatureOf(cast, s))); // the cast's signature back over the chosen skull: a zombie keeps its milky eyes and its teeth
+    obey(c, statedOf(cast)); // and inside the cast's limits again, as characterFrom left it
     if (shape === FACE_SHAPES.longOval && LONG_HAIR.includes(c.hair.style)) c.hair = { style: 'sidePart' }; // long hair never on a long oval head
   }
   const theirs = pinnedBy(cast), drawn = {};
@@ -222,7 +223,8 @@ const editorial = Object.fromEntries(CONTROLS.filter((c) => c.options).map((c) =
  *  its `wardrobe` the hats, its `costumes` and `expressions` the presets — and `cast.limits` (an optional map of
  *  control path to [min, max] for a number or a list of names for a menu) says the rest, the few dials that are the
  *  race rather than the wardrobe: an ear's point, a muzzle, the legs' length. Every garment a costume of the cast puts
- *  on is allowed too, so a preset can never write a value its own menu refuses. */
+ *  on is allowed too, so a preset can never write a value its own menu refuses. Menus only: the generators obey the
+ *  numeric limits, and groupsFor narrows the sliders by them. */
 function limitsOf(cast) {
   const l = {}, pool = (k) => poolOf(cast, k) ?? [], worn = { top: [], jacket: [], hat: [], pants: [] };
   for (const c of cast.costumes ?? []) { const g = COSTUMES[c]?.(0) ?? {}; for (const k of Object.keys(worn)) if (g[k]?.style) worn[k].push(g[k].style); }
@@ -234,7 +236,7 @@ function limitsOf(cast) {
   if (worn.pants.length) put('pants.style', worn.pants);
   if (cast.costumes?.length) l.costume = { options: [...cast.costumes] };
   if (cast.expressions?.length) l.expression = { options: [...new Set(cast.expressions)] };
-  for (const [path, v] of Object.entries(cast.limits ?? {})) l[path] = Array.isArray(v) && typeof v[0] === 'number' ? { min: v[0], max: v[1] } : { options: [...v] };
+  for (const [path, v] of Object.entries(cast.limits ?? {})) if (Array.isArray(v) && typeof v[0] === 'string') l[path] = { options: [...v] };
   return l;
 }
 /** What a theme adds to the editor: every part its tags reach that the editorial menus lack, by control path, its dance's poses, plus the cast's costumes and expressions, one preset of its archetypes named by the cast, and the limits above. */
@@ -251,25 +253,26 @@ function themeEntry(cast) {
 // key is the cast, which is also what the control writes, and `decode` keeps the old spellings opening (THEME_ALIAS).
 export const CAST_MENUS = Object.fromEntries(Object.keys(CASTS).map((name) => [name, themeEntry(CASTS[name])]));
 /** One control under a theme: the theme's own options added to its menu, then the theme's limits taken off it — the
- *  menu narrowed to what this cast may wear and a slider's range narrowed to what this race may be. A limit that would
+ *  menu narrowed to what this cast may wear (a slider's range is groupsFor's). A limit that would
  *  empty a menu is ignored, since a control with nothing in it is worse than one that offers too much. */
 function themed(c, t) {
   let out = t.extras[c.path] ? { ...c, options: [...c.options, ...t.extras[c.path]] } : c;
   const lim = t.limits?.[c.path]; if (!lim) return out; // a theme entry may carry no limits at all
   if (lim.options && out.options) { const keep = out.options.filter((o) => lim.options.includes(o)); if (keep.length) out = { ...out, options: keep }; }
-  if (out.kind === 'num' && (lim.min !== undefined || lim.max !== undefined)) { const min = Math.max(out.min, lim.min ?? out.min), max = Math.min(out.max, lim.max ?? out.max); if (min <= max) out = { ...out, min, max }; }
   return out;
 }
 /** The groups a page builds its panel from: GROUPS, and with a theme on, its options added, its limits applied and
- *  its presets after the base group's. With a resolved `theme` (`resolveTheme`), a slider's range is the first of: the range the cast that is on states
- *  itself (`theme.people[<the state's theme>]`, the editorial people under 'none'; its own `ranges`, whatever the
- *  value), the shipped cast's `limits` inside the theme's range for everybody, that range for everybody. */
+ *  its presets after the base group's. A slider's range is the one the generators hold that cast to, the first of: the
+ *  range the cast that is on states itself (its own `ranges`, whatever the value), its numeric `limits` inside the
+ *  range for everybody (ignored when the two do not overlap), the range for everybody. That cast is the resolved
+ *  `theme`'s (`theme.people[<the state's theme>]`, the editorial people under 'none'), the shipped one with no theme. */
 export function groupsFor(st, theme) {
   const name = themeName(st?.theme), t = CAST_MENUS[name]; if (!t && !theme) return GROUPS;
-  const all = theme?.ranges, own = theme?.people[on(name) ? name : 'editorial']?.ranges;
+  const cast = (theme?.people ?? CASTS)[on(name) ? name : 'editorial'];
   const one = (c) => {
-    const r = c.kind === 'num' && all?.[c.path], wide = r ? { ...c, min: r[0], max: r[1] } : c, out = t ? themed(wide, t) : wide;
-    return c.kind === 'num' && own && Object.hasOwn(own, c.path) ? { ...out, min: own[c.path][0], max: own[c.path][1] } : out;
+    if (c.kind !== 'num') return t ? themed(c, t) : c;
+    const all = theme?.ranges[c.path] ?? [c.min, c.max], [min, max] = cast?.ranges?.[c.path] ?? limitIn(cast?.limits?.[c.path], all) ?? all;
+    return { ...c, min, max };
   };
   return GROUPS.map((g, i) => ({ ...g, items: [...g.items.map(one), ...(i === 0 ? t?.presets ?? [] : [])] }));
 }

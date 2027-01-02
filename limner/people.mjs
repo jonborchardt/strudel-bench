@@ -56,7 +56,7 @@ export const ODDS = frozen({
 });
 /** The base theme's `ranges`: every numeric dial of the portrait with the `[min, max]` the editor's slider has
  *  (schema.mjs reads them from here; there is no second copy). Under the base theme the generators never look at
- *  these: only a range a theme states otherwise is obeyed (`obey` below). */
+ *  these: only a range a theme states otherwise, or a cast's `limits`, is obeyed (`obey` below). */
 export const RANGES = frozen({
   'face.width': [118, 205], 'face.height': [158, 245], 'face.jaw': [0.45, 1.05], 'face.chin': [0, 0.5], 'face.corner': [0, 64], 'face.skew': [-1, 1], 'face.fullness': [-1, 1],
   'face.asym.cheek': [-2, 2], 'face.asym.jaw': [-2, 2], 'face.asym.temple': [-2, 2], 'face.asym.chin': [-2, 2],
@@ -75,39 +75,49 @@ export const RANGES = frozen({
 const at = (o, path) => path.split('.').reduce((v, k) => v?.[k], o), isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 /** Write one dotted path into `o`, copying every object on the way down (a signature's or a costume's is shared with its cast). A parent that is null or a list is left alone. */
 const put = (o, path, v) => { const seg = path.split('.'), last = seg.pop(); for (const k of seg) { if (o[k] === undefined) o[k] = {}; else if (isObj(o[k])) o[k] = { ...o[k] }; else return; o = o[k]; } o[last] = v; };
-/** The ranges a theme states for this cast object: `[path, [min, max], base's range or undefined]` for every path whose
- *  resolved range (`cast.ranges[path]`, else the theme's) is not base's in value; null when there is none, which is
- *  the base theme and every call that passes no theme. A people's ranges are the `ranges` of the cast object itself. */
-const statedOf = (cast, theme) => {
-  const all = theme?.ranges ?? RANGES, own = cast?.ranges;
-  if (!own && all === RANGES) return null;
-  const out = [];
-  for (const path of new Set([...Object.keys(all), ...Object.keys(own ?? {})])) { const r = own?.[path] ?? all[path], b = RANGES[path]; if (!b || r[0] !== b[0] || r[1] !== b[1]) out.push([path, r, b]); }
+/** A cast's limit inside a range (none: just the limit), or null when it narrows nothing: a list of names (the editor's menus' business) or anything else that is not two finite numbers in order, or no overlap with the range. */
+export const limitIn = (lim, range = [-Infinity, Infinity]) => {
+  if (!Array.isArray(lim) || lim.length !== 2 || !lim.every(Number.isFinite) || lim[0] > lim[1]) return null;
+  const lo = Math.max(lim[0], range[0]), hi = Math.min(lim[1], range[1]);
+  return lo <= hi ? [lo, hi] : null;
+};
+/** What this cast object and theme hold a person to: `[path, [min, max], base's range or undefined, the range to clamp
+ *  into]` for every path that is *stated* (its resolved range, `cast.ranges[path]` else the theme's, is not base's in
+ *  value) or that the cast's numeric `limits` narrow (not where its own `ranges` speak: those go over its limits); null
+ *  when there is none. With no theme only the cast's limits are visited. Ranges and limits are those of the cast object itself. */
+export const statedOf = (cast, theme) => {
+  const all = theme?.ranges ?? RANGES, own = cast?.ranges, limits = cast?.limits ?? {};
+  const out = [], plain = !own && all === RANGES;
+  for (const path of plain ? Object.keys(limits) : new Set([...Object.keys(all), ...Object.keys(own ?? {}), ...Object.keys(limits)])) {
+    const r = own?.[path] ?? all[path], b = RANGES[path], lim = own?.[path] ? null : limitIn(limits[path], r);
+    if (r && (!b || r[0] !== b[0] || r[1] !== b[1])) out.push([path, r, b, lim ?? r]);
+    else if (lim) out.push([path, lim, undefined, lim]); // a limit alone: clamped, never mapped
+  }
   return out.length ? out : null;
 };
 const FOLLOWED = ['eyes.y', 'nose.length']; // what the mouth hangs under
-/** `p` made to obey the stated ranges `st` (`statedOf`), in place, with no draw. A number at a stated path is
+/** `p` made to obey the stated ranges and limits `st` (`statedOf`), in place, with no draw. A number at a stated path is
  *  mapped linearly from base's range to the stated one when `drew(path)` says the generator drew it and base has a
- *  range for it, and then clamped; any other number (a pin: an archetype's `set`, a signature, a build, everything
+ *  range for it, and then clamped (into the cast's limit too); any other number (a pin: an archetype's `set`, a signature, a build, everything
  *  `dress` sees) is only clamped. The mouth then moves by what that did to `eyes.y` and `nose.length` together
  *  (not when `pinned`), and is clamped to its own range, never mapped: no generator draws it. A dial the person lacks is written only when the portrait's
  *  default for it is a number outside the range: that default, clamped. */
-function obey(p, st, drew = () => false, pinned = false) {
+export function obey(p, st, drew = () => false, pinned = false) {
   if (!st) return p;
   let moved = 0;
-  const one = (path, [lo, hi], b, draw, add = 0) => {
+  const one = (path, [from, to], b, [lo, hi], draw, add = 0) => {
     const v = at(p, path);
-    if (typeof v === 'number') { const w = clamp((draw && b ? lo + ((v - b[0]) / (b[1] - b[0])) * (hi - lo) : v) + add, lo, hi); if (w !== v) put(p, path, w); return w - v; }
+    if (typeof v === 'number') { const w = clamp((draw && b ? from + ((v - b[0]) / (b[1] - b[0])) * (to - from) : v) + add, lo, hi); if (w !== v) put(p, path, w); return w - v; }
     const d = v === undefined ? at(DEFAULTS, path) : null;
     if (typeof d === 'number' && (d < lo || d > hi)) put(p, path, clamp(d, lo, hi));
     return 0;
   };
-  for (const [path, r, b] of st) if (path !== 'mouth.y') { const d = one(path, r, b, drew(path)); if (FOLLOWED.includes(path)) moved += d; }
-  const mouth = st.find(([path]) => path === 'mouth.y');
-  one('mouth.y', mouth?.[1] ?? [-Infinity, Infinity], mouth?.[2], false, pinned ? 0 : moved); // no stated range: the mouth only follows
+  for (const [path, r, b, c] of st) if (path !== 'mouth.y') { const d = one(path, r, b, c, drew(path)); if (FOLLOWED.includes(path)) moved += d; }
+  const free = [-Infinity, Infinity], [, r, b, c] = st.find(([path]) => path === 'mouth.y') ?? [, free, undefined, free];
+  one('mouth.y', r, b, c, false, pinned ? 0 : moved); // no stated range: the mouth only follows
   return p;
 }
-/** Whether the archetype `name` of `cast` pins the mouth's height, for `dress`, which has only the names: the same lookup as the first line of `identityFrom`, so keep the two alike. */
+/** Whether the archetype `name` of `cast` pins the mouth's height, for `dress`, which has only the names. It finds the archetype as the first line of `identityFrom` does (keep the order alike), but takes no cast too: a copied identity has lost its own. */
 const mouthPinned = (cast, name) => (cast?.archetypes?.[name] ?? ARCHETYPES[name] ?? ARCHETYPES.plainContrast).set?.mouth?.y !== undefined;
 const within = (keys, path) => keys.some((k) => path === k || path.startsWith(k + '.'));
 /** The structure of a face from a family, perturbed by the seed: the shape, the eyes, the nose, the mouth, and three or four coherent asymmetries tied to one side (the fuller cheek's jaw corner is the softer one, the eye over it a little lower, the chin toward it, a temple wider). `a` (an archetype) overrides the family's lists. `theme` (a resolved one, optional; unset is base) gives the odds, and its ranges for everybody are applied to the face. */
@@ -135,7 +145,7 @@ const lightOf = (s, amount) => ({ side: rand(s) < 0.5 ? -1 : 1, amount }); // th
 const stanceOf = (s) => { const r = () => rand(s), d = r() < 0.5 ? -1 : 1, lean = (0.3 + r() * 0.7) * STANCE; return { headX: d * 4 * lean, headY: (r() - 0.5) * 8, headTilt: d * 0.08 * lean, bodyX: 0, bodyTilt: -d * 0.03 * lean, turn: (r() - 0.5) * 0.9, shoulder: d * 0.5 * lean }; };
 export const STANCE = 1; // the crowd's stance amplitude: 0 is a passport photo, 1 the resting lean, more is theatrical
 
-/** A new character of `cast` from the state's generator: a face from one of the cast's structural families (FAMILIES), hair and wardrobe from the cast's pools (tag queries over the part library), the role picking the hat, the energy the smile; one memorable thing per face (a detail, an earring or a chain, glasses, or a beard), never every detail system at once; a resting pose of its own. Every pick consumes one draw whether or not the pool has anything in it (an empty pool gives the registry's default part), so a thinner cast is the same person in plainer clothes. The cast's `base` (its signature: dead eyes, rotten teeth) goes over the result. `theme` (a resolved one, optional; unset is base) gives the odds and the ranges: the cast object's own `ranges`, else the theme's. */
+/** A new character of `cast` from the state's generator: a face from one of the cast's structural families (FAMILIES), hair and wardrobe from the cast's pools (tag queries over the part library), the role picking the hat, the energy the smile; one memorable thing per face (a detail, an earring or a chain, glasses, or a beard), never every detail system at once; a resting pose of its own. Every pick consumes one draw whether or not the pool has anything in it (an empty pool gives the registry's default part), so a thinner cast is the same person in plainer clothes. The cast's `base` (its signature: dead eyes, rotten teeth) goes over the result. `theme` (a resolved one, optional; unset is base) gives the odds and the ranges: the cast object's own `ranges`, else the theme's. The cast's numeric `limits` clamp the result, theme or none. */
 export function characterFrom(cast, s, role = 'none', energy = 0.5, theme) {
   const O = theme?.odds ?? ODDS, r = () => rand(s), pick = (a, dflt) => { const t = r(); return a?.length ? a[Math.floor(t * a.length)] : dflt; }, hats = (cast.wardrobe ?? WARDROBE)[role] ?? (cast.wardrobe ?? WARDROBE).none, P = (k) => poolOf(cast, k);
   const skins = cast.skins?.length ? cast.skins : SKINS, hairs = cast.hairColors?.length ? cast.hairColors : HAIRS, clothes = cast.clothes?.length ? cast.clothes : CLOTHES;
@@ -262,7 +272,7 @@ const AGE_DETAILS = { young: [], mid: ['underEyeLines'], old: ['crowsFeet', 'for
 export const pickIn = (s, list) => pickFrom(list, rand(s));
 const choose = (s, v, all) => (Array.isArray(v) ? v[Math.floor(rand(s) * v.length)] : v ?? all[Math.floor(rand(s) * all.length)]);
 
-/** A stable person of `cast` from one of its archetypes: `{ id, name, base, home, torso }`, `base` what every portrait of them starts from, `home` the styling they arrive in. The seed jitters the face inside the archetype, so two people of one archetype differ; the cast's `asym` and `contrast` dials and its `build` (when not 'default') go on the base. An archetype's own `skins`/`hairColors` name SKIN_COLORS/HAIR_COLORS entries; unnamed, the cast's palettes are drawn from. `theme` (a resolved one, optional; unset is base) gives the face's odds and the ranges: the cast object's own `ranges`, else the theme's. */
+/** A stable person of `cast` from one of its archetypes: `{ id, name, base, home, torso }`, `base` what every portrait of them starts from, `home` the styling they arrive in. The seed jitters the face inside the archetype, so two people of one archetype differ; the cast's `asym` and `contrast` dials and its `build` (when not 'default') go on the base. An archetype's own `skins`/`hairColors` name SKIN_COLORS/HAIR_COLORS entries; unnamed, the cast's palettes are drawn from. `theme` (a resolved one, optional; unset is base) gives the face's odds and the ranges: the cast object's own `ranges`, else the theme's. The cast's numeric `limits` clamp the base, theme or none. */
 export function identityFrom(cast, s, name, id = 0, theme) {
   const a = cast.archetypes[name] ?? ARCHETYPES[name] ?? ARCHETYPES.plainContrast, r = () => rand(s), P = (k) => poolOf(cast, k);
   const { shape, face, eyes, nose, mouth } = faceDrawn(s, a.family ?? pickFrom(Object.keys(cast.families), r()), a, cast.irises?.length ? cast.irises : IRIS, theme?.odds);
@@ -284,7 +294,7 @@ export function identityFrom(cast, s, name, id = 0, theme) {
   }, sig = signatureOf(cast, s), base = merge(merge(drawn, sig), a.set ?? {}); // the cast's signature (the undead's milky eyes, an elf's pointed ears) over the seed's draw, then the archetype's pinned numbers over both: the art direction
   if (a.set?.mouth?.y === undefined) base.mouth.y = base.eyes.y + 10 + base.nose.length + LIP_GAP[0] + r() * (LIP_GAP[1] - LIP_GAP[0]); // a pinned nose moves the mouth with it, as the seed's draw would have
   obey(base, statedOf(cast, theme), (path) => !within(['build', 'body', 'neck', 'light.contrast', 'mouth.smile'], path) && at(sig, path) === undefined && at(a.set, path) === undefined, a.set?.mouth?.y !== undefined); // what the archetype, the cast or the signature fixed is clamped, what the seed drew is mapped
-  // the cast object rides along unlisted (Object.keys is unchanged), so dress finds this people's ranges; a copy of the identity loses it and is dressed by everybody's
+  // the cast object rides along unlisted (Object.keys is unchanged), so dress finds this people's ranges and limits; a copy of the identity loses it and is dressed by everybody's ranges
   return Object.defineProperty({ id, name, torso, base, home: { costume: a.costume ?? 'plainTee', makeup: a.makeup ?? 'none', marks: a.marks ?? 'none', prop: 'none', hat: a.hat ?? null } }, 'cast', { value: cast });
 }
 /** A stable editorial person (the tableau's twenty-four): `identityFrom` on the EDITORIAL cast, pinned by test/cast-golden.test.mjs. */
@@ -312,7 +322,7 @@ export const EXPRESSIONS = {
 export const EDITORIAL_EXPRESSIONS = Object.keys(EXPRESSIONS);
 /** An expression as the numbers a world animates between: smile, open, eyes (an openness factor), brow (a lift), skew (the brows'), inner (the brows' inner ends), squint, lip (the mouth's skew), press. */
 export const exprVals = (name) => { const e = EXPRESSIONS[name] ?? EXPRESSIONS.deadpan; return { smile: e.mouth.smile, open: e.mouth.open ?? 0, eyes: e.eyes.openness ?? 1, brow: e.eyes.browLift ?? 0, skew: e.eyes.browSkew ?? 0, inner: e.eyes.browInner ?? 0, squint: e.eyes.squint ?? 0, lip: e.mouth.skew ?? 0, press: e.mouth.press ?? 0 }; };
-/** The identity dressed for a shot: `styling` = { costume, variant, makeup: [names], marks: [names], props: [names], hat: { style, color, accent } | name, expression, pose, look, stance, lighting (a LOOKS name) }; unset keys fall back to the identity's home styling. Returns portraitOps' options. `theme` (a resolved one, optional; unset is base) gives the ranges the result is clamped to: those of the cast the identity was made of, else the theme's. */
+/** The identity dressed for a shot: `styling` = { costume, variant, makeup: [names], marks: [names], props: [names], hat: { style, color, accent } | name, expression, pose, look, stance, lighting (a LOOKS name) }; unset keys fall back to the identity's home styling. Returns portraitOps' options. `theme` (a resolved one, optional; unset is base) gives the ranges the result is clamped to: those of the cast the identity was made of, else the theme's. That cast's numeric `limits` clamp it too, theme or none. */
 export function dress(idn, styling = {}, theme) {
   const st = styling, family = st.costume ?? idn.home.costume, cos = (COSTUMES[family] ?? COSTUMES.plainTee)(st.variant ?? 0);
   const { props: cprops = [], accessories: cacc = [], ...garments } = cos;
@@ -331,7 +341,7 @@ export function dress(idn, styling = {}, theme) {
   p.seed = idn.id * 13 + (st.variant ?? 0) * 3 + 1;
   p.blush = 0;
   const look = LOOKS[st.lighting]; if (look) { p.light = { ...p.light, ...look.light }; p.figure = { ...p.figure, ...look.figure }; if (look.makeup) p.makeup = [...new Set([...p.makeup, ...look.makeup])]; } // a lighting look over whoever this is: the person stays, the light, the colour and the shadow shapes change
-  return obey(p, statedOf(idn.cast, theme), undefined, mouthPinned(idn.cast, idn.name)); // a theme's ranges: clamped, never mapped, since nothing here is drawn
+  return obey(p, statedOf(idn.cast, theme), undefined, mouthPinned(idn.cast, idn.name)); // the ranges and the limits: clamped, never mapped, since nothing here is drawn
 }
 /** Lighting looks any person can be dressed in (`dress(idn, { lighting: 'noir' })`), so a song's cast can go noir for
  *  a section without a cast of its own: the light and the colour grade, never the people. `light` goes over the

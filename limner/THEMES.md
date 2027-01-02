@@ -121,10 +121,10 @@ unpinned beard, a detail) are not in the table.
   writes `identityFrom(resolved.people.dwarves, s, name, id, resolved)`. A cast object without `ranges`, such as a
   plain `CASTS.dwarves` passed beside a theme, gets everybody's. The range of a path is the cast's, else the theme's.
   `identityFrom` leaves the cast object on the identity as an unlisted property (`Object.keys` is unchanged) and
-  `dress` reads that cast's ranges; a copy of the identity (`{ ...idn }`, `structuredClone`, a worker message) loses
-  it and is dressed by everybody's.
-- **Stated.** Only a path whose range differs in value from base's is touched, so the base theme does no arithmetic
-  and moves nobody. No draw is consumed.
+  `dress` reads that cast's ranges and limits; a copy of the identity (`{ ...idn }`, `structuredClone`, a worker
+  message) loses it and is dressed by everybody's ranges.
+- **Stated.** Only a path whose range differs in value from base's is touched, so the base theme's ranges move
+  nobody. No draw is consumed.
 - **Draws are mapped, pins are clamped.** A number the generator drew is mapped linearly from base's range to the
   stated one and then clamped, so widening `nose.width` widens the noses. A number nobody drew there is only
   clamped: an archetype's `set`, the cast's signature (a constant or a rule), its `build`, the smile. A path base
@@ -137,10 +137,17 @@ unpinned beard, a detail) are not in the table.
 - **The editor.** `groupsFor(state, theme)` and `controlsFor(state, theme)` (`schema.mjs`) take a resolved theme.
   The cast that is on is `theme.people[<the state's theme>]`, the `editorial` people under `none`. A slider's range
   is the first that applies: the range that cast states itself (its own `ranges` has the path, whatever the value,
-  base's included); the shipped cast's `limits` inside everybody's range; everybody's range. So a people's range
-  goes over its cast's `limits`: a slider has to be able to show the person the generator made.
-- **A cast's `limits` stay the editor's.** No generator enforces them. Enforcing them would change seeded people of
-  the base theme (the dwarves' signature draws `ears.pointed` past their own limit), which rule 7 forbids.
+  base's included); its numeric `limits` inside everybody's range; everybody's range. With no theme the cast is the
+  shipped one.
+- **A cast's numeric `limits` are enforced.** An entry that is two finite numbers, min first
+  (`limits: { 'ears.pointed': [0, 0.15] }`), clamps what `characterFrom`, `identityFrom` and `dress` return, with a
+  theme or without one. It clamps and never maps, and consumes no draw. Whose limits: those of the cast object, found as
+  its `ranges` are. The order is the editor's: where the people's own `ranges` has the path, that range alone and the
+  limit is not applied; else the limit inside everybody's range, and when the two do not overlap the limit is ignored;
+  else everybody's range. So a slider always reaches the person the generator made. A theme's `limits` for a people
+  replaces that people's whole map: a dial it leaves out has no limit. **A limit that lists names**
+  (`'mouth.teeth': ['fangs']`) **stays the editor's**: it narrows a menu, always the shipped cast's, and no generator
+  reads it, because choosing a name is a pool's business. `faceOf` alone is given no cast and applies no limits.
 
 ## definePart (shipped)
 

@@ -199,8 +199,10 @@ renderPortrait(game.person({ cast: 'ratfolk', seed: 7 }));
 ```
 
 `resolveTheme(theme)` is the resolving alone: base, each theme in `extends`, then the theme, key by key, frozen; an
-unknown key or a malformed value throws and names it. Today a bound instance obeys the theme's `people`; the other
-keys are checked and carried. [THEMES.md](THEMES.md) is the contract and says what is still to come.
+unknown key or a malformed value throws and names it. Today a bound instance obeys the theme's `people`, `odds` and
+`ranges`; the other keys are checked and carried. A cast's numeric `limits` (a dwarf's `ears.pointed` is at most
+0.15) clamp everybody the generators and `dress` make of it, with a theme or without. [THEMES.md](THEMES.md) is the
+contract and says what is still to come.
 
 ### Anatomy is solved, not stated
 
