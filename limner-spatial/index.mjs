@@ -21,7 +21,8 @@ import { DEFAULTS as _DEFAULTS } from './person.mjs';
 import { paramsIn, ITEMS, at } from './schema.mjs';
 import { settleIn } from './translate.mjs';
 import { crowdOf } from './crowds.mjs';
-import { resolveLayers, outOfRange, denied, unknown } from './theme.mjs';
+import { resolveLayers, outOfRange, denied, unknown, isPlain } from './theme.mjs';
+import { definePart, findPart, NAMES as PART_NAMES } from './parts.mjs';
 
 const is = (ok, must) => ({ merge: 'replace', check: (v) => (ok(v) ? null : `must be ${must}`) }), keys = (names, of) => ({ merge: 'keys', keys: Object.fromEntries(names.map((n) => [n, of])) });
 const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v), isNum = Number.isFinite, listOf = (ok) => (v) => Array.isArray(v) && v.length > 0 && v.every(ok), isName = (n) => typeof n === 'string' && n !== '';
@@ -44,13 +45,49 @@ const THEME = { merge: 'keys', keys: {
   looks: is(listOf((l) => Array.isArray(l) && l.length === 4 && l.every(isHex)), 'a list of looks, each four colours, #rrggbb, and not an empty one'), everyday: NAMES, heads: NAMES,
   common: keys(_BODIES, { merge: 'keys', keys: { hair: NAMES, not: is((v) => Array.isArray(v) && v.every(isName), 'a list of names'), wear: NAMES } }),
   hers: { merge: 'keys', keys: Object.fromEntries(GROUPS.map((g) => [g, keys(numbers(g), FACTOR)])) }, least: keys(GROUPS.flatMap(numbers), NUMBER), most: keys(GROUPS.flatMap(numbers), NUMBER), odds: keys(Object.keys(BASE.odds), ODD),
+  parts: keys(Object.keys(PART_NAMES), { merge: 'map', of: is((v) => typeof v?.solids === 'function', 'a part: an object with a function called solids') }), // by kind, then by name: what definePart takes
 } };
+/** A theme and every theme it stands on, each once, lowest first: the merged theme no longer says whose a part is. */
+const layersOf = (theme, seen = new Set()) => (!isPlain(theme) || seen.has(theme) ? [] : (seen.add(theme), [...(Array.isArray(theme.extends) ? theme.extends : []).flatMap((t) => layersOf(t, seen)), theme]));
+/** The parts each layer brings, as `<its name>/<name>`. All of them or none: a name another part object has throws before any is registered; the same object again is the same theme resolved twice. */
+function registerParts(theme) {
+  const fresh = [];
+  for (const t of layersOf(theme)) for (const [kind, named] of Object.entries(t.parts ?? {})) for (const [name, part] of Object.entries(named ?? {})) {
+    if (part === undefined) continue;
+    const full = `${t.name}/${name}`, had = findPart(kind, full) ?? fresh.find((f) => f[0] === kind && f[1] === full)?.[2];
+    if (had && had !== part) throw new Error(`theme "${t.name}": parts.${kind}.${name} cannot be registered: the ${kind} "${full}" is already another part (two themes of one name, or one module loaded under two URLs)`);
+    if (!had) fresh.push([kind, full, part]);
+  }
+  for (const f of fresh) definePart(...f);
+}
 
-/** A theme resolved: base (everything shipped), each theme in `extends`, then the theme itself, a later layer winning key by key. Frozen. An unknown key or a malformed value throws, naming the theme and the key. */
+/** A theme resolved: base (everything shipped), each theme in `extends`, then the theme itself, a later layer winning key by key. Frozen. Each layer's `parts` are registered as `<that layer's name>/<name>`, all or none; a different part under a taken name throws. An unknown key or a malformed value throws, naming the theme and the key. */
 export function resolveTheme(theme) {
   const T = resolveLayers(THEME, BASE, theme);
   for (const [kind, k] of Object.entries(T.people)) for (const key of Object.keys(k.deny ?? {})) if (key !== 'hairs' && k.deny[key].includes('none')) throw new Error(`theme "${T.name}": people.${kind}.deny.${key} may not hold "none": for always one, give the kind a list or a chance of 1`);
+  registerParts(theme);
   return T;
+}
+/** The theme a module holds, resolved here: `url` is absolute and the module's default export is the theme. A worker calls this before it cuts, so it has the theme's parts. */
+export async function loadTheme(url) {
+  let m; try { m = await import(url); } catch (e) { throw new Error(`theme ${url}: the module could not be loaded: ${e.message}`); }
+  if (m.default === undefined) throw new Error(`theme ${url}: the module has no default export, which is to be the theme`);
+  try { return resolveTheme(m.default); } catch (e) { throw new Error(`theme ${url}: ${e.message}`); }
+}
+/** What `createBench` and a host's studio are given as `theme`: nothing (null), a theme that is only data, or the absolute URL of a module (`loadTheme`). `{ url, ready }`: `url` is what each worker is to import, null for data; `ready` the theme resolved on this thread. */
+export function themeGiven(theme) {
+  if (theme === undefined || theme === null) return null;
+  let url = null, ready;
+  if (typeof theme === 'string' || theme instanceof URL) {
+    try { url = new URL(theme).href; } catch { throw new Error(`theme ${theme}: must be the absolute URL of a module, as new URL('./my-theme.mjs', import.meta.url) is`); }
+    ready = loadTheme(url);
+  } else {
+    const adds = layersOf(theme).find((t) => isPlain(t.parts) && Object.values(t.parts).some((named) => isPlain(named) && Object.keys(named).length));
+    if (adds) throw new Error(`theme "${adds.name}": adds parts, which a worker only has once it has imported them: pass the absolute URL of a module whose default export is the theme`);
+    ready = Promise.resolve(resolveTheme(theme));
+  }
+  ready.catch(() => {}); // whoever cuts is told; nobody else need be
+  return { url, ready };
 }
 /** `{ folk, asBody, aged, params, settle, check, crowdOf, kinds }` bound to a theme, resolved once, here; with no theme, what the plain exports are. Nothing global is switched, so two can be used side by side. */
 export function limnerSpatial(theme) {
