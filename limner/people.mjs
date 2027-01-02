@@ -346,7 +346,7 @@ export function dress(idn, styling = {}, theme) {
   const p = merge(idn.base, garments);
   p.hat ??= { style: 'none', color: BLACK, accent: '#2a2a2d' }; p.jacket ??= { style: 'none' }; p.top ??= { style: 'crewTshirt', color: '#6e7278' };
   const hat = st.hat ?? idn.home.hat; if (hat && !cos.hat) p.hat = typeof hat === 'string' ? { style: hat, color: BLACK, accent: '#2a2a2d' } : { ...p.hat, ...hat }; // the shot's hat, else the person's own
-  if (idn.cast?.deny?.hat?.includes(p.hat.style)) p.hat = { ...p.hat, style: 'none' }; // before the bun rule: a denied hat must not flatten a bun
+  swept(p, idn.cast); // before the bun rule: a denied hat must not flatten a bun
   if (p.hat.style !== 'none' && (p.hair.style === 'highBun' || !HAIR[p.hair.style])) p.hair = { style: 'lowBun' }; // a hat sits on any registered style but a high bun (a theme's styles included): HAT_HAIR is the list a random hat picks from, not this check
   const mk = st.makeup ?? [idn.home.makeup].flat(), marks = st.marks ?? [idn.home.marks].flat(), props = [...cprops, ...(st.props ?? [idn.home.prop])]; // a home makeup or marks may be a list (a theme's zombie wears its rot in several layers)
   p.makeup = mk.filter((x) => x && x !== 'none'); p.marks = marks.filter((x) => x && x !== 'none'); p.props = props.filter((x) => x && x !== 'none');
