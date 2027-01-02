@@ -218,7 +218,7 @@ when `deny` leaves a kind no hair or no clothes.
 
 - Names added to a list (`add`). The names in `hairs`, `wear`, `hats`, `heads`, `everyday`, `common` and `deny` are not
   checked when a theme is resolved: `check` finds an unknown one on a person.
-- Hats, props and pendants in a theme (`parts`). Until then `definePart` adds them, and a theme may name them.
+- Hats, props, pendants and outfits in a theme (`parts`). Until then `definePart` adds them, and a theme may name them.
 - Crowds of a theme's own, and the editor and its links.
 
 These keys throw as unknown today and are not silently ignored. `anatomy` and `costumes` are not keys here and will not
