@@ -27,7 +27,7 @@ const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v), isNum =
 const HEX = is(isHex, 'a colour, #rrggbb'), COLORS = is(listOf(isHex), 'a list of colours, #rrggbb, and not an empty one'), NAMES = is(listOf(isName), 'a list of names, and not an empty one');
 const ODD = is((v) => isNum(v) && v >= 0 && v <= 1, 'a chance from 0 to 1'), RANGE = is((v) => Array.isArray(v) && v.length === 2 && v.every(isNum) && v[0] <= v[1], '[min, max]: two numbers, min <= max'), NUMBER = is(isNum, 'a number'), FACTOR = is((v) => isNum(v) && v > 0, 'a number above 0');
 // the numbers a person has in a group, without the four that folk and asBody settle from the body and by chance
-const numbers = (g) => Object.keys(_DEFAULTS[g]).filter((k) => typeof _DEFAULTS[g][k] === 'number' && !['bust', 'lines', 'lash', 'hoops'].includes(k)), GROUPS = ['build', 'head', 'brows', 'nose', 'mouth', 'eyes', 'ears'];
+const numbers = (g) => Object.keys(_DEFAULTS[g]).filter((k) => typeof _DEFAULTS[g][k] === 'number' && !['bust', 'lines', 'lash', 'hoops'].includes(k)), GROUPS = Object.keys(BASE.hers);
 const KIND = { merge: 'keys', keys: {
   about: is((v) => typeof v === 'string', 'a sentence'), ...Object.fromEntries(['build', 'head', 'nose', 'ears', 'mouth'].map((g) => [g, keys(numbers(g), RANGE)])), eyes: { merge: 'keys', keys: { ...keys(numbers('eyes'), RANGE).keys, white: HEX } },
   skin: COLORS, hairColors: COLORS, irises: COLORS, hairs: NAMES, wear: NAMES, hats: NAMES, beards: ODD, beard: RANGE, brows: FACTOR, lips: HEX, blush: HEX,
