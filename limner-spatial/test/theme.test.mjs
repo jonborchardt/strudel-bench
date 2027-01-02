@@ -1,7 +1,7 @@
 // resolveTheme and limnerSpatial(theme): THEMES.md's contract, and that the base theme is exactly the people there were before there were themes.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import * as plain from '../index.mjs'; import { limnerSpatial, resolveTheme, KINDS } from '../index.mjs'; import { CROWDS, crowdOf } from '../crowds.mjs'; import { params } from '../schema.mjs';
+import * as plain from '../index.mjs'; import { limnerSpatial, resolveTheme, KINDS } from '../index.mjs'; import { CROWDS, crowdOf } from '../crowds.mjs'; import { params, OUTFITS } from '../schema.mjs'; import { settle } from '../translate.mjs'; import { DESCRIBED, MORE } from '../described-final.mjs'; import { ORDINARY } from '../ordinary.mjs';
 
 // Recorded from folk.mjs and age.mjs at c9a1ff4, before a theme was read anywhere. It is never written anew to make this pass: another digest means somebody moved.
 const BEFORE = '0e6292a422c56487840a4cc6f16e95ddb7146eefcf50b58fb1f32f2532f818c2';
@@ -18,7 +18,7 @@ test('nobody has moved: the plain exports', () => assert.equal(digest(plain, pla
 test('nobody has moved: bound to nothing and to an empty theme, and the kinds are the ones there were', () => {
   const base = limnerSpatial(); assert.equal(digest(base, base.kinds), BEFORE); assert.equal(digest(limnerSpatial({ name: 'empty' }), base.kinds), BEFORE);
   assert.deepEqual(Object.keys(base.kinds), Object.keys(KINDS)); assert.deepEqual(base.kinds, KINDS); for (const k of Object.keys(KINDS)) assert.equal(base.kinds[k], KINDS[k]);
-  assert.deepEqual(Object.keys(base).sort(), ['aged', 'asBody', 'crowdOf', 'folk', 'kinds', 'params']); assert.ok(Object.isFrozen(resolveTheme())); assert.ok(!Object.isFrozen(KINDS));
+  assert.deepEqual(Object.keys(base).sort(), ['aged', 'asBody', 'check', 'crowdOf', 'folk', 'kinds', 'params', 'settle']); assert.ok(Object.isFrozen(resolveTheme())); assert.ok(!Object.isFrozen(KINDS));
 });
 
 const SEEDS = Array.from({ length: 200 }, (_, i) => i), bound = (t) => limnerSpatial({ name: 't', ...t }), all = (L, kind = 'human', years = 30, body = null) => SEEDS.map((s) => L.folk(s, kind, body, years));
@@ -109,8 +109,8 @@ test('a bound crowd is the theme\'s people', () => {
 });
 test('a bad theme throws, naming the theme and the key', () => {
   const bad = (t, path, must = '') => assert.throws(() => resolveTheme({ name: 'mine', ...t }), (e) => e.message.startsWith(`theme "mine": ${path} `) && e.message.includes(must), `${path}: ${JSON.stringify(t)}`);
-  for (const k of ['colour', 'ranges', 'deny', 'add', 'parts', 'costumes', 'anatomy', 'crowds']) bad({ [k]: {} }, k, 'not a key');
-  bad({ odds: { glases: 1 } }, 'odds.glases'); bad({ people: { elf: { nose: { widht: [1, 1] } } } }, 'people.elf.nose.widht'); bad({ people: { elf: { head: { lines: [1, 1] } } } }, 'people.elf.head.lines'); bad({ people: { elf: { outfit: {} } } }, 'people.elf.outfit'); bad({ people: { elf: { deny: {} } } }, 'people.elf.deny'); bad({ people: { 7: {} } }, 'people.7'); bad({ people: { elf: [] } }, 'people.elf');
+  for (const k of ['colour', 'deny', 'add', 'parts', 'costumes', 'anatomy', 'crowds']) bad({ [k]: {} }, k, 'not a key');
+  bad({ odds: { glases: 1 } }, 'odds.glases'); bad({ people: { elf: { nose: { widht: [1, 1] } } } }, 'people.elf.nose.widht'); bad({ people: { elf: { head: { lines: [1, 1] } } } }, 'people.elf.head.lines'); bad({ people: { elf: { outfit: {} } } }, 'people.elf.outfit'); bad({ people: { elf: { add: {} } } }, 'people.elf.add'); bad({ people: { 7: {} } }, 'people.7'); bad({ people: { elf: [] } }, 'people.elf');
   bad({ hers: { build: { bust: 2 } } }, 'hers.build.bust'); bad({ hers: { hat: {} } }, 'hers.hat'); bad({ least: { nose: 1 } }, 'least.nose'); bad({ common: { nobody: {} } }, 'common.nobody'); bad({ common: { feminine: { shoes: [] } } }, 'common.feminine.shoes');
   for (const r of [[2, 1], [1], 5, ['a', 'b'], [1, NaN], [0, Infinity], null]) { bad({ people: { elf: { nose: { width: r } } } }, 'people.elf.nose.width', '[min, max]'); bad({ people: { elf: { beard: r } } }, 'people.elf.beard', '[min, max]'); }
   for (const c of ['#abc', 'red', '123456', '#12345g', 7, null]) { bad({ gray: c }, 'gray', '#rrggbb'); for (const k of ['skin', 'hairColors', 'irises', 'grays']) bad({ [k]: ['#123456', c] }, k, '#rrggbb'); for (const k of ['lips', 'blush']) bad({ people: { elf: { [k]: c } } }, `people.elf.${k}`); bad({ people: { elf: { eyes: { white: c } } } }, 'people.elf.eyes.white'); }
@@ -123,4 +123,65 @@ test('a bad theme throws, naming the theme and the key', () => {
 test('THEMES.md ships, names every key and every chance, and needs no other package\'s file', () => {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')), text = readFileSync(new URL('../THEMES.md', import.meta.url), 'utf8'); assert.ok(pkg.files.includes('THEMES.md') && pkg.files.includes('theme.mjs'));
   for (const k of [...Object.keys(resolveTheme()), ...Object.keys(resolveTheme().odds), ...Object.values(KINDS).flatMap(Object.keys)]) assert.ok(text.includes(`\`${k}\``), `${k} is not in THEMES.md`); assert.ok(!/\.\.\/|limner\/THEMES|limner\/theme/.test(text));
+});
+
+// --- ranges, deny and check ---
+const HUNDRED = SEEDS.slice(0, 100), THOUSAND = Array.from({ length: 1000 }, (_, i) => i), LONG = { 'nose.length': [0.35, 2.5] }, noses = (L, kind, years = 82) => HUNDRED.map((s) => L.folk(s, kind, null, years).nose.length);
+test('a theme widens nose.length and a hundred seeds include noses past base\'s range', () => {
+  const wide = noses(bound({ ranges: LONG }), 'goblin'); assert.ok(wide.some((v) => v > 1.7)); assert.ok(wide.every((v) => v <= 2.5)); assert.ok(noses(limnerSpatial(), 'goblin').every((v) => v <= 1.7));
+  const elf = { people: { elf: { nose: { length: [1.8, 2.4] } } } }, long = noses(bound({ ranges: LONG, ...elf }), 'elf'); assert.ok(long.some((v) => v > 1.7)); assert.ok(long.every((v) => v <= 2.5)); assert.ok(noses(bound(elf), 'elf').every((v) => v <= 1.7), 'without ranges the cut stays');
+});
+test('a narrowed range holds for folk, asBody and aged, a kind\'s own over everybody\'s', () => {
+  const L = bound({ ranges: { 'nose.length': [0.9, 1] } }), E = bound({ ranges: { 'nose.length': [0.9, 1] }, people: { elf: { ranges: { 'nose.length': [1.1, 1.2] } } } }), inside = (p, a, b, why) => assert.ok(p.nose.length >= a && p.nose.length <= b, `${why}: ${p.nose.length}`);
+  for (const kind of Object.keys(KINDS)) for (const s of HUNDRED) {
+    const p = L.folk(s, kind); for (const q of [p, L.asBody(p, 'feminine'), L.asBody(p, 'masculine'), L.aged(p, 5), L.aged(p, 50), L.aged(p, 82)]) inside(q, 0.9, 1, `${kind} ${s}`);
+    const e = E.folk(s, kind), [a, b] = kind === 'elf' ? [1.1, 1.2] : [0.9, 1]; for (const q of [e, E.asBody(e, 'feminine', kind), E.asBody(e, 'masculine', kind), E.aged(e, 82, kind)]) inside(q, a, b, `${kind} ${s} of its kind`); inside(E.aged(e, 82), 0.9, 1, 'without a kind, everybody\'s');
+  }
+  assert.throws(() => E.aged(E.folk(1), 50, 'nokind'), /no such kind of people: nokind/);
+});
+test('a range that leaves a default out has folk write the nearest end, and auto stays auto', () => {
+  const L = bound({ ranges: { 'build.arch': [0.5, 1], 'outfit.heel': [3, 6], 'hat.crown': [10, 12] } }), here = (f) => f.filter((x) => ['build.arch', 'outfit.heel', 'hat.crown'].includes(x.path));
+  for (const kind of ['human', 'gnome']) for (const s of HUNDRED) { const p = L.folk(s, kind), whole = plain.personOf(p); assert.deepEqual([whole.build.arch, whole.outfit.heel, whole.hat.crown ?? null], [0.5, 3, null]); assert.deepEqual(here(L.check(p, kind)), []); assert.deepEqual(here(L.check(whole, kind)), []); }
+});
+test('a bound settle keeps the WHOLE words inside the theme\'s ranges, and with no theme is settle', () => {
+  const fat = { text: '', from: [['very fat', { fat: 1 }]], near: [], no: [], want: [] }, was = settle(fat).plain['build.waist']; assert.ok(was > 20, 'the entry would pass the range');
+  assert.equal(bound({ ranges: { 'build.waist': [9.5, 20] } }).settle(fat).plain['build.waist'], 20); assert.equal(bound({ ranges: { 'build.waist': [9.5, 40] } }).settle(fat).plain['build.waist'], was);
+  const base = limnerSpatial(); for (const { raw } of [...DESCRIBED, ...MORE, ...ORDINARY]) assert.deepEqual(base.settle(raw), settle(raw));
+});
+test('a denied hat never appears on that kind over a thousand seeds', () => {
+  const hats = (L, kind) => new Set(THOUSAND.map((s) => L.folk(s, kind).hat.style)), deny = { people: { gnome: { deny: { hats: ['cone'] } } } };
+  assert.ok(hats(limnerSpatial(), 'gnome').has('cone')); assert.deepEqual([...hats(bound(deny), 'gnome')], ['brim']);
+  assert.ok(!hats(bound({ extends: [{ name: 'under', people: { gnome: { hats: ['cone', 'tall'] } } }], ...deny }), 'gnome').has('cone'), 'from a lower layer\'s list');
+  assert.ok(!hats(bound({ extends: [{ name: 'under', ...deny }], people: { gnome: { hats: ['cone', 'tall'], deny: { hats: ['brim'] } } } }), 'gnome').has('cone'), 'denials of every layer unite, whatever a later one adds');
+  const caps = hats(bound({ odds: { hat: 1 }, people: { human: { deny: { hats: ['cap'] } } } }), 'human'); assert.ok(!caps.has('cap') && caps.has('beanie') && !caps.has('none'), 'from the list in code');
+  assert.deepEqual([...hats(bound({ people: { gnome: { deny: { hats: ['cone', 'brim'] } } } }), 'gnome')], ['none']); assert.deepEqual([...hats(bound({ odds: { hat: 1 }, people: { human: { deny: { hats: ['beanie', 'cap', 'bucket', 'brim', 'hood'] } } } }), 'human')], ['none'], 'every hat denied is no hat');
+});
+test('denied clothes, hair, beards and glasses stay off the kind, free spirits and other bodies and ages too', () => {
+  const D = { wear: ['suit', 'tee', 'gown'], hairs: ['bob', 'crop', 'long'], beards: ['full', 'goatee'], glasses: ['round'] }, got = { wear: new Set(), hairs: new Set(), beards: new Set(), glasses: new Set() };
+  for (const free of [0, 0.125, 1]) { const L = bound({ odds: { free, glasses: 1 }, people: { human: { beards: 1, deny: D } } }); for (const s of THOUSAND) { const p = L.folk(s, 'human'); for (const q of s % 20 ? [p] : [p, L.asBody(p, 'feminine', 'human'), L.asBody(p, 'masculine', 'human'), L.aged(p, 12, 'human'), L.aged(p, 82, 'human')]) {
+    for (const [k, n] of [['wear', q.outfit.style], ['hairs', q.hair.style], ['beards', q.beard.style], ['glasses', q.glasses.style]]) { assert.ok(!D[k].includes(n), `${k} ${n}, seed ${s}, free ${free}`); got[k].add(n); } assert.deepEqual(L.check(q, 'human').filter((f) => f.check === 'denied'), []); } } }
+  assert.ok(got.beards.has('moustache') && got.glasses.has('rect') && got.wear.size > 2 && got.hairs.size > 2, 'and the rest still comes');
+  const shaven = bound({ people: { dwarf: { deny: { beards: ['full'] } } } }); assert.ok(THOUSAND.every((s) => shaven.folk(s, 'dwarf').beard.style === 'none'), 'no beard left is none');
+  const elf = bound({ odds: { free: 1 }, people: { elf: { deny: { wear: ['gown', 'robe', 'tunic', 'overcoat'], hairs: ['long', 'bun', 'braids', 'ponytail', 'swept'] } } } }); // a free spirit whose own lists are gone goes on to the theme's and the body's
+  for (const s of HUNDRED) { const p = elf.folk(s, 'elf'); assert.ok(!['gown', 'robe', 'tunic', 'overcoat'].includes(p.outfit.style) && !['long', 'bun', 'braids', 'ponytail', 'swept'].includes(p.hair.style)); }
+  assert.throws(() => bound({ people: { gnome: { deny: { wear: OUTFITS } } } }).folk(1, 'gnome'), (e) => /theme "t"/.test(e.message) && /gnome/.test(e.message) && /deny\.wear/.test(e.message));
+});
+test('check says what settings break in the theme, and cuts nothing', () => {
+  const base = limnerSpatial(), wide = bound({ ranges: LONG }), hatless = bound({ people: { gnome: { deny: { hats: ['cone'] } } } });
+  assert.deepEqual(base.check({ nose: { length: 2 } }), [{ check: 'range', path: 'nose.length', value: 2, min: 0.35, max: 1.7 }]); assert.deepEqual(wide.check({ nose: { length: 2 } }), []);
+  assert.deepEqual(hatless.check({ hat: { style: 'cone' } }, 'gnome'), [{ check: 'denied', path: 'hat.style', name: 'cone' }]); assert.deepEqual(hatless.check({ hat: { style: 'cone' } }), []); assert.deepEqual(hatless.check({ hat: { style: 'cone' } }, 'elf'), []);
+  assert.deepEqual(base.check({ hat: { style: 'nope' } }), [{ check: 'unknown', path: 'hat.style', name: 'nope' }]); assert.deepEqual(base.check({ age: 120 }), [{ check: 'range', path: 'age', value: 120, min: 3, max: 95 }]);
+  assert.throws(() => base.check({}, 'nokind'), /no such kind of people: nokind/); assert.ok(base.check(base.folk(100, 'human')).every((f) => f.path !== 'seed')); assert.deepEqual(base.check({ hat: { crown: null } }), []);
+  // whoever folk makes breaks nothing the theme names; what the generator leaves outside the schema elsewhere is reported and not asserted away
+  for (const [L, named] of [[wide, ['nose.length']], [bound({ ranges: { 'nose.length': [0.9, 1] } }), ['nose.length']], [hatless, []]]) for (const kind of Object.keys(KINDS)) for (const s of HUNDRED) for (const y of [null, 82]) { const f = L.check(L.folk(s, kind, null, y), kind); assert.deepEqual(f.filter((x) => x.check === 'denied' || named.includes(x.path)), [], `${kind} ${s}`); }
+  const whole = plain.personOf(base.folk(7, 'elf')), copy = structuredClone(whole), first = base.check(whole), t = performance.now(); for (let i = 0; i < 1000; i++) base.check(whole);
+  assert.ok(performance.now() - t < 1000, 'a thousand checks in under a second'); assert.deepEqual(whole, copy); assert.deepEqual(base.check(whole), first);
+});
+test('bad ranges and denials throw, naming the theme and the key', () => {
+  const bad = (t, path, must = '') => assert.throws(() => resolveTheme({ name: 'mine', ...t }), (e) => e.message.startsWith(`theme "mine": ${path} `) && e.message.includes(must), `${path}: ${JSON.stringify(t)}`);
+  for (const p of ['nose.lenght', 'pose.jaw', 'age', 'seed', 'build.bust', 'head.lines', 'view.zoom']) { bad({ ranges: { [p]: [0, 1] } }, `ranges.${p}`, 'not a key'); bad({ people: { elf: { ranges: { [p]: [0, 1] } } } }, `people.elf.ranges.${p}`, 'not a key'); }
+  for (const r of [[2, 1], [1], 5, null]) { bad({ ranges: { 'nose.length': r } }, 'ranges.nose.length', '[min, max]'); bad({ people: { elf: { ranges: { 'nose.length': r } } } }, 'people.elf.ranges.nose.length', '[min, max]'); }
+  bad({ people: { elf: { deny: { shoes: ['boot'] } } } }, 'people.elf.deny.shoes', 'not a key'); for (const v of ['cone', [7], { cone: true }]) bad({ people: { elf: { deny: { hats: v } } } }, 'people.elf.deny.hats', 'list of names');
+  for (const k of ['hats', 'beards', 'glasses', 'props']) bad({ people: { elf: { deny: { [k]: ['none'] } } } }, `people.elf.deny.${k}`, '"none"');
+  resolveTheme({ name: 'mine', ranges: {}, people: { elf: { ranges: {}, deny: { hairs: ['none'], props: ['staff'] } } } });
 });

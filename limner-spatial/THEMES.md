@@ -32,6 +32,7 @@ A theme is a plain object. Only `name` is required.
 | `hers` | what a feminine body has against a masculine one, as factors: `{ build: { hips: 1.05 } }`. Groups: `build`, `head`, `brows`, `nose`, `mouth`, `eyes`, `ears`. The other way round divides. A factor works on a setting the person already has written, and `folk` writes only the ones it draws: one for `ears.width`, say, changes only people whose kind names that range | key by key |
 | `least`, `most` | where `asBody` stops, by setting name without its group: `{ hips: 34 }`. Without one, 0 and 99, so a setting that goes below 0 needs its `least` | key by key |
 | `odds` | the generator's chances, by name | key by key |
+| `ranges` | hard limits for everybody, by setting: `{ 'nose.length': [0.35, 2.5] }` (see Ranges) | key by key |
 
 Every colour is written `#rrggbb`, and two are the same colour only if they are written the same. A list may hold a
 name or a colour twice, which makes it twice as likely. No list may be empty but `grays` and `not`.
@@ -61,6 +62,8 @@ Every key is optional. What a kind leaves out is the ordinary human range.
 | `beard` | the range of its length |
 | `brows` | how thick, one number |
 | `lips`, `blush` | a colour; left out, worked out from the skin and the body |
+| `ranges` | hard limits for this kind, which win over the theme's (see Ranges) |
+| `deny` | names this kind is never given: `{ wear, hairs, hats, beards, glasses, props }`, each a list (see Denials) |
 
 Under a name a lower layer has, a kind is changed key by key, and so are its six groups: `{ elf: { nose: { width: [1,
 1.2] } } }` leaves the rest of the nose, and of the elf, as it was. Lists and ranges are replaced whole.
@@ -86,6 +89,68 @@ A kind's name is not a number. If it is also the name of one of the written out 
 `everyday` is special in base: it stands for "whatever is common for the body" and is never picked from. Once a theme
 gives its own, `human` and every kind that names no `wear` pick from that, as from a `wear` of their own: what is in
 `common.<body>.not` is left out, except for a free spirit, and when nothing is left `common.<body>.wear` is used.
+
+## Ranges
+
+A kind's `nose: { length: [1, 1.2] }` is where somebody starts. `ranges` is where nobody may end up: a hard limit, keyed
+by the setting's path as `schema.mjs` has it, `'nose.length': [min, max]`. It takes the place of the range in
+`schema.mjs`, wider or narrower. For one path the order is: `people.<kind>.ranges`, then the theme's `ranges`, then the
+schema's.
+
+Any number of a person can be named, but not `pose.*`, `view.*` or `paint.*`, not `age` or `seed` (they are the
+call's), and not `build.bust`, `head.lines`, `eyes.lash` or `ears.hoops`.
+
+On a path a theme names, and only there:
+
+- the cut that `aged` and the build make at the schema's range gives way to the theme's, so a wider range lets age and
+  build carry somebody past the schema. Widening does not move where anybody starts: for long noses on everybody, give
+  the kinds a `nose.length` as well. A human nose still stops short of the mouth;
+- what the bound `folk`, `asBody` and `aged` return is inside the range;
+- where `folk` writes no value and the default every person has lies outside, it writes the nearest end, so
+  `personOf(folk(...))` is inside too. A default that is auto (a hat's own height, say) stays auto.
+
+On a path no theme names nothing is cut that was not before.
+
+A person's settings do not say their kind, so the bound `asBody(settings, body, kind)` and `aged(settings, years,
+kind)` take it as a last argument. Left out, everybody's ranges hold: an elf aged without `'elf'` is brought inside
+the theme's `ranges`, not the elf's own.
+
+## Denials
+
+`people.<kind>.deny` takes names away from what that kind can be given, whichever list they would have come from: the
+kind's own, the theme's `heads`, `everyday` and `common`, a lower layer's, and the lists in code (the hats, glasses
+and cut beards a chance brings). It is applied last, at the pick, and the lists of every layer are united, so nothing a
+later layer adds gets past it.
+
+| key | the setting | |
+|---|---|---|
+| `wear` | `outfit.style` | |
+| `hairs` | `hair.style` | `none` may be denied: a bald head is a cut like any |
+| `hats` | `hat.style` | |
+| `beards` | `beard.style` | |
+| `glasses` | `glasses.style` | |
+| `props` | `prop.style` | `folk` gives nobody a prop, so today only `check` reads it |
+
+`none` may not be denied in `hats`, `beards`, `glasses` or `props`: there it is the chance not coming. For always a
+hat or a beard, use the kind's `hats` or `beards`, or the chance.
+
+When everything is denied: no hat, no glasses, no beard. Hair and clothes go on to the next list (the kind's own, then
+the theme's `heads` for a free spirit or what is common for the body, then what is common for the body), and when that
+is empty too `folk` throws, naming the theme, the kind and the key: `people.gnome.deny.wear`.
+
+## The check
+
+`check(settings, kind)` on a bound instance says what a person's settings break in that theme, as a list of findings,
+empty when nothing is wrong. It takes some settings or a whole person, changes nothing and cuts nothing.
+
+- `{ check: 'range', path, value, min, max }`: a number outside its range (the theme's where it names one, else the
+  schema's; `age` against the schema's). `seed` and auto values are skipped.
+- `{ check: 'denied', path, name }`: a name the kind is denied. Without `kind` nothing is denied, and only the
+  theme's `ranges` hold.
+- `{ check: 'unknown', path, name }`: a garment, cut, hat, beard, glasses or prop nobody has defined.
+
+`folk` breaks nothing a theme names. It can still leave a number a hair outside the schema where no theme names the
+path (one base human's chin, for one), and `check` reports that: nobody is moved for it.
 
 ## Chances
 
@@ -124,9 +189,11 @@ A kind's beard is not here: it is the kind's `beards`.
 
 ## Bound to a theme
 
-`limnerSpatial(theme)` resolves a theme once and returns `{ folk, asBody, aged, params, crowdOf, kinds }`, each as the
-plain export of that name but for this theme's people (`params` is the one in `schema.mjs`, `crowdOf` the one in
-`crowds.mjs`, `kinds` is the theme's people, resolved: base's are `KINDS`). A crowd is editor states,
+`limnerSpatial(theme)` resolves a theme once and returns `{ folk, asBody, aged, params, settle, check, crowdOf, kinds }`,
+each as the plain export of that name but for this theme's people (`params` is the one in `schema.mjs`, `settle` the one
+in `translate.mjs`, `crowdOf` the one in `crowds.mjs`, `kinds` is the theme's people, resolved: base's are `KINDS`).
+`check` has no plain export. The bound `settle(entry)` keeps what the words about the whole of somebody come to
+(`plain`) inside the theme's `ranges`; what a phrase asks for by name is not changed, and `check` says if it is outside. A crowd is editor states,
 `{ who, seed, ov }`, which say nothing of a theme: make people of them with the bound `params`. Cutting, posing and drawing take a person's settings and need no theme.
 
 With no theme it is what the plain exports are: those are bound to base. There is no current theme to switch, so two
@@ -141,15 +208,16 @@ whoever it is about.
 ## What throws
 
 `resolveTheme` and `limnerSpatial` throw on a theme without a `name`, an unknown key at any depth, a range that is not
-two numbers in order, a colour that is not `#rrggbb`, a look that is not four colours, an empty list, a chance outside
+two numbers in order, a `ranges` path that may not be named, a `deny` key there is not, `none` denied where it may not
+be, a colour that is not `#rrggbb`, a look that is not four colours, an empty list, a chance outside
 0 to 1 and a factor in `hers` that is not above 0. The message names the theme and the key:
-`theme "myGame": people.elf.nose.widht is not a key a theme has there`. `folk` throws on a kind the theme does not have.
+`theme "myGame": people.elf.nose.widht is not a key a theme has there`. `folk` throws on a kind the theme does not have, and so do `asBody`, `aged` and `check` given one; `folk` also throws
+when `deny` leaves a kind no hair or no clothes.
 
 ## Not shipped yet
 
-- Hard limits for everybody (`ranges`), names taken out of or added to a list (`deny`, `add`), and a check of a finished
-  person against the theme. Until then the names in `hairs`, `wear`, `hats`, `heads`, `everyday` and `common` are not
-  checked either.
+- Names added to a list (`add`). The names in `hairs`, `wear`, `hats`, `heads`, `everyday`, `common` and `deny` are not
+  checked when a theme is resolved: `check` finds an unknown one on a person.
 - Hats, props and pendants in a theme (`parts`). Until then `definePart` adds them, and a theme may name them.
 - Crowds of a theme's own, and the editor and its links.
 
