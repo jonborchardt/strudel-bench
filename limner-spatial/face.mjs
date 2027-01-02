@@ -20,7 +20,9 @@ export function furrows(f, lines) {
 /** The face without its nose, lips and ears. `skull`: the head's own skull as it is bent; `my` the mouth's height. */
 export function faceSolid(p, rig, skull) {
   const h = p.head, { my, EX } = rig, fw = h.width, jw = h.jaw, jl = h.jawLength, es = p.eyes.size, sq = h.boxy ? 1 : 0, co = h.cheekOut - 1, cz = 2.5 * (h.chin - 1), mid = 1.5 * h.midface;
-  const W = (y) => sideOf(skull, y, -2.5), Z = (y) => frontOf(skull, 0, y), w0 = W(0), jaw = rig.jawW, cheek = mix(w0, max(jaw, 0.86 * w0), 0.34) + 0.2 + 1.6 * co;
+  const W = (y) => sideOf(skull, y, -2.5), Z = (y) => frontOf(skull, 0, y), w0 = W(0), cheek = mix(w0, max(rig.jawW, 0.86 * w0), 0.34) + 0.2 + 1.6 * co;
+  // a jaw narrow for its skull, or close under the cheek: past a fall of 1.2 to the centimetre the cheek would stand over it as a ledge, so the jaw is let out, and what is hollowed out of so little is less. `span`: from the cheek's row of `wide` below, -5.2, down to the jaw's, -10.2 * jl; they change together
+  const span = 10.2 * jl - 5.2, steep = max(0, (cheek - rig.jawW) / span - 1.2), jaw = rig.jawW + steep * span;
   // from the brow down: half the width where it is widest, how far forward the middle is, where the widest place is, and how square the outline
   const low = -20.3 * jl, chinW = rig.chinW, wide = curve([[low - 3, chinW * 0.72], [-17.6 * jl, chinW], [my, rig.mouthW], [-10.2 * jl, jaw], [-5.2, cheek], [0, w0 * 0.985], [4, W(4)], [8, W(8)], [13, W(13)]]);
   const front = curve([[low - 3, 11.2 + cz], [-18.2 * jl, 13.6 + cz], [my - 2.6, 13 + 0.6 * cz + 0.2 * mid], [my + 1.2, 13.6 + 0.3 * cz + 0.7 * mid], [-7.4, 13.5 + mid], [-3, 13.5 + 0.7 * mid], [1.5, mix(13.6, Z(1.5), 0.25) + 0.3 * mid], [5, Z(5) - 0.25], [9, Z(9)], [13, Z(13)]]), seat = curve([[low, 1.5], [-11 * jl, 0.4], [-4, -1.6], [2, -2.5], [13, -2.5]]), square = curve([[low, 2 + 0.5 * sq], [my, 2.15 + 0.6 * sq], [-5, 2.3 + 0.3 * sq], [2, 2.25], [9, 2]]), B = (y) => frontOf((u, v, w) => skull(u, v, -w), 0, y), back = curve([[-14, 11.5], [-7, 13.6], [-3, B(-3)], [0, B(0)], [4, B(4)], [8, B(8)], [13, B(13)]]);
@@ -33,7 +35,7 @@ export function faceSolid(p, rig, skull) {
   // the chin alone: narrower, broader, set back or out
   const chinned = h.chinWidth !== 1 || h.chinOut, bent = !chinned ? base : (x, y, z) => { const w = sm(my - 0.5, my - 6, y) * sm(-6, 7, z), k = 1 + (h.chinWidth - 1) * (h.chinWidth > 1 ? 0.7 * sm(my + 5, my - 6, y) * sm(-6, 7, z) : w); return base(x / k, y, z - h.chinOut * w) * min(1, k); };
   // bone, then flesh
-  const R = h.ridge, c = h.cheek, cy = -4.9 + h.cheekY, lean = 1 - 0.35 * min(1, 2 * max(0, co));
+  const R = h.ridge, c = h.cheek, cy = -4.9 + h.cheekY, lean = (1 - 0.35 * min(1, 2 * max(0, co))) * max(0, 1 - 1.5 * steep);
   let f = mounds(bent, [
     { x: 5.6 * fw, y: 4.1, s: [5.2 * fw, 1.9, 5], d: 0.95 * R, tilt: -0.05 }, { x: 0, y: 4.4, s: [3.2, 2, 4], d: 0.35 * R }, { x: 0, y: 6.6, s: [9, 1.5, 5], d: -0.22 * R }, // the brow, and the forehead starting again over it
     { a: 1.02, y: 7, s: [4.5, 4.6, 5], d: -0.45 - 1.7 * h.temples }, { x: 5, y: 11.5, s: [5, 4, 5], d: 0.3 + 0.35 * max(0, h.forehead) },
