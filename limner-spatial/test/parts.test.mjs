@@ -124,7 +124,8 @@ test('an outfit from outside is cut round the body, tailored and worn under a ne
 test('an outfit can say it has no cloth to cut, as bare and hides do', () => {
   definePart('outfit', 'test/pelt', { white: true, noCloth: true, solids: smock });
   const past = (q) => down(q, 1, 0.57);
-  for (const style of ['test/pelt', 'bare', 'hides']) { const plain = body({ style }), set = body({ style, ...TAILORED }); assert.deepEqual(names(set), names(plain), `${style} is as it was cut`); }
+  for (const style of ['test/pelt', 'bare', 'hides']) { const plain = body({ style }), set = body({ style, ...TAILORED }); assert.deepEqual(names(set), names(plain), `${style} is as it was cut`);
+    if (style !== 'test/pelt') for (const [i, p] of plain.parts.entries()) { const a = meshPart(p, [], 4), b = meshPart(set.parts[i], [], 4); assert.ok(a.I.length, `${style}: ${p.name} has a mesh`); assert.deepEqual([b.V, b.I], [a.V, a.I], `${style}: the shape of ${p.name} is as it was cut`); } }
   const pelt = body({ style: 'test/pelt', ...TAILORED }), cloth = body({ style: 'test/smock', ...TAILORED });
   assert.ok(main(pelt).f(...past(pelt)) < 0, 'its sleeve is as long as it was cut');
   assert.ok(main(cloth).f(...past(cloth)) > 0.5, 'the same solids with cloth are cut short');
