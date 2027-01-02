@@ -167,6 +167,9 @@ parts('top', { any: ['era:fantasy'] });           // the shared fantasy wardrobe
 parts('makeup', { any: ['only:undead'] });        // the rot: reached only by asking for it
 ```
 
+A part a theme registered is never among them. `parts(kind, query, own)` takes a third argument, a resolved theme's
+`declared[kind]`: those names are asked too and come after the rest, which is what a bound `parts(kind, query)` passes.
+
 `everyday` is carried by the kinds a plain modern person needs — `top`, `jacket`, `hair`, `facialHair`, `glasses`,
 `details`, `graphics`. Hats, makeup, marks, props and teeth are not tagged `everyday`: a hat comes from a cast's
 `wardrobe` or from `HAT_STYLES`, and most makeup and every prop is `only:`-quarantined to the people who wear it. Use
@@ -188,7 +191,7 @@ poolOf(CASTS.dwarves, 'accessories');           // undefined: no such pool, whic
 
 ## Themes
 
-`limner(theme)` gives the API bound to one theme: `{ person, archetype, dress, portraitOps, casts, parts }`. Nothing
+`limner(theme)` gives the API bound to one theme: `{ person, archetype, dress, portraitOps, casts, parts, check }`. Nothing
 global is switched, so two bound instances work side by side on one page, and the plain exports are the base theme's.
 
 ```js
@@ -199,11 +202,14 @@ renderPortrait(game.person({ cast: 'ratfolk', seed: 7 }));
 ```
 
 `resolveTheme(theme)` is the resolving alone: base, each theme in `extends`, then the theme, key by key, frozen; an
-unknown key or a malformed value throws and names it. Today a bound instance obeys the theme's `people`, `odds` and
+unknown key or a malformed value throws and names it. A bound instance obeys the theme's `people`, `odds` and
 `ranges`, and reads its `costumes`, `expressions`, `families`, `wardrobe` and `anatomy` (a cast's `build` may name a
-row, and `buildOf(row, resolveTheme(theme))` solves one); the other keys are checked and carried. A cast's numeric
-`limits` (a dwarf's `ears.pointed` is at most 0.15) clamp everybody the generators and `dress` make of it, with a
-theme or without. [THEMES.md](THEMES.md) is the contract and says what is still to come.
+row, and `buildOf(row, resolveTheme(theme))` solves one). A people's `add` puts parts into its pools and its `deny`
+takes them out of every pool, wardrobe list and costume it can reach, last. A theme's `parts` are registered when it
+is resolved, as `<theme>/<name>`, and only that theme's pools find them. `check(params, cast)` lists what a set of
+parameters breaks in the theme (a number outside its range, a denied part, an unknown part) and draws nothing. A
+cast's numeric `limits` (a dwarf's `ears.pointed` is at most 0.15) clamp everybody the generators and `dress` make of
+it, with a theme or without. [THEMES.md](THEMES.md) is the contract.
 
 ### Anatomy is solved, not stated
 
@@ -320,10 +326,11 @@ Grouped by what you reach for. `DEFAULTS` and the `*_STYLES` arrays are the auth
   internal tuning constants (`EAR_TURN`, `HAT_PUFF_MAX`, `BEARD_PULL`) are no longer reachable. Beside what *API* lists
   it still carries names kept for limner's own sheets and tests (the part registries by kind, a few geometry helpers
   and constants); those may be withdrawn. Nothing listed under *API* above is going anywhere.
-- **Themes are half built.** A project brings one theme of its own that can change anything that is configuration:
+- **Themes are new.** A project brings one theme of its own that can change anything that is configuration:
   people, parts, ranges, odds, costumes. `limner(theme)` and `resolveTheme` ship and a theme's `people`, `odds`
   and `ranges` are obeyed (the generators, `dress` and the editor's sliders), as are its costumes, expressions,
-  families, wardrobe and anatomy; its denials and parts are checked and carried but not yet obeyed. [THEMES.md](THEMES.md) is the contract that work builds to.
+  families, wardrobe and anatomy, its peoples' `add` and `deny` and its own `parts`. The editor's menus stay base's,
+  and a registered part cannot be taken back. [THEMES.md](THEMES.md) is the contract.
 - **Two stances still carry a placement field** (`swaggerLean.dx`, `graveReach.dy`), which contradicts the rule that a
   stance says nothing about placement. They will move out.
 

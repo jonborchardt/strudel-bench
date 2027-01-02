@@ -1115,18 +1115,20 @@ export const PART_TAGS = {}; // 'kind:name' -> Set of tags
 export const tag = (kind, name, ...tags) => { const k = `${kind}:${name}`; PART_TAGS[k] ??= new Set(); for (const t of tags) PART_TAGS[k].add(t); };
 export const tagsOf = (kind, name) => PART_TAGS[`${kind}:${name}`] ?? new Set();
 export const REGISTRIES = { top: TOPS, jacket: JACKETS, hat: HATS, hair: HAIR, facialHair: FACIAL_HAIR, glasses: GLASSES, makeup: MAKEUP, marks: MARKS, props: PROPS, teeth: TEETH, accessories: ACCESSORIES, details: DETAILS, graphics: GRAPHICS, legs: LEGS };
-/** The names of `kind` a query may take: every part not tagged only:* (unless asked for by name in any/all), with every `all` tag, at least one `any` tag when any are given, and none of `not`. */
-export function parts(kind, { any = [], all = [], not = [] } = {}) {
+export const THEME_PARTS = new Set(); // 'kind:name' of every part a theme registered (index.mjs, resolveTheme): a query finds one only for a theme that declares it
+/** The names of `kind` a query may take: every part not tagged only:* (unless asked for by name in any/all), with every `all` tag, at least one `any` tag when any are given, and none of `not`. A part a theme registered is never among them; `own` (a resolved theme's declared names of that kind, in its layer order) are the ones asked too, after the rest, in that order and not the registry's. */
+export function parts(kind, { any = [], all = [], not = [] } = {}, own = []) {
   const reg = REGISTRIES[kind]; if (!reg) throw new Error(`parts: no registry for kind "${kind}"`);
   const asked = new Set([...any, ...all]);
-  return Object.keys(reg).filter((name) => {
+  const fits = (name) => {
     const t = tagsOf(kind, name);
     for (const x of t) if (x.startsWith('only:') && !asked.has(x)) return false;
     if (not.some((x) => t.has(x))) return false;
     if (all.some((x) => !t.has(x))) return false;
     if (any.length && !any.some((x) => t.has(x))) return false;
     return true;
-  });
+  };
+  return [...Object.keys(reg).filter((name) => !THEME_PARTS.has(`${kind}:${name}`) && fits(name)), ...own.filter(fits)];
 }
 // the editorial tags on today's parts: what characterOf and identityOf have always picked from
 for (const n of ['crewTshirt', 'vneckTshirt', 'heavyweightTshirt', 'polo', 'henley', 'crewSweater', 'turtleneck', 'hoodie', 'buttonDown']) tag('top', n, 'everyday');
@@ -1154,7 +1156,15 @@ const SIDE_TABLES = {
   hair: { underHat: (n, v) => { if (v) HAT_HAIR.push(n); }, long: (n, v) => { if (v) LONG_HAIR.push(n); }, texture: (n, v) => { HAIR_TEXTURE[n] = v; }, onSkin: (n, v) => { if (v) ON_SKIN.push(n); } },
 };
 /** Register one part: its drawing (`draw`, the registry's value as that kind takes it), its tags and its side-table values, in one call. Everything is checked before anything is written. THEMES.md lists each kind's keys. */
-export function definePart(kind, name, { draw, tags = [], ...side }) {
+export function definePart(kind, name, def) {
+  const { draw, tags = [], ...side } = def, writes = SIDE_TABLES[kind] ?? {};
+  checkPart(kind, name, def);
+  REGISTRIES[kind][name] = draw;
+  tag(kind, name, ...tags);
+  for (const [key, v] of Object.entries(side)) if (v !== undefined) writes[key](name, v);
+}
+/** Everything `definePart` refuses, thrown, with nothing written: what a theme's parts are all checked with before the first is registered. */
+export function checkPart(kind, name, { draw, tags = [], ...side }) {
   if (!Object.hasOwn(REGISTRIES, kind)) throw new Error(`definePart: no registry for kind "${kind}"`);
   assertNewName(REGISTRIES[kind], name, kind);
   if (!draw) throw new Error(`definePart: ${kind} "${name}" has no draw`);
@@ -1163,9 +1173,6 @@ export function definePart(kind, name, { draw, tags = [], ...side }) {
   for (const key of Object.keys(side)) if (!Object.hasOwn(writes, key)) throw new Error(`definePart: ${kind} "${name}" has an unknown key "${key}"`);
   if (side.texture !== undefined && !['curls', 'none'].includes(side.texture)) throw new Error(`definePart: ${kind} "${name}" has an unknown texture "${side.texture}"`);
   if (side.neckline !== undefined && NECKLINES[name] !== side.neckline && [TOPS, JACKETS].some((t) => Object.hasOwn(t, name))) throw new Error(`definePart: ${kind} "${name}" has a neckline that would change the one another part of that name draws with`); // tops and jackets share the table, and having no entry in it is a neckline too: none
-  REGISTRIES[kind][name] = draw;
-  tag(kind, name, ...tags);
-  for (const [key, v] of Object.entries(side)) if (v !== undefined) writes[key](name, v);
 }
 
 function cloth(p, ops, style, color, seed) {
