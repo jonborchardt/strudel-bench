@@ -4,7 +4,7 @@ import { personOf } from './person.mjs';
 import { partsOf } from './sculpt.mjs';
 import { partOf } from './parts.mjs';
 import { heelOf, soleOf, gripOf, handOf } from './rig.mjs';
-import { themeGiven } from './index.mjs'; // a circle, and a harmless one: it is only called
+import { themeGiven } from './index.mjs'; // a circle, and a harmless one: a hoisted function, only called once both modules have loaded
 const LAYER = 9000; // about how many grid points of surface one worker takes at a time
 
 /** `theme`: a theme that adds parts, as the absolute URL of a module whose default export it is, which every worker imports before it cuts; one that is only data may be the object (THEMES.md). `cut(person, which, coarse)` -> { rig, person, meshes } as `load` takes it, or null if `signal` was aborted first. `which`: null for everything, or 'head' | 'hat' | 'body' | 'prop'. Lower `rank` goes first; `slow` work never takes the last two workers, so a quick cut always finds one. */

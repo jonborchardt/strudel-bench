@@ -61,7 +61,7 @@ function registerParts(theme) {
   for (const f of fresh) definePart(...f);
 }
 
-/** A theme resolved: base (everything shipped), each theme in `extends`, then the theme itself, a later layer winning key by key. Frozen. An unknown key or a malformed value throws, naming the theme and the key. */
+/** A theme resolved: base (everything shipped), each theme in `extends`, then the theme itself, a later layer winning key by key. Frozen. Each layer's `parts` are registered as `<that layer's name>/<name>`, all or none; a different part under a taken name throws. An unknown key or a malformed value throws, naming the theme and the key. */
 export function resolveTheme(theme) {
   const T = resolveLayers(THEME, BASE, theme);
   for (const [kind, k] of Object.entries(T.people)) for (const key of Object.keys(k.deny ?? {})) if (key !== 'hairs' && k.deny[key].includes('none')) throw new Error(`theme "${T.name}": people.${kind}.deny.${key} may not hold "none": for always one, give the kind a list or a chance of 1`);

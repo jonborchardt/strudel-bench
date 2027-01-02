@@ -270,5 +270,5 @@ when `deny` leaves a kind no hair or no clothes.
   checked when a theme is resolved: `check` finds an unknown one on a person.
 - Crowds of a theme's own, and the editor and its links (a `?theme=` there, a `--theme` for the scripts).
 
-These keys (`add`, `crowds`) throw as unknown today and are not silently ignored. `anatomy` and `costumes` are not keys here and will not
+These keys (`add`, `crowds`) throw as unknown and are not silently ignored. `anatomy` and `costumes` are not keys here and will not
 be: a kind's anatomy is its `build`.

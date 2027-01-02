@@ -5,7 +5,7 @@ import { test, after } from 'node:test'; import assert from 'node:assert/strict'
 import { createStudio } from '../web/visual/tableau-spatial/studio.mjs';
 import { Worker as Thread } from '../limner-spatial/test/thread.mjs';
 
-const THEME = new URL('../limner-spatial/test/worn.theme.mjs', import.meta.url).href, SHAPES = new URL('./worn-shapes.mjs', THEME).href;
+const THEME = new URL('../limner-spatial/test/worn.theme.mjs', import.meta.url).href, SHAPES = new URL('./worn-shapes.mjs', THEME).href, NOTED = new URL('./worn-noted.mjs', THEME).href, SIDE = new URL('./worn-side.mjs', THEME).href;
 const kept = { fetch: globalThis.fetch, indexedDB: globalThis.indexedDB, Worker: globalThis.Worker };
 after(() => { for (const [k, v] of Object.entries(kept)) if (v === undefined) delete globalThis[k]; else globalThis[k] = v; });
 
@@ -15,7 +15,7 @@ const box = { get: (k) => req(store.get(k)), put: (v, k) => { store.set(k, v); r
 const fakeDb = { open() { const r = req({ createObjectStore() {}, transaction: () => ({ objectStore: () => box }) }); queueMicrotask(() => r.onupgradeneeded?.()); return r; } };
 const fakeFetch = async (u) => { const url = String(u), t = texts.has(url) ? texts.get(url) : /\/limner-spatial\/[a-z]+\.mjs$/.test(url) ? 'the sculptor' : null; if (t === null) throw new Error(`cannot read ${url}`); return { ok: true, text: async () => t }; };
 class FakeWorker { postMessage(m) { sent.push(m); queueMicrotask(() => this.onmessage({ data: { meshes: [], cut: sent.length } })); } }
-const stubs = () => { Object.assign(globalThis, { fetch: fakeFetch, indexedDB: fakeDb, Worker: FakeWorker }); texts.clear(); texts.set(THEME, 'import { ball } from \'./worn-shapes.mjs\';\nexport default {};'); texts.set(SHAPES, 'export const ball = 1;'); };
+const stubs = () => { Object.assign(globalThis, { fetch: fakeFetch, indexedDB: fakeDb, Worker: FakeWorker }); texts.clear(); texts.set(THEME, 'import { ball } from \'./worn-shapes.mjs\';\nimport {\n  rod, // a stick (cm), don\'t scale\n  /* r = radius; */ ring,\n} from /* beside */ \'./worn-noted.mjs\';\nimport /* for what it does */ \'./worn-side.mjs\';\nexport default {};'); texts.set(SHAPES, 'export const ball = 1;'); texts.set(NOTED, 'export const rod = 1, ring = 1;'); texts.set(SIDE, 'globalThis.side = 1;'); };
 const ITEM = { key: 'somebody', person: { hat: { style: 'cap' } }, which: 'hat' };
 /** One visit: a new studio asked for the item; how many cuts it took, what it handed on and what failed. */
 async function visit(theme, item = ITEM) {
@@ -36,12 +36,20 @@ test('with a theme: each worker is told the module, and the id holds the theme\'
   assert.equal((await visit(THEME)).cuts, 0, 'unchanged, it is served');
   texts.set(SHAPES, 'export const ball = 2;'); assert.equal((await visit(THEME)).cuts, 1, 'a file the theme only imports changed: cut again'); assert.equal(ids().length, 3);
   assert.equal((await visit(THEME)).cuts, 0); assert.equal((await visit()).cuts, 0, 'and the mesh without a theme is still there');
+  texts.set(NOTED, 'export const rod = 2, ring = 1;'); assert.equal((await visit(THEME)).cuts, 1, 'a file imported with comments among the names changed'); assert.equal((await visit(THEME)).cuts, 0);
+  texts.set(SIDE, 'globalThis.side = 2;'); assert.equal((await visit(THEME)).cuts, 1, 'a file imported for what it does, behind a comment, changed'); assert.equal((await visit(THEME)).cuts, 0);
   texts.set(THEME, texts.get(THEME) + '\n// a word'); assert.equal((await visit(THEME)).cuts, 1, 'the module itself changed');
 });
 test('a source that cannot be read: cut every time, and nothing kept', async () => {
   stubs(); store.clear(); texts.delete(SHAPES);
   for (const _ of [1, 2]) { const v = await visit(THEME); assert.equal(v.cuts, 1); assert.equal(v.done.length, 1); assert.deepEqual(v.failed, []); }
   assert.deepEqual(ids(), []);
+});
+test('with a theme and nothing readable at all: it still cuts, and no rejection is left unhandled', async () => {
+  stubs(); store.clear(); globalThis.fetch = async (u) => { throw new Error(`cannot read ${u}`); };
+  const unhandled = []; const note = (e) => unhandled.push(e); process.on('unhandledRejection', note);
+  try { const v = await visit(THEME); assert.equal(v.cuts, 1); assert.deepEqual(v.failed, []); await new Promise((ok) => setTimeout(ok, 20)); } finally { process.off('unhandledRejection', note); }
+  assert.deepEqual(unhandled, []); assert.deepEqual(ids(), []);
 });
 test('a theme that is only data gives its name; one with parts, or a url that is not absolute, is refused', async () => {
   stubs(); store.clear(); await visit(); const plain = ids()[0];

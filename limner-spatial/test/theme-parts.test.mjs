@@ -23,7 +23,7 @@ test('a theme\'s hat and garment are cut on a worker thread that imports the the
 test('a module that is not there, has no default or holds a bad theme: cut rejects, naming the url', async () => {
   for (const [url, why] of [[new URL('./no-such.theme.mjs', import.meta.url).href, /could not be loaded/], ['data:text/javascript,export const theme = 1;', /no default export/], ['data:text/javascript,export default { name: "bad", colour: {} };', /theme "bad": colour is not a key/]]) {
     const bench = createBench({ size: 1, theme: url });
-    await assert.rejects(bench.cut({}, 'hat', 4), (e) => e.message.includes(url) && why.test(e.message), url); bench.close();
+    try { await assert.rejects(bench.cut({}, 'hat', 4), (e) => e.message.includes(url) && why.test(e.message), url); } finally { bench.close(); }
   }
 });
 test('a theme that is only data may be an object; one that adds parts, or a url that is not absolute, is refused', async () => {

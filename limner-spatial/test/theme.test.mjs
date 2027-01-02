@@ -109,7 +109,7 @@ test('a bound crowd is the theme\'s people', () => {
 });
 test('a bad theme throws, naming the theme and the key', () => {
   const bad = (t, path, must = '') => assert.throws(() => resolveTheme({ name: 'mine', ...t }), (e) => e.message.startsWith(`theme "mine": ${path} `) && e.message.includes(must), `${path}: ${JSON.stringify(t)}`);
-  for (const k of ['colour', 'deny', 'add', 'costumes', 'anatomy', 'crowds']) bad({ [k]: {} }, k, 'not a key'); // `parts` is a key now: theme-parts.test.mjs
+  for (const k of ['colour', 'deny', 'add', 'costumes', 'anatomy', 'crowds']) bad({ [k]: {} }, k, 'not a key'); // `parts` is covered by theme-parts.test.mjs
   bad({ odds: { glases: 1 } }, 'odds.glases'); bad({ people: { elf: { nose: { widht: [1, 1] } } } }, 'people.elf.nose.widht'); bad({ people: { elf: { head: { lines: [1, 1] } } } }, 'people.elf.head.lines'); bad({ people: { elf: { outfit: {} } } }, 'people.elf.outfit'); bad({ people: { elf: { add: {} } } }, 'people.elf.add'); bad({ people: { 7: {} } }, 'people.7'); bad({ people: { elf: [] } }, 'people.elf');
   bad({ hers: { build: { bust: 2 } } }, 'hers.build.bust'); bad({ hers: { hat: {} } }, 'hers.hat'); bad({ least: { nose: 1 } }, 'least.nose'); bad({ common: { nobody: {} } }, 'common.nobody'); bad({ common: { feminine: { shoes: [] } } }, 'common.feminine.shoes');
   for (const r of [[2, 1], [1], 5, ['a', 'b'], [1, NaN], [0, Infinity], null]) { bad({ people: { elf: { nose: { width: r } } } }, 'people.elf.nose.width', '[min, max]'); bad({ people: { elf: { beard: r } } }, 'people.elf.beard', '[min, max]'); }

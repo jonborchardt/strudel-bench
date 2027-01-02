@@ -9,9 +9,10 @@ export const canSculpt = () => typeof Worker !== 'undefined' && typeof Offscreen
 const db = () => new Promise((ok) => { try { const r = indexedDB.open('limner-spatial', 1); r.onupgradeneeded = () => r.result.createObjectStore('meshes'); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ok(null); } catch { ok(null); } });
 const ask = (d, mode, f) => new Promise((ok) => { if (!d) return ok(null); try { const q = f(d.transaction('meshes', mode).objectStore('meshes')); q.onsuccess = () => ok(q.result ?? null); q.onerror = () => ok(null); } catch { ok(null); } });
 const digest = (s) => { let a = 0x811c9dc5, b = 0x9e3779b9; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193); b = Math.imul(b + c, 0x85ebca6b) ^ (b >>> 13); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
+const C = '(?:\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)', IMPORTS = new RegExp(`\\bimport(?:\\s|${C})*['"]([^'"]+)['"]|\\b(?:import|export)\\b(?:${C}|[^'"\`;()=/])*?\\bfrom(?:\\s|${C})*['"]([^'"]+)['"]`, 'g'); // a comment among the names or before the file is stepped over, or that file would be left out
 /** The text of a module and of every module it statically imports, followed all the way, as one digest. An import worked out at run time is not seen; a source that cannot be read throws. */
 async function sourcesOf(url) {
-  const seen = new Map(), read = async (u) => { if (seen.has(u)) return; seen.set(u, ''); const r = await fetch(u); if (r.ok === false) throw new Error(`${u}: ${r.status}`); const t = await r.text(); seen.set(u, t); await Promise.all([...t.matchAll(/\bimport\s*['"]([^'"]+)['"]|\b(?:import|export)\b[^'"`;()=]*?\bfrom\s*['"]([^'"]+)['"]/g)].map((m) => read(new URL(m[1] ?? m[2], u).href))); };
+  const seen = new Map(), read = async (u) => { if (seen.has(u)) return; seen.set(u, ''); const r = await fetch(u); if (r.ok === false) throw new Error(`${u}: ${r.status}`); const t = await r.text(); seen.set(u, t); await Promise.all([...t.matchAll(IMPORTS)].map((m) => read(new URL(m[1] ?? m[2], u).href))); };
   await read(url); return digest([...seen].map(([u, t]) => u + '\n' + t).sort().join('\n'));
 }
 
@@ -21,7 +22,7 @@ export function createStudio(onDone, onFail = (e) => console.error(`[tableau-spa
   // what a themed mesh's id ends on; null when a source cannot be read, and then nothing is kept or served: better cut again than stale
   const mark = themed ? themed.ready.then(async (T) => `:${T.name}:${themed.url ? await sourcesOf(themed.url) : ''}`).catch(() => null) : Promise.resolve('');
   const have = new Map(), queue = [], waiting = [], size = Math.max(1, Math.min(6, Math.floor((globalThis.navigator?.hardwareConcurrency ?? 4) / 2))); let workers = null, busy = 0, broken = false, store = null;
-  const version = Promise.all(FILES.map((f) => fetch(new URL(`../../../limner-spatial/${f}.mjs`, import.meta.url)).then((r) => r.text()))).then((t) => digest(t.join('')));
+  const version = Promise.all(FILES.map((f) => fetch(new URL(`../../../limner-spatial/${f}.mjs`, import.meta.url)).then((r) => r.text()))).then((t) => digest(t.join(''))); version.catch(() => {}); // open() is told; a themed studio that cannot read its theme never opens
   const settle = () => { if (!queue.length && !busy) for (const f of waiting.splice(0)) f(); };
   const open = async () => { store ??= (async () => { const d = await db(), v = await version; if (d && (await ask(d, 'readonly', (s) => s.get('version'))) !== v) { await ask(d, 'readwrite', (s) => s.clear()); await ask(d, 'readwrite', (s) => s.put(v, 'version')); } return d; })().catch(() => null); return store; };
   const next = async (w) => {
