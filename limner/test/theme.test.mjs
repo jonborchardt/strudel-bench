@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { layerThemes, assertNewName, outOfRange, denied, unknown } from '../theme.mjs';
+import { layerThemes, resolveLayers, assertNewName, outOfRange, denied, unknown } from '../theme.mjs';
 
 const TOY = { merge: 'keys', keys: {
   name: { merge: 'replace' },
@@ -29,6 +29,20 @@ test('a later layer wins key by key, and what the layering builds is frozen', ()
   assert.ok(!Object.isFrozen(cat), 'a layer\'s own object is not frozen');
   const one = layerThemes(TOY, [{ name: 'a', kinds: { cat } }, { name: 'b' }]);
   assert.equal(one.kinds.cat, cat, 'a value only one layer gives is that layer\'s own object');
+});
+
+test('resolveLayers walks extends: base, each extended theme after its own, then the theme; a shared one once, a cycle never', () => {
+  const base = { name: 'base', dials: { x: 0, y: 0, z: 0 } }, dials = (t) => resolveLayers(TOY, base, t).dials;
+  const a = { name: 'a', dials: { x: 1, y: 1 } }, b = { name: 'b', dials: { x: 2 } };
+  assert.deepEqual(dials(undefined), base.dials, 'no theme: base');
+  assert.deepEqual([dials({ name: 't', extends: [a, b] }), dials({ name: 't', extends: [b, a] })], [{ x: 2, y: 1, z: 0 }, { x: 1, y: 1, z: 0 }], 'in order');
+  assert.deepEqual(dials({ name: 't', extends: [{ name: 'mid', extends: [a], dials: { y: 5 } }], dials: { z: 9 } }), { x: 1, y: 5, z: 9 }, 'an extended theme\'s own first, the theme itself on top');
+  assert.equal(dials({ name: 't', extends: [a, b, { name: 'mid', extends: [a] }] }).x, 2, 'a is one layer, where it first stood: under b');
+  const t = resolveLayers(TOY, base, { name: 't', extends: [a] }); assert.ok(!('extends' in t) && t.name === 't' && Object.isFrozen(t));
+  const loop = { name: 'loop' }; loop.extends = [{ name: 'mid', extends: [loop] }];
+  assert.throws(() => resolveLayers(TOY, base, loop), /theme "loop": extends reaches the theme itself/);
+  assert.throws(() => resolveLayers(TOY, base, { name: 't', extends: a }), /theme "t": extends must be a list/);
+  assert.throws(() => resolveLayers(TOY, base, 'a'), /must be a plain object/);
 });
 
 test('deny is applied last: a name any layer added and any layer denied is gone, through the description\'s own mapping of keys', () => {
