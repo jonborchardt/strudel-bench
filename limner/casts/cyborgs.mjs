@@ -4,7 +4,7 @@
 // visor and a jack in the temple; an eye and a jaw; a plated hand raised; a whole arm; half a face. A random one in a
 // crowd draws its own degree of machine from the same stream (`base`), so the street is as mixed as the archetypes.
 import '../parts/cyborg.mjs'; // the parts this cast is made of register by name
-import { COSTUMES, FAMILIES, buildOf, pickIn } from '../people.mjs';
+import { FAMILIES, buildOf, pickIn } from '../people.mjs';
 import { HAIR_COLORS } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
@@ -17,7 +17,6 @@ export const CYBORG_COSTUMES = {
   machineHand: (v) => ({ top: { style: v ? 'turtleneck' : 'crewSweater', color: v ? BLACK : '#55606c' }, jacket: { style: 'none' }, pants: { style: 'trousers', color: BLACK }, props: ['mechHand'] }),
   machineArm: (v) => ({ top: { style: v ? 'heavyweightTshirt' : 'henley', color: v ? OLIVE : '#2a2c30' }, jacket: { style: 'none' }, pants: { style: 'trousers', color: '#22242a' }, props: ['mechArm'] }),
 };
-Object.assign(COSTUMES, CYBORG_COSTUMES);
 export const CYBORG_BUILD = buildOf('cyborg');
 /** The six, from least machine to most. */
 export const CYBORGS = {

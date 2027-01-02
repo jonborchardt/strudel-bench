@@ -5,7 +5,7 @@
 // (parts/tiefling.mjs) over the shared adventurer's kit (parts/fantasy.mjs), on the tableau's own shots.
 import '../parts/tiefling.mjs'; // the parts this cast is made of register by name
 import '../parts/fantasy.mjs'; // the shared pack beside them
-import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
+import { FAMILIES, buildOf } from '../people.mjs';
 import { HAIR_COLORS } from '../portrait.mjs';
 
 const INK = '#1f1a24', WINE = '#5e1f2a', GOLD = '#c9a03c', ASH = '#3d3642', EMBER = '#8d3a22', VIOLET = '#4a3357';
@@ -16,7 +16,6 @@ export const TIEFLING_COSTUMES = {
   emberLeather: (v) => ({ top: { style: 'leatherJerkin', color: v ? '#4a2e2a' : EMBER }, jacket: { style: 'hoodedCloak', color: ASH }, pants: { style: 'trousers', color: '#2e2622' } }),
   blackAndGold: () => ({ top: { style: 'brocadeRobe', color: INK, accent: GOLD }, jacket: { style: 'none' }, pants: { style: 'trousers', color: INK } }),
 };
-Object.assign(COSTUMES, TIEFLING_COSTUMES);
 export const TIEFLING_BUILD = buildOf('tiefling'); // the anatomy table in people.mjs: a human's height and a human's proportions; the horns are the difference
 const horned = (width, height, face = {}) => ({ face: { width, height, ...face }, neck: { width: 54, height: 82 }, ears: { pointed: 0.6 } }); // every tiefling: a narrow head on a long neck, the ear drawn to a point
 /** The six, by the hair's colour and mass, the sigil, the robe's colour block and how the horns sit over it. */
@@ -37,6 +36,6 @@ export default {
   pools: { tops: pool('top', 'only:tiefling'), jackets: pool('jacket', 'only:tiefling'), beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: { kind: 'glasses', all: ['everyday'] }, details: { kind: 'details', all: ['everyday'] }, graphics: [] },
   wardrobe: { none: ['none'] }, // every role
   archetypes: TIEFLINGS, archetypeNames: Object.keys(TIEFLINGS), costumes: Object.keys(TIEFLING_COSTUMES), build: TIEFLING_BUILD, contrast: 1.7, asym: 1.3,
-  base: { makeup: ['curvedHorns'], ears: { pointed: 0.6 }, build: TIEFLING_BUILD }, // the signature every random one in a crowd carries too, the skeleton with it (an identity takes the build from the cast)
+  base: { makeup: ['curvedHorns'], ears: { pointed: 0.6 } }, // the signature every random one in a crowd carries too (the skeleton is the cast's `build`, which both generators apply)
   limits: { 'ears.pointed': [0.4, 0.8], 'nose.muzzle': [0, 0] },
 };

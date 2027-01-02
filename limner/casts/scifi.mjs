@@ -5,7 +5,7 @@
 // with lit piping and a temple implant. One memorable thing per face. Everyday hair and beards; the crowd draws the
 // same tops and outer layers, a helmet now and then, the visor as its glasses and the implant on about one in six.
 import '../parts/scifi.mjs'; // the parts this cast is made of register by name
-import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
+import { FAMILIES, buildOf } from '../people.mjs';
 import { HAIR_COLORS } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
@@ -19,7 +19,6 @@ export const SCIFI_COSTUMES = {
   pressureSuit: (v) => ({ top: { style: 'pressureSuit', color: v ? '#c9ccd0' : ORANGE, accent: '#2a2d33' }, jacket: { style: 'none' }, pants: { style: 'trousers', color: v ? '#c9ccd0' : ORANGE }, hat: { style: 'flightHelmet', color: v ? '#e3e5e8' : '#d9dce0', accent: v ? NAVY : COMMAND } }),
   armoured: (v) => ({ top: { style: 'crewSuit', color: '#2b2f36', accent: WHITE }, jacket: { style: 'padArmour', color: v ? '#4a4438' : GUNMETAL, accent: v ? '#7fe3ff' : '#ffc45a' }, pants: { style: 'trousers', color: '#22262e' } }),
 };
-Object.assign(COSTUMES, SCIFI_COSTUMES);
 /** The five, by department and by what each one's silhouette carries. */
 export const SCIFI = {
   captain: { family: 'squareJaw', hair: 'crewCut', hairColors: ['saltPepper', 'gray'], age: 'mid', costume: 'commandCoat', set: { face: { width: 168, height: 206 }, eyes: { style: 'hooded', spacing: 50, depth: 0.8, browLift: -2 }, nose: { style: 'straight', width: 22, length: 40 }, mouth: { width: 50, fullness: 0.35 }, body: { width: 1.1 }, pose: { turn: 0.2, shoulder: 0.3 } } },

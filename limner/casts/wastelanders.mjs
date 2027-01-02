@@ -5,7 +5,7 @@
 // breastplate, a respirator under dust goggles, a shemagh with goggles pushed up on it over a goggle tan -- in rags,
 // wraps and whatever everyday clothes survived, patched and dirty, in dust, rust and oil.
 import '../parts/wasteland.mjs'; // the parts this cast is made of register by name
-import { COSTUMES, FAMILIES, buildOf, pickIn } from '../people.mjs';
+import { FAMILIES, buildOf, pickIn } from '../people.mjs';
 import { HAIR_COLORS } from '../portrait.mjs';
 
 const DUST = '#9a8466', RUST = '#8a4a2a', OIL = '#2e2a26', KHAKI = '#6e6448', LEATHER = '#4a3527', OLIVE = '#5e6248', BLEACH = '#b3a684';
@@ -17,7 +17,6 @@ export const WASTELAND_COSTUMES = {
   plated: (v) => ({ top: { style: v ? 'henley' : 'heavyweightTshirt', color: v ? KHAKI : OIL }, jacket: { style: 'scrapArmor', color: LEATHER }, props: ['tyrePauldronRight'], pants: { style: 'trousers', color: OIL } }),
   nomad: (v) => ({ top: { style: 'ragWrap', color: v ? KHAKI : BLEACH }, jacket: { style: 'none' }, hat: { style: 'shemagh', color: v ? DUST : BLEACH, accent: RUST }, pants: { style: 'trousers', color: KHAKI } }),
 };
-Object.assign(COSTUMES, WASTELAND_COSTUMES);
 export const WASTELAND_BUILD = buildOf('postApocalypticHuman');
 const HELMET = { style: 'scrapHelmet', color: OLIVE, accent: RUST };
 /** The five, each remembered by one or two things: what is over the eyes, the head, or the shoulder. */

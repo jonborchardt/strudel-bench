@@ -4,7 +4,7 @@
 // nothing modern — which is the point: a cast with no part pack of its own, dressed entirely out of the shared one.
 // They dance the tableau's own shots (lib/visual.json: dance `editorial`).
 import '../parts/fantasy.mjs'; // the shared pack: every fantasy cast reaches it through its pools
-import { COSTUMES, FAMILIES } from '../people.mjs';
+import { FAMILIES } from '../people.mjs';
 import { SKIN_COLORS, HAIR_COLORS } from '../portrait.mjs';
 
 const BARK = '#4a3a2e', OLIVE = '#5e6342', MOSS = '#48553f', LINEN = '#b3a287', CLAY = '#9c6f4e', STONE = '#8d8f96', SLATE = '#54585f', DARK = '#2e2622';
@@ -15,7 +15,6 @@ export const HUMAN_COSTUMES = {
   sellsword: () => ({ top: { style: 'leatherJerkin', color: BARK }, jacket: { style: 'none' }, hat: { style: 'feltTravelHat', color: DARK, accent: '#6b4a30' }, pants: { style: 'trousers', color: DARK } }),
   greyOrder: (v) => ({ top: { style: 'roughTunic', color: v ? STONE : SLATE }, jacket: { style: 'hoodedCloak', color: SLATE }, pants: { style: 'skirt', color: SLATE } }),
 };
-Object.assign(COSTUMES, HUMAN_COSTUMES);
 /** The six, by the face's family, the hair's mass and the costume's colour block: nothing exaggerated, which is what a human is next to the other casts. */
 export const HUMANS = {
   swordCaptain: { family: 'squareJaw', hair: 'crewCut', hairColors: ['darkBrown', 'softBlack'], beard: 'heavyStubble', costume: 'sellsword', set: { face: { width: 164, height: 206 }, eyes: { spacing: 52, browLift: -2 }, nose: { style: 'straight', width: 22, length: 40 }, mouth: { width: 50, fullness: 0.35 }, body: { width: 1.1 }, pose: { turn: 0.3, shoulder: 0.4 } } },
