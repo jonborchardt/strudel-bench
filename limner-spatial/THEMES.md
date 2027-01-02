@@ -150,7 +150,7 @@ two numbers in order, a colour that is not `#rrggbb`, a look that is not four co
 - Hard limits for everybody (`ranges`), names taken out of or added to a list (`deny`, `add`), and a check of a finished
   person against the theme. Until then the names in `hairs`, `wear`, `hats`, `heads`, `everyday` and `common` are not
   checked either.
-- Hats, props and pendants in a theme (`parts`). Until then `definePart` adds them, and a theme may name them.
+- Hats, props, pendants and outfits in a theme (`parts`). Until then `definePart` adds them, and a theme may name them.
 - Crowds of a theme's own, and the editor and its links.
 
 These keys throw as unknown today and are not silently ignored. `anatomy` and `costumes` are not keys here and will not

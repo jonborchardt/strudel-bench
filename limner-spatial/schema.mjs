@@ -9,7 +9,7 @@ import { FACES, restOf, BEARINGS, bear } from './pose.mjs';
 import { rigOf } from './rig.mjs';
 import { HAIRS, HATS } from './hair.mjs';
 import { BEARDS } from './head.mjs'; export { BEARDS };
-import { CUTS } from './wear.mjs';
+import { OUTFITS } from './wear.mjs'; export { OUTFITS };
 import { COLLARS, CUFFS, FRONTS, BOTTOMS } from './tailor.mjs';
 import { PROPS, PENDANTS, holding, keepHold } from './props.mjs';
 export { holding, keepHold };
@@ -18,7 +18,7 @@ import { PAINTS, SETS } from './gl.mjs'; import { SHAPES, PLACES, SPREADS, SLOTS
 const num = (path, label, min, max, about, step = 0.01) => ({ path, label, kind: 'num', min, max, step, about }), pick = (path, label, options, about) => ({ path, label, kind: 'pick', options, about }), color = (path, label, about, auto) => ({ path, label, kind: 'color', about, ...(auto ? { auto } : {}) }), flag = (path, label, about) => ({ path, label, kind: 'flag', about });
 const pair = (path, label, min, max, about, step) => [num(`${path}.0`, `${label} L`, min, max, about + ' Left as you face them.', step), num(`${path}.1`, `${label} R`, min, max, about + ' Right as you face them.', step)];
 const arm = (i, side) => ['x', 'y', 'z'].flatMap((a, n) => [num(`pose.arm.${i}.${n}`, `upper ${side} ${a}`, -1, 1, `Upper arm, ${side}: how far it points ${['out from the body', 'up (below 0: down)', 'forward'][n]}.`)]).concat(['x', 'y', 'z'].map((a, n) => num(`pose.fore.${i}.${n}`, `forearm ${side} ${a}`, -1, 1, `Forearm, ${side}: how far it points ${['out from the body', 'up (below 0: down)', 'forward'][n]}.`)));
-export const OUTFITS = ['overcoat', 'gown', 'hides', 'tunic', ...CUTS], GLASSES = ['none', 'round', 'aviator', 'rect'], NECKS = ['own', 'open', 'bow', 'cravat', 'scarf', 'kerchief'], PATTERNS = ['none', 'stripe', 'check', 'dots', 'sparkle', 'graphic'], SHOES = ['boot', 'shoe', 'pointed', 'bare'], MOTIONS = ['idle', 'still', 'walk', 'sing', 'turntable'];
+export const GLASSES = ['none', 'round', 'aviator', 'rect'], NECKS = ['own', 'open', 'bow', 'cravat', 'scarf', 'kerchief'], PATTERNS = ['none', 'stripe', 'check', 'dots', 'sparkle', 'graphic'], SHOES = ['boot', 'shoe', 'pointed', 'bare'], MOTIONS = ['idle', 'still', 'walk', 'sing', 'turntable'];
 
 /** [{ name, about, items }]: `cut` marks groups that change the sculpture; the others only change how it is drawn. */
 export const GROUPS = [
