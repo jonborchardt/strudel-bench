@@ -7,6 +7,7 @@ export const NAMES = { hat: [], prop: [], pendant: [] };
 /** Adds a hat, a prop or a pendant; `solids` is called with what the built-in ones of that kind are called with (README.md). */
 export function definePart(kind, name, part) {
   if (!Object.hasOwn(PARTS, kind)) throw new Error(`no such kind of part: ${kind} (${Object.keys(PARTS).join(', ')})`);
+  if (typeof part?.solids !== 'function') throw new Error(`the ${kind} ${name} needs a function called solids`);
   unique(PARTS[kind], kind, name); PARTS[kind].set(name, part); NAMES[kind].push(name);
 }
 export function solidsOf(kind, name) { const part = PARTS[kind].get(name); if (!part) throw new Error(`no such ${kind}: ${name}`); return part.solids; }

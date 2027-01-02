@@ -20,6 +20,8 @@ test('a hat, a prop and a pendant from outside are worn and held', () => {
 test('a name is taken once, and only three kinds of thing have names', () => {
   assert.throws(() => definePart('hat', 'cap', { solids: () => ({ line: null, parts: [] }) }), /hat.*cap/); assert.equal(HATS.filter((n) => n === 'cap').length, 1);
   assert.throws(() => definePart('shoe', 'x', { solids: () => [] }), /shoe/);
+  for (const part of [undefined, {}, { solids: [] }]) assert.throws(() => definePart('hat', 'test/empty', part), /hat.*test\/empty.*solids/);
+  assert.ok(!HATS.includes('test/empty'));
 });
 test('what nobody has defined is refused by name', () => {
   for (const s of [{ hat: { style: 'nope' } }, { prop: { style: 'nope' } }, { worn: { pendant: 'nope' } }]) assert.throws(() => partsOf(personOf(s)), /nope/);
