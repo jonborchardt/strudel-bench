@@ -2,7 +2,7 @@ export { PEOPLE, DEFAULTS, personOf } from './person.mjs';
 export { rigOf, BONES } from './rig.mjs';
 export { partsOf, meshPart, spread, packMesh, repaint, sculpt } from './sculpt.mjs';
 export { HAIRS, HATS } from './hair.mjs';
-export { CUTS, wornBy } from './wear.mjs';
+export { CUTS, OUTFITS, wornBy } from './wear.mjs';
 export { PROPS, holding, keepHold } from './props.mjs';
 export { definePart } from './parts.mjs';
 export { REST, FACES, BEARINGS, feel, bear, standing, faceOf, poseOf, walk, restOf } from './pose.mjs';

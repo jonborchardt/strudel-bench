@@ -12,6 +12,7 @@ test('what is wrong in a finer cut too is still reported, whatever the part', ()
   const bit = part(name, un(0, ell(-4, 0, 0, 18, 18, 18), ell(20, 0, 0, 3.2, 3.2, 3.2))); assert.deepEqual(torn(bit, [], 5), { loose: '1 loose bits' });
   assert.match(torn(part(name, rods(0.4)), [], 5).inward, /triangles face in/); } });
 test('a finding that only the quick cut has is dropped, whatever the part', () => {
+  // torn(q, [], 2, quick mesh) is the quick finding by itself: asked at 2, it takes no second look; asked at 5, it does
   const ball = ell(0, 0, 0, 18, 18, 18), squashed = (q) => { const { V, I } = meshPart(q, [], 5); return { V, I: I.map((v, i) => (i % 15 < 3 ? I[i - (i % 3)] : v)) }; }; // a fifth of its triangles have no area
   for (const name of ['hair', 'hat', 'beard']) { assert.match(torn(part(name, rods(1)), [], 2, meshPart(part(name, rods(1)), [], 5)).inward, /triangles face in/); assert.deepEqual(torn(part(name, rods(1)), [], 5), {}, name); }
   const lash = part('lashL', ball); assert.match(torn(lash, [], 2, squashed(lash)).flat, /have no area/); assert.deepEqual(torn(lash, [], 5, squashed(lash)), {}); });

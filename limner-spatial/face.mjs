@@ -54,7 +54,7 @@ export function faceSolid(p, rig, skull) {
     // a mouth with little behind it: it falls in, and the chin and the nose stand out past it
     { x: 0, y: my + 0.4, s: [5.2 * mix(1, p.mouth.width, 0.6), 2.7, 4.5], d: -2.3 * h.sunken }, { x: 0, y: -17.6 * jl, s: [3.4, 2.2, 4], d: 0.7 * h.sunken },
   ]);
-  // on a short jaw the hollows and the corner all fall on the same few rows, and together they can undercut the cheek: then they take less, all alike, until the ledge is gone. 1.1, not the 1.25 a finished face may have: the folds and the nose are still to come
+  // on a short jaw the hollows and the corner all fall on the same few rows, and together they can undercut the cheek: then they take less, all alike, until the ledge is under 1.1 or they take nothing (one that is there without them stays). 1.1, not the 1.25 a finished face may have: the folds and the nose are still to come
   let f = flesh(1); if (ledge(f, my, jl) > 1.1) { let lo = 0, hi = 1; for (let i = 0; i < 6; i++) { const k = (lo + hi) / 2; if (ledge(flesh(k), my, jl) > 1.1) hi = k; else lo = k; } f = flesh(lo); }
   if (h.underchin) { const u = h.underchin, y = low + 0.4 - 0.9 * u, g = f; f = (x, yy, z) => { const k = 3.2, a = g(x, yy, z), b = (hypot(x / (8.6 * mix(1, jw, 0.6) * mix(0.45, 1, min(1, 1.4 * u))), (yy - y - 0.2 * (6 - z)) / (2.2 + 1.5 * u), (z - 5.2) / (6.4 + 0.8 * u)) - 1) * (2.2 + 1.5 * u), q = max(k - abs(a - b), 0) / k; return min(a, b) - q * q * k * 0.25; }; } // what hangs between the chin and the neck
   // the sockets: a hollow the ball sits in, deepest beside the nose
