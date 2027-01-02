@@ -103,9 +103,8 @@ function obey(p, st, drew = () => false, pinned = false) {
     return 0;
   };
   for (const [path, r, b] of st) if (path !== 'mouth.y') { const d = one(path, r, b, drew(path)); if (FOLLOWED.includes(path)) moved += d; }
-  const mouth = st.find(([path]) => path === 'mouth.y'), add = pinned ? 0 : moved;
-  if (mouth) one('mouth.y', mouth[1], mouth[2], false, add);
-  else if (add && typeof at(p, 'mouth.y') === 'number') put(p, 'mouth.y', at(p, 'mouth.y') + add);
+  const mouth = st.find(([path]) => path === 'mouth.y');
+  one('mouth.y', mouth?.[1] ?? [-Infinity, Infinity], mouth?.[2], false, pinned ? 0 : moved); // no stated range: the mouth only follows
   return p;
 }
 /** Whether the archetype `name` of `cast` pins the mouth's height: the generator and `dress` ask the same way. */
