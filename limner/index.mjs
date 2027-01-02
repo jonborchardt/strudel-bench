@@ -133,7 +133,7 @@ export function resolveTheme(theme) {
     try {
       if (!isPlain(def)) throw new Error('must be a plain object: { draw, tags, ... }');
       if (!(declared[kind] ??= []).includes(name)) declared[kind].push(name);
-      if (def.draw && (pending.has(id) ? pending.get(id) : Object.hasOwn(reg, name) ? reg[name] : undefined) === def.draw) continue; // the same part again
+      if (def.draw && (pending.get(id) ?? reg[name]) === def.draw) continue; // the same part again
       if (pending.has(id)) throw new Error(`${kind} "${name}" is already registered`);
       _checkPart(kind, name, def);
       // what definePart would refuse once an earlier part of this theme is in: tops and jackets share the necklines
@@ -144,7 +144,7 @@ export function resolveTheme(theme) {
   }
   for (const [kind, name, def] of todo) { _definePart(kind, name, def); _THEME_PARTS.add(`${kind}:${name}`); }
   if (!Object.keys(declared).length) return T;
-  for (const k of Object.keys(declared)) Object.freeze(declared[k]);
+  Object.values(declared).forEach(Object.freeze);
   return Object.freeze(Object.defineProperty({ ...T }, 'declared', { value: Object.freeze(declared) })); // unlisted, as the cast on an identity is
 }
 
