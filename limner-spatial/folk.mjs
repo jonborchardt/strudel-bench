@@ -1,7 +1,7 @@
 // People nobody wrote down: `folk(seed, kind)` gives the settings of one person of a kind, the same one every time. A kind
 // is only ranges and lists over the settings in person.mjs; nothing is sculpted specially for it. What a theme can change is
 // read from the resolved theme `T` (THEMES.md, index.mjs); the plain exports are bound to BASE, the tables in this file.
-import { rng } from './solids.mjs';
+import { rng, clamp } from './solids.mjs';
 import { aged, GRAY } from './age.mjs';
 import { shaped } from './shape.mjs';
 import { DEFAULTS } from './person.mjs';
@@ -48,7 +48,7 @@ export const rangesOf = (T, kind) => { if (kind !== undefined && !T.people[kind]
 const at = (o, path) => path.split('.').reduce((v, k) => v?.[k], o), allow = (deny, a) => (deny ? a.filter((n) => !deny.includes(n)) : a);
 /** `o` with every number at a path `R` names inside its range. With `written`, a default that lies outside is written too, at the nearest end; auto (null) stays auto. */
 function kept(o, R, written) {
-  for (const [path, [a, b]] of Object.entries(R)) { const v = at(o, path) ?? (written ? at(DEFAULTS, path) : null); if (typeof v !== 'number' || (v >= a && v <= b)) continue; const ks = path.split('.'), last = ks.pop(); let t = o; for (const k of ks) t = t[k] ??= {}; t[last] = Math.min(b, Math.max(a, v)); }
+  for (const [path, [a, b]] of Object.entries(R)) { const v = at(o, path) ?? (written ? at(DEFAULTS, path) : null); if (typeof v !== 'number' || (v >= a && v <= b)) continue; const ks = path.split('.'), last = ks.pop(); let t = o; for (const k of ks) t = t[k] ??= {}; t[last] = clamp(v, a, b); }
   return o;
 }
 const over = (range, own) => ({ ...range, ...Object.fromEntries(Object.entries(own ?? {}).filter(([, v]) => v !== undefined)) }), browOf = (hair) => (/^#[ec]/i.test(hair) ? null : '#1d1715');
