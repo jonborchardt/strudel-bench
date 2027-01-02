@@ -5,6 +5,7 @@
 // sheet units (the caller sets the transform). Paths are absolute M/L/C/Q/Z only, so one small parser covers them.
 // Every part library (eyes, brows, noses, mouths, hair, facial hair, glasses, hats, tops, jackets, accessories,
 // details) is drawn for the default head and fitted to the character's face width, eye spacing or nose size.
+import { assertNewName } from './theme.mjs'; // the duplicate-name guard definePart uses: the one thing this file takes from anywhere, and theme.mjs takes nothing
 export const SKIN_COLORS = { porcelain: '#f0cbb3', fair: '#e7b99a', lightWarm: '#dca481', lightOlive: '#cf9b72', mediumWarm: '#bf825e', mediumOlive: '#aa7454', tan: '#9d6548', brown: '#805039', deepBrown: '#633d2f', deep: '#452d27' };
 export const HAIR_COLORS = { jetBlack: '#151414', softBlack: '#211e1c', espresso: '#30231f', darkBrown: '#443128', brown: '#654836', chestnut: '#79533d', lightBrown: '#907057', auburn: '#854b37', copper: '#a15c3d', darkBlond: '#9f845d', blond: '#c3a775', lightBlond: '#dac89f', platinum: '#ded8ca', saltPepper: '#77736f', gray: '#979490', silver: '#b9b8b3', white: '#deddd6' };
 export const EYE_COLORS = { veryDarkBrown: '#211917', darkBrown: '#372820', brown: '#604839', amber: '#8b6438', hazel: '#6e6746', green: '#536657', grayGreen: '#68736b', gray: '#697276', blueGray: '#617783', blue: '#52748e', lightBlue: '#738fa1' };
@@ -1145,8 +1146,6 @@ const details = (p, fitFace, fitEyes) => p.details.flatMap((n) => { const d = DE
 export const NECKLINES = { crewTshirt: 'M 161 361 Q 200 389 239 361', heavyweightTshirt: 'M 158 359 Q 200 389 242 359', henley: 'M 163 360 Q 200 386 237 360', crewSweater: 'M 159 356 Q 200 387 241 356', polo: 'M 165 355 L 192 377 L 200 386 L 208 377 L 235 355', vneckTshirt: 'M 165 359 L 200 398 L 235 359', buttonDown: 'M 164 356 L 195 377 L 200 386 L 205 377 L 236 356', tunic: 'M 162 347 Q 200 372 238 347', trackTop: 'M 168 358 L 200 386 L 232 358', denimJacket: 'M 163 352 L 198 380 L 202 380 L 237 352', bomber: 'M 162 352 Q 200 385 238 352', leatherJacket: 'M 160 349 L 202 385 L 240 349', fieldJacket: 'M 161 351 Q 200 384 239 351', puffer: 'M 160 348 Q 200 380 240 348', trenchCoat: 'M 158 346 L 200 396 L 242 346' };
 export const JACKET_EDGE = { blazer: ['M 161 354 L 193 480 L 200 700', 'M 239 354 L 207 480 L 200 700'], openJacket: ['M 158 352 L 172 480 L 168 700', 'M 242 352 L 228 480 L 232 700'], waistcoat: ['M 165 359 L 196 442 L 196 700', 'M 235 359 L 204 442 L 204 700'] }; // the inner edges of the jackets that hang open: they drop a shadow on the shirt
 
-/** The duplicate-name guard: throws when `table` already holds `name`. It closes over nothing, so it can move to theme.mjs as it is (THEMES.md rule 9). */
-function assertNewName(table, name, kind) { if (Object.hasOwn(table, name)) throw new Error(`${kind} "${name}" is already registered`); }
 // What a kind keeps about a part beside its drawing: the option key `definePart` takes -> where it is written.
 const SIDE_TABLES = {
   hat: { crownY: (n, v) => { HAT_CROWN[n] = v; } },

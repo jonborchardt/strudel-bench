@@ -6,7 +6,7 @@
 // same tops and outer layers, a helmet now and then, the visor as its glasses and the implant on about one in six.
 import '../parts/scifi.mjs'; // the parts this cast is made of register by name
 import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
-import { parts, HAIR_COLORS } from '../portrait.mjs';
+import { HAIR_COLORS } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
 const NAVY = '#1f2d4a', SLATE = '#4a5566', COMMAND = '#a8323a', SCIENCE = '#2f7a8a', ENGINE = '#c08a2a', WHITE = '#d9dde2', ORANGE = '#d2652a', GUNMETAL = '#3b4048', COAT = '#1b1e26';
@@ -28,11 +28,11 @@ export const SCIFI = {
   engineer: { family: 'wideCheek', hair: 'curlyMedium', hairColors: ['auburn', 'copper'], beard: 'heavyStubble', accessories: ['commLink'], costume: 'armoured', set: { face: { width: 172, height: 200 }, eyes: { spacing: 56 }, nose: { style: 'broad', width: 24, length: 38 }, mouth: { width: 50, fullness: 0.45 }, body: { width: 1.2 }, pose: { turn: -0.3, shoulder: -0.5 } } },
   navigator: { family: 'roundSoft', hair: 'boxBraids', hairColors: ['jetBlack'], makeup: 'templeLight', costume: 'shellCrew', set: { face: { width: 158, height: 204 }, eyes: { style: 'round', spacing: 58, openness: 1.08 }, nose: { style: 'roundedTip', width: 20, length: 38 }, mouth: { style: 'full', width: 44, fullness: 0.7 }, body: { width: 0.96 }, pose: { turn: 0.35, headTilt: -0.06 } } },
 };
-const own = (kind) => parts(kind, { any: ['only:scifi'] }); // its own pack alone: a crew in a t-shirt is off duty
+const own = (kind) => ({ kind, any: ['only:scifi'] }); // its own pack alone: a crew in a t-shirt is off duty
 export default {
   name: 'scifi', families: FAMILIES,
   skins: [], hairColors: ['jetBlack', 'softBlack', 'darkBrown', 'auburn', 'blond', 'platinum', 'saltPepper'].map((k) => HAIR_COLORS[k]), irises: ['#5a7a8a', '#3a2a22', '#4a6a4a', '#7a8a9a'], clothes: [NAVY, SLATE, COMMAND, SCIENCE, ENGINE, GUNMETAL],
-  pools: { tops: own('top'), jackets: own('jacket'), beards: parts('facialHair', { all: ['everyday'] }), hair: parts('hair', { all: ['everyday'] }), glasses: own('glasses'), details: parts('details', { all: ['everyday'] }), graphics: [] },
+  pools: { tops: own('top'), jackets: own('jacket'), beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: own('glasses'), details: { kind: 'details', all: ['everyday'] }, graphics: [] },
   wardrobe: { establish: ['none'], develop: ['none'], climax: ['none', 'flightHelmet'], release: ['none'], none: ['none', 'none', 'none', 'flightHelmet'] }, // a helmet on one in four of a crowd, half of them at the climax
   archetypes: SCIFI, archetypeNames: Object.keys(SCIFI), costumes: Object.keys(SCIFI_COSTUMES), build: buildOf('human'), contrast: 1.4, asym: 1,
   base: (s) => (rand(s) < 0.16 ? { makeup: ['templeLight'] } : {}), // the implant on about one in six; an archetype's own makeup is its home styling, so this reaches the crowd alone

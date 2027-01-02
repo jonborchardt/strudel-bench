@@ -6,7 +6,6 @@
 import '../parts/dragonborn.mjs'; // the parts this cast is made of register by name
 import '../parts/fantasy.mjs'; // the shared pack beside them
 import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
-import { parts } from '../portrait.mjs';
 
 const BRONZE = '#9a7b46', SLATE = '#4a5560', OXIDE = '#7a4232', MOSS = '#48553f', BONE = '#cfc3a4', NIGHT = '#232a30';
 /** What they wear: scale mail, scale mail under a wing mantle, leather and the mantle, a clan tunic and cloak. */
@@ -28,13 +27,13 @@ export const DRAGONBORN = {
   whitecrest: { family: 'heavyBrow', hair: 'bald', age: 'old', costume: 'clanTunic', makeup: FACE, set: { ...drake(180, 218, { chin: 0.08 }), eyes: { style: 'round', spacing: 56, bags: 0.8, openness: 0.95 }, nose: { style: 'long', width: 24, length: 50 }, mouth: { width: 48, fullness: 0.3 }, body: { width: 1.2 }, pose: { headTilt: 0.08, turn: -0.25 } } },
   greenhide: { family: 'squareJaw', hair: 'buzz', costume: 'clanTunic', makeup: FACE, set: { ...drake(184, 210), eyes: { spacing: 54, openness: 1.05 }, nose: { style: 'broad', width: 30, length: 44 }, mouth: { width: 52, fullness: 0.35 }, body: { width: 1.26 }, pose: { turn: 0.5, shoulder: 0.5 } } },
 };
-const pool = (kind, own) => parts(kind, { any: [own, 'era:fantasy'] }); // its own tag and the shared pack, never a registry
+const pool = (kind, own) => ({ kind, any: [own, 'era:fantasy'] }); // its own tag and the shared pack, never a registry
 // the cast object (the shape people.mjs's EDITORIAL documents): two of the editorial families, scale hues for skin, no hair colour that matters, amber eyes, the dragonborn mail and mantle beside the shared kit, the shaved hair styles alone, an empty beard pool, no hats (the crest has the crown), the build, the head on everyone
 export default {
   name: 'dragonborn', families: { squareJaw: FAMILIES.squareJaw, heavyBrow: FAMILIES.heavyBrow },
   // the chromatic and metallic hides: bronze, gold, copper, green, red, blue, white, silver and black
   skins: ['#9a7b46', '#c0a95e', '#a8702f', '#5f7a56', '#3f5a4a', '#8d4a3a', '#7a3a3a', '#4a6b82', '#5a7f8d', '#b9b4a8', '#8a8d94', '#4a4a52'], hairColors: ['#2b2824'], irises: ['#d9a22a', '#c98a2a', '#8d1f22'], clothes: [BRONZE, SLATE, OXIDE, MOSS, BONE, NIGHT],
-  pools: { tops: pool('top', 'only:dragonborn'), jackets: pool('jacket', 'only:dragonborn'), beards: parts('facialHair', { all: ['only:dragonborn'] }), hair: parts('hair', { all: ['everyday'] }).filter((n) => ['bald', 'shavedHead', 'buzz'].includes(n)), glasses: parts('glasses', { all: ['everyday'] }), details: [], graphics: [] },
+  pools: { tops: pool('top', 'only:dragonborn'), jackets: pool('jacket', 'only:dragonborn'), beards: { kind: 'facialHair', all: ['only:dragonborn'] }, hair: ['bald', 'buzz', 'shavedHead'], glasses: { kind: 'glasses', all: ['everyday'] }, details: [], graphics: [] },
   wardrobe: { none: ['none'] }, // every role
   archetypes: DRAGONBORN, archetypeNames: Object.keys(DRAGONBORN), costumes: Object.keys(DRAGONBORN_COSTUMES), build: DRAGONBORN_BUILD, contrast: 1.6, asym: 1.2,
   base: { makeup: FACE, ears: { size: 0.6 }, nose: { muzzle: 1 }, mouth: { teeth: 'fangs' }, build: DRAGONBORN_BUILD }, // the signature every random one in a crowd carries too, the skeleton with it (an identity takes the build from the cast)

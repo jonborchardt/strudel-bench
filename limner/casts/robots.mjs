@@ -7,7 +7,7 @@
 // and a status light, and a plated torso. The heads are not skulls: flat-topped boxes, a tall can, a round pod.
 import '../parts/robot.mjs'; // the parts this cast is made of register by name
 import { COSTUMES, FAMILIES, buildOf, pickIn } from '../people.mjs';
-import { parts, merge } from '../portrait.mjs';
+import { merge } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
 const GUNMETAL = '#5a6068', ENAMEL = '#e4e2dc', BRASS = '#b8904a', CHROME = '#a9b0b8', OXIDE = '#7a4a32', OLIVE = '#6b7048';
@@ -39,7 +39,7 @@ const base = (s) => ({ ...machine(pickIn(s, [GUNMETAL, ENAMEL, BRASS, CHROME, OX
 export default {
   name: 'robots', families: FAMILIES,
   skins: [GUNMETAL, ENAMEL, BRASS, CHROME, OXIDE, OLIVE], hairColors: ['#2a2e34'], irises: LIGHTS, clothes: [GUNMETAL, ENAMEL, BRASS, CHROME],
-  pools: { tops: parts('top', { any: ['only:robot'] }), jackets: ['trenchCoat', 'fieldJacket'], beards: ['none'], hair: ['bald'], glasses: [], details: [], graphics: [] },
+  pools: { tops: { kind: 'top', any: ['only:robot'] }, jackets: ['trenchCoat', 'fieldJacket'], beards: ['none'], hair: ['bald'], glasses: [], details: [], graphics: [] },
   wardrobe: { none: ['none'] }, // every role
   archetypes: ROBOTS, archetypeNames: Object.keys(ROBOTS), costumes: Object.keys(ROBOT_COSTUMES), build: buildOf('human'), contrast: 0.45, asym: 0.4,
   base,

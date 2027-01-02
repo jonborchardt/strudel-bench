@@ -6,7 +6,7 @@
 // vampire. Built as a human is. The gothic pack (parts/gothic.mjs) dresses them, in black, oxblood, ivory and silver.
 import '../parts/gothic.mjs'; // the parts this cast is made of register by name
 import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
-import { parts, HAIR_COLORS } from '../portrait.mjs';
+import { HAIR_COLORS } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
 const BLACK = '#1a1718', OXBLOOD = '#5a1622', IVORY = '#e9e2d6', PLUM = '#3a1f30', ASH = '#4a4448', VIOLET = '#2a1a3a';
@@ -37,11 +37,11 @@ export const GOTHS = {
 };
 /** A random one in a crowd: two in three mortal, one in three a vampire, whose skin is drawn from the cold tones. */
 const base = (s) => { const kind = rand(s) < 0.34 ? 'vampire' : 'mortal', sk = rand(s); return { ...KINDS[kind], eyes: { ...KINDS[kind].eyes }, makeup: KIND_MAKEUP[kind], ...(kind === 'vampire' ? { skin: COLD[Math.floor(sk * COLD.length)] } : {}) }; };
-const own = (kind) => parts(kind, { any: ['only:gothic'] });
+const own = (kind) => ({ kind, any: ['only:gothic'] });
 export default {
   name: 'gothic', families: FAMILIES,
   skins: PALE, hairColors: ['jetBlack', 'softBlack', 'auburn', 'platinum', 'silver', 'white'].map((k) => HAIR_COLORS[k]), irises: ['#3a2a22', '#4a5a6a', '#2a2a2a'], clothes: [BLACK, OXBLOOD, IVORY, PLUM, ASH],
-  pools: { tops: own('top'), jackets: own('jacket'), beards: parts('facialHair', { all: ['everyday'] }), hair: parts('hair', { all: ['everyday'] }), glasses: [], accessories: ['studEarringLeft', 'studEarringRight', 'hoopLeft', 'hoopRight', 'earCuffLeft', 'earCuffRight', 'velvetChoker'], details: parts('details', { all: ['everyday'] }), graphics: [] },
+  pools: { tops: own('top'), jackets: own('jacket'), beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: [], accessories: ['studEarringLeft', 'studEarringRight', 'hoopLeft', 'hoopRight', 'earCuffLeft', 'earCuffRight', 'velvetChoker'], details: { kind: 'details', all: ['everyday'] }, graphics: [] },
   wardrobe: { establish: ['none'], develop: ['none', 'mourningHat'], climax: ['none'], release: ['none', 'mourningHat'], none: ['none'] },
   archetypes: GOTHS, archetypeNames: Object.keys(GOTHS), costumes: Object.keys(GOTHIC_COSTUMES), build: buildOf('human'), contrast: 1.7, asym: 1,
   base,

@@ -7,7 +7,7 @@
 import '../parts/synthwave.mjs'; // the parts this cast is made of register by name
 import '../parts/eighties.mjs';
 import { COSTUMES, FAMILIES, buildOf, pickIn } from '../people.mjs';
-import { parts, HAIR_COLORS } from '../portrait.mjs';
+import { HAIR_COLORS } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
 const MAGENTA = '#ff2fa8', CYAN = '#2fe6ff', VIOLET = '#4a2a7a', BLACK = '#141218', CHROME = '#c9ccd6', VINYL = '#17141c';
@@ -29,7 +29,7 @@ export const SYNTHS = {
   runner: { family: 'longMidface', hair: 'bluntBob', hairColors: ['jetBlack'], hat: { style: 'headband', color: CYAN, accent: MAGENTA }, costume: 'aerobics', makeup: [...KEY, 'neonLiner'], set: { face: { width: 148, height: 214 }, eyes: { style: 'monolid', spacing: 54 }, nose: { style: 'straight', width: 16, length: 42 }, mouth: { style: 'thin', width: 40, fullness: 0.4 }, body: { width: 0.9 }, pose: { turn: -0.4, shoulder: 0.4 } } },
   arcadeKid: { family: 'wideCheek', hair: 'curlyMedium', hairColors: ['auburn'], costume: 'chromeJacket', makeup: KEY, set: { details: ['frecklesMedium'], face: { width: 164, height: 196 }, eyes: { style: 'round', spacing: 58, openness: 1.1 }, nose: { style: 'upturned', width: 19, length: 34 }, mouth: { width: 44, fullness: 0.5 }, body: { width: 0.96 }, pose: { turn: 0.4, headTilt: 0.06 } } },
 };
-const pool = (kind) => parts(kind, { any: ['only:synthwave'] });
+const pool = (kind) => ({ kind, any: ['only:synthwave'] });
 const NIGHT_HATS = ['none', 'none', 'none', 'none', 'headband'];
 /** Everyone in the club stands in its light; some have done their eyes for it. One draw. */
 const NATURAL = ['#1c1714', '#2e221a', '#3e2c20', '#5a3e2a']; // the colour hair grows: a dyed head keeps the brows and the beard it grew
@@ -38,7 +38,7 @@ export default {
   name: 'synthwave', families: FAMILIES,
   skins: [], hairColors: ['jetBlack', 'platinum', 'darkBlond', 'auburn'].map((k) => HAIR_COLORS[k]).concat(['#c0287f', '#2a8ad0']), irises: ['#3a2a22', '#4a6a8a', '#5a4a7a'], clothes: [BLACK, VINYL, VIOLET, BLACK, '#9a1f68', '#1d7f99'],
   // a club, not a costume drawer: the pack's own clothes, the eighties pieces that go out at night, and plain dark tees under them
-  pools: { tops: [...pool('top'), 'leotard', 'offShoulderSweat', 'crewTshirt', 'vneckTshirt'], jackets: [...pool('jacket'), 'padShoulderBlazer', 'redLeatherChevron', 'leatherJacket'], beards: parts('facialHair', { all: ['everyday'] }), hair: [...parts('hair', { any: ['era:80s'] }), 'shortMohawk', 'bluntBob', 'pixie', 'sweptBack', 'crewCut'], glasses: parts('glasses', { any: ['only:synthwave'] }), details: parts('details', { all: ['everyday'] }), graphics: [] },
+  pools: { tops: [pool('top'), 'leotard', 'offShoulderSweat', 'crewTshirt', 'vneckTshirt'], jackets: [pool('jacket'), 'padShoulderBlazer', 'redLeatherChevron', 'leatherJacket'], beards: { kind: 'facialHair', all: ['everyday'] }, hair: [{ kind: 'hair', any: ['era:80s'] }, 'shortMohawk', 'bluntBob', 'pixie', 'sweptBack', 'crewCut'], glasses: { kind: 'glasses', any: ['only:synthwave'] }, details: { kind: 'details', all: ['everyday'] }, graphics: [] },
   wardrobe: { none: NIGHT_HATS }, // every role
   archetypes: SYNTHS, archetypeNames: Object.keys(SYNTHS), costumes: Object.keys(SYNTHWAVE_COSTUMES), build: buildOf('human'), contrast: 1.6, asym: 1,
   base, // every one of them under the club's light

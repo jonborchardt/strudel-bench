@@ -5,7 +5,7 @@
 // two things more, in black, tartan red and bleach. A random one of them is drawn from the same wardrobe.
 import '../parts/punk.mjs'; // the parts this cast is made of register by name
 import { COSTUMES, FAMILIES, buildOf, pickIn } from '../people.mjs';
-import { parts, HAIR_COLORS } from '../portrait.mjs';
+import { HAIR_COLORS } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
 const BLACK = '#18171a', TARTAN = '#a82a2a', BLEACH = '#d9d4c8', DENIM = '#3a4a6a', OLIVE = '#4a4a32', BOTTLE = '#2a4a32', YELLOW = '#e0c040';
@@ -36,7 +36,7 @@ const signature = (s) => { const [costume, v] = pickIn(s, OUTFITS), liner = rand
 export default {
   name: 'punks', families: FAMILIES,
   skins: [], hairColors: [...DYES, HAIR_COLORS.jetBlack], irises: ['#3a2a22', '#4a5a6a', '#5a6a4a'], clothes: [BLACK, TARTAN, BLEACH, DENIM, OLIVE],
-  pools: { tops: parts('top', { any: ['only:punk'] }), jackets: ['studdedLeather', 'denimJacket', 'leatherJacket'], beards: parts('facialHair', { all: ['everyday'] }), hair: ['libertySpikes', 'mohawkFin', 'chelsea', 'leopardCrop', 'libertySpikes', 'mohawkFin'], glasses: [], details: [], graphics: [] },
+  pools: { tops: { kind: 'top', any: ['only:punk'] }, jackets: ['studdedLeather', 'denimJacket', 'leatherJacket'], beards: { kind: 'facialHair', all: ['everyday'] }, hair: ['libertySpikes', 'mohawkFin', 'chelsea', 'leopardCrop', 'libertySpikes', 'mohawkFin'], glasses: [], details: [], graphics: [] },
   wardrobe: { none: ['none'] }, // every role
   archetypes: PUNKS, archetypeNames: Object.keys(PUNKS), costumes: Object.keys(PUNK_COSTUMES), build: buildOf('human'), contrast: 1.7, asym: 1.2,
   base: signature,

@@ -4,7 +4,7 @@ import { renderPortrait, portraitOps, DEFAULTS, NOSES, FACIAL_HAIR, FACIAL_HAIR_
 import { GROUPS, CONTROLS, POSE_NAMES, posePreset, themeName, CAST_MENUS, CAST_NAMES, JITTER, groupsFor, controlsFor, blank, base, params, encode, decode, setOv, at, expand, flat, report, presetMatch, idle } from '../schema.mjs';
 import { CASTS, CAST_MODULES } from '../registry.mjs';
 const ELVES = CASTS.elves, { ELF_EARS, ELF_BUILD } = CAST_MODULES.elves;
-import { FAMILIES } from '../people.mjs';
+import { FAMILIES, poolOf } from '../people.mjs';
 import { ZOMBIE_NAMES } from '../casts/undead.mjs';
 import { ZOMBIE_SKINS } from '../parts/undead.mjs'; // the host's thriller.mjs shim stayed behind; a library does not reach into its consumer
 
@@ -110,7 +110,7 @@ test('a theme in the editor: off, the menus are the editorial ones; on, they gai
 test('randomize is of the theme that is on, and moves every parameter that makes sense', () => {
   const plain = base(11), elf = base(11, 'any', 'elves');
   assert.equal(plain.ears?.pointed ?? 0, 0, 'with no theme it is a random person: round ears');
-  assert.ok(elf.ears.pointed >= ELF_EARS[0] && ELVES.pools.tops.includes(elf.top.style), 'with the elves on it is a random elf: the cast\'s ears, the cast\'s clothes');
+  assert.ok(elf.ears.pointed >= ELF_EARS[0] && poolOf(ELVES, 'tops').includes(elf.top.style), 'with the elves on it is a random elf: the cast\'s ears, the cast\'s clothes');
   assert.deepEqual(elf.build, ELF_BUILD, 'and the cast\'s build, which the draw leaves alone');
   assert.deepEqual(base(11, 'any', 'elves'), elf, 'the same seed and theme is the same person');
   assert.notDeepEqual(base(12, 'any', 'elves'), elf, 'the next seed is another');

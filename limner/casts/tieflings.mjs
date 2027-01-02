@@ -6,7 +6,7 @@
 import '../parts/tiefling.mjs'; // the parts this cast is made of register by name
 import '../parts/fantasy.mjs'; // the shared pack beside them
 import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
-import { parts, HAIR_COLORS } from '../portrait.mjs';
+import { HAIR_COLORS } from '../portrait.mjs';
 
 const INK = '#1f1a24', WINE = '#5e1f2a', GOLD = '#c9a03c', ASH = '#3d3642', EMBER = '#8d3a22', VIOLET = '#4a3357';
 /** What they wear: the brocade robe, the robe under a cloak, leather for the road, black with gold at the collar. */
@@ -28,13 +28,13 @@ export const TIEFLINGS = {
   gravelow: { family: 'heavyBrow', hair: 'bald', hairColors: ['gray'], age: 'mid', costume: 'hoodedBrocade', makeup: ['curvedHorns'], set: { ...horned(170, 206, { corner: 42, jaw: 0.84 }), eyes: { style: 'hooded', spacing: 48, depth: 1, bags: 0.8 }, nose: { style: 'broad', width: 26, length: 44 }, mouth: { style: 'thin', width: 46, fullness: 0.25 }, body: { width: 1.06 }, pose: { turn: 0.2, bodyTilt: 0.05, headTilt: 0.06 } } },
   silkmoth: { family: 'longMidface', hair: 'highBun', hairColors: ['darkBrown', 'jetBlack'], costume: 'brocade', makeup: ['curvedHorns', 'infernalSigil'], set: { ...horned(148, 230, { chin: 0.26 }), eyes: { style: 'upturned', spacing: 56, openness: 1.05, browLift: 3 }, nose: { style: 'long', width: 16, length: 50 }, mouth: { width: 42, fullness: 0.5 }, body: { width: 0.88 }, pose: { turn: 0.5, shoulder: 0.5 } } },
 };
-const pool = (kind, own) => parts(kind, { any: [own, 'era:fantasy'] }); // its own tag and the shared pack, never a registry
+const pool = (kind, own) => ({ kind, any: [own, 'era:fantasy'] }); // its own tag and the shared pack, never a registry
 // the cast object (the shape people.mjs's EDITORIAL documents): three of the editorial families, red and violet skins, dark and white hair, gold and ember eyes, the tiefling robe beside the shared kit, no hats (the horns have the crown), the build, the horns on everyone
 export default {
   name: 'tieflings', families: { longMidface: FAMILIES.longMidface, fineBoned: FAMILIES.fineBoned, squareJaw: FAMILIES.squareJaw, heavyBrow: FAMILIES.heavyBrow },
   // red through rust and plum to violet, slate blue and a dusky pale: a tiefling is not one colour
   skins: ['#a84a3f', '#8d3a3a', '#b05a4a', '#c06a52', '#6e4258', '#8a5a6b', '#5f4a6b', '#4a5570', '#7a8a9a', '#9a6a52', '#6b3a3a', '#b98a74'], hairColors: ['jetBlack', 'softBlack', 'white', 'platinum', 'auburn', 'darkBrown'].map((k) => HAIR_COLORS[k]), irises: ['#d9a22a', '#b3202a', '#2b2220', '#c9a03c'], clothes: [INK, WINE, GOLD, ASH, EMBER, VIOLET],
-  pools: { tops: pool('top', 'only:tiefling'), jackets: pool('jacket', 'only:tiefling'), beards: parts('facialHair', { all: ['everyday'] }), hair: parts('hair', { all: ['everyday'] }), glasses: parts('glasses', { all: ['everyday'] }), details: parts('details', { all: ['everyday'] }), graphics: [] },
+  pools: { tops: pool('top', 'only:tiefling'), jackets: pool('jacket', 'only:tiefling'), beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: { kind: 'glasses', all: ['everyday'] }, details: { kind: 'details', all: ['everyday'] }, graphics: [] },
   wardrobe: { none: ['none'] }, // every role
   archetypes: TIEFLINGS, archetypeNames: Object.keys(TIEFLINGS), costumes: Object.keys(TIEFLING_COSTUMES), build: TIEFLING_BUILD, contrast: 1.7, asym: 1.3,
   base: { makeup: ['curvedHorns'], ears: { pointed: 0.6 }, build: TIEFLING_BUILD }, // the signature every random one in a crowd carries too, the skeleton with it (an identity takes the build from the cast)

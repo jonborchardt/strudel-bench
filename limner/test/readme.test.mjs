@@ -166,3 +166,11 @@ test('every name the API section lists is actually exported', () => {
   const missing = named.filter((n) => !(n in L) && !(n in P) && !['limner', 'DEFAULTS', 'kind', 'query'].includes(n));
   assert.deepEqual(missing, [], 'the API section promises these and the package does not export them');
 });
+
+test('the pool and theme examples', () => {
+  assert.ok(L.poolOf(CASTS.dwarves, 'tops').length > 0 && L.poolOf(CASTS.dwarves, 'accessories') === undefined);
+  const game = L.limner({ name: 'myGame', people: { ratfolk: { ...CASTS.halflings, name: 'ratfolk' } } });
+  svgOf(renderPortrait(game.person({ cast: 'ratfolk', seed: 7 })));
+  assert.deepEqual(Object.keys(game).sort(), ['archetype', 'casts', 'dress', 'parts', 'person', 'portraitOps'], 'the bound API the README lists');
+  assert.ok(Object.isFrozen(L.resolveTheme({ name: 'myGame' })));
+});

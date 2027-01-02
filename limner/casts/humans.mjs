@@ -5,7 +5,7 @@
 // They dance the tableau's own shots (lib/visual.json: dance `editorial`).
 import '../parts/fantasy.mjs'; // the shared pack: every fantasy cast reaches it through its pools
 import { COSTUMES, FAMILIES } from '../people.mjs';
-import { parts, SKIN_COLORS, HAIR_COLORS } from '../portrait.mjs';
+import { SKIN_COLORS, HAIR_COLORS } from '../portrait.mjs';
 
 const BARK = '#4a3a2e', OLIVE = '#5e6342', MOSS = '#48553f', LINEN = '#b3a287', CLAY = '#9c6f4e', STONE = '#8d8f96', SLATE = '#54585f', DARK = '#2e2622';
 /** What they wear: leather and a cloak on the road, homespun at home, a brimmed hat over leather, grey robes for an order. */
@@ -25,12 +25,12 @@ export const HUMANS = {
   youngScribe: { family: 'longMidface', hair: 'middlePart', hairColors: ['brown', 'darkBrown'], glasses: 'round', costume: 'greyOrder', set: { face: { width: 150, height: 216 }, eyes: { spacing: 52, browLift: 2 }, nose: { style: 'long', width: 18, length: 46 }, mouth: { style: 'thin', width: 40, fullness: 0.3 }, body: { width: 0.9 }, pose: { turn: 0.45, headTilt: -0.05 } } },
   villageElder: { family: 'wideCheek', hair: 'lowBun', hairColors: ['gray', 'white'], age: 'old', costume: 'villager', set: { face: { width: 160, height: 200 }, eyes: { spacing: 58, bags: 1, openness: 0.85 }, nose: { style: 'short', width: 22, length: 34 }, mouth: { width: 44, fullness: 0.3 }, body: { width: 1 }, pose: { turn: -0.25, shoulder: 0.3, headTilt: 0.06 } } },
 };
-const pool = (kind, own) => parts(kind, { any: [own, 'era:fantasy'] }); // every fantasy cast picks from its own tag and the shared pack, never a registry
+const pool = (kind, own) => ({ kind, any: [own, 'era:fantasy'] }); // every fantasy cast picks from its own tag and the shared pack, never a registry
 // the cast object (the shape people.mjs's EDITORIAL documents): all six families, every skin and hair colour, the shared tops and cloaks, the everyday beards and hair, a brimmed hat or none, the default build
 export default {
   name: 'humans', families: FAMILIES,
   skins: Object.values(SKIN_COLORS), hairColors: Object.values(HAIR_COLORS), clothes: [BARK, OLIVE, MOSS, LINEN, CLAY, STONE, SLATE, DARK],
-  pools: { tops: pool('top', 'only:human'), jackets: pool('jacket', 'only:human'), beards: parts('facialHair', { all: ['everyday'] }), hair: parts('hair', { all: ['everyday'] }), glasses: parts('glasses', { all: ['everyday'] }), details: parts('details', { all: ['everyday'] }), graphics: [] },
+  pools: { tops: pool('top', 'only:human'), jackets: pool('jacket', 'only:human'), beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: { kind: 'glasses', all: ['everyday'] }, details: { kind: 'details', all: ['everyday'] }, graphics: [] },
   wardrobe: { establish: ['none', 'none', 'feltTravelHat'], develop: ['none', 'feltTravelHat'], climax: ['feltTravelHat', 'none'], release: ['none'], none: ['none', 'feltTravelHat'] },
   archetypes: HUMANS, archetypeNames: Object.keys(HUMANS), costumes: Object.keys(HUMAN_COSTUMES), build: 'default', contrast: 1.5, asym: 1.3,
   limits: { 'ears.pointed': [0, 0.15], 'nose.muzzle': [0, 0] }, // what a human may not be: a pointed ear or a muzzle. The editor's menus and sliders are narrowed to this (groupsFor)
