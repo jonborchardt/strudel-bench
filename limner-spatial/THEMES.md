@@ -33,6 +33,7 @@ A theme is a plain object. Only `name` is required.
 | `least`, `most` | where `asBody` stops, by setting name without its group: `{ hips: 34 }`. Without one, 0 and 99, so a setting that goes below 0 needs its `least` | key by key |
 | `odds` | the generator's chances, by name | key by key |
 | `ranges` | hard limits for everybody, by setting: `{ 'nose.length': [0.35, 2.5] }` (see Ranges) | key by key |
+| `parts` | hair, beards, hats, props, pendants and outfits of its own, by kind and name: `{ hat: { crown: { solids } } }` (see Parts of its own) | name by name |
 
 Every colour is written `#rrggbb`, and two are the same colour only if they are written the same. A list may hold a
 name or a colour twice, which makes it twice as likely. No list may be empty but `grays` and `not`.
@@ -138,6 +139,51 @@ When everything is denied: no hat, no glasses, no beard. Hair and clothes go on 
 the theme's `heads` for a free spirit or what is common for the body, then what is common for the body), and when that
 is empty too `folk` throws, naming the theme, the kind and the key: `people.gnome.deny.wear`.
 
+## Parts of its own
+
+`parts: { <kind>: { <name>: { solids, ... } } }`. The kind is one `definePart` takes (`hair`, `beard`, `hat`, `prop`,
+`pendant`, `outfit`) and the entry is what `definePart` takes (README.md, "of your own"): a function called `solids`
+and the flags of its kind, `white` or `hangs`, say.
+
+    export default {
+      name: 'myGame',
+      parts: { hat: { crown: { solids: ({ hh, C, bone }) => ({ line: 10 * hh, parts: [ /* ... */ ] }) } } },
+      people: { human: { hats: ['myGame/crown'] } },
+    };
+
+**Namespaces.** When a theme is resolved (`resolveTheme`, `limnerSpatial`), its parts are registered under its own
+name: `myGame`'s `hat.crown` is the hat `'myGame/crown'`, listed in `HATS` from then on, worn by that name, and
+nameable in the theme's own `hats`, `wear`, `hairs` and `deny`. Each layer's parts go under that layer's name: with
+`extends: [fantasy]`, fantasy's are `fantasy/...`, so both may have a `crown`. In the resolved theme's `parts` a later
+layer's entry stands where a lower one had the same kind and name; both stay registered.
+
+Resolving the same theme again, or two themes that extend the same one, registers nothing twice. Registration is all or
+nothing: a theme that throws, for whatever reason, has registered none of its parts. Parts are never taken away again.
+
+**On workers.** A worker has its own copy of the package and knows a part only once it has imported the module that
+holds it. So a theme that adds parts, itself or through `extends`, is given to `createBench({ theme })`, and to a
+host's studio, as a module: the absolute URL (a string or a `URL`) of a module whose default export is the theme
+object, as above. Every worker imports it and resolves it before its first cut, and the calling thread has it resolved
+before it takes anybody apart. `loadTheme(url)` is that step alone, for a worker of your own.
+
+    const bench = createBench({ theme: new URL('./my-theme.mjs', import.meta.url) });
+    await bench.cut({ hat: { style: 'myGame/crown' } });
+
+- A worker cannot be handed an import map: the theme module, and everything it imports, must import by path or URL,
+  never by a bare name such as `'limner-spatial'`. It need not import limner-spatial at all: whoever loads it resolves
+  it with their own copy.
+- Import the module under one URL only. The same file under two (a query string, say) is two sets of part objects, and
+  the second is refused as a name that is taken.
+- A theme that is only data, with no `parts` anywhere in it, may be passed as the object. The workers are told nothing
+  of it, since cutting takes a person's settings and no theme.
+- The URL is code, which runs with the page's rights: take it from your own code, not from a visitor.
+
+**A mesh cache.** A host that keeps meshes (this repository's studio keeps them in IndexedDB) must key a themed mesh by
+the theme as well as the person: the studio adds the theme's name and a digest of the text of the theme's module and of
+every module it statically imports, followed all the way down, so a changed helper cuts again. An import worked out at
+run time (`import(name)`) and data a theme fetches are not seen: put what shapes a part in a module that is imported
+statically. If a source cannot be read, the studio cuts without its cache.
+
 ## The check
 
 `check(settings, kind)` on a bound instance says what a person's settings break in that theme, as a list of findings,
@@ -210,16 +256,19 @@ whoever it is about.
 `resolveTheme` and `limnerSpatial` throw on a theme without a `name`, an unknown key at any depth, a range that is not
 two numbers in order, a `ranges` path that may not be named, a `deny` key there is not, `none` denied where it may not
 be, a colour that is not `#rrggbb`, a look that is not four colours, an empty list, a chance outside
-0 to 1 and a factor in `hers` that is not above 0. The message names the theme and the key:
-`theme "myGame": people.elf.nose.widht is not a key a theme has there`. `folk` throws on a kind the theme does not have, and so do `asBody`, `aged` and `check` given one; `folk` also throws
+0 to 1, a factor in `hers` that is not above 0, a kind of part there is not (`parts.shoe`), a part without a function
+called `solids`, and a part whose name another part object already has (two themes of one name, or one module loaded
+under two URLs). The message names the theme and the key:
+`theme "myGame": people.elf.nose.widht is not a key a theme has there`. `createBench` throws when it is given a theme
+object that adds parts (pass the module's URL) or a URL that is not absolute; a module that cannot be loaded, has no
+default export or holds a bad theme makes `cut` reject, naming the URL. `folk` throws on a kind the theme does not have, and so do `asBody`, `aged` and `check` given one; `folk` also throws
 when `deny` leaves a kind no hair or no clothes.
 
 ## Not shipped yet
 
 - Names added to a list (`add`). The names in `hairs`, `wear`, `hats`, `heads`, `everyday`, `common` and `deny` are not
   checked when a theme is resolved: `check` finds an unknown one on a person.
-- Hats, props, pendants and outfits in a theme (`parts`). Until then `definePart` adds them, and a theme may name them.
-- Crowds of a theme's own, and the editor and its links.
+- Crowds of a theme's own, and the editor and its links (a `?theme=` there, a `--theme` for the scripts).
 
-These keys throw as unknown today and are not silently ignored. `anatomy` and `costumes` are not keys here and will not
+These keys (`add`, `crowds`) throw as unknown and are not silently ignored. `anatomy` and `costumes` are not keys here and will not
 be: a kind's anatomy is its `build`.

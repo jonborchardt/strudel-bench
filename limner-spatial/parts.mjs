@@ -12,4 +12,6 @@ export function definePart(kind, name, part) {
 }
 /** What was registered under a name, with whatever it says beside its `solids`. */
 export function partOf(kind, name) { const part = PARTS[kind].get(name); if (!part) throw new Error(`no such ${kind}: ${name}`); return part; }
+/** The same, or undefined when nobody registered the name. */
+export const findPart = (kind, name) => PARTS[kind]?.get(name);
 export const solidsOf = (kind, name) => partOf(kind, name).solids;
