@@ -4,6 +4,7 @@ export { partsOf, meshPart, spread, packMesh, repaint, sculpt } from './sculpt.m
 export { HAIRS, HATS } from './hair.mjs';
 export { CUTS, wornBy } from './wear.mjs';
 export { PROPS, holding, keepHold } from './props.mjs';
+export { definePart } from './parts.mjs';
 export { REST, FACES, BEARINGS, feel, bear, standing, faceOf, poseOf, walk, restOf } from './pose.mjs';
 export { createRenderer, SETS, PAINTS } from './gl.mjs';
 export { createBench, sharesOf } from './bench.mjs';
