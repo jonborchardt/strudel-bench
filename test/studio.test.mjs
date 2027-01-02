@@ -1,8 +1,8 @@
 // The sculptor's shop (web/visual/tableau-spatial/studio.mjs) with a theme: every worker is told its module, and a
 // themed mesh's place in the store also depends on the theme's name and the text of its sources. fetch, indexedDB and
 // Worker are stubs here and put back after; the last test cuts on a real thread.
-import { test, after } from 'node:test'; import assert from 'node:assert/strict'; import { readFile } from 'node:fs/promises';
-import { createStudio } from '../web/visual/tableau-spatial/studio.mjs';
+import { test, after } from 'node:test'; import assert from 'node:assert/strict'; import { readFile } from 'node:fs/promises'; import { spawnSync } from 'node:child_process';
+import { createStudio, importsOf } from '../web/visual/tableau-spatial/studio.mjs';
 import { Worker as Thread } from '../limner-spatial/test/thread.mjs';
 
 const THEME = new URL('../limner-spatial/test/worn.theme.mjs', import.meta.url).href, SHAPES = new URL('./worn-shapes.mjs', THEME).href, NOTED = new URL('./worn-noted.mjs', THEME).href, SIDE = new URL('./worn-side.mjs', THEME).href;
@@ -39,6 +39,25 @@ test('with a theme: each worker is told the module, and the id holds the theme\'
   texts.set(NOTED, 'export const rod = 2, ring = 1;'); assert.equal((await visit(THEME)).cuts, 1, 'a file imported with comments among the names changed'); assert.equal((await visit(THEME)).cuts, 0);
   texts.set(SIDE, 'globalThis.side = 2;'); assert.equal((await visit(THEME)).cuts, 1, 'a file imported for what it does, behind a comment, changed'); assert.equal((await visit(THEME)).cuts, 0);
   texts.set(THEME, texts.get(THEME) + '\n// a word'); assert.equal((await visit(THEME)).cuts, 1, 'the module itself changed');
+});
+test('a theme full of comments and no import is scanned at once: the scan never tries a comment two ways', () => {
+  // a scan that backtracks never comes back and would hold this thread's own timer too, so it runs in a process that is stopped after 20 s
+  const line = (i) => `  // what the town is like, line ${i}: mostly old people (hats on nearly all), don't ask`;
+  const text = ['import { ball } from \'./worn-shapes.mjs\';', 'export default {', ...Array.from({ length: 10 }, (_, i) => line(i)), '/'.repeat(40), '  name: "town",', '};', 'export { a, /* x */ b, /* y */ c, /* z */ d, // and\n  e, /* one more */ f }', 'import {\n  rod, // a stick\n} from /* beside */ \'./worn-noted.mjs\'', 'import /* for what it does */ \'./worn-side.mjs\';'].join('\n');
+  const scan = (t) => spawnSync(process.execPath, ['--input-type=module', '-e', `import { importsOf } from ${JSON.stringify(new URL('../web/visual/tableau-spatial/studio.mjs', import.meta.url).href)}; let t = ''; for await (const c of process.stdin) t += c; console.log(JSON.stringify(importsOf(t)));`], { input: t, timeout: 20000, encoding: 'utf8' });
+  const r = scan(text); assert.equal(r.error, undefined, `the scan did not finish: ${r.error?.message}`); assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(JSON.parse(r.stdout), ['./worn-shapes.mjs', './worn-noted.mjs', './worn-side.mjs']);
+  const many = scan(['export default {', ...Array.from({ length: 200 }, (_, i) => line(i)), ...Array.from({ length: 200 }, (_, i) => `/* ${i} * / */`), 'export export import "', '};'].join('\n'));
+  assert.equal(many.error, undefined, `200 comment lines: the scan did not finish: ${many.error?.message}`); assert.deepEqual(JSON.parse(many.stdout), []);
+  // what is and is not an import (here, now that the scan is known to come back)
+  assert.deepEqual(importsOf('import a from \'./a.mjs\';\r\nimport \'./b.mjs\';\r\nexport * from "./c.mjs";\nexport { x } from \'./d.mjs\'\nexport { y }\nimport \'./e.mjs\'\nconst z = await import(\'./no.mjs\'), u = import.meta.url + \'./no2.mjs\';\nexport const q = \'./no3.mjs\';\nexport default { from: \'./no4.mjs\' }'), ['./a.mjs', './b.mjs', './c.mjs', './d.mjs', './e.mjs']);
+  assert.deepEqual(importsOf('// we import the shapes of @scope/* here, and don\'t export\nconst glob = \'src/*.mjs\', say = "to import \'./no.mjs\'";\nimport { ball } from \'./worn-shapes.mjs\';'), ['./worn-shapes.mjs'], 'a keyword in a comment or a quoted text starts nothing, and /* in either opens no comment');
+  assert.throws(() => importsOf('export const ball = 1; /* never closed\nexport * from \'./hidden.mjs\';'), /never closed/);
+});
+test('a source with a comment left open: what it hides is not known, so cut every time and nothing kept', async () => {
+  stubs(); store.clear(); texts.set(SHAPES, 'export const ball = 1; /* never closed');
+  for (const _ of [1, 2]) { const v = await visit(THEME); assert.equal(v.cuts, 1); assert.deepEqual(v.failed, []); }
+  assert.deepEqual(ids(), []);
 });
 test('a source that cannot be read: cut every time, and nothing kept', async () => {
   stubs(); store.clear(); texts.delete(SHAPES);
