@@ -15,10 +15,13 @@ export const PLAIN2 = { ...Object.fromEntries(Object.entries(PLAIN).filter(([k])
 
 const SHAPE = Object.keys(ITEMS).filter((k) => !/^(pose|view|paint)\.|^(age|seed)$/.test(k)), at = (o, k) => k.split('.').reduce((v, q) => v?.[q], o), asked = (e) => [...e.from, ...e.near.map(([w, , o]) => [w, o])];
 /** An entry with its WHOLE words settled: `plain` is every setting they come to, and `whole` what they were. */
-export function settle(e) {
+export const settle = (e) => settleIn({ params, asBody, aged, ranges: {} }, e);
+/** The same with the people of a theme: `B` is `{ params, asBody, aged }` as `limnerSpatial(theme)` returns them and `ranges` the theme's, for everybody; `plain` is kept inside those. */
+export function settleIn({ params, asBody, aged, ranges }, e) {
   const whole = Object.assign({}, ...asked(e).map(([, o]) => Object.fromEntries(Object.entries(o ?? {}).filter(([k]) => k in WHOLE)))), rest = (o) => Object.fromEntries(Object.entries(o ?? {}).filter(([k]) => !(k in WHOLE)));
   const { body = 'masculine', age = 30, ...build } = whole; if (!BODIES.includes(body)) throw new Error(`no such body: ${body}`);
-  const base = params(stateOf({ from: [], near: [], plain: PLAIN2 })).person, person = personOf(aged(shaped(body === base.body ? base : asBody(base, body), build), age)), plain = { ...PLAIN2 }; for (const k of SHAPE) { const v = at(person, k); if (v !== undefined) plain[k] = v; } plain.body = body;
+  const base = params(stateOf({ from: [], near: [], plain: PLAIN2 })).person, person = personOf(aged(shaped(body === base.body ? base : asBody(base, body), build, ranges), age)), plain = { ...PLAIN2 }; for (const k of SHAPE) { const v = at(person, k); if (v !== undefined) plain[k] = v; } plain.body = body;
+  for (const [k, [a, b]] of Object.entries(ranges)) if (typeof plain[k] === 'number') plain[k] = Math.min(b, Math.max(a, plain[k]));
   return { ...e, whole, plain, from: e.from.map(([w, o]) => [w, rest(o), o]), near: e.near.map(([w, why, o]) => [w, why, rest(o), o]) };
 }
 /** Settings as they read beside a phrase, the WHOLE words by their own names. */

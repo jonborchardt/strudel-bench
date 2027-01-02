@@ -21,9 +21,10 @@ const YOUNG = { head: { jawLength: [0.5, 0.3], jaw: [0.7, 0.25], width: [0.55, 0
 const PALE = 0.45;
 const HEIGHT = [[3, 96], [7, 122], [10, 138], [14, 163], [18, 176]], GROWN = 176, HEAD = [[3, 1.5], [7, 1.29], [10, 1.18], [14, 1.07], [18, 1]], LEG = [[3, 0.86], [7, 0.93], [10, 0.97], [14, 1.01], [18, 1]];
 
-export function aged(settings, years, gray = GRAY) {
+/** `ranges`, by path (`'nose.length': [min, max]`), is what a theme says in place of LIMIT. */
+export function aged(settings, years, gray = GRAY, ranges) {
   if (!Number.isFinite(years)) throw new Error(`no such age: ${years}`); const y = min(95, max(3, years)), full = personOf(settings), o = structuredClone(settings); if (y === (full.age ?? 30)) return o; o.age = y;
-  const put = (g, k, v) => { const [a, b] = LIMIT[g]?.[k] ?? [-Infinity, Infinity]; (o[g] ??= {})[k] = +min(b, max(a, v)).toFixed(3); }, lay = (table, w) => { for (const [g, m] of Object.entries(table)) for (const [k, [add, times = 1]] of Object.entries(m)) put(g, k, full[g][k] * mix(1, times, w) + add * w); };
+  const put = (g, k, v) => { const [a, b] = ranges?.[`${g}.${k}`] ?? LIMIT[g]?.[k] ?? [-Infinity, Infinity]; (o[g] ??= {})[k] = +min(b, max(a, v)).toFixed(3); }, lay = (table, w) => { for (const [g, m] of Object.entries(table)) for (const [k, [add, times = 1]] of Object.entries(m)) put(g, k, full[g][k] * mix(1, times, w) + add * w); };
   if (y > 35) { const w = min(1, (y - 35) / 50), m = sm(35, 52, y) * (1 - sm(62, 85, y)); lay(OLD, w); for (const [n, t] of Object.entries(MIDDLE.build)) put('build', n, (o.build[n] ?? full.build[n]) * mix(1, t, m)); put('head', 'lines', round(full.head.lines + 2.5 * w)); o.lips = toward(full.lips, full.skin, PALE * w); o.hair = { ...o.hair, color: toward(full.hair.color, gray, sm(0.1, 0.8, w)), ...(full.body === 'masculine' ? { recede: +min(1, full.hair.recede + 0.5 * w).toFixed(3) } : {}) }; if (full.eyes.lash) o.eyes = { ...o.eyes, lash: +(full.eyes.lash * (1 - 0.75 * w)).toFixed(2) }; for (const g of ['brows', 'beard']) if (full[g].color) o[g] = { ...o[g], color: toward(full[g].color, gray, 0.8 * sm(0.2, 1, w)) }; return o; }
   if (y >= 18) return o;
   const k = 1 - sm(8, 18, y); lay(YOUNG, k); put('head', 'lines', 0); for (const m of ['weather', 'veins', 'mottle']) put('mark', m, 0); if (y < 14) o.head.boxy = false; if (y < 14) { o.eyes.lid = null; o.eyes.lash = 0; o.ears = { ...o.ears, hoops: 0 }; } o.lips = toward(full.lips, full.skin, 0.6 * k); if (y < 16) o.beard = { ...o.beard, style: 'none', moustache: false, stubble: 0 };
