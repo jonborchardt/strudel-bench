@@ -6,7 +6,7 @@
 // the interlace and the torn rows over, the colour split and the rim; every one of them carries all four (the cast's
 // `base`, and each archetype's makeup).
 import '../parts/hologram.mjs'; // the parts this cast is made of register by name
-import { COSTUMES, FAMILIES, buildOf, pickIn } from '../people.mjs';
+import { FAMILIES, buildOf, pickIn } from '../people.mjs';
 import { shade, mix } from '../portrait.mjs';
 
 /** The lights, and everything a person is coloured from one of them. */
@@ -19,7 +19,6 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 export const HOLOGRAM_COSTUMES = Object.fromEntries(Object.entries(T).flatMap(([n, t]) => { const [c1, c2, c3, c4] = t.cloth, sfx = n === 'cyan' ? '' : cap(n); return [
   [`holoTunic${sfx}`, (v) => ({ top: { style: 'gridTunic', color: v ? c4 : c2 }, jacket: { style: 'none' }, pants: { style: 'trousers', color: c4 } })],
   [`holoSuit${sfx}`, (v) => ({ top: { style: v ? 'buttonDown' : 'crewSweater', color: v ? c3 : c1 }, jacket: { style: 'blazer', color: c4 }, pants: { style: 'trousers', color: c4 } })]]; }));
-Object.assign(COSTUMES, HOLOGRAM_COSTUMES);
 /** One person's colouring in a light: skin, hair, the eyes and lips in it. No glasses, no jewellery, no headset: a projection carries nothing extra. */
 const lit = (n) => { const t = T[n]; return { skin: t.skin, hairColor: t.hair, eyes: { white: t.white, iris: t.iris, pupil: t.pupil }, mouth: { color: t.cloth[1] }, glasses: null, accessories: [], figure: { opacity: 0.84 } }; }; // figure.opacity: the projection is see-through as a whole, the beam behind it at full strength
 const set = (n, o) => { const l = lit(n); return { ...l, ...o, eyes: { ...l.eyes, ...o.eyes }, mouth: { ...l.mouth, ...o.mouth } }; };

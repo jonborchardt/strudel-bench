@@ -4,7 +4,7 @@
 // from the dwarf pack (parts/dwarf.mjs) beside the everyday clothes. They dance the tableau's own shots and poses
 // (lib/visual.json: dance `editorial`), which is the proof that a kind of person is a pack, a cast and a row.
 import '../parts/dwarf.mjs'; // the parts this cast is made of register by name
-import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
+import { FAMILIES, buildOf } from '../people.mjs';
 import { SKIN_COLORS, HAIR_COLORS } from '../portrait.mjs';
 import { rand } from '../rng.mjs';
 
@@ -16,7 +16,6 @@ export const DWARF_COSTUMES = {
   plainTunic: (v) => ({ top: { style: 'tunic', color: v ? MOSS : WOOL }, jacket: { style: 'none' }, pants: { style: 'trousers', color: '#3a3128' } }),
   helmAndMail: () => ({ top: { style: 'mailShirt', color: STEEL }, jacket: { style: 'none' }, hat: { style: 'hornlessHelm', color: '#9aa0a6', accent: FUR }, pants: { style: 'trousers', color: '#2e2a26' } }),
 };
-Object.assign(COSTUMES, DWARF_COSTUMES);
 export const DWARF_BUILD = buildOf('dwarf'); // the anatomy table in people.mjs: four and a half foot, a human's head on it, very broad, the legs short and the arms long for the height
 export const DWARF_EARS = [0, 0.2]; // a dwarf's ear is round, a few of them with the hint of a point: their own range, so a face that came from another cast is set back to it and not left with elf ears
 const stout = (width, height, face = {}) => ({ face: { width, height, ...face }, neck: { width: 90, height: 44 } }); // every dwarf: a broad head on a short thick neck

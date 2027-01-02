@@ -6,7 +6,7 @@
 import '../parts/eighties.mjs'; import '../parts/undead.mjs'; // the parts this cast is made of register by name
 import { ZOMBIE_SKINS, DEAD_EYES, EXTRA_MARKS } from '../parts/undead.mjs';
 import { NEON } from '../parts/eighties.mjs';
-import { COSTUMES, ARCHETYPES, EXPRESSIONS, WHITE, FAMILIES, WARDROBE } from '../people.mjs';
+import { ARCHETYPES, EXPRESSIONS, WHITE, FAMILIES } from '../people.mjs';
 import { HAIR_COLORS } from '../portrait.mjs';
 
 // --- the wardrobe: what each of them was buried in ---
@@ -31,7 +31,6 @@ export const ZOMBIE_COSTUMES = {
   surfer: () => ({ top: { style: 'openShirt', color: '#e07a8f' }, jacket: { style: 'none' } }),
   denimDiva: () => ({ top: { style: 'crewTshirt', color: '#c96a92' }, jacket: { style: 'denimJacket', color: '#9fb5c8' }, pants: { style: 'trousers', color: '#9fb5c8' } }),
 };
-Object.assign(COSTUMES, ZOMBIE_COSTUMES);
 export const ZOMBIE_COSTUME_NAMES = Object.keys(ZOMBIE_COSTUMES);
 
 // --- the cast: who they were, in `set` the same structural pins the editorial archetypes carry, plus the dead skin, the milky eyes and the rotten teeth ---
@@ -77,7 +76,7 @@ export default {
   name: 'undead', families: FAMILIES,
   skins: ZOMBIE_SKINS, hairColors: Object.values(HAIR_COLORS), irises: [DEAD_EYES.iris], clothes: Object.values(NEON),
   pools: { tops: { kind: 'top', any: ['era:80s', 'everyday'] }, jackets: { kind: 'jacket', any: ['era:80s', 'everyday'] }, beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', any: ['era:80s', 'everyday'] }, glasses: { kind: 'glasses', all: ['everyday'] }, details: { kind: 'details', all: ['everyday'] }, graphics: { kind: 'graphics', all: ['everyday'] } },
-  wardrobe: WARDROBE, archetypes: ZOMBIES, archetypeNames: ZOMBIE_NAMES, costumes: ZOMBIE_COSTUME_NAMES, expressions: EXPR_POOL, emotes: EMOTES, extraMarks: EXTRA_MARKS, build: 'default', contrast: 1.9, asym: 1.6,
+  archetypes: ZOMBIES, archetypeNames: ZOMBIE_NAMES, costumes: ZOMBIE_COSTUME_NAMES, expressions: EXPR_POOL, emotes: EMOTES, extraMarks: EXTRA_MARKS, build: 'default', contrast: 1.9, asym: 1.6,
   base: { eyes: { ...DEAD_EYES }, mouth: { teeth: 'rotten' } },
   limits: { 'nose.muzzle': [0, 0] },
 };

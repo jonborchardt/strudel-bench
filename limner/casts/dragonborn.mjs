@@ -5,7 +5,7 @@
 // the dragonborn pack (parts/dragonborn.mjs) over the shared kit (parts/fantasy.mjs), on the tableau's own shots.
 import '../parts/dragonborn.mjs'; // the parts this cast is made of register by name
 import '../parts/fantasy.mjs'; // the shared pack beside them
-import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
+import { FAMILIES, buildOf } from '../people.mjs';
 
 const BRONZE = '#9a7b46', SLATE = '#4a5560', OXIDE = '#7a4232', MOSS = '#48553f', BONE = '#cfc3a4', NIGHT = '#232a30';
 /** What they wear: scale mail, scale mail under a wing mantle, leather and the mantle, a clan tunic and cloak. */
@@ -15,7 +15,6 @@ export const DRAGONBORN_COSTUMES = {
   drakeLeather: (v) => ({ top: { style: 'leatherJerkin', color: v ? '#4a3a2e' : OXIDE }, jacket: { style: 'wingMantle', color: NIGHT }, pants: { style: 'trousers', color: NIGHT } }),
   clanTunic: (v) => ({ top: { style: 'roughTunic', color: v ? BONE : MOSS }, jacket: { style: 'hoodedCloak', color: MOSS }, pants: { style: 'trousers', color: '#3a3128' } }),
 };
-Object.assign(COSTUMES, DRAGONBORN_COSTUMES);
 export const DRAGONBORN_BUILD = buildOf('dragonborn'); // the anatomy table in people.mjs: the tallest and heaviest, the broadest shoulders and the longest torso in the set
 const FACE = ['scaleHide', 'hornCrest']; // what the head wears: the scales and the horns. The muzzle is not worn, it is the face: nose.muzzle below
 const drake = (width, height, face = {}) => ({ face: { width, height, ...face }, neck: { width: 100, height: 60 }, ears: { size: 0.6, pointed: 0 }, nose: { muzzle: 1 }, mouth: { teeth: 'fangs' } }); // every dragonborn: a long head on a thick neck, no ear to speak of, and the nose drawn as a muzzle with fangs in it (the portrait's own dials, not something worn)
@@ -36,6 +35,6 @@ export default {
   pools: { tops: pool('top', 'only:dragonborn'), jackets: pool('jacket', 'only:dragonborn'), beards: { kind: 'facialHair', all: ['only:dragonborn'] }, hair: ['bald', 'buzz', 'shavedHead'], glasses: { kind: 'glasses', all: ['everyday'] }, details: [], graphics: [] },
   wardrobe: { none: ['none'] }, // every role
   archetypes: DRAGONBORN, archetypeNames: Object.keys(DRAGONBORN), costumes: Object.keys(DRAGONBORN_COSTUMES), build: DRAGONBORN_BUILD, contrast: 1.6, asym: 1.2,
-  base: { makeup: FACE, ears: { size: 0.6 }, nose: { muzzle: 1 }, mouth: { teeth: 'fangs' }, build: DRAGONBORN_BUILD }, // the signature every random one in a crowd carries too, the skeleton with it (an identity takes the build from the cast)
+  base: { makeup: FACE, ears: { size: 0.6 }, nose: { muzzle: 1 }, mouth: { teeth: 'fangs' } }, // the signature every random one in a crowd carries too (the skeleton is the cast's `build`, which both generators apply)
   limits: { 'nose.muzzle': [1, 1], 'ears.pointed': [0, 0.2], 'ears.size': [0.4, 0.9], 'mouth.teeth': ['fangs'], 'build.shoulders': [1.38, 1.7], 'build.trunk': [1.22, 1.5] }, // the build bands are the table's row either side of DRAGONBORN_BUILD: the broadest shoulders and the longest torso of the eight
 };

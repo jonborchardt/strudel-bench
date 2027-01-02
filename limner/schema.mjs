@@ -8,8 +8,8 @@
 // same hash is the same face every time, and every commit is a history entry, so Back steps through the edits.
 import { DEFAULTS, COLORS, EYE_MODES, MOUTH_MODES, EAR_MODES, NOSE_MODES, LEG_STYLES, FACE_SHAPES, NECK_TYPES, EYE_STYLES, BROW_STYLES, NOSE_STYLES, MOUTH_STYLES, TEETH_STYLES, HAIR_STYLES, FACIAL_HAIR_STYLES, MUSTACHE_STYLES, GLASSES_STYLES, HAT_STYLES, TOP_STYLES, JACKET_STYLES, ACCESSORY_STYLES, DETAIL_STYLES, MAKEUP_STYLES, MARK_STYLES, PROP_STYLES, GRAPHIC_STYLES, LONG_HAIR, merge, parts, tagsOf, REGISTRIES } from './portrait.mjs';
 import { STANCES, stanceOf } from './stances.mjs';
-import { FAMILY_NAMES, characterFrom, faceOf, EXPRESSIONS, EDITORIAL_EXPRESSIONS, COSTUMES, COSTUME_FAMILIES, signatureOf, poolOf, POOL_KIND, RANGES, statedOf, obey, limitIn } from './people.mjs';
-import { CASTS } from './registry.mjs'; // every cast's parts register by name on import; the editor offers them only when the state's theme is on (groupsFor)
+import { FAMILY_NAMES, characterFrom, faceOf, EXPRESSIONS, EDITORIAL_EXPRESSIONS, COSTUME_FAMILIES, WARDROBE, signatureOf, poolOf, POOL_KIND, RANGES, statedOf, obey, limitIn } from './people.mjs';
+import { CASTS, COSTUMES } from './registry.mjs'; // every cast's parts register by name on import; the editor offers them only when the state's theme is on (groupsFor)
 import { seed as seedState, rand, prng, clamp } from './rng.mjs';
 const EXPRESSION_NAMES = EDITORIAL_EXPRESSIONS; // people.mjs's own snapshot, taken before any cast adds to the registry: a cast that pools an editorial expression beside its own no longer deletes it from this menu
 
@@ -231,7 +231,7 @@ function limitsOf(cast) {
   const put = (path, names, none) => { const v = [...new Set([...(none ? ['none'] : []), ...names])].filter(Boolean); if (v.length) l[path] = { options: v }; };
   put('top.style', [...pool('tops'), ...worn.top]);
   put('jacket.style', [...pool('jackets'), ...worn.jacket], true);
-  put('hat.style', [...new Set(Object.values(cast.wardrobe ?? {}).flat()), ...worn.hat], true);
+  put('hat.style', [...new Set(Object.values(cast.wardrobe ?? WARDROBE).flat()), ...worn.hat], true);
   put('hair.style', pool('hair')); put('facialHair.style', pool('beards'), true); put('glasses.style', pool('glasses'), true);
   if (worn.pants.length) put('pants.style', worn.pants);
   if (cast.costumes?.length) l.costume = { options: [...cast.costumes] };

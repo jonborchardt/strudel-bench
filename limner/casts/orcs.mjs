@@ -5,7 +5,7 @@
 // (parts/orc.mjs) over the shared adventurer's kit (parts/fantasy.mjs), and dance the tableau's own shots.
 import '../parts/orc.mjs'; // the parts this cast is made of register by name
 import '../parts/fantasy.mjs'; // the shared pack beside them
-import { COSTUMES, FAMILIES, buildOf } from '../people.mjs';
+import { FAMILIES, buildOf } from '../people.mjs';
 import { HAIR_COLORS, EYE_COLORS } from '../portrait.mjs';
 
 const HIDE = '#6b4a30', FUR = '#4b3b2a', IRON = '#6c7278', BONE = '#cfc3a4', BLOOD = '#6e2a24', MOSS = '#48553f';
@@ -16,7 +16,6 @@ export const ORC_COSTUMES = {
   orcScout: (v) => ({ top: { style: 'leatherJerkin', color: v ? '#4a3a2e' : HIDE }, jacket: { style: 'hoodedCloak', color: MOSS }, pants: { style: 'trousers', color: '#3a3128' } }),
   strippedToTheWaist: () => ({ top: { style: 'bare', color: '#000' }, jacket: { style: 'none' }, pants: { style: 'trousers', color: '#2e2622' } }),
 };
-Object.assign(COSTUMES, ORC_COSTUMES);
 export const ORC_BUILD = buildOf('orc'); // the anatomy table in people.mjs: tall, heavy of shoulder, long-armed, the legs short for the height
 /** An orc's hide: green through moss, olive and grey-green to stone and ash, light to dark, because a camp is not one colour. */
 export const ORC_SKINS = ['#7d8f63', '#6b7d57', '#8a9a6e', '#5f7350', '#9aa882', '#4e6147', '#6e7d6a', '#8d8d84', '#747a6c', '#5c5f58', '#a4a893', '#6b6355'];
@@ -38,6 +37,6 @@ export default {
   pools: { tops: pool('top', 'only:orc'), jackets: pool('jacket', 'only:orc'), beards: { kind: 'facialHair', all: ['everyday'] }, hair: { kind: 'hair', all: ['everyday'] }, glasses: { kind: 'glasses', all: ['everyday'] }, details: { kind: 'details', all: ['everyday'] }, graphics: [] },
   wardrobe: { establish: ['none', 'none', 'boneHelm'], develop: ['boneHelm', 'none', 'feltTravelHat'], climax: ['boneHelm', 'boneHelm', 'none'], release: ['none', 'boneHelm'], none: ['none', 'boneHelm', 'feltTravelHat'] },
   archetypes: ORCS, archetypeNames: Object.keys(ORCS), costumes: Object.keys(ORC_COSTUMES), build: ORC_BUILD, contrast: 1.7, asym: 1.5,
-  base: { makeup: ['tusks'], ears: { pointed: 0.4 }, build: ORC_BUILD }, // the signature every random one in a crowd carries too, the skeleton with it (an identity takes the build from the cast)
+  base: { makeup: ['tusks'], ears: { pointed: 0.4 } }, // the signature every random one in a crowd carries too (the skeleton is the cast's `build`, which both generators apply)
   limits: { 'ears.pointed': [0.2, 0.6], 'nose.muzzle': [0, 0], 'build.shoulders': [1.3, 1.65], 'build.trunk': [1.15, 1.45], 'build.legs': [0.9, 1.25] }, // the build bands are the table's row either side of ORC_BUILD: an orc is never narrow or short in the torso
 };
