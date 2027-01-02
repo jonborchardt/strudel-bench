@@ -57,7 +57,7 @@ export { seed, rand, prng, pick, clamp, lerp } from './rng.mjs';
 // THEMES.md is the contract. theme.mjs does the layering and knows none of limner's keys; the description of them is
 // here. All of it lives here rather than in people.mjs because the base theme is the cast registry, and registry.mjs
 // imports the casts, which import people.mjs.
-import { characterFrom as _characterFrom, identityFrom as _identityFrom, dress as _dress, COSTUMES as _COSTUMES, ANATOMY as _ANATOMY, POOL_KIND as _POOL_KIND } from './people.mjs';
+import { characterFrom as _characterFrom, identityFrom as _identityFrom, dress as _dress, COSTUMES as _COSTUMES, ANATOMY as _ANATOMY, POOL_KIND as _POOL_KIND, ODDS as _ODDS, RANGES as _RANGES } from './people.mjs';
 import { portraitOps as _portraitOps, parts as _parts, REGISTRIES as _REGISTRIES } from './portrait.mjs';
 import { CASTS as _CASTS } from './registry.mjs';
 import { seed as _seed, prng as _prng } from './rng.mjs';
@@ -66,6 +66,10 @@ import { layerThemes, isPlain } from './theme.mjs';
 const POOL_KEYS = Object.keys(_POOL_KIND), ANY = { merge: 'replace' }, MAP = { merge: 'map', of: ANY };
 const isRange = (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && !Number.isNaN(n)) && v[0] <= v[1];
 const RANGES = { merge: 'map', of: { merge: 'replace', check: (v) => (isRange(v) ? null : 'must be [min, max]: two numbers, min <= max') } };
+// An odds value has the shape of base's entry of that name: a number for a number, two numbers for a pair. A name base lacks is refused by 'keys'.
+const ODDS_KEYS = { merge: 'keys', keys: Object.fromEntries(Object.entries(_ODDS).map(([k, b]) => [k, { merge: 'replace', check: Array.isArray(b)
+  ? (v) => (Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) ? null : 'must be a list of two numbers, as base has it')
+  : (v) => (Number.isFinite(v) ? null : 'must be a number') }])) };
 const isQuery = (q) => isPlain(q) && Object.hasOwn(_REGISTRIES, q.kind) && Object.keys(q).every((k) => k === 'kind' || (['any', 'all', 'not'].includes(k) && Array.isArray(q[k]) && q[k].every((t) => typeof t === 'string')));
 const isPool = (p) => isQuery(p) || (Array.isArray(p) && p.every((x) => typeof x === 'string' || isQuery(x)));
 // A people's `pools` is replaced whole, so it is checked whole: the generators read every pool but `accessories`
@@ -83,19 +87,21 @@ const PEOPLE = { merge: 'keys',
     deny: { merge: 'map', of: { merge: 'union' }, key: (k) => (Object.hasOwn(_REGISTRIES, k) ? null : 'is not a kind of part') } }, // by kind: deny: { top: [...] }
   deny: { from: 'deny', to: 'add', via: Object.fromEntries(Object.entries(_POOL_KIND).map(([key, kind]) => [kind, key])) } }; // a kind with no pool (hat) is carried and removes nothing
 const THEME = { merge: 'keys', keys: {
-  name: ANY, ranges: RANGES, odds: { merge: 'map', of: { merge: 'replace', check: (v) => (typeof v === 'number' && !Number.isNaN(v) ? null : 'must be a number') } },
+  name: ANY, ranges: RANGES, odds: ODDS_KEYS,
   parts: { merge: 'map', of: MAP }, costumes: MAP, anatomy: MAP,
   people: { merge: 'map', of: PEOPLE, whole: ['families', 'pools', 'archetypes', 'archetypeNames'] },
 } };
-const BASE = { name: 'base', costumes: _COSTUMES, people: _CASTS, anatomy: _ANATOMY }; // everything limner ships
+const BASE = { name: 'base', ranges: _RANGES, odds: _ODDS, costumes: _COSTUMES, people: _CASTS, anatomy: _ANATOMY }; // everything limner ships
 
 /** A theme resolved: the base theme, then each theme in `extends` in order (its own `extends` first), then the theme
  *  itself, a later layer winning key by key, and `deny` taken out of what every layer added. The result is frozen,
  *  as is everything the resolver built; a cast, a costume or a drawing it only carries is the object it was given.
  *  An unknown key or a malformed value throws, naming the theme and the key. With no argument, the base theme.
  *
- *  Today the resolved theme is obeyed for `people` alone (which casts a bound instance has); `ranges`, `odds`,
- *  `deny`/`add`, `parts`, `costumes` and `anatomy` are checked and carried. THEMES.md says what is still to come. */
+ *  The resolved theme is obeyed for `people` (which casts a bound instance has), for `odds` (the chances and spreads
+ *  `faceOf` and `characterFrom` draw with) and for `ranges` (a range that differs from base's is obeyed by the
+ *  generators and `dress`, and the editor's sliders read them); `deny`/`add`, `parts`, `costumes` and `anatomy`
+ *  are checked and carried. THEMES.md has the rules and says what is still to come. */
 export function resolveTheme(theme) {
   const layers = [BASE], seen = new Set();
   const walk = (t, trail) => {
@@ -122,12 +128,12 @@ const stateFor = (n) => { const s = {}; _seed(s, _prng(n)); return s; };
  *    const { person } = limner({ name: 'myGame', people: { ratfolk: { ...a whole cast... } } });
  *    renderPortrait(person({ cast: 'ratfolk', seed: 7 })) */
 export function limner(theme) {
-  const casts = resolveTheme(theme).people;
+  const T = resolveTheme(theme), casts = T.people;
   const castOf = (cast) => (typeof cast === 'string' ? casts[cast] ?? casts.editorial : cast ?? casts.editorial);
   return {
-    person: ({ cast = 'editorial', seed: sd = 1, role = 'none', energy = 0.5 } = {}) => _characterFrom(castOf(cast), stateFor(sd), role, energy),
-    archetype: ({ cast = 'editorial', seed: sd = 1, name, id = 0 } = {}) => _identityFrom(castOf(cast), stateFor(sd), name ?? castOf(cast).archetypeNames[0], id),
-    dress: _dress, portraitOps: _portraitOps, casts, parts: _parts,
+    person: ({ cast = 'editorial', seed: sd = 1, role = 'none', energy = 0.5 } = {}) => _characterFrom(castOf(cast), stateFor(sd), role, energy, T),
+    archetype: ({ cast = 'editorial', seed: sd = 1, name, id = 0 } = {}) => _identityFrom(castOf(cast), stateFor(sd), name ?? castOf(cast).archetypeNames[0], id, T),
+    dress: (idn, styling) => _dress(idn, styling, T), portraitOps: _portraitOps, casts, parts: _parts,
   };
 }
 

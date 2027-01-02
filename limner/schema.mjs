@@ -8,13 +8,13 @@
 // same hash is the same face every time, and every commit is a history entry, so Back steps through the edits.
 import { DEFAULTS, COLORS, EYE_MODES, MOUTH_MODES, EAR_MODES, NOSE_MODES, LEG_STYLES, FACE_SHAPES, NECK_TYPES, EYE_STYLES, BROW_STYLES, NOSE_STYLES, MOUTH_STYLES, TEETH_STYLES, HAIR_STYLES, FACIAL_HAIR_STYLES, MUSTACHE_STYLES, GLASSES_STYLES, HAT_STYLES, TOP_STYLES, JACKET_STYLES, ACCESSORY_STYLES, DETAIL_STYLES, MAKEUP_STYLES, MARK_STYLES, PROP_STYLES, GRAPHIC_STYLES, LONG_HAIR, merge, parts, tagsOf, REGISTRIES } from './portrait.mjs';
 import { STANCES, stanceOf } from './stances.mjs';
-import { FAMILY_NAMES, characterFrom, faceOf, EXPRESSIONS, EDITORIAL_EXPRESSIONS, COSTUMES, COSTUME_FAMILIES, signatureOf, poolOf, POOL_KIND } from './people.mjs';
+import { FAMILY_NAMES, characterFrom, faceOf, EXPRESSIONS, EDITORIAL_EXPRESSIONS, COSTUMES, COSTUME_FAMILIES, signatureOf, poolOf, POOL_KIND, RANGES } from './people.mjs';
 import { CASTS } from './registry.mjs'; // every cast's parts register by name on import; the editor offers them only when the state's theme is on (groupsFor)
 import { seed as seedState, rand, prng, clamp } from './rng.mjs';
 const EXPRESSION_NAMES = EDITORIAL_EXPRESSIONS; // people.mjs's own snapshot, taken before any cast adds to the registry: a cast that pools an editorial expression beside its own no longer deletes it from this menu
 
-const num = (path, min, max, step = 0.01, o = {}) => ({ kind: 'num', path, min, max, step, ...o });
-const int = (path, min, max, o = {}) => num(path, min, max, 1, o);
+const num = (path, step = 0.01, o = {}, [min, max] = RANGES[path]) => ({ kind: 'num', path, min, max, step, ...o }); // a dial's range is the base theme's (people.mjs RANGES), the one copy
+const int = (path, o = {}, range) => num(path, 1, o, range);
 const en = (path, options, o = {}) => ({ kind: 'enum', path, options, ...o });
 const col = (path, palette, o = {}) => ({ kind: 'color', path, palette, ...o });
 const multi = (path, options) => ({ kind: 'multi', path, options });
@@ -145,36 +145,36 @@ const exprPreset = (v) => { const e = EXPRESSIONS[v]; return { 'mouth.smile': e.
 export const GROUPS = [
   { name: 'base', items: [
     en('$family', FAMILIES_PLUS, { state: 'family' }),
-    int('$seed', 0, 999999, { state: 'seed' }),
+    int('$seed', { state: 'seed' }, [0, 999999]),
     en('$theme', CAST_NAMES, { state: 'theme' }), // a theme widens the menus below with its own parts and adds its presets (groupsFor); none is the editorial editor
   ] },
   { name: 'head', items: [
     preset('shape', Object.keys(FACE_SHAPES), shapePreset),
-    int('face.width', 118, 205), int('face.height', 158, 245), num('face.jaw', 0.45, 1.05), num('face.chin', 0, 0.5), int('face.corner', 0, 64),
-    num('face.skew', -1, 1, 0.02), num('face.fullness', -1, 1, 0.02),
-    num('face.asym.cheek', -2, 2, 0.05), num('face.asym.jaw', -2, 2, 0.05), num('face.asym.temple', -2, 2, 0.05), num('face.asym.chin', -2, 2, 0.05),
-    num('ears.size', 0.5, 1.6, 0.02), num('ears.pointed', 0, 1, 0.02), en('ears.mode', EAR_MODES),
-    preset('neck', Object.keys(NECK_TYPES), neckPreset), int('neck.width', 34, 98), int('neck.height', 44, 102),
-    num('body.width', 0.7, 1.6), col('skin', 'skin'),
-    col('hairColor', 'hair'), en('hair.style', HAIR_STYLES), num('hair.hairline', -1, 1, 0.02), num('hair.recession', 0, 1, 0.02),
-    en('facialHair.style', FACIAL_HAIR_STYLES), col('facialHair.color', 'hair', { nullable: true }), num('facialHair.density', 0, 1, 0.02, { nullable: true }), num('facialHair.cheekLine', 0, 1, 0.02, { nullable: true }), num('facialHair.mustache', 0, 1, 1, { nullable: true }), en('facialHair.mustacheStyle', MUSTACHE_STYLES, { nullable: true }),
+    int('face.width'), int('face.height'), num('face.jaw'), num('face.chin'), int('face.corner'),
+    num('face.skew', 0.02), num('face.fullness', 0.02),
+    num('face.asym.cheek', 0.05), num('face.asym.jaw', 0.05), num('face.asym.temple', 0.05), num('face.asym.chin', 0.05),
+    num('ears.size', 0.02), num('ears.pointed', 0.02), en('ears.mode', EAR_MODES),
+    preset('neck', Object.keys(NECK_TYPES), neckPreset), int('neck.width'), int('neck.height'),
+    num('body.width'), col('skin', 'skin'),
+    col('hairColor', 'hair'), en('hair.style', HAIR_STYLES), num('hair.hairline', 0.02), num('hair.recession', 0.02),
+    en('facialHair.style', FACIAL_HAIR_STYLES), col('facialHair.color', 'hair', { nullable: true }), num('facialHair.density', 0.02, { nullable: true }), num('facialHair.cheekLine', 0.02, { nullable: true }), num('facialHair.mustache', 1, { nullable: true }), en('facialHair.mustacheStyle', MUSTACHE_STYLES, { nullable: true }),
   ] },
   { name: 'features', items: [
     preset('expression', EXPRESSION_NAMES, exprPreset),
     en('eyes.style', EYE_STYLES), en('eyes.mode', EYE_MODES), en('eyes.browStyle', BROW_STYLES), col('eyes.browColor', null, { nullable: true }),
-    int('eyes.y', 176, 216), num('eyes.spacing', 36, 76, 0.5), num('eyes.openness', 0, 1.4, 0.02), num('eyes.asym', 0.55, 1.45, 0.02), num('eyes.dy', -6, 6, 0.1),
-    num('eyes.depth', 0, 1, 0.02), num('eyes.sclera', 0, 1, 0.02, { nullable: true }), num('eyes.lidWeight', 0, 1, 0.02, { nullable: true }), num('eyes.corner', 0, 1, 0.02, { nullable: true }), num('eyes.bags', 0, 1, 0.02), num('eyes.squint', 0, 1, 0.02),
+    int('eyes.y'), num('eyes.spacing', 0.5), num('eyes.openness', 0.02), num('eyes.asym', 0.02), num('eyes.dy', 0.1),
+    num('eyes.depth', 0.02), num('eyes.sclera', 0.02, { nullable: true }), num('eyes.lidWeight', 0.02, { nullable: true }), num('eyes.corner', 0.02, { nullable: true }), num('eyes.bags', 0.02), num('eyes.squint', 0.02),
     col('eyes.iris', 'eyes'), col('eyes.pupil'),
-    num('eyes.browLift', -6, 12, 0.1), num('eyes.browSkew', -0.6, 0.6, 0.02), num('eyes.browInner', -8, 8, 0.1), num('eyes.size', 0.6, 2.6, 0.02), col('eyes.white', null, { nullable: true }), num('eyes.slit', 0, 1, 0.02), num('eyes.tilt', -1, 1, 0.02),
-    num('eyes.look.x', -1, 1, 0.02), num('eyes.look.y', -1, 1, 0.02),
-    en('nose.style', NOSE_STYLES), en('nose.mode', NOSE_MODES), num('nose.length', 22, 58, 0.5), num('nose.width', 7, 36, 0.5), int('nose.muzzle', 0, 1), // a muzzle is either the face's nose or it is not: `nose` in portrait.mjs swaps the whole drawing at any value over 0, so the in-between was a face with no nose on it. Still a number, so a cast's `limits` narrow it
-    en('mouth.style', MOUTH_STYLES), en('mouth.mode', MOUTH_MODES), en('mouth.teeth', TEETH_STYLES), int('mouth.y', 232, 298), num('mouth.width', 26, 70, 0.5), num('mouth.smile', -1, 1, 0.02), num('mouth.fullness', 0, 1, 0.02), num('mouth.open', 0, 1, 0.02), num('mouth.skew', -1, 1, 0.02), num('mouth.press', 0, 1, 0.02), col('mouth.color', null, { nullable: true }),
-    num('blush', 0, 1, 0.02),
+    num('eyes.browLift', 0.1), num('eyes.browSkew', 0.02), num('eyes.browInner', 0.1), num('eyes.size', 0.02), col('eyes.white', null, { nullable: true }), num('eyes.slit', 0.02), num('eyes.tilt', 0.02),
+    num('eyes.look.x', 0.02), num('eyes.look.y', 0.02),
+    en('nose.style', NOSE_STYLES), en('nose.mode', NOSE_MODES), num('nose.length', 0.5), num('nose.width', 0.5), int('nose.muzzle'), // a muzzle is either the face's nose or it is not: `nose` in portrait.mjs swaps the whole drawing at any value over 0, so the in-between was a face with no nose on it. Still a number, so a cast's `limits` narrow it
+    en('mouth.style', MOUTH_STYLES), en('mouth.mode', MOUTH_MODES), en('mouth.teeth', TEETH_STYLES), int('mouth.y'), num('mouth.width', 0.5), num('mouth.smile', 0.02), num('mouth.fullness', 0.02), num('mouth.open', 0.02), num('mouth.skew', 0.02), num('mouth.press', 0.02), col('mouth.color', null, { nullable: true }),
+    num('blush', 0.02),
     multi('details', DETAIL_STYLES), multi('makeup', MAKEUP_STYLES), multi('marks', MARK_STYLES),
   ] },
   { name: 'clothing', items: [
     preset('costume', COSTUME_FAMILIES, costumePreset),
-    en('top.style', TOP_STYLES), col('top.color', 'clothing'), col('top.accent', 'clothing', { nullable: true }), en('top.graphic', ['none', ...GRAPHIC_STYLES], { nullable: true }), col('top.graphicColor', null, { nullable: true }), num('top.graphicScale', 0.4, 2, 0.05), int('top.graphicY', -60, 60), bool('top.metal'),
+    en('top.style', TOP_STYLES), col('top.color', 'clothing'), col('top.accent', 'clothing', { nullable: true }), en('top.graphic', ['none', ...GRAPHIC_STYLES], { nullable: true }), col('top.graphicColor', null, { nullable: true }), num('top.graphicScale', 0.05), int('top.graphicY'), bool('top.metal'),
     en('jacket.style', JACKET_STYLES), col('jacket.color', 'clothing'), bool('jacket.metal'),
     en('pants.style', LEG_STYLES), col('pants.color', 'clothing'), col('shoes.color'),
     en('hat.style', HAT_STYLES), col('hat.color', 'clothing'), col('hat.accent', 'clothing'), bool('hat.metal'),
@@ -182,15 +182,15 @@ export const GROUPS = [
     multi('accessories', ACCESSORY_STYLES), multi('props', PROP_STYLES),
   ] },
   { name: 'build', items: [ // the body's proportions, 1 the figure as drawn: a cast's build (a dwarf is a different skeleton, not a scaled pose)
-    num('build.trunk', 0.45, 1.6, 0.01), num('build.legs', 0.3, 1.5, 0.01), num('build.shoulders', 0.5, 1.75, 0.01), num('build.arms', 0.35, 1.4, 0.01), num('build.hands', 0.4, 1.6, 0.01), num('build.feet', 0.4, 1.6, 0.01), num('build.head', 0.65, 1.4, 0.01),
+    num('build.trunk', 0.01), num('build.legs', 0.01), num('build.shoulders', 0.01), num('build.arms', 0.01), num('build.hands', 0.01), num('build.feet', 0.01), num('build.head', 0.01),
   ] },
   { name: 'pose & light', items: [
     preset('pose', POSE_NAMES, posePreset),
-    num('pose.headX', -25, 25, 0.5), num('pose.headY', -25, 25, 0.5), num('pose.headTilt', -0.4, 0.4, 0.01),
-    num('pose.bodyX', -25, 25, 0.5), num('pose.bodyTilt', -0.15, 0.15, 0.005),
-    num('pose.turn', -1, 1, 0.02), num('pose.shoulder', -1, 1, 0.02), en('pose.gaze', ['none', 'camera'], { nullable: true }),
-    en('light.side', [-1, 1], { labels: ['left', 'right'] }), num('light.amount', 0, 1, 0.02), num('light.contrast', 0.4, 2, 0.05), num('figure.opacity', 0.1, 1, 0.02), num('figure.saturation', 0, 1, 0.02),
-    int('seed', 0, 99), col('background'), // the portrait's own seed: where the metallic sheen's folds fall
+    num('pose.headX', 0.5), num('pose.headY', 0.5), num('pose.headTilt', 0.01),
+    num('pose.bodyX', 0.5), num('pose.bodyTilt', 0.005),
+    num('pose.turn', 0.02), num('pose.shoulder', 0.02), en('pose.gaze', ['none', 'camera'], { nullable: true }),
+    en('light.side', [-1, 1], { labels: ['left', 'right'] }), num('light.amount', 0.02), num('light.contrast', 0.05), num('figure.opacity', 0.02), num('figure.saturation', 0.02),
+    int('seed'), col('background'), // the portrait's own seed: where the metallic sheen's folds fall
   ] },
 ];
 export const CONTROLS = GROUPS.flatMap((g) => g.items);
@@ -261,11 +261,19 @@ function themed(c, t) {
   return out;
 }
 /** The groups a page builds its panel from: GROUPS, and with a theme on, its options added, its limits applied and its presets after the base group's. */
-export function groupsFor(st) {
-  const t = CAST_MENUS[themeName(st?.theme)]; if (!t) return GROUPS;
-  return GROUPS.map((g, i) => ({ ...g, items: [...g.items.map((c) => themed(c, t)), ...(i === 0 ? t.presets : [])] }));
+/** With a resolved `theme` (`resolveTheme`), a slider's range is the first of: the range the cast that is on states
+ *  itself (`theme.people[<the state's theme>]`, the editorial people under 'none'; its own `ranges`, whatever the
+ *  value), the shipped cast's `limits` inside the theme's range for everybody, that range for everybody. */
+export function groupsFor(st, theme) {
+  const name = themeName(st?.theme), t = CAST_MENUS[name]; if (!t && !theme) return GROUPS;
+  const all = theme?.ranges, own = theme?.people[on(name) ? name : 'editorial']?.ranges;
+  const one = (c) => {
+    const r = c.kind === 'num' && all?.[c.path], wide = r ? { ...c, min: r[0], max: r[1] } : c, out = t ? themed(wide, t) : wide;
+    return c.kind === 'num' && own && Object.hasOwn(own, c.path) ? { ...out, min: own[c.path][0], max: own[c.path][1] } : out;
+  };
+  return GROUPS.map((g, i) => ({ ...g, items: [...g.items.map(one), ...(i === 0 ? t?.presets ?? [] : [])] }));
 }
-export const controlsFor = (st) => groupsFor(st).flatMap((g) => g.items);
+export const controlsFor = (st, theme) => groupsFor(st, theme).flatMap((g) => g.items);
 
 /** The label a control shows: its path in words. */
 export const labelOf = (c) => (c.kind === 'preset' ? c.path : c.path.replace(/^\$/, '').split('.').join(' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase());
