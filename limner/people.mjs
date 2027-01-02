@@ -13,9 +13,8 @@ const vals = (o) => Object.values(o);
 const SKINS = vals(SKIN_COLORS), HAIRS = vals(HAIR_COLORS), IRIS = vals(EYE_COLORS), CLOTHES = vals(CLOTHING_COLORS), NECKS = vals(NECK_TYPES);
 /** A pool's key -> the kind of part it holds. The one table: the editor reads it, and a theme's `deny` (by kind) finds the `add` list (by pool key) it removes from through it. */
 export const POOL_KIND = { tops: 'top', jackets: 'jacket', beards: 'facialHair', hair: 'hair', glasses: 'glasses', details: 'details', graphics: 'graphics', accessories: 'accessories' };
-const everyday = (kind) => ({ kind, all: ['everyday'] });
 // the editorial pools: explicit queries over the tagged parts (never a registry iterated), what the crowd and the twenty-four have always picked from
-const POOLS = Object.fromEntries(Object.entries(POOL_KIND).filter(([k]) => k !== 'accessories').map(([k, kind]) => [k, everyday(kind)])); // no accessories pool: the generator's own fallback
+const POOLS = Object.fromEntries(Object.entries(POOL_KIND).filter(([k]) => k !== 'accessories').map(([k, kind]) => [k, { kind, all: ['everyday'] }])); // no accessories pool: the generator's own fallback
 /** The names a cast's pool holds now. A pool is a query (`{ kind, any, all, not }`, what `parts` takes), a list of names, or a list mixing the two, flattened in order; a query is run here, when a generator uses the pool, so a part registered after the cast's file loaded is found. `undefined` for a pool the cast does not have, which is not an empty one. No draw from any generator. */
 export const poolOf = (cast, key) => { const p = cast.pools?.[key]; return p === undefined ? undefined : [p].flat().flatMap((x) => (typeof x === 'string' ? [x] : parts(x.kind, x))); };
 const notLong = (shape, styles) => (shape === FACE_SHAPES.longOval ? styles.filter((h) => !LONG_HAIR.includes(h)) : styles), pickFrom = (a, t) => a[Math.floor(t * a.length)]; // long hair never on a long oval head

@@ -143,8 +143,7 @@ file, run `node limner/scripts/sync-theme.mjs` (it copies the one over the other
 `test/theme-sync.test.mjs` fails when the two differ by a byte. The script and the test read the two package folders
 and nothing else, because both packages are to move to a repository of their own. `theme.mjs` must stay free of
 imports and of anything about 2D (`test/theme.test.mjs` reads its source): what limner's keys are and how each merges
-is the description in `index.mjs`, and a key a cast object gains goes into `CAST_KEYS` there or the base theme stops
-resolving.
+is the description in `index.mjs`, which reads the keys a people may have off the shipped casts.
 
 ## Verifying a change
 

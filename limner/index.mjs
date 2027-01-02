@@ -76,10 +76,9 @@ const poolsProblem = (v) => {
   const lacks = POOL_KEYS.find((k) => k !== 'accessories' && v[k] === undefined);
   return lacks ? `has no "${lacks}"` : null;
 };
-// Every key a shipped cast object has; a key a cast gains later is added here, or the base theme stops resolving.
-const CAST_KEYS = ['name', 'families', 'skins', 'hairColors', 'irises', 'clothes', 'wardrobe', 'archetypes', 'archetypeNames', 'costumes', 'expressions', 'emotes', 'extraMarks', 'build', 'contrast', 'asym', 'base', 'limits'];
+// A people takes every key a shipped cast object has (read off the casts), plus ranges, add and deny.
 const PEOPLE = { merge: 'keys',
-  keys: { ...Object.fromEntries(CAST_KEYS.map((k) => [k, ANY])), pools: { merge: 'replace', check: poolsProblem }, ranges: RANGES,
+  keys: { ...Object.fromEntries(Object.values(_CASTS).flatMap(Object.keys).map((k) => [k, ANY])), pools: { merge: 'replace', check: poolsProblem }, ranges: RANGES,
     add: { merge: 'map', of: { merge: 'list' }, key: (k) => (POOL_KEYS.includes(k) ? null : 'is not a pool key') }, // by pool key: add: { tops: [...] }
     deny: { merge: 'map', of: { merge: 'union' }, key: (k) => (Object.hasOwn(_REGISTRIES, k) ? null : 'is not a kind of part') } }, // by kind: deny: { top: [...] }
   deny: { from: 'deny', to: 'add', via: Object.fromEntries(Object.entries(_POOL_KIND).map(([key, kind]) => [kind, key])) } }; // a kind with no pool (hat) is carried and removes nothing
