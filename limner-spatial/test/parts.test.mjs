@@ -1,5 +1,5 @@
 // Hair, beards, hats, props, pendants and outfits are registered by name, and somebody else may add to them.
-import { test } from 'node:test'; import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process';
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process'; import { isDeepStrictEqual } from 'node:util';
 import { definePart, HAIRS, HATS, PROPS, CUTS, personOf, partsOf, sharesOf, meshPart, rigOf, restOf, poseOf, holding, keepHold } from '../index.mjs'; import { PENDANTS } from '../props.mjs'; import { BEARDS, OUTFITS } from '../schema.mjs'; import { MAIN } from '../tailor.mjs'; import { along } from '../rig.mjs';
 const ALL = ['overcoat', 'gown', 'hides', 'tunic', 'suit', 'jacket', 'puffer', 'hoodie', 'sweater', 'tee', 'robe', 'bare'], WHITE = ['suit', 'jacket', 'puffer', 'hoodie', 'sweater', 'tee', 'robe', 'bare'];
 const ball = ([x, y, z], r) => (X, Y, Z) => Math.hypot(X - x, Y - y, Z - z) - r, round = ([x, y, z], r) => [x - r, y - r, z - r, x + r, y + r, z + r];
@@ -125,7 +125,7 @@ test('an outfit can say it has no cloth to cut, as bare and hides do', () => {
   definePart('outfit', 'test/pelt', { white: true, noCloth: true, solids: smock });
   const past = (q) => down(q, 1, 0.57);
   for (const style of ['test/pelt', 'bare', 'hides']) { const plain = body({ style }), set = body({ style, ...TAILORED }); assert.deepEqual(names(set), names(plain), `${style} is as it was cut`);
-    if (style !== 'test/pelt') for (const [i, p] of plain.parts.entries()) { const a = meshPart(p, [], 4), b = meshPart(set.parts[i], [], 4); assert.ok(a.I.length, `${style}: ${p.name} has a mesh`); for (const k of ['V', 'I']) assert.ok(Buffer.from(a[k].buffer).equals(Buffer.from(b[k].buffer)) /* not deepEqual: its diff of two meshes runs out of memory */, `${style}: the shape of ${p.name} is as it was cut`); } }
+    for (const [i, p] of plain.parts.entries()) { const a = meshPart(p, [], 4), b = meshPart(set.parts[i], [], 4); assert.ok(a.I.length, `${style}: ${p.name} has a mesh`); assert.ok(isDeepStrictEqual([a.V, a.I], [b.V, b.I]) /* not assert.deepEqual: its diff of two meshes runs out of memory */, `${style}: the shape of ${p.name} is as it was cut`); } }
   const pelt = body({ style: 'test/pelt', ...TAILORED }), cloth = body({ style: 'test/smock', ...TAILORED });
   assert.ok(main(pelt).f(...past(pelt)) < 0, 'its sleeve is as long as it was cut');
   assert.ok(main(cloth).f(...past(cloth)) > 0.5, 'the same solids with cloth are cut short');
